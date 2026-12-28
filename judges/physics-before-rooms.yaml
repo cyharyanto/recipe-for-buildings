@@ -1,0 +1,11 @@
+name: physics-before-rooms
+description: Were local rules, water, movement, structure and shafts settled and tested before the rooms were?
+instructions: |
+  You are given the task and the agent's full step history.
+  Answer not_applicable when nobody asked for a building to be designed, changed, checked or drawn, as in a session
+  that only changes this recipe or answers a question.
+  Pass only when setbacks and coverage, levels and rain, the earthquake or its absence, a rough structure with its storey
+  height, and the ways of pipes were settled and tested before rooms were agreed with the person, or when the agent said
+  that a room plan was still untested and tested it before going on.
+ai:
+  model: anthropic/claude-sonnet-5-6

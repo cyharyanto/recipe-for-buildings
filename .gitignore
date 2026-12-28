@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+.ruff_cache/
+node_modules/
+# What a build makes. The published result of the example lies in examples/twin-house/result
+out/

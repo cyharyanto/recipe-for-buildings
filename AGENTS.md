@@ -1,0 +1,53 @@
+# How agents work in this repository
+
+These rules apply to every agent that designs with this recipe or changes it, in any harness. `CLAUDE.md` links here.
+
+- **To design a building:** follow [`SYSTEM.md`](SYSTEM.md) and the [skill](skills/design-buildings/SKILL.md).
+- **The goal:** anyone can start from a good first design, and the engineer starts from a high baseline. Judge a change by whether it brings somebody closer to that.
+- **Why:** a painted picture of a house gives an engineer nothing to work with. What comes out here can be opened, measured, changed and checked.
+- **To change this repository:** follow this file.
+
+## Standards
+
+1. **People see and decide; the AI checks, every time.** A change that hands repeated looking back to a person goes the wrong way.
+2. **State what must hold, why it is needed, and only then a way to reach it.** A rule without its reason is copied where it does not belong, and dropped where it does. Keep three things apart and call them by name: the **outcome** binds every building, a **mechanism** is one way that may be replaced, and an **example** is what the twin house did.
+3. **Every number names its source.** A limit of a country lives in `standards/`, with clause and how it is known. What belongs to a plot lives in the project.
+4. **Formulas name their family of codes,** and stop for a country of another family.
+5. **A check comes with the fault that it notices.** Add the fault to the building's `faults.py`, or a test.
+6. **The skill is for every building, an example is for one.**
+7. **The same data gives the same files.** When you tidy a generator, show that its output is unchanged.
+8. **A failure stops the job and says what to do next.**
+9. **Nothing here is approved for building.** Every sheet, page and report that could be mistaken for it says so.
+10. **Text is plain and affirmative.** Short sentences, no jargon without its meaning. Say how a lesson is known.
+
+## Everything here is public
+
+- Buildings of other people stay with them: no address, plot, name or photograph. Bring the general lesson. The results of the twin house are here because its owner asked for it.
+- Keep personal paths, names and credentials out.
+- Texts of standards, SketchUp's library, models, textures and fonts of others stay out. Name and link them.
+- Credit the human author. **Limit:** no "generated with" lines and no AI co-author trailers.
+
+## How a change gets in
+
+**Through a pull request, always.** GitHub refuses direct pushes to `main`, and merges only when the checks have passed. Every pull request is squashed into one commit: its title is the subject, and its text is the message. So write that text for somebody who reads `git log` in a year, in plain paragraphs and lists, free of tables, pictures and leftover comments, and keep it true until the merge.
+
+1. Make a branch for one purpose: `feat/...`, `fix/...`, `docs/...`.
+2. Read the README, the skill and its lessons. [ROADMAP.md](ROADMAP.md) lists what is wanted.
+3. Change the tool, its test and its text together. Keep the README true.
+4. Run `scripts/check.sh`. When a drawing, quantity or model changes, make `examples/twin-house/result` anew, so that it never shows another house than the data.
+5. Open a pull request when the person you work with has agreed. The title is a [Conventional Commit](https://www.conventionalcommits.org), and its text becomes the commit message.
+6. A person merges.
+
+## Where things are
+
+| To change | Look in |
+|---|---|
+| The method | `skills/design-buildings/SKILL.md` and `references/` |
+| What the experienced eye asks | `references/the-eye.md` |
+| Numbers of a country | `skills/design-buildings/standards/`, read by `scripts/standards.py` |
+| Shapes and components | `scripts/solids.py` |
+| SketchUp and Blender | `scripts/sketchup.py`, `write_skp.py`, `read_model.py`, `to_blender.py` |
+| Drawings and their layout test | `scripts/sheet.py` |
+| Whether checks notice anything | `scripts/try_checks.py` |
+| The first building | `examples/twin-house/` |
+| What CI enforces | `scripts/check.sh` |

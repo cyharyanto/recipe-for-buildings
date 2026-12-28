@@ -1,0 +1,9 @@
+name: developer
+description: Changes this recipe itself - the skill, its tools, the standards, the examples, the checks. For designing a building, use the agent.
+from: agent
+subagents: [room-inspector]
+system_instructions:
+  mode: append
+  content: |
+    You are changing the recipe itself. Follow AGENTS.md: every change comes with its test and its text, and a person merges it.
+    Keep the skill general, and put what only one building needs into that building's folder.

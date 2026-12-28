@@ -1,0 +1,8 @@
+name: agent
+description: Work out a sound first design of a building with the person who wants it, check it after every change, and prepare it for the engineer who has to sign.
+ai:
+  model: anthropic/claude-sonnet-5-6
+  thinking_level: high
+tools: [read, write, edit, bash, ask_user_question]
+skills: [design-buildings]
+subagents: [room-inspector]

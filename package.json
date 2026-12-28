@@ -1,0 +1,22 @@
+{
+  "name": "buildings",
+  "version": "0.0.0",
+  "description": "Work out a sound first design of a building with an AI assistant that does all the repeated checking, so that the engineer starts from a high baseline.",
+  "license": "MIT",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cyharyanto/recipe-for-buildings.git"
+  },
+  "pi": {
+    "agents": [
+      "agents/*.yaml"
+    ],
+    "skills": [
+      "skills/**/SKILL.md"
+    ],
+    "prompts": [
+      "prompts/*.md"
+    ]
+  }
+}

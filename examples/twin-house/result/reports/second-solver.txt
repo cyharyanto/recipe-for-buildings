@@ -1,0 +1,10 @@
+Draft for review. Not for construction. No engineer has checked it.
+
+D   displacement differs 4.3e-10, member forces 1.7e-09 (of the largest)
+L   displacement differs 1.2e-10, member forces 8.3e-10 (of the largest)
+Lr  displacement differs 2.5e-10, member forces 6.4e-10 (of the largest)
+Ex  displacement differs 1.0e-10, member forces 1.5e-09 (of the largest)
+Tx  displacement differs 1.1e-10, member forces 8.3e-10 (of the largest)
+Ey  displacement differs 8.8e-11, member forces 1.1e-09 (of the largest)
+Ty  displacement differs 8.2e-11, member forces 1.8e-09 (of the largest)
+Process 0 Terminating

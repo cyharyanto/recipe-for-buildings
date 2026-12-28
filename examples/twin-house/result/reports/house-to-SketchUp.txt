@@ -1,0 +1,3 @@
+Draft for review. Not for construction. No engineer has checked it.
+
+SketchUp library reopened it: load status 0, file version 17.0.1, 2436 solids, 0 not closed, units metres
