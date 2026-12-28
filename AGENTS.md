@@ -36,7 +36,7 @@ These rules apply to every agent that designs with this recipe or changes it, in
 1. Make a branch for one purpose: `feat/...`, `fix/...`, `docs/...`.
 2. Read the README, the skill and its lessons. [ROADMAP.md](ROADMAP.md) lists what is wanted.
 3. Change the tool, its test and its text together. Keep the README true.
-4. Run `scripts/check.sh`. When a drawing, quantity or model changes, make `examples/twin-house/result` anew, so that it never shows another house than the data.
+4. Run `scripts/check.sh --since main`. It checks what your change can affect, as CI does, and says what it left out. `scripts/check.sh` alone runs everything. When a drawing, quantity or model changes, make `examples/twin-house/result` anew, so that it never shows another house than the data.
 5. Open a pull request when the person you work with has agreed. Start from [the template](.github/pull_request_template.md). The last line, `Signed-off-by`, is written by that person and never by an agent, as CONTRIBUTING.md explains. The title is a [Conventional Commit](https://www.conventionalcommits.org), and its text becomes the commit message.
 6. A person merges.
 
@@ -59,4 +59,4 @@ These rules apply to every agent that designs with this recipe or changes it, in
 | The build, its gate, and the page of what was checked | `scripts/pipeline.py` |
 | Measuring bodies | `scripts/measure.py`, `scripts/building.py` |
 | The first building | `examples/twin-house/` |
-| What CI enforces | `scripts/check.sh` |
+| What CI enforces, and what it may leave out | `scripts/check.sh`, `scripts/scope.py` |

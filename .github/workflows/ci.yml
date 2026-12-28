@@ -8,11 +8,17 @@ on:
 
 permissions:
   contents: read
+  checks: read  # to see whether this very commit has passed before
+
+# A newer version of a pull request makes the older run worthless. What reached main always runs to its end.
+concurrency:
+  group: checks-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  checks:
+  checks:  # one job, because every other one would pay for its own setup. The rules of main ask for this name
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
     steps:
       # This repository uses SHA-256 object IDs, which actions/checkout does not support yet
       # (actions/checkout#1843). Plain git does. The whole history, because commit messages are checked too.
@@ -24,16 +30,43 @@ jobs:
           git clone --quiet --no-checkout "https://github.com/$REPOSITORY.git" .
           git fetch --quiet origin "$REF"
           git checkout --quiet --detach FETCH_HEAD
+      # GitHub counts only the latest run of a check. So a run for an edited text may leave out the costly part only
+      # when this very commit has already passed it. Otherwise an edited title would turn a failed change green.
+      - name: What can this change affect?
+        id: scope
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          ACTION: ${{ github.event.action }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          BEFORE: ${{ github.event.before }}
+          OTHER_BASE: ${{ github.event.changes.base.ref.from }}
+        run: |
+          if [ "$EVENT" = push ]; then
+            scope="$(python3 scripts/scope.py --since "$BEFORE" || echo unknown)"
+            [ -z "$scope" ] || scope="$(python3 scripts/scope.py scripts/check.sh)"  # on main any change of substance runs everything
+          else
+            scope="$(python3 scripts/scope.py --since HEAD^1)"
+            if [ "$ACTION" = edited ] && [ -z "$OTHER_BASE" ] && [ -n "$scope" ]; then
+              passed="$(gh api "repos/$GITHUB_REPOSITORY/commits/$HEAD/check-runs?check_name=checks&filter=all" --jq '[.check_runs[] | select(.conclusion == "success")] | length' || echo 0)"
+              if [ "$passed" -gt 0 ]; then echo "only the title or the text was edited, and this commit has passed before"; scope=""; fi
+            fi
+          fi
+          echo "scope: ${scope:-words only}"
+          echo "scope=$scope" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.14"
       - uses: actions/setup-node@v4  # the recipe validator needs Node 26
         with:
           node-version: "26"
-      - run: pip install skills-ref==0.1.1 ruff==0.15.16 -r skills/design-buildings/scripts/requirements.txt
+      - run: pip install skills-ref==0.1.1 ruff==0.15.16
+      - if: steps.scope.outputs.scope != ''
+        run: pip install -r skills/design-buildings/scripts/requirements.txt
       - run: npm install -g --ignore-scripts @introspection-ai/cli@0.117.0
       # The title and text of a pull request become the commit on main, so they are held to the same rules.
       - env:
           PR_TITLE: ${{ github.event.pull_request.title }}
           PR_BODY: ${{ github.event.pull_request.body }}
-        run: scripts/check.sh
+          SCOPE: ${{ steps.scope.outputs.scope }}
+        run: scripts/check.sh --only "$SCOPE"

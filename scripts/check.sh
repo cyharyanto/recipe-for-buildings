@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-# Everything that can be checked without SketchUp and Blender. CI runs exactly this. About a minute.
+# Everything that can be checked without SketchUp and Blender.
+#   scripts/check.sh                 everything
+#   scripts/check.sh --since main    only what the change since main can affect. CI does the same
 set -uo pipefail
 cd "$(dirname "$0")/.."
 export PYTHONDONTWRITEBYTECODE=1
@@ -14,15 +16,40 @@ if command -v ruff >/dev/null; then ruff=(ruff); elif command -v uvx >/dev/null;
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
-echo "== tests"
-for t in tests/test_*.py; do "${py[@]}" "$t" >"$work/log" 2>&1 || bad "$t" "$(cat "$work/log")"; done
+# What costs time runs only when the change can affect it. scope.py decides, and what is left out is said aloud.
+case "${1:-}" in
+  "") scope="$(python3 scripts/scope.py scripts/check.sh)" ;;  # everything
+  --since) scope="$(python3 scripts/scope.py --since "$2")" || { echo "cannot compare with $2"; exit 1; } ;;
+  --only) scope="${2:-}" ;;
+  *) echo "usage: scripts/check.sh [--since REF | --only 'tests NAME ...']"; exit 1 ;;
+esac
+in_scope() { [[ " $scope " == *" $1 "* ]]; }
 
-echo "== the twin house: frame, bars, house, and whether its checks notice faults"
-"${py[@]}" examples/twin-house/build.py check --out "$work/house" >"$work/log" 2>&1 || bad "the twin house" "$(cat "$work/log")"
-grep '==' "$work/log"
-"${py[@]}" examples/twin-house/build.py trial --out "$work/trial" >"$work/log" 2>&1 || bad "the trial of its checks" "$(cat "$work/log")"
-grep '==' "$work/log"
-python3 - "$work/house/twin-house.json" examples/twin-house/result/twin-house.json <<'PY' || bad "examples/twin-house/result shows another house than the data" "make it anew, see AGENTS.md"
+echo "== texts and scope"
+for t in tests/test_texts.py tests/test_scope.py; do python3 "$t" >"$work/log" 2>&1 || bad "$t" "$(cat "$work/log")"; done
+
+echo "== tests"
+if in_scope tests; then
+  one() { "${@:2}" "$1" >"$work/$(basename "$1").log" 2>&1 || touch "$work/$(basename "$1").failed"; }
+  for t in tests/test_*.py; do
+    case "$t" in tests/test_texts.py | tests/test_scope.py) continue ;; esac
+    while [ "$(jobs -rp | wc -l)" -ge "$(nproc 2>/dev/null || echo 2)" ]; do wait -n 2>/dev/null || sleep 0.2; done
+    one "$t" "${py[@]}" &
+  done
+  wait
+  for f in "$work"/*.failed; do [ -e "$f" ] && bad "tests/$(basename "$f" .failed)" "$(cat "${f%.failed}.log")"; done
+else echo "NOT RUN: only words changed, and no test reads them"; fi
+
+for dir in examples/*; do
+  name="$(basename "$dir")"
+  [ -f "$dir/build.py" ] || continue
+  echo "== example $name: its calculation, its checks, and whether they notice faults"
+  if ! in_scope "$name"; then echo "NOT RUN: nothing changed that this example stands on"; continue; fi
+  "${py[@]}" "$dir/build.py" check --out "$work/$name" >"$work/log" 2>&1 || bad "$name" "$(cat "$work/log")"
+  grep '==' "$work/log"
+  "${py[@]}" "$dir/build.py" trial --out "$work/$name-trial" >"$work/log" 2>&1 || bad "the trial of the checks of $name" "$(cat "$work/log")"
+  grep '==' "$work/log"
+  python3 - "$work/$name/$name.json" "$dir/result/$name.json" <<'PY' || bad "$dir/result shows another building than the data" "make it anew, see AGENTS.md"
 import json, sys
 def same(a, b):  # another processor may round the last digit differently
     if isinstance(a, (int, float)) and isinstance(b, (int, float)): return abs(a - b) < 1e-6
@@ -31,6 +58,7 @@ def same(a, b):  # another processor may round the last digit differently
     return a == b
 sys.exit(not same(*(json.load(open(f, encoding="utf-8")) for f in sys.argv[1:])))
 PY
+done
 
 echo "== scripts and data can be read"
 for f in scripts/*.sh; do bash -n "$f" || bad "$f"; done

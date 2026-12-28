@@ -177,7 +177,7 @@ One building has been designed with it. No engineer has checked that design yet.
 | `skills/design-buildings/` | the method, its tools and the standards, as an [Agent Skill](https://agentskills.io) |
 | `examples/twin-house/` | a complete building: data, calculation, checks, drawings, result |
 | `agents/`, `prompts/`, `judges/`, `SYSTEM.md` | the default agent, the room inspector, starting points, rubrics and the rules for every run, as a [recipe](https://github.com/introspection-org/recipes/blob/main/docs/recipe-format.md) |
-| `scripts/check.sh` | every check that works without SketchUp. CI runs the same |
+| `scripts/check.sh` | every check that works without SketchUp. CI runs those that a change can affect |
 
 ## Contributing
 
