@@ -50,9 +50,9 @@ def D(id, name, label, room, ax, w, o, z, hinge, way, kind, h=2.10, use=ALL, upt
 DOORS = [
     D("P1", "Front door", "Pintu utama", "R. keluarga", 1, (5.0, 5.15), (3.10, 4.10), F1, "hi", 1, SOLID, use=("At", "As", "Bs")),
     D("P3", "Front bedroom door", "Pintu K. tidur 1", "R. depan", 0, (2.85, 2.95), (5.30, 6.20), F1, "hi", -1, ENG, use=("As", "Bt", "Bs")),
-    D("P4", "Bathroom door", "Pintu K. mandi 1", "K. mandi 1", 0, (2.85, 2.95), (8.83, 9.73), F1, "hi", 1, WET),
+    D("P4", "Bathroom door", "Pintu K. mandi 1", "K. mandi 1", 0, (2.85, 2.95), (8.83, 9.83), F1, "hi", 1, WET),
     D("P5", "Upper front bedroom door", "Pintu K. tidur 2", "K. tidur 2", 0, (2.85, 2.95), (5.30, 6.20), F2, "hi", -1, ENG),
-    D("P6", "Upper back bedroom door", "Pintu K. tidur 3", "K. tidur 3", 0, (2.85, 2.95), (8.42, 9.32), F2, "lo", -1, ENG),
+    D("P6", "Upper back bedroom door", "Pintu K. tidur 3", "K. tidur 3", 0, (2.85, 2.95), (8.42, 9.42), F2, "lo", -1, ENG),
     D("P7", "Upper garden bedroom door", "Pintu K. tidur 4", "K. tidur 4", 1, (9.30, 9.40), (2.97, 3.87), F2, "lo", 1, ENG),
     D("P8", "Upper bath door", "Pintu K. mandi 2", "K. mandi 2", 0, (3.875, 3.975), (6.05, 6.95), F2, "lo", -1, WET, upto=180),
     D("P10", "Under-stair door", "Pintu bawah tangga / gudang", "R. keluarga", 0, (2.85, 2.95), (7.27, 8.07), F1, "hi", 1, ENG, h=1.95),

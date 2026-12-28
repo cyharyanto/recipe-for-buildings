@@ -77,7 +77,7 @@ S("S4", "K. mandi 1", 2.95, 8.775, F1, "+x", "C1", "1 gang; kipas menyala terus 
 S("S5", "Dapur", 2.55, 9.90, F1, "+y", "C1", "3 gang: a dapur, b makan, c kipas")
 S("S6", "Halaman", 3.24, 12.35, F1, "-y", "C1", "1 gang, di samping pintu kaca halaman")
 S("S7", "K. tidur 2", 2.85, 4.90, F2, "-x", "C2", "2 arah dengan S17")
-S("S8", "K. tidur 3", 2.85, 9.40, F2, "-x", "C2", "2 arah dengan S18")
+S("S8", "K. tidur 3", 2.85, 9.55, F2, "-x", "C2", "2 arah dengan S18")
 S("S9", "Selasar", 3.875, 7.02, F2, "-x", "C2", "2 gang, 2 arah: a tangga, b selasar", 1.34)
 S("S10", "K. tidur 4", 3.93, 9.40, F2, "+y", "C2", "2 arah dengan S19")
 S("S11", "K. mandi 2", 3.875, 7.02, F2, "-x", "C2", "1 gang, sisi kunci; kipas menyala terus 10 menit")
