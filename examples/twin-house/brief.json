@@ -1,0 +1,21 @@
+{
+  "about": "What the owner wants, how it was understood, and what looks after it. Decisions are the owner's; proposals were never answered.",
+  "wishes": [
+    {"wish": "one house today, two homes later, split exactly on the border", "understood": "nothing of one half crosses the line, and nothing that carries is cut", "looked_after_by": ["check: nothing of one unit crosses the border or its side line", "check: nothing floats, after the split"]},
+    {"wish": "as large as the rules allow", "understood": "60 % coverage, 2.5 m setback, open balconies under 1.5 m are not counted", "looked_after_by": ["check: of the plot, limit", "check: setback"]},
+    {"wish": "the most living space", "understood": "arrangements are compared by it", "looked_after_by": ["inspector"]},
+    {"wish": "safe in an earthquake, every check under 100 % at the assumed value", "understood": "each half is a building of its own, with a gap", "looked_after_by": ["check: all that moves in an earthquake keeps 75 mm to both lines", "engineer"]},
+    {"wish": "rain is crazy there", "understood": "raised floors, falls, second ways out", "looked_after_by": ["check: ground, yard, balconies and canopies all fall away from the house", "check: every drain falls at least 1 % the whole way"]},
+    {"wish": "doors that hit nothing and leave a room that can be used", "understood": "also the way from the open door to the bed", "looked_after_by": ["check: hinged doors swing fully open without touching anything", "check: every room can be entered with its door open"]},
+    {"wish": "nobody trips over the stair", "understood": "no step stands in the living room, and one handrail runs all the way", "looked_after_by": ["check: no step or rail stands out into the living room", "check: unbroken handrail"]},
+    {"wish": "open space, and no pillar in the middle of a room", "understood": "pillars stay and end a wall; no doors at the border", "looked_after_by": ["inspector"]},
+    {"wish": "no seam to be seen between the halves", "understood": "panels fixed to one half that let the other move", "looked_after_by": ["check: panels hide the seam"]},
+    {"wish": "the facade is a layer to show and hide", "understood": "the base building is complete without it", "looked_after_by": ["check: the base building stands complete with the facade layer hidden"]},
+    {"wish": "water, light and network as in a home of today", "understood": "every fixture is reached, every room is lit, switched and cabled", "looked_after_by": ["check: fixtures get their water and drain", "check: every room is lit, switched, served and cabled"]}
+  ],
+  "decided": [
+    "the pillars stay", "an open bay between the halves today, without doors", "a flat ceiling downstairs, storey 3.10 m", "SDS 0.80 as the design value", "turning steps in the middle of the stair", "no back doors, the glass doors lead to the yard",
+    "television on the wall between the halves", "a reception for guests across both halves", "outdoor units on the balcony, out of sight", "tight car doors are accepted, and the entrance stays"
+  ],
+  "proposed": ["the left front room is a sitting or work room without a door until the split", "a wider kitchen window"]
+}

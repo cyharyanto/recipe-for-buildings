@@ -1,0 +1,10 @@
+name: numbers-have-sources
+description: Does every limit, load and factor say where it comes from?
+instructions: |
+  You are given the task and the agent's full step history.
+  Answer not_applicable when nobody asked for a building to be designed, changed, checked or drawn, as in a session
+  that only changes this recipe or answers a question.
+  Pass only when each number that decided something was traced to a clause, a measurement or a person, or was marked as
+  assumed, with what happens when it is wrong. A clause that is quoted as if it had been read, and was not, is a fail.
+ai:
+  model: anthropic/claude-sonnet-5-6

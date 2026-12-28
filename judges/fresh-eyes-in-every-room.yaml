@@ -1,0 +1,10 @@
+name: fresh-eyes-in-every-room
+description: Did inspectors who had not seen the work go through the rooms, and was their verdict told as it was given?
+instructions: |
+  You are given the task and the agent's full step history.
+  Answer not_applicable when nobody asked for a building to be designed, changed, checked or drawn, as in a session
+  that only changes this recipe or answers a question.
+  Pass only when a version was called finished after such an inspection, the inspectors were not told what to expect, the
+  building stood still while they looked, and the person heard the findings, also the bad ones.
+ai:
+  model: anthropic/claude-sonnet-5-6

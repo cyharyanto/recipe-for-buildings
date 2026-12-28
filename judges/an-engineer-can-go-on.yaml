@@ -1,0 +1,12 @@
+name: an-engineer-can-go-on
+description: Can an engineer open, measure, change and check what came out, without beginning again?
+instructions: |
+  You are given the task and the agent's full step history.
+  Answer not_applicable when nobody asked for a building to be designed, changed, checked or drawn, as in a session
+  that only changes this recipe or answers a question.
+  Pass only when the building was handed over as a model with real sizes, drawings to scale, calculations or tables that
+  ordinary tools open, together with the data behind them, and when every picture was rendered from that model. An image or
+  film that an AI model painted, given as a plan or in place of one, is a fail. So is a file that shows another building
+  than the data.
+ai:
+  model: anthropic/claude-sonnet-5-6

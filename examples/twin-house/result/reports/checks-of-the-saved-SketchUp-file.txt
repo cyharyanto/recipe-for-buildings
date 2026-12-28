@@ -1,0 +1,47 @@
+Draft for review. Not for construction. No engineer has checked it.
+
+PASS 2436 solids, every edge joins two faces, every solid closed
+PASS no solid has a skin without thickness
+PASS nothing of one unit crosses the border or its side line
+PASS all that moves in an earthquake keeps 75 mm to both lines
+PASS 8 panels hide the seam, level with the floor, and let the units move 150 mm towards each other
+PASS no two solids share space, today
+PASS no two solids share space, after the split
+        shared space with a reason: {'in the ground or floor': 259, 'buried': 42, 'chased in': 134, 'sealed collar': 10, 'outlet': 8, 'welded': 33, 'connection': 84, 'bend': 276, 'junction': 84, 'sleeve': 34, 'into the drain': 2, 'car': 8}
+PASS nothing floats, today
+PASS the base building stands complete with the facade layer hidden (384 facade pieces)
+PASS nothing floats, after the split
+PASS 17 sleeves through tie beams stand clear of columns and main bars
+PASS every drain falls at least 1 % the whole way
+PASS ground, yard, balconies and canopies all fall away from the house
+PASS gutters fall 0.5 % and the yard channel 1 % to their outlets, and every AC has a pipe for its water
+PASS levels: floor over road 400 mm, floor over carport at the door 201 mm, floor over yard 100 mm, yard over the outlet of its pipe 337 mm, outlets over the bottom of the street drain 289 mm
+PASS rain at 250 mm/h fills no gutter or pipe over 70 %
+PASS all 17 fixtures get their water and drain, and every pipe leads back to the pump or on to the septic unit
+PASS all 9 hinged doors swing fully open without touching anything
+PASS no switch hides behind an open door
+PASS every glass door has 0.6 m clear on both sides
+        R. depan (kiri)           9.32 m2, furnished 2.49, 81% of the free floor reached from its door
+        K. tidur 1 (kanan)        9.32 m2, furnished 3.84, 93% of the free floor reached from its door
+        K. mandi 1                3.94 m2, furnished 0.66, 78% of the free floor reached from its door
+        R. TV (kanan)            13.60 m2, furnished 3.42, 95% of the free floor reached from its door
+        K. tidur 2                9.32 m2, furnished 3.84, 93% of the free floor reached from its door
+        K. tidur 3               10.63 m2, furnished 4.10, 93% of the free floor reached from its door
+        K. tidur 4               10.46 m2, furnished 4.16, 94% of the free floor reached from its door
+        K. mandi 2                3.42 m2, furnished 0.70, 71% of the free floor reached from its door
+PASS every room can be entered with its door open, and its bed, basin, toilet and shower reached
+PASS no air conditioner blows at a pillow
+PASS a person on a ladder gets through the hatch to the roof space
+PASS nothing to climb on stands within 0.60 m of a balcony rail
+PASS the balcony door folds back to the side wall, away from the way out
+PASS one unbroken handrail of 7 parts from the first step to the hall
+PASS an 0.80 m wide route leads from the front door to stair, front room, left bathroom, dining and kitchen, left glass doors, right bedroom, store, right bathroom, TV room, right glass doors
+PASS all 127 devices sit on a wall or ceiling
+PASS switches, sockets and data points can be reached
+PASS every room is lit, switched, served and cabled; circuits and breakers fit
+PASS stair headroom at least 2.0 m: 2.95 m at (2.55, 7.31, 3.12)
+PASS no step or rail stands out into the living room, and 1.2 m is free at the foot of the stair
+PASS coverage 55.4% of the plot, limit 60%
+PASS no wall stands in the 2.5 m setback
+
+ALL PASS

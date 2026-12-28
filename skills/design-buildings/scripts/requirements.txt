@@ -1,0 +1,11 @@
+numpy==2.5.5
+scipy==1.18.1
+shapely==2.2.0
+trimesh==5.2.6
+manifold3d==4.0.0
+networkx==3.7
+rtree==1.4.1
+openskp==1.11.0
+matplotlib==3.11.2
+openpyxl==3.1.5
+pillow==13.0.0

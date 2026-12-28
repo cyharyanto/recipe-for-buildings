@@ -1,0 +1,5 @@
+line-length = 160
+
+[lint]
+# Mistakes, dead code and names from nowhere. Names in the generators are short on purpose, because they are formulas.
+select = ["E9", "F"]

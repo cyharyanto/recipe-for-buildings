@@ -1,0 +1,22 @@
+Draft for review. Not for construction. No engineer has checked it.
+
+ok   nothing
+       passes, as it should
+ok   an outdoor unit stands beside the balcony rail, as a step for a child
+       nothing to climb on stands within 0.60 m of a balcony rail
+ok   the hatch to the roof space opens under a beam
+       a person on a ladder gets through the hatch to the roof space
+ok   one part of the handrail is missing at the turn
+       one unbroken handrail of 6 parts from the first step to the hall
+ok   the sofa stands in the way from the front door
+       an 0.80 m wide route leads from the front door to stair, front room, left bathroom, dining and kitchen, left glass doors, right bedroom, store, right 
+ok   a wall crosses into the earthquake gap
+       all that moves in an earthquake keeps 75 mm to both lines
+ok   a switch hangs in the air
+       all 127 devices sit on a wall or ceiling
+ok   the outdoor unit in the yard has come off its wall
+       nothing floats, today
+ok   a pipe runs through a column
+       no two solids share space, today
+ok   a wall has a skin without thickness
+       no solid has a skin without thickness

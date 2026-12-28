@@ -1,0 +1,95 @@
+{
+  "name": "Indonesia",
+  "language": "id",
+  "families": {
+    "seismic": "ASCE 7-16",
+    "concrete": "ACI 318-14"
+  },
+  "documents": {
+    "SNI 1726:2019": {
+      "about": "earthquake resistance of buildings",
+      "seen": "the full text; every clause named below was looked up in it"
+    },
+    "SNI 2847:2019": {
+      "about": "structural concrete",
+      "seen": "only papers and a thesis that quote it; the text itself was not at hand",
+      "still_open": "18.7.3.1: whether joints at roof level are exempt from strong column, weak beam. 18.6.2.1: papers here ask for the larger of 0.3 h and 250 mm as beam width, and the family code as we remember it for the smaller; the larger is used"
+    },
+    "SNI 1727:2020": {
+      "about": "loads",
+      "seen": "only search results and papers that quote it"
+    },
+    "SNI 03-0675-1989": {
+      "about": "timber doors, windows and frames",
+      "seen": "a published summary",
+      "link": "https://klinikkonstruksi.jogjaprov.go.id/storage/images/peraturan/SNI%200675-1989%20Spesifikasi%20Ukuran%20Kayu%20%26%20Kusen%20(ringkas).pdf"
+    },
+    "Permen PUPR 14/PRT/M/2017": {
+      "about": "buildings that everybody can use",
+      "seen": "the technical annex. Whether it binds a private house was not looked up, so it serves here as a guide",
+      "link": "https://spi.unej.ac.id/wp-content/uploads/2021/10/Lamp2-PermenPUPR14-2017.pdf"
+    },
+    "PUIL": {
+      "about": "electrical installations",
+      "seen": "not read"
+    },
+    "SNI 8153": {
+      "about": "plumbing",
+      "seen": "not read"
+    }
+  },
+  "values": {
+    "seismic.response_modification": {"value": 8.0, "document": "SNI 1726:2019", "clause": "table 12, special moment frame of reinforced concrete (SRPMK)", "known": "read"},
+    "seismic.deflection_amplification": {"value": 5.5, "document": "SNI 1726:2019", "clause": "table 12, SRPMK", "known": "read"},
+    "seismic.overstrength": {"value": 3.0, "document": "SNI 1726:2019", "clause": "table 12, SRPMK", "known": "read"},
+    "seismic.importance": {"value": 1.0, "document": "SNI 1726:2019", "clause": "risk category II, a house", "known": "read"},
+    "seismic.redundancy": {"value": 1.3, "document": "SNI 1726:2019", "clause": "7.3.4.2, categories D to F", "known": "read"},
+    "seismic.vertical_share_of_sds": {"value": 0.2, "document": "SNI 1726:2019", "clause": "7.4.2.2", "known": "read"},
+    "seismic.period_ct": {"value": 0.0466, "document": "SNI 1726:2019", "clause": "approximate period, concrete moment frame", "known": "read"},
+    "seismic.period_x": {"value": 0.9, "document": "SNI 1726:2019", "clause": "approximate period, concrete moment frame", "known": "read"},
+    "seismic.least_coefficient_share_of_sds": {"value": 0.044, "document": "SNI 1726:2019", "clause": "equation 34", "known": "read"},
+    "seismic.least_coefficient": {"value": 0.01, "document": "SNI 1726:2019", "clause": "equation 34", "known": "read"},
+    "seismic.accidental_eccentricity": {"value": 0.05, "document": "SNI 1726:2019", "clause": "7.8.4.2", "known": "read"},
+    "seismic.torsion_threshold": {"value": 1.2, "document": "SNI 1726:2019", "clause": "7.8.4.3, equation 43", "known": "read"},
+    "seismic.other_direction": {"value": 0.3, "document": "SNI 1726:2019", "clause": "7.5.3 and 7.5.4: 100 % one way and 30 % the other", "known": "read"},
+    "seismic.drift_limit": {"value": 0.02, "document": "SNI 1726:2019", "clause": "table 20, all other structures, category II; divided by the redundancy factor in 7.12.1.1", "known": "read"},
+    "seismic.gap_to_the_plot_line": {"value": 1.0, "unit": "times the largest inelastic displacement", "document": "SNI 1726:2019", "clause": "7.12.3", "known": "read"},
+    "load.floor": {"value": 1.92, "unit": "kPa", "document": "SNI 1727:2020", "clause": "table 4.3-1, dwellings", "known": "quoted"},
+    "load.balcony": {"value": 2.88, "unit": "kPa", "document": "SNI 1727:2020", "clause": "table 4.3-1, 1.5 times the floor it serves", "known": "quoted"},
+    "load.stair": {"value": 2.88, "unit": "kPa", "document": "SNI 1727:2020", "clause": "taken as for the balcony; to be confirmed", "known": "assumed"},
+    "load.roof": {"value": 0.96, "unit": "kPa", "document": "SNI 1727:2020", "clause": "table 4.3-1, roof", "known": "quoted"},
+    "concrete.least_column": {"value": 300, "unit": "mm", "document": "SNI 2847:2019", "clause": "18.7.2.1", "known": "quoted"},
+    "concrete.least_beam_width": {"value": 250, "unit": "mm", "document": "SNI 2847:2019", "clause": "18.6.2.1", "known": "quoted"},
+    "concrete.column_steel_least": {"value": 0.01, "document": "SNI 2847:2019", "clause": "18.7.4.1", "known": "quoted"},
+    "concrete.column_steel_most": {"value": 0.06, "document": "SNI 2847:2019", "clause": "18.7.4.1", "known": "quoted"},
+    "concrete.column_over_beam": {"value": 1.2, "document": "SNI 2847:2019", "clause": "18.7.3.2", "known": "quoted"},
+    "concrete.joint_width_in_bar_diameters": {"value": 20, "document": "SNI 2847:2019", "clause": "18.8.2.3", "known": "family"},
+    "concrete.cover": {"value": 40, "unit": "mm", "document": "SNI 2847:2019", "clause": "beams and columns, not in contact with ground", "known": "family"},
+    "concrete.cover_footing": {"value": 75, "unit": "mm", "document": "SNI 2847:2019", "clause": "cast against ground", "known": "family"},
+    "concrete.cover_slab": {"value": 20, "unit": "mm", "document": "SNI 2847:2019", "clause": "slabs indoors", "known": "family"},
+    "door.opening_widths": {"value": [ 800, 900, 1200 ], "unit": "mm", "document": "SNI 03-0675-1989", "clause": "single doors", "known": "quoted"},
+    "access.entrance_clear_width": {"value": 0.9, "unit": "m", "document": "Permen PUPR 14/PRT/M/2017", "clause": "annex, doors, 1", "known": "read"},
+    "access.door_clear_width": {"value": 0.8, "unit": "m", "document": "Permen PUPR 14/PRT/M/2017", "clause": "annex, doors, 1", "known": "read"},
+    "access.free_square_at_a_door": {"value": 1.525, "unit": "m", "document": "Permen PUPR 14/PRT/M/2017", "clause": "annex, doors, 7: inside, before a hinged door", "known": "read"},
+    "access.handle_height_most": {"value": 1.1, "unit": "m", "document": "Permen PUPR 14/PRT/M/2017", "clause": "annex, doors, 17", "known": "read"},
+    "access.stair_riser_least": {"value": 0.15, "unit": "m", "document": "Permen PUPR 14/PRT/M/2017", "clause": "annex, stairs, 4", "known": "read"},
+    "access.stair_riser_most": {"value": 0.18, "unit": "m", "document": "Permen PUPR 14/PRT/M/2017", "clause": "annex, stairs, 4", "known": "read"},
+    "access.stair_tread_least": {"value": 0.3, "unit": "m", "document": "Permen PUPR 14/PRT/M/2017", "clause": "annex, stairs, 5", "known": "read"},
+    "access.stair_steps_to_a_landing": {"value": 12, "document": "Permen PUPR 14/PRT/M/2017", "clause": "annex, stairs, 18", "known": "read"},
+    "access.ramp_run_outside": {"value": 12, "unit": "m for each m of height", "document": "Permen PUPR 14/PRT/M/2017", "clause": "annex, ramps, 1: outside the building", "known": "read"},
+    "access.ramp_width": {"value": 0.95, "unit": "m", "document": "Permen PUPR 14/PRT/M/2017", "clause": "annex, ramps, 2", "known": "read"}
+  },
+  "clauses": {
+    "about": "Clauses whose limit is a formula of the family code, and so stands in the calculation itself. Numbers follow ACI 318-14, which SNI 2847:2019 keeps.",
+    "SNI 2847:2019": {"18.6.2.1": "quoted", "18.6.3.1": "quoted", "18.6.3.2": "quoted", "18.6.4.6": "quoted", "18.7.2.1": "quoted", "18.7.3.2": "quoted", "18.7.4.1": "quoted", "18.7.5.1": "quoted", "18.7.5.3": "quoted", "18.7.5.5": "quoted",
+      "18.6.4.4": "family", "18.7.5.4": "family", "18.8.2.3": "family", "18.8.5.1": "family", "25.3.1": "family", "25.5.2.1": "family"},
+    "SNI 1726:2019": {"7.12.1.1": "read", "7.12.3": "read"}
+  },
+  "ask_for_every_plot": {
+    "SDS and SD1": "the official earthquake map, at the plot's coordinates and soil class",
+    "allowable soil pressure": "a soil investigation",
+    "coverage (KDB), floor area (KLB), height, setbacks (GSB)": "the local planning office; they differ from one estate to the next",
+    "what does not count towards coverage": "the same office; for example an open balcony up to a certain depth, or a carport roof",
+    "design rain": "a local study of short, heavy rain"
+  }
+}

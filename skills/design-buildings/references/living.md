@@ -1,0 +1,61 @@
+# A place to live in
+
+*How to read this: an **outcome** holds for every building. A **mechanism** is one way to reach it, and may be replaced by a better one that passes the same test. An **example** is what the twin house did, and never a rule.*
+
+Outcomes for each part of a building, seen by the person who uses it. Where a line names a thing, such as a handrail or a duct, that thing is a mechanism, and what it protects is the outcome. Most lines come from inspectors who found them missing. Use them as questions, and add what this climate and this family need.
+
+## Every room
+
+- With its door open, a person walks from the doorway to the bed, the desk or the basin. A door that hits nothing can still block the way: *example, twin house: in two bedrooms 20 cm were left.*
+- Doors have a real leaf, frame, material and swing. *Example, twin house: solid wood outside, engineered leaves for bedrooms, waterproof ones for bathrooms.* Check what sizes are sold and what the standard asks.
+- The hinge is on the side that sends you into the room and not into a corner.
+- Somebody who falls behind the door can be reached from outside.
+- Daylight and air come from outside, also after the neighbour has built.
+- The switch is where the hand is when you enter, and at the bed. Large rooms can be switched on from the entrance.
+
+## Entrance, hall, stairs
+
+- You can stand dry and in the light while you look for the key.
+- The first step of a stair is out of the way of people who only pass. *Example, twin house: turning steps in the middle of the stair kept all of them out of the living room.* Turning steps are narrow at the post, so the handrail goes on the wide side.
+- One handrail runs from the first step to the last without a break. Headroom is measured on every step.
+- A night light, edges that do not slip, and a smoke alarm that wakes people behind closed doors.
+- Large furniture gets upstairs somehow. Say how.
+
+## Kitchen
+
+- Sockets away from hob and sink, light on the worktop, a hood with a way outside that does not end at a window.
+- The sink drains *through* the grease trap: in on one side, out on the other.
+- Cleaning reaches every gap.
+
+## Bathroom
+
+- The floor is lower than the room outside, falls to the drain, and still has a step at the door after the fall.
+- A waterproof layer goes up the walls. Each fixture has cold water, a drain with a water seal, and hot water where needed.
+- The fan has its own duct and runs on after the light is off. The heater hangs outside the spray, on something that holds it in an earthquake.
+- Walls can take a grab bar later.
+
+## Bedroom
+
+- The air conditioner does not blow at the pillow, and its water has a pipe all the way to a drain.
+- There is a light switch on both sides of the bed, and room to walk around it.
+
+## Balcony, roof, outside
+
+- Nothing that a child can climb on stands near a rail. *An air conditioner had been hidden behind the rail so that nobody could see it from the street, 20 cm below the top.*
+- Balconies have a drain at their lowest point and an overflow below the door sill.
+- A person on a ladder fits through the hatch. *One opened under a beam.*
+- Yard walls stand by themselves in an earthquake.
+- A tap, a dry place for laundry, and room for the bins.
+
+## Water, power, network
+
+- Follow the water from the meter to the tap, and each drain to the street. The tank fills from above its overflow, so that nothing flows back.
+- Every bend and foot of a drain can be reached with a rod, without breaking a floor.
+- Bathrooms, kitchen, pump and outdoor sockets switch off at a small leak of current.
+- Each room has a network cable to one box with air and power. Leave empty pipes for what comes later: solar, a car, fibre.
+
+## Health
+
+- Ground damp and driving rain stay out of floor and walls. Hot roofs have insulation and moving air.
+- Windows that open have insect screens and stop a small child from falling, and an adult can still get out.
+- Say plainly for whom a room does not work. *Example, twin house: a bedroom door of 76 cm clear is tight for a wheelchair.*

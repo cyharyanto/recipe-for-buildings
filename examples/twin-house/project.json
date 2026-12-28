@@ -1,0 +1,18 @@
+{
+  "standard": "indonesia",
+  "plot": {
+    "SDS": {"value": 0.80, "unit": "g", "known": "assumed, and accepted by the owner; the official map has not been asked"},
+    "SD1": {"value": 0.50, "unit": "g", "known": "assumed"},
+    "soil_pressure": {"value": 100.0, "unit": "kPa", "known": "assumed; no soil investigation yet"},
+    "coverage_limit": {"value": 0.60, "known": "told by the owner"},
+    "setback": {"value": 2.5, "unit": "m", "known": "told by the owner"},
+    "open_balcony_not_counted": {"value": 1.5, "unit": "m deep", "known": "told by the owner"},
+    "design_rain": {"value": 250.0, "unit": "mm/h", "known": "chosen; a study of two stations near Jakarta shows about 160 to 185 at a return period of ten years"}
+  },
+  "choices": {
+    "seismic_gap": {"value": 0.075, "unit": "m to each side line", "known": "calculated: the roof moves 72 mm"},
+    "soil_pressure_in_an_earthquake": {"value": 1.33, "unit": "times the usual", "known": "assumed, from general practice for short loads; whoever investigates the soil decides"},
+    "concrete_strength": {"value": 25.0, "unit": "MPa", "known": "chosen"},
+    "steel_yield": {"value": 420.0, "unit": "MPa", "known": "chosen"}
+  }
+}
