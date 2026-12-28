@@ -13,12 +13,13 @@ import frame as fr, concrete as rc, bars, coord, quantities as bom
 
 import sheet
 from levels import C2, F2
+from project import REVISION
 from sheet import Sheet, View, layout_faults, SHEETS, INK, GREY, RED, BLUE, GREEN, BROWN
 
-DATE, REV = "28-12-2026", "C"
+DATE, REV = "28-12-2026", REVISION
 sheet.BLOCK.update(
     project="RUMAH KEMBAR 2 UNIT, 2 LANTAI",
-    about="BANGUNAN DASAR (base building) - 2 kavling 6 x 15 m, Rev C",
+    about=f"BANGUNAN DASAR (base building) - 2 kavling 6 x 15 m, Rev {REV}",
     note="Fasad dan detail desain: lihat permintaan pelanggan. Unit kanan = cermin",
     mark="DRAF UNTUK REVIEW",
     limit="BUKAN UNTUK PELAKSANAAN",
@@ -166,7 +167,7 @@ def cover():
             "Insinyur struktur bersertifikat memeriksa, mengoreksi, dan menandatangani gambar serta perhitungan. Gambar ini dibuat dengan bantuan AI dan belum diperiksa siapa pun.",
             "Penyelidikan tanah (sondir atau bor) memberi daya dukung, muka air, dan kelas situs. Periksa juga urugan, rongga, dan penurunan. Di bawah 100 kPa, fondasi harus diperbesar.",
             "SDS dan SD1 lokasi diambil dari peta gempa untuk koordinat kavling. Desain ini masih memenuhi sampai kira-kira SDS 0,83; di atas itu celah gempa dan simpangan melewati batas dan kolom harus lebih kaku.",
-            f"Jarak {fr.P['GAP'] * 1000:.0f} mm dari kedua garis batas samping (dilatasi 150 mm antar unit) sudah digambar di denah Rev C; lihat S-07.",
+            f"Jarak {fr.P['GAP'] * 1000:.0f} mm dari kedua garis batas samping (dilatasi 150 mm antar unit) sudah digambar di denah; lihat S-07.",
             "Sleeve pipa menembus sloof (17 titik per unit, A-03 dan M-01) diperiksa insinyur; posisi tidak boleh bergeser di lapangan.",
             "Batas kavling, posisi saluran, dan elevasi diukur di lapangan. Ukuran jalan dan saluran di model adalah perkiraan.",
             "Aturan setempat untuk KDB, sempadan, tinggi, balkon, dan atap carport dikonfirmasi tertulis.",
@@ -646,6 +647,7 @@ def frames():
             "Sengkang pertama 50 mm dari muka kolom.",
             "Kolom: stek dari fondasi naik sampai +1,85; tulangan lantai 2 mulai +1,00. Panjang lewatan 850 mm.",
             "Sengkang rapat dipasang juga di sepanjang sambungan lewatan.",
+            "Balok B1 as A dan as B, antara as 2 dan 3: tambah 2D10 tulangan pinggang, karena balok ini terpuntir oleh tangga.",
         ],
         wrap=142,
         size=2.6,
@@ -725,6 +727,18 @@ def det():
         f("R") + ["Selimut atas dan bawah 48 mm"],
     )
     section(s, 30, 105, 10, "S1 as B", 1, 10.3, (xb - 0.125, xb + 0.125, bars.SLOOF_TOP - 0.5, bars.SLOOF_TOP), "S1  sloof 250 x 500", f("S"))
+    section(
+        s,
+        148,
+        115,
+        10,
+        "B1 as B",
+        1,
+        7.2,
+        (xb - 0.125, xb + 0.125, z - 0.35, z),
+        "B1, as 2-3",
+        ["B1 + 2D10 pinggang", "as A dan B, terpuntir"],
+    )
     section(s, 105, 115, 10, "BA", 0, 1.5, (fr.YS - 0.1, fr.YS + 0.1, z - 0.3, z), "BA  200 x 300", f("A"))
     v = View(s, 180, 130, 10)
     v.rect(0, 1.0, 0, 0.12, w=0.45, fill="#f3f3f3")
@@ -954,6 +968,12 @@ def analysis():
             b = max(g, key=lambda r: r[q])
             if b[q] > 0.01:
                 rows.append((rc.FAM[k]["name"], t, b["line"], f"{b[dm]:.0f}", f"{b[dm] / b[q]:.0f}", n2(b[q])))
+        b = max(g, key=lambda r: r["dcr_pull"] if r["pull"] > 1 else 0)
+        if b["pull"] > 1:
+            rows.append((rc.FAM[k]["name"], "tarik+lentur", b["line"], f"{b['pull']:.0f}", f"{b['cap_pull']:.0f}", n2(b["dcr_pull"])))
+        for b in g:
+            if "dcr_T" in b:
+                rows.append((rc.FAM[k]["name"], "puntir", b["line"], n2(b["T_design"]), n2(b["T_design"] / b["dcr_T"]), n2(b["dcr_T"])))
     s.head(16, 164, "BALOK: KASUS TERBERAT")
     s.table(16, 157, [("Balok", 38), ("Periksa", 22), ("Lokasi", 16), ("Perlu", 13), ("Kuat", 13), ("Rasio", 13)], rows, h=4.6, colour=red)
     c = max(D["cols"], key=lambda r: r["dcr"])
@@ -1011,7 +1031,8 @@ def analysis():
             "Kekakuan retak: balok 0,35 Ig, kolom 0,70 Ig. Lantai dan atap diafragma kaku. Tanah berupa pegas 120 x daya dukung izin.",
             "32 kombinasi gempa: 100% + 30% dua arah, torsi tak terduga 5% dengan pembesaran, gempa vertikal 0,2 SDS D, redundansi 1,3.",
             "Geser balok, kolom, dan joint dihitung dari kuat lentur tulangan terpasang (1,25 fy), bukan hanya dari hasil analisis.",
-            "Belum dihitung: pengaruh dinding pengisi, angin, lendutan jangka panjang, tahap pelaksanaan, tumbukan dengan bangunan tetangga.",
+            "Sloof ditarik dan dilentur sekaligus: kedua rasio dijumlahkan. Balok di samping tangga dirancang untuk momen puntir retak, 22.7.3.2.",
+            "Belum dihitung: dinding pengisi, angin, lendutan jangka panjang, tahap pelaksanaan, tumbukan dengan tetangga, gaya dalam bidang pelat, penurunan tanah.",
         ],
         wrap=128,
         size=2.2,
@@ -1021,7 +1042,7 @@ def analysis():
 def checks():
     s = Sheet("S-09", "Pemeriksaan pasal dan kepekaan asumsi", "-")
     R = rc.details(M)
-    s.head(16, 281, "PEMERIKSAAN DETAIL SRPMK", "SNI 2847:2019 kecuali disebut lain. Nomor pasal perlu dicocokkan insinyur dengan naskah resmi.")
+    s.head(16, 281, "PEMERIKSAAN DETAIL SRPMK", "SNI 2847:2019 kecuali disebut lain. Setiap pasal sudah dicocokkan dengan naskah. Pasal lain tidak dibaca.")
 
     def col(t, v):
         return GREEN if v == "ya" else RED if v == "TIDAK" else INK
@@ -1031,8 +1052,8 @@ def checks():
         271,
         [("Pasal", 26), ("Yang diperiksa", 82), ("Dipakai", 28), ("Batas", 30), ("OK", 12)],
         [(a, b, str(c).replace(".", ","), d.replace(".", ","), "ya" if ok else "TIDAK") for a, b, c, d, ok in R],
-        h=5.6,
-        size=2.3,
+        h=4.8,
+        size=2.2,
         colour=col,
     )
     s.head(206, 281, "JIKA ASUMSI BERUBAH", "Angka = kebutuhan / batas. Di atas 1,00 (merah) desain ini tidak cukup.")
@@ -1152,7 +1173,7 @@ def lists():
     Fm = sum(v["form"] for v in q.values())
     n1 = lambda v: f"{v:,.1f}".replace(",", "_").replace(".", ",").replace("_", ".")
     s = Sheet("S-11", "Rekap material (BOM): struktur dan arsitektur", "-")
-    s.head(16, 281, "STRUKTUR", "Sumber sama dengan berkas Excel BOM-rumah-kembar-RevC.xlsx")
+    s.head(16, 281, "STRUKTUR", "Sumber sama dengan berkas Excel daftar material")
     rows = (
         [("Beton fc' 25 MPa", "m3", V, 0.05), ("Lantai kerja 50 mm", "m3", lean, 0.10)]
         + [(f"Besi D{d} BjTS 420B, terpasang", "kg", k, 0) for d, k in sorted(tot.items(), reverse=True)]
@@ -1178,7 +1199,7 @@ def lists():
         wrap=172,
         size=2.4,
     )
-    s.head(202, 281, "ARSITEKTUR DAN PERLENGKAPAN", "Dari model Rev C")
+    s.head(202, 281, "ARSITEKTUR DAN PERLENGKAPAN", f"Dari model Rev {REV}")
     s.table(202, 270, C, g([(a[:50], b, v, 0 if b in ("bh", "set") else 0.05) for a, b, v, _ in ar]), h=5.2, size=2.3)
     s = Sheet("S-12", "Rekap material (BOM): instalasi", "-")
     R = bom.installations()
@@ -1246,7 +1267,9 @@ if __name__ == "__main__":
         for s in SHEETS:
             pdf.savefig(s.fig)
         pdf.infodict().update(
-            Title="Rumah kembar - gambar kerja draf Rev C", Subject="DRAF UNTUK REVIEW - BUKAN UNTUK PELAKSANAAN. Belum diperiksa insinyur.", CreationDate=None
+            Title=f"Rumah kembar - gambar kerja draf Rev {REV}",
+            Subject="DRAF UNTUK REVIEW - BUKAN UNTUK PELAKSANAAN. Belum diperiksa insinyur.",
+            CreationDate=None,
         )
     assert [s.no for s in SHEETS] == [q[0] for q in LIST]
     print(len(SHEETS), "sheets")

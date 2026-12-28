@@ -52,6 +52,7 @@ These rules apply to every agent that designs with this recipe or changes it, in
 | What the person wants, and how it stands | `scripts/intent.py`, and `scripts/evidence.py` for who looked at which design |
 | How checks are run, and what counts as a pass | `scripts/checking.py` |
 | Whether checks notice anything | `scripts/try_checks.py` |
+| What acts on each part, and who answers for it | `scripts/actions.py`, and `answers` in the building's calculation |
 | The build, its gate, and the page of what was checked | `scripts/pipeline.py` |
 | Measuring bodies | `scripts/measure.py`, `scripts/building.py` |
 | The first building | `examples/twin-house/` |

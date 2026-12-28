@@ -2,7 +2,7 @@
 
 
 def house():
-    """The solids of the current house, Rev C."""
+    """The solids of the current house."""
     import house as h
 
     return h.build()["parts"]

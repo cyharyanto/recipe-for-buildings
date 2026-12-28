@@ -1,4 +1,4 @@
-"""Rev C, the coordinated house. The LEFT half is the public side with the only front door; the RIGHT half is private. The bay
+"""The coordinated house. The LEFT half is the public side with the only front door; the RIGHT half is private. The bay
 between the front and middle pillars is open, so today both halves share one wide living room; the back bay is walled.
 At the split the right side gets a stair and a front door, and the two openings in the border are closed.
 

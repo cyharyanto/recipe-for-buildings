@@ -126,6 +126,22 @@ The conversation behind the twin house, retold from its record. The words are ch
 
 *What to copy:* the last look found faults, as every look before it did. So the set goes out as a draft, with a list of what is close to its limit and what nobody has calculated.
 
+## Round 10: an engineer looks (the same afternoon)
+
+**What had to hold:** somebody who builds for a living can read the set and say what is wrong with it. **Why:** that is what it was made for.
+
+> **Engineer:** How do you design foundations without soil data? These slab bars look far apart, the other bars thin. And the tie beams have no side bars.
+>
+> **AI:** The tie beams hardly twist, so they need none.
+>
+> **Engineer:** It is not only twisting. A tie beam is pulled.
+>
+> **Owner:** Is that in the standard or not? — And is there a principle missing?
+>
+> **AI:** The pull is in the standard, and I had never counted it. Side bars are not asked for in a beam of that depth, but closer hoops are, and ours were too far apart. Two other beams twist, and those do need side bars. The missing principle: I began with the rules I knew, and not with everything that acts on a part.
+
+*What to copy:* the owner did not ask who was right, but what the standard says. And the AI's quick answer was true and beside the point, until somebody insisted.
+
 ## What the rhythm teaches
 
 1. **Taste first, on thin ice, knowing that it is thin.** Rounds 1 and 2 were free, and right to be free.

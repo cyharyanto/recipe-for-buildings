@@ -1,16 +1,27 @@
 Draft for review. Not for construction. No engineer has checked it.
 
-Design 59a81582c4c8
+Design d48fcf2df70d
 
 The gate, without which no file is made:
-  concrete rules: holds, 30 rules, 0 broken; highest demand over capacity {'beams': 0.82, 'cols': 0.42, 'joints': 0.87, 'foot': 0.99}
-  bars: holds, 5692 bars, 106 marks, 5507 kg; 0 pairs share space, 0 bars too near a surface
+  concrete rules: holds, 44 rules, 0 broken; highest demand over capacity {'beams': 0.91, 'cols': 0.42, 'joints': 0.87, 'foot': 0.99}
+  bars: holds, 5755 bars, 107 marks, 5556 kg; 0 pairs share space, 0 bars too near a surface
   house checks: holds, 51 checks
 
 Run by hand:
   planted faults: holds, 20 of 51 checks have noticed a planted fault
   second solver: holds, OpenSees agrees with our frame to 2e-09. It was given the same geometry and loads, so it would repeat a mistake in them
   other soil, other earthquakes: holds, tried, and nothing to rely on: passes at SDS 0.4, 0.6, 0.8 and fails at 1, 1.2; passes on soil of 100, 150, 200 kPa and fails on 75
+
+Not calculated by anybody:
+  Balok lantai B1, push and pull: the floor is taken as rigid, so forces that run along a beam to the frames are not known
+  Balok kantilever BK, push and pull: the floor is taken as rigid, so forces that run along a beam to the frames are not known
+  Balok atap RB, push and pull: the floor is taken as rigid, so forces that run along a beam to the frames are not known
+  Balok anak BA, push and pull: the floor is taken as rigid, so forces that run along a beam to the frames are not known
+  Kolom K1, cracks: bars from the outside in, not calculated
+  Pelat, push and pull: forces in the plane of the floor in an earthquake, also around the opening of the stair
+  Pelat, twisting: corners of the slab that want to lift
+  Fondasi, sagging: settling of the soil, for which nobody has tested it
+  Fondasi, cracks: distance between bars, not calculated
 
 Inspectors, room by room:
   front: inspector: saw an earlier version, and said fails: an outdoor unit stood beside the rail, as a step for a child
@@ -31,7 +42,7 @@ What the owner wants and decided:
 
 Now: a draft that an engineer can check and a field team can review
 In the end: one home that is split into two later, built after an engineer has signed
-Design: 59a81582c4c8
+Design: d48fcf2df70d
 
 OPEN   wish     one-home-two-later: one house on two plots, to be split later exactly on the border
            house checks: holds, 51 checks
@@ -42,8 +53,8 @@ OPEN   wish     most-living-space: as much living space as possible
            inspector: never looked at
 OPEN   wish     safe-in-an-earthquake: every check under 100 % at the chosen earthquake value
            house checks: holds, 51 checks
-           concrete rules: holds, 30 rules, 0 broken; highest demand over capacity {'beams': 0.82, 'cols': 0.42, 'joints': 0.87, 'foot': 0.99}
-           bars: holds, 5692 bars, 106 marks, 5507 kg; 0 pairs share space, 0 bars too near a surface
+           concrete rules: holds, 44 rules, 0 broken; highest demand over capacity {'beams': 0.91, 'cols': 0.42, 'joints': 0.87, 'foot': 0.99}
+           bars: holds, 5755 bars, 107 marks, 5556 kg; 0 pairs share space, 0 bars too near a surface
            engineer: saw an earlier version, and said unsure: a first look at the drawings, and no check: how can foundations be designed without soil data? The slab bars of 10 mm every 200 mm look too far apart, the bars of columns and beams look thin, and the tie beams, which are pulled as well as twisted, have no side bars
 OPEN   wish     rain-runs-away: the rainy season is fierce: raise the house, and think of falls and spouts
            house checks: holds, 51 checks

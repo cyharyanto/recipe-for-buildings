@@ -10,3 +10,4 @@ DATA = json.loads((pathlib.Path(__file__).resolve().parent / "project.json").rea
 STD = standards.load(DATA["standard"], seismic="ASCE 7-16", concrete="ACI 318-14")
 PLOT = {k: v["value"] for k, v in DATA["plot"].items()}
 CHOICE = {k: v["value"] for k, v in DATA["choices"].items()}
+REVISION = DATA["revision"]  # another letter as soon as somebody outside has seen the last one and the design changes

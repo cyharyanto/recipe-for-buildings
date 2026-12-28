@@ -6,7 +6,7 @@
 
 ## Example: Indonesia, the first one
 
-`standards.py indonesia` lists the numbers with their sources; `--weak` lists those to look up first. Honest state: the earthquake standard SNI 1726:2019 was read in full text. The concrete standard SNI 2847:2019 and the loads of SNI 1727:2020 come from papers that quote them. The electrical and plumbing standards were not read.
+`standards.py indonesia` lists the numbers with their sources; `--weak` lists those to look up first. Honest state: the earthquake standard SNI 1726:2019 was read in full text. In the concrete standard SNI 2847:2019 every clause that the reports name was looked up in the text. The rest of it was not read, and formulas without a clause beside them follow ACI 318-14. The loads of SNI 1727:2020 come from papers that quote them. The electrical and plumbing standards were not read.
 
 | Known as | Means |
 |---|---|

@@ -12,7 +12,7 @@ Each entry says what should be true for the person who plans a building. The way
 
 **A project outlives the assistant that began it.** What should hold: another assistant, or a person without one, takes up the work after the whole conversation is lost, and knows what was wished, decided, assumed, checked and left open, and which files are out of date. *For example: a folder that belongs to the owner, with the brief, the data of the plot and one page to resume from. It is tried by changing the assistant in the middle.*
 
-**Every beam is designed for all that acts on it: bending, shear, pull and twisting.** An engineer's first look led there. *For example: pull and twisting are taken from the frame for every beam, the hoops of tie beams follow 18.13.3.2, the build refuses a table of parts and actions that has an empty field, and what is "not calculated" stands on the handover page. The largest distance between slab bars becomes a rule as well.*
+**Nothing that acts on a part is left open.** The table of parts and actions now names what nobody has calculated: forces in the plane of the floors, settling of the soil, corners of the slab, cracks in columns and footings. *For example: the floor next to the opening of the stair is calculated as a disc with a hole, and its forces go into the beams.*
 
 **What was checked stands on the drawings themselves.** The build writes it on a page beside them. *For example: the first sheet names the design, what passed on it, and what is open.*
 
@@ -22,7 +22,7 @@ Each entry says what should be true for the person who plans a building. The way
 
 **The person knows what it will cost, and what each wish costs, in local terms.** Today there are quantities and no prices. What should hold: a full bill of quantities by kind of work, and a detailed budget in the form that builders and banks of that place expect, with prices of that region and that month, and with their source and date. When a wall moves or a wish is added, the budget moves with it, and the difference is shown. *For example, for Indonesia: a bill of quantities and a budget (RAB) built from unit price analyses for labour, material and equipment, with the prices of one district as a file of their own, beside the standard. A price without a source and a date is refused, like a load without a clause.*
 
-**The weak numbers are looked up.** Nearly all concrete limits come from papers that quote SNI 2847:2019. *For example: somebody who owns the standard goes through `standards.py indonesia --weak`, clause 18.7.3.1 first.*
+**The weak numbers are looked up.** The loads come from papers that quote SNI 1727:2020, and the electrical and plumbing standards were not read. *For example: somebody who has them goes through `standards.py indonesia --weak`.*
 
 **The recipe shows whether it helps.** What should hold: people and agents who use it leave fewer faults in a first design than those who do not. Nobody has measured it. *For example: the same plot and wish, with and without the recipe, judged by engineers who do not know which is which.*
 

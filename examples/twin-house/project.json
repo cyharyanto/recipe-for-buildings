@@ -1,4 +1,5 @@
 {
+  "revision": "D",
   "standard": "indonesia",
   "plot": {
     "SDS": {"value": 0.80, "unit": "g", "known": "assumed, and accepted by the owner; the official map has not been asked"},

@@ -1,11 +1,11 @@
 Draft for review. Not for construction. No engineer has checked it.
 
 V 92.5 Ax {'x': (np.float64(1.1600461804782538), 1), 'y': (np.float64(1.0736850879043704), 1)}
-B dcr_top 0.82 B-B34 | B dcr_bot 0.75 B-B34 | B dcr_V 0.48 B-B12 | 
-K dcr_top 0.53 KB-B | K dcr_bot 0.0 KB-B | K dcr_V 0.18 KB-B | 
-R dcr_top 0.54 R-4BC | R dcr_bot 0.33 R-B12 | R dcr_V 0.27 R-3AB | 
-A dcr_top 0.16 BA-S | A dcr_bot 0.43 BA-S | A dcr_V 0.15 BA-S | 
-S dcr_top 0.46 S-4BC | S dcr_bot 0.36 S-4BC | S dcr_V 0.54 S-A12 | 
+B dcr_top 0.82 B-B34 | B dcr_bot 0.75 B-B34 | B dcr_V 0.4 B-B12 | B dcr_pull 0.82 B-B34 | B dcr_T 0.91 B-B23 | 
+K dcr_top 0.53 KB-B | K dcr_bot 0.0 KB-B | K dcr_V 0.18 KB-B | K dcr_pull 0.53 KB-B | K dcr_T 0 KB-A | 
+R dcr_top 0.54 R-4BC | R dcr_bot 0.33 R-B12 | R dcr_V 0.27 R-3AB | R dcr_pull 0.54 R-4BC | R dcr_T 0 R-A12 | 
+A dcr_top 0.16 BA-S | A dcr_bot 0.43 BA-S | A dcr_V 0.15 BA-S | A dcr_pull 0.43 BA-S | A dcr_T 0 BA-S | 
+S dcr_top 0.46 S-4BC | S dcr_bot 0.36 S-4BC | S dcr_V 0.48 S-A12 | S dcr_pull 0.69 S-4BC | S dcr_T 0 S-A12 | 
 cols (0.4169160514920664, 'B4', 'dcr') (np.float64(0.40838674313458734), 'C3', 'dcr_V') P 5.281419108438398 162.2786190585067
 SCWB {'joint': 'A2', 'level': 3, 'dir': 'y', 'SMc': np.float64(74.0331745995243), 'SMb': 61.32373185843477, 'ratio': np.float64(1.207251619494214)} joint shear (0.8716419395730706, 'B4', 'dcr_j')
 slab {'wu': 9.98, 'lx': 2.85, 'Mu': 8.11, 'cap': 12.04, 'dcr': 0.67, 'As': 392.7, 'Asmin': 216.0, 'Vu': 14.23, 'capV': 54.19, 'h_min': 118.75}
@@ -21,34 +21,97 @@ slab {'wu': 9.98, 'lx': 2.85, 'Mu': 8.11, 'cap': 12.04, 'dcr': 0.67, 'As': 392.7
 {'foot': 'C3', 'bx': 1.2, 'by': 1.6, 'qG': 90.36, 'qE': 107.91, 'qmin': 23.03, 'dcr_G': 0.9, 'dcr_E': 0.81, 'qu': 125.89, 'Mu': 42.84, 'dcr_M': 0.65, 'dcr_V': 0.6, 'dcr_P': 0.92}
 {'foot': 'C4', 'bx': 1.2, 'by': 1.6, 'qG': 89.98, 'qE': 107.43, 'qmin': 21.61, 'dcr_G': 0.9, 'dcr_E': 0.81, 'qu': 127.0, 'Mu': 43.22, 'dcr_M': 0.66, 'dcr_V': 0.6, 'dcr_P': 0.92}
 Clauses of SNI 2847:2019 unless another standard is named. Known: read = in the text of the standard, quoted = in a paper that quotes it, family = from ACI 318-14, not looked up in the SNI.
-ok   | 18.7.2.1 | Dimensi kolom terkecil | 300 mm | >= 300 mm | quoted
-ok   | 18.7.4.1 | Rasio tulangan kolom | 1.79% | 1% - 6% | quoted
-ok   | 18.7.5.3 | Spasi sengkang kolom di daerah lo | 60 mm | <= 75 mm | quoted
-ok   | 18.7.5.4 | Luas sengkang pengekang Ash | 236 mm2 | >= 203 mm2 | family
-ok   | 18.7.5.5 | Spasi sengkang kolom di luar lo | 90 mm | <= 96 mm | quoted
-ok   | 18.7.5.1 | Panjang daerah lo | 550 mm | >= 546 mm | quoted
-ok   | 18.6.2.1 | Balok lantai B1: lebar | 250 mm | >= 250 mm | quoted
-ok   | 18.6.3.1 | Balok lantai B1: tulangan minimum tiap sisi | 265 mm2 | >= 234 mm2 | quoted
-ok   | 18.6.3.2 | Balok lantai B1: M+ tumpuan / M- tumpuan | 0.52 | >= 0.50 | quoted
-ok   | 18.6.4.4 | Balok lantai B1: spasi sengkang daerah 2h | 70 mm | <= 70 mm | family
-ok   | 18.6.4.6 | Balok lantai B1: spasi sengkang tengah | 140 mm | <= 140 mm | quoted
-ok   | 18.6.2.1 | Balok atap RB: lebar | 250 mm | >= 250 mm | quoted
-ok   | 18.6.3.1 | Balok atap RB: tulangan minimum tiap sisi | 265 mm2 | >= 227 mm2 | quoted
-ok   | 18.6.3.2 | Balok atap RB: M+ tumpuan / M- tumpuan | 1.00 | >= 0.50 | quoted
-ok   | 18.6.4.4 | Balok atap RB: spasi sengkang daerah 2h | 65 mm | <= 68 mm | family
-ok   | 18.6.4.6 | Balok atap RB: spasi sengkang tengah | 130 mm | <= 136 mm | quoted
-ok   | 18.6.2.1 | Sloof S1: lebar | 250 mm | >= 250 mm | quoted
-ok   | 18.6.3.1 | Sloof S1: tulangan minimum tiap sisi | 531 mm2 | >= 359 mm2 | quoted
-ok   | 18.6.3.2 | Sloof S1: M+ tumpuan / M- tumpuan | 1.00 | >= 0.50 | quoted
-ok   | 18.6.4.4 | Sloof S1: spasi sengkang daerah 2h | 75 mm | <= 78 mm | family
-ok   | 18.6.4.6 | Sloof S1: spasi sengkang tengah | 150 mm | <= 215 mm | quoted
-ok   | 18.8.2.3 | Lebar joint / diameter tulangan balok | 23.1 | >= 20 | family
-ok   | 18.8.5.1 | Panjang kait ldh tersedia (D13) | 250 mm | >= 202 mm | family
-ok   | 18.8.5.1 | Panjang kait ldh tulangan kolom di ring balok (D16) | 250 mm | >= 249 mm | family
-ok   | 18.7.3.2 | Kolom kuat balok lemah, joint terlemah A2 (atap, arah y) | 1.21 | >= 1.20 | quoted
-ok   | 25.3.1 | Kait 180 derajat D16 muat di inti kolom | 128 mm | <= 200 mm | family
-ok   | 25.5.2.1 | Sambungan lewatan kolom kelas B (D16) | 850 mm | >= 832 mm | family
+ok   | 18.7.2.1 | Dimensi kolom terkecil | 300 mm | >= 300 mm | read
+ok   | 18.7.4.1 | Rasio tulangan kolom | 1.79% | 1% - 6% | read
+ok   | 18.7.5.3 | Spasi sengkang kolom di daerah lo | 60 mm | <= 75 mm | read
+ok   | 18.7.5.4 | Luas sengkang pengekang Ash | 236 mm2 | >= 203 mm2 | read
+ok   | 18.7.5.5 | Spasi sengkang kolom di luar lo | 90 mm | <= 96 mm | read
+ok   | 18.7.5.1 | Panjang daerah lo | 550 mm | >= 546 mm | read
+ok   | 18.6.2.1 | Balok lantai B1: lebar | 250 mm | >= 250 mm | read
+ok   | 18.6.3.1 | Balok lantai B1: tulangan minimum tiap sisi | 265 mm2 | >= 234 mm2 | read
+ok   | 18.6.3.2 | Balok lantai B1: M+ tumpuan / M- tumpuan | 0.52 | >= 0.50 | read
+ok   | 18.6.4.4 | Balok lantai B1: spasi sengkang daerah 2h | 70 mm | <= 70 mm | read
+ok   | 18.6.4.6 | Balok lantai B1: spasi sengkang tengah | 100 mm | <= 140 mm | read
+ok   | 18.6.2.1 | Balok atap RB: lebar | 250 mm | >= 250 mm | read
+ok   | 18.6.3.1 | Balok atap RB: tulangan minimum tiap sisi | 265 mm2 | >= 227 mm2 | read
+ok   | 18.6.3.2 | Balok atap RB: M+ tumpuan / M- tumpuan | 1.00 | >= 0.50 | read
+ok   | 18.6.4.4 | Balok atap RB: spasi sengkang daerah 2h | 65 mm | <= 68 mm | read
+ok   | 18.6.4.6 | Balok atap RB: spasi sengkang tengah | 130 mm | <= 136 mm | read
+ok   | 18.6.2.1 | Sloof S1: lebar | 250 mm | >= 250 mm | read
+ok   | 18.6.3.1 | Sloof S1: tulangan minimum tiap sisi | 531 mm2 | >= 359 mm2 | read
+ok   | 18.6.3.2 | Sloof S1: M+ tumpuan / M- tumpuan | 1.00 | >= 0.50 | read
+ok   | 18.6.4.4 | Sloof S1: spasi sengkang daerah 2h | 75 mm | <= 78 mm | read
+ok   | 18.6.4.6 | Sloof S1: spasi sengkang tengah | 125 mm | <= 215 mm | read
+ok   | 18.8.2.3 | Lebar joint / diameter tulangan balok | 23.1 | >= 20 | read
+ok   | 18.8.5.1 | Panjang kait ldh tersedia (D13) | 250 mm | >= 202 mm | read
+ok   | 18.8.5.1 | Panjang kait ldh tulangan kolom di ring balok (D16) | 250 mm | >= 249 mm | read
+ok   | 18.7.3.2 | Kolom kuat balok lemah, joint terlemah A2 (atap, arah y) | 1.21 | >= 1.20 | read
+ok   | 25.3.1 | Kait 180 derajat D16 muat di inti kolom | 128 mm | <= 200 mm | read
+ok   | 25.5.2.1 | Sambungan lewatan kolom kelas B (D16) | 850 mm | >= 832 mm | read
+ok   | 18.13.3.2 | Sloof sebagai pengikat: spasi sengkang | 125 mm | <= 125 mm | read
+ok   | 18.13.3.2 | Sloof sebagai pengikat: sisi terkecil | 250 mm | >= 190 mm | read
+ok   | 1726: 7.13.7.2 | Sloof: kuat tarik / 10% SDS beban kolom | 401 kN | >= 13 kN | read
+ok   | 9.7.6.3.3 | Balok B-A23 terpuntir: spasi sengkang | 100 mm | <= 105 mm | read
+ok   | 9.7.5.1 | Balok B-A23 terpuntir: jarak tulangan keliling | 118 mm | <= 300 mm | read
+ok   | 9.7.5.2 | Balok B-A23 terpuntir: diameter terkecil | 10 mm | >= 10 mm | read
+ok   | 9.7.6.3.3 | Balok B-B23 terpuntir: spasi sengkang | 100 mm | <= 105 mm | read
+ok   | 9.7.5.1 | Balok B-B23 terpuntir: jarak tulangan keliling | 118 mm | <= 300 mm | read
+ok   | 9.7.5.2 | Balok B-B23 terpuntir: diameter terkecil | 10 mm | >= 10 mm | read
+ok   | 9.3.1.1 | Tinggi balok terhadap lendutan, terberat Balok lantai B1 | 0.63 | <= 1.00 | read
+ok   | 7.3.1.1 | Tebal pelat terhadap lendutan | 120 mm | >= 119 mm | read
+ok   | 8.7.2.2 | Spasi tulangan pelat | 200 mm | <= 240 mm | read
+ok   | 24.3.2 | Spasi tulangan pelat terhadap retak | 200 mm | <= 300 mm | read
+ok   | 24.3.2 | Spasi tulangan balok terhadap retak, terbesar | 137 mm | <= 255 mm | read
 ok   | 1726: 7.12.1.1 | Simpangan antar tingkat arah x | 0.0147 h | <= 0.0154 h | read
 ok   | 1726: 7.12.1.1 | Simpangan antar tingkat arah y | 0.0095 h | <= 0.0154 h | read
 ok   | 1726: 7.12.3 | Jarak ke garis batas (arah x) | 75 mm | >= 72 mm | read
-30 rules, 0 broken; highest demand over capacity {'beams': 0.82, 'cols': 0.42, 'joints': 0.87, 'foot': 0.99}
+What acts on each part, and who answers for it:
+Balok lantai B1, bending: dcr_top, dcr_bot
+Balok lantai B1, shear: dcr_V, from the strength of the bars
+?> Balok lantai B1, push and pull: the floor is taken as rigid, so forces that run along a beam to the frames are not known
+Balok lantai B1, twisting: dcr_T, for B-A23, B-B23
+Balok lantai B1, sagging: least depth, 9.3.1.1
+Balok lantai B1, cracks: distance between bars, 24.3.2
+Balok kantilever BK, bending: dcr_top, dcr_bot
+Balok kantilever BK, shear: dcr_V, from the strength of the bars
+?> Balok kantilever BK, push and pull: the floor is taken as rigid, so forces that run along a beam to the frames are not known
+Balok kantilever BK, twisting: at most 0% of what has to be designed for (22.7.4.1)
+Balok kantilever BK, sagging: least depth, 9.3.1.1
+Balok kantilever BK, cracks: distance between bars, 24.3.2
+Balok atap RB, bending: dcr_top, dcr_bot
+Balok atap RB, shear: dcr_V, from the strength of the bars
+?> Balok atap RB, push and pull: the floor is taken as rigid, so forces that run along a beam to the frames are not known
+Balok atap RB, twisting: at most 26% of what has to be designed for (22.7.4.1)
+Balok atap RB, sagging: least depth, 9.3.1.1
+Balok atap RB, cracks: distance between bars, 24.3.2
+Balok anak BA, bending: dcr_top, dcr_bot
+Balok anak BA, shear: dcr_V, from the strength of the bars
+?> Balok anak BA, push and pull: the floor is taken as rigid, so forces that run along a beam to the frames are not known
+Balok anak BA, twisting: at most 8% of what has to be designed for (22.7.4.1)
+Balok anak BA, sagging: least depth, 9.3.1.1
+Balok anak BA, cracks: distance between bars, 24.3.2
+Sloof S1, bending: dcr_top, dcr_bot
+Sloof S1, shear: dcr_V, from the strength of the bars
+Sloof S1, push and pull: dcr_pull, together with bending; 18.13.3.2
+Sloof S1, twisting: at most 42% of what has to be designed for (22.7.4.1)
+Sloof S1, sagging: least depth, 9.3.1.1
+Sloof S1, cracks: distance between bars, 24.3.2
+Kolom K1, bending: dcr, both directions together with the load; stronger than the beams, 18.7.3.2
+Kolom K1, shear: dcr_V, from the strength of the bars; joints: dcr_j
+Kolom K1, push and pull: part of dcr
+Kolom K1, twisting: at most 12% of what has to be designed for (22.7.4.1)
+Kolom K1, sagging: sway, 1726: 7.12.1.1
+?> Kolom K1, cracks: bars from the outside in, not calculated
+Pelat, bending: dcr of the slab
+Pelat, shear: Vu against capV
+?> Pelat, push and pull: forces in the plane of the floor in an earthquake, also around the opening of the stair
+?> Pelat, twisting: corners of the slab that want to lift
+Pelat, sagging: least thickness, 7.3.1.1
+Pelat, cracks: distance between bars, 8.7.2.2 and 24.3.2
+Fondasi, bending: dcr_M
+Fondasi, shear: dcr_V, and punching: dcr_P
+Fondasi, push and pull: pressure on the soil, dcr_G and dcr_E; sideways the tie beams hold it
+Fondasi, twisting: it lies on the soil
+?> Fondasi, sagging: settling of the soil, for which nobody has tested it
+?> Fondasi, cracks: distance between bars, not calculated
+44 rules, 0 broken; highest demand over capacity {'beams': 0.91, 'cols': 0.42, 'joints': 0.87, 'foot': 0.99}
