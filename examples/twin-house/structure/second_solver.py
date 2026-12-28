@@ -56,13 +56,13 @@ def run(m, case):
 
 
 if __name__ == "__main__":
-    m = fr.Model().solve()
-    bad = 0
+    m, worst = fr.Model().solve(), 0
     for c in m.U:
         U, f = run(m, c)
         # OpenSees' local force is axial, Vy, Vz, T, My, Mz: the same order and signs as frame.py
         eu = np.abs(U - m.U[c]).max() / np.abs(m.U[c]).max()
         ef = np.abs(f - m.f[c]).max() / np.abs(m.f[c]).max()
         print(f"{c:3} displacement differs {eu:.1e}, member forces {ef:.1e} (of the largest)")
-        bad += eu > 1e-3 or ef > 1e-3
-    raise SystemExit(bool(bad))
+        worst = max(worst, eu, ef)
+    print(f"=> OpenSees agrees with our frame to {worst:.0e}. It was given the same geometry and loads, so it would repeat a mistake in them")
+    raise SystemExit(bool(worst > 1e-3))

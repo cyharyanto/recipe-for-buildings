@@ -1,73 +1,97 @@
 #!/usr/bin/env python3
 """Do the checks of a building notice anything? Breaks its model on purpose, one fault at a time, and runs the checks on each.
 
-  python3 try_checks.py MODEL.json CHECKS.py FAULTS.py
+  python3 try_checks.py MODEL.json CHECKS FAULTS.py [--evidence FOLDER --design FINGERPRINT]
 
 A row of passes says nothing by itself: in the first house, a check accepted pipes by their names, and another a path of which 0 % could be
-walked. So a check counts once it has failed for a fault that was planted.
+walked. So a check counts once it has failed for a fault that was planted. The end of the report names the ones that have not.
 
 FAULTS.py belongs to the building, because only its agent knows what must hold there. It holds
-FAULTS = [("what is wrong, in words", change, "words of the check that should notice"), ...]
+FAULTS = [("what is wrong, in words", change, "name of the check that should notice"), ...]
 and each change(parts) alters the list of solids in place. It returns how many solids it touched; 0 stops the run, because
 a fault that was never planted proves nothing.
 """
 
+import argparse
 import concurrent.futures
 import copy
+import dataclasses
 import importlib.util
 import json
 import os
 import pathlib
-import subprocess
-import sys
-import tempfile
+
+import checking
+from evidence import Looks
+
+SOUND = "nothing: the building as it is"
+WHO = "planted faults"
 
 
-def failed(checks, model):
-    """The lines of the checks that failed on this model, or None when they broke down."""
-    r = subprocess.run([sys.executable, checks, model], capture_output=True, text=True, timeout=300)
-    lines = [x[5:] for x in r.stdout.splitlines() if x.startswith("FAIL")]
-    return None if r.returncode and not lines else lines
+@dataclasses.dataclass(frozen=True)
+class Trial:
+    what: str
+    expected: str  # the check that should notice, empty for the sound building
+    failed: tuple  # the names of the checks that did
 
+    @property
+    def good(self):
+        return self.expected in self.failed if self.expected else not self.failed
 
-def trial(model, checks, faults, workers=None):
-    data = json.loads(pathlib.Path(model).read_text(encoding="utf-8"))
-    out = []
-    with tempfile.TemporaryDirectory() as tmp, concurrent.futures.ThreadPoolExecutor(workers or max(1, (os.cpu_count() or 2) // 2)) as pool:
-        jobs = [("nothing", None, pool.submit(failed, checks, str(model)))]
-        for i, (what, change, words) in enumerate(faults):
-            d = copy.deepcopy(data)
-            if not change(d["parts"]):
-                raise SystemExit(f"This fault touched nothing: {what}")
-            p = os.path.join(tmp, f"{i}.json")
-            with open(p, "w", encoding="utf-8") as f:
-                json.dump(d, f)
-            jobs.append((what, words, pool.submit(failed, checks, p)))
-        for what, words, job in jobs:
-            out.append((what, words, job.result()))
-    return out
-
-
-def report(results):
-    """Prints one line for each fault. True when the sound model passes and every fault is noticed by the check that should."""
-    good = True
-    for what, words, lines in results:
-        if lines is None:
-            ok, note = False, "the checks broke down"
-        elif words is None:
-            ok, note = not lines, "passes, as it should" if not lines else "fails without a fault: " + "; ".join(lines)
+    def __str__(self):
+        if self.good:
+            note = f"noticed by: {self.expected}" if self.expected else "all checks pass, as they should"
         else:
-            hit = [x for x in lines if words in x]
-            ok, note = bool(hit), hit[0] if hit else ("noticed only by: " + "; ".join(lines) if lines else "NOBODY NOTICED")
-        good &= ok
-        print(f"{'ok  ' if ok else 'MISS'} {what}\n       {note[:150]}")
-    return good
+            note = f"failed: {', '.join(self.failed)}" if self.failed else "NOBODY NOTICED"
+        return f"{'ok  ' if self.good else 'MISS'} {self.what}\n       {note}"
+
+
+def _failed(package, data):
+    """In a process of its own: the names of the checks that fail on this model."""
+    read, checks = checking.load(package)
+    return tuple(r.check.name for r in checking.run(read(data), checks) if not r.passed)
+
+
+def try_faults(data, package, faults, workers=None):
+    known = {c.name for c in checking.load(package)[1]}
+    if unknown := {expected for _, _, expected in faults} - known:
+        raise SystemExit(f"FAULTS names no such check: {', '.join(sorted(unknown))}")
+    cases = [(SOUND, "", data)]
+    for what, change, expected in faults:
+        broken = copy.deepcopy(data)
+        if not change(broken["parts"]):
+            raise SystemExit(f"This fault touched nothing: {what}")
+        cases.append((what, expected, broken))
+    with concurrent.futures.ProcessPoolExecutor(workers or max(1, (os.cpu_count() or 2) // 2)) as pool:
+        failed = pool.map(_failed, [str(package)] * len(cases), [d for _, _, d in cases])
+        return [Trial(what, expected, f) for (what, expected, _), f in zip(cases, failed)], known
+
+
+def load_faults(file):
+    spec = importlib.util.spec_from_file_location("faults", file)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.FAULTS
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    for name in ("model", "checks", "faults"):
+        ap.add_argument(name)
+    ap.add_argument("--evidence")
+    ap.add_argument("--design", default="")
+    a = ap.parse_args()
+    data = json.loads(pathlib.Path(a.model).read_text(encoding="utf-8"))
+    trials, known = try_faults(data, a.checks, load_faults(a.faults))
+    print("\n".join(map(str, trials)))
+    proven = {t.expected for t in trials if t.good and t.expected}
+    covered = f"{len(proven)} of {len(known)} checks have noticed a planted fault"
+    print(f"\n{covered}. Not tried yet:\n" + "\n".join(f"  {name}" for name in sorted(known - proven)))
+    missed = [t.what for t in trials if not t.good]
+    if a.evidence:
+        Looks(a.evidence).record(WHO, a.design, covered, {"": missed})
+    raise SystemExit(bool(missed))
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 4:
-        raise SystemExit(__doc__)
-    spec = importlib.util.spec_from_file_location("faults", sys.argv[3])
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    raise SystemExit(not report(trial(sys.argv[1], sys.argv[2], mod.FAULTS)))
+    main()

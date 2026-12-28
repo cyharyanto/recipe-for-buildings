@@ -9,3 +9,4 @@ Draft for review. Not for construction. No engineer has checked it.
 {'SDS': 0.8, 'QA': 100.0, 'V': 92.53, 'drift': 0.95, 'gap': 71.98, 'balok': 0.82, 'kolom': 0.42, 'joint': 0.87, 'fondasi': 0.99}
 {'SDS': 0.8, 'QA': 150.0, 'V': 92.53, 'drift': 0.87, 'gap': 64.67, 'balok': 0.8, 'kolom': 0.41, 'joint': 0.87, 'fondasi': 0.95}
 {'SDS': 0.8, 'QA': 200.0, 'V': 92.53, 'drift': 0.82, 'gap': 60.79, 'balok': 0.79, 'kolom': 0.41, 'joint': 0.87, 'fondasi': 0.95}
+=> tried, and nothing to rely on: passes at SDS 0.4, 0.6, 0.8 and fails at 1, 1.2; passes on soil of 100, 150, 200 kPa and fails on 75

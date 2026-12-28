@@ -14,11 +14,12 @@ These rules apply to every agent that designs with this recipe or changes it, in
 3. **Every number names its source.** A limit of a country lives in `standards/`, with clause and how it is known. What belongs to a plot lives in the project.
 4. **Formulas name their family of codes,** and stop for a country of another family.
 5. **A check comes with the fault that it notices.** Add the fault to the building's `faults.py`, or a test.
-6. **The skill is for every building, an example is for one.**
-7. **The same data gives the same files.** When you tidy a generator, show that its output is unchanged.
-8. **A failure stops the job and says what to do next.**
-9. **Nothing here is approved for building.** Every sheet, page and report that could be mistaken for it says so.
-10. **Text is plain and affirmative.** Short sentences, no jargon without its meaning. Say how a lesson is known.
+6. **The skill is for every building, an example is for one.** A module has one job, and a fact has one home: levels, layers, limits and exceptions each stand in one place and are used from there.
+7. **Whatever is agreed is tracked.** A wish or decision is a line of the brief with its reason, a check or a question names it, and every look is bound to the design that it saw.
+8. **The same data gives the same files.** When you tidy a generator, show that its output is unchanged.
+9. **A failure stops the job and says what to do next.**
+10. **Nothing here is approved for building.** Every sheet, page and report that could be mistaken for it says so.
+11. **Text is plain and affirmative.** Short sentences, no jargon without its meaning. Say how a lesson is known.
 
 ## Everything here is public
 
@@ -48,6 +49,10 @@ These rules apply to every agent that designs with this recipe or changes it, in
 | Shapes and components | `scripts/solids.py` |
 | SketchUp and Blender | `scripts/sketchup.py`, `write_skp.py`, `read_model.py`, `to_blender.py` |
 | Drawings and their layout test | `scripts/sheet.py` |
+| What the person wants, and how it stands | `scripts/intent.py`, and `scripts/evidence.py` for who looked at which design |
+| How checks are run, and what counts as a pass | `scripts/checking.py` |
 | Whether checks notice anything | `scripts/try_checks.py` |
+| The build, its gate, and the page of what was checked | `scripts/pipeline.py` |
+| Measuring bodies | `scripts/measure.py`, `scripts/building.py` |
 | The first building | `examples/twin-house/` |
 | What CI enforces | `scripts/check.sh` |

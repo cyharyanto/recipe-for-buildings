@@ -1,0 +1,89 @@
+"""Runs the steps of a building's build, keeps what they said, and lets files out only from a design that has just passed.
+
+A Step is a program with a name. What it says is kept whole under reports/, because the numbers in it are what an engineer wants to read,
+and whether it succeeded is kept as evidence about this very design. Files for others are made in a folder aside, and come out together,
+beside a page that says what was checked and what was not.
+"""
+
+import concurrent.futures
+import dataclasses
+import os
+import pathlib
+import re
+import shutil
+import subprocess
+import sys
+
+import intent
+from evidence import Looks, Verdicts
+
+SUMMARY = "=> "  # a step may say in one line, wherever it stands, what it found
+NOTE = "Draft for review. Not for construction. No engineer has checked it."
+
+
+@dataclasses.dataclass(frozen=True)
+class Step:
+    name: str
+    command: tuple
+    proves: bool = False  # whether its success says something about the design
+
+    @classmethod
+    def of(cls, name, *command, proves=False):
+        return cls(name, tuple(map(str, command)), proves)
+
+
+def summary(said):
+    lines = said.splitlines() or [""]
+    return next((line[len(SUMMARY) :] for line in lines if line.startswith(SUMMARY)), lines[-1])
+
+
+class Build:
+    def __init__(self, building, out, paths):
+        self.building, self.out = pathlib.Path(building), pathlib.Path(out)
+        self.out.mkdir(parents=True, exist_ok=True)
+        self.reports, self.evidence = self.out / "reports", self.out / "evidence"
+        self.looks, self.verdicts = Looks(self.evidence), Verdicts(self.building)
+        self.environment = dict(os.environ, PYTHONPATH=os.pathsep.join(map(str, paths)), OMP_NUM_THREADS="1")
+        self.design = ""  # the fingerprint, once the design is there
+
+    def _one(self, step):
+        r = subprocess.run([sys.executable, *step.command], cwd=self.building, env=self.environment, capture_output=True, text=True)
+        return step, r.returncode == 0, (r.stdout + r.stderr).strip()
+
+    def run(self, *steps):
+        """Steps that do not need each other, side by side. Any failure stops the build, after all have told what they found."""
+        with concurrent.futures.ThreadPoolExecutor() as pool:
+            results = list(pool.map(self._one, steps))
+        for step, good, said in results:
+            self._keep(step, good, said)
+        if not all(good for _, good, _ in results):
+            raise SystemExit("BUILD STOPPED")
+
+    def _keep(self, step, good, said):
+        lines = said.splitlines() or [""]
+        self.reports.mkdir(parents=True, exist_ok=True)
+        (self.reports / (re.sub(r"\W+", "-", step.name) + ".txt")).write_text(f"{NOTE}\n\n{said}\n", encoding="utf-8")
+        if step.proves:
+            self.looks.record(step.name, self.design, summary(said), {"": [] if good else [summary(said)]})
+        print(f"== {step.name}: {'ok' if good else 'FAILED'}")
+        print("\n".join(lines[-4:] if good else lines[-60:]))
+
+    def hand_over(self, make, *after):
+        """make(folder) returns the steps that write files for others into that folder; after(folder) those that test them there."""
+        aside = self.out / "not-ready"
+        shutil.rmtree(aside, ignore_errors=True)
+        aside.mkdir(parents=True)
+        for steps in (make, *after):
+            self.run(*steps(aside))
+        for file in aside.iterdir():
+            file.replace(self.out / file.name)
+        aside.rmdir()
+
+    def write_status(self, required, by_hand, rooms):
+        """What was checked on this design, what was seen on an earlier one, and what never. It goes out with every file."""
+        text = [NOTE, "", f"Design {self.design}", "", "The gate, without which no file is made:"]
+        text += [f"  {self.looks.standing(name, self.design)}" for name in required]
+        text += ["", "Run by hand:"] + [f"  {self.looks.standing(name, self.design)}" for name in by_hand]
+        text += ["", "Inspectors, room by room:"] + [f"  {room}: {self.verdicts.standing(room, 'inspector', self.design)}" for room in rooms]
+        text += ["", "What the owner wants and decided:", "", intent.as_text(intent.Intent.read(self.building), self.looks, self.verdicts, self.design)]
+        (self.out / "what-was-checked.txt").write_text("\n".join(text) + "\n", encoding="utf-8")

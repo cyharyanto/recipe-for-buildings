@@ -131,7 +131,7 @@ def pictures(room, solids, tags, folder):
 if __name__ == "__main__":
     if len(sys.argv) < 4:
         raise SystemExit(__doc__)
-    solids, _, _, _ = read_model.load(sys.argv[1])
+    solids = read_model.load(sys.argv[1]).solids
     with open(sys.argv[2], encoding="utf-8") as f:
         data = json.load(f)
     for name in sys.argv[4:] or data["rooms"]:

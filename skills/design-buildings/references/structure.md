@@ -12,6 +12,8 @@
 4. **What is drawn can be built.** Every bar has its place, its cover and its hook.
 5. **The answer survives a second look,** by another program and with other assumptions.
 
+6. **Everything that acts on a part is answered, or said to be open.** Bending, shear, push, pull, twisting and sagging, for every kind of part, in every job that it has. A program only tests the rules that somebody thought of, so its pass says nothing about the others.
+
 ## What is there, and what is not
 
 **There is no general frame solver in this skill yet.** The one in the example (`examples/twin-house/structure/` of the repository) is written for its grid: eleven columns, two floors. For another building:
@@ -25,10 +27,11 @@
 1. **Model the frame in space,** with soil springs, slabs as loads, walls as weight, twisting and both directions. A thousand short pieces solve in about a second with a sparse solver; with a dense one it took minutes.
 2. **Test the model before you trust it.** The loads that go in come out at the footings. No two pieces lie on each other. Every line is as long as the grid says.
 3. **Design by capacity.** Shear and joints are sized for what the beams can really do, not for what the analysis says they need.
-4. **Write each rule as a line:** clause, what, value, limit, passed or not. Then an engineer can read it in ten minutes and disagree with one line instead of all of it.
-5. **Draw every bar** as a line with a diameter, and test all pairs. In the first house 7,436 pairs shared space in a design that passed every rule on paper. The cause was the order of the layers, the hooks and hoops at the joints. `bar_clash.py` finds them in seconds.
-6. **Calculate again elsewhere.** *Example, twin house: OpenSees gives the same displacements and forces to nine digits.* That proves the arithmetic. It says nothing about loads or assumptions, because both programs were given the same.
-7. **Turn the knobs that nobody has measured.** Weaker soil, a stronger earthquake. Report where it stops passing. *Example, twin house: at 75 kPa instead of 100 the footings fail; the frame passes up to an SDS of about 0.83.*
+4. **Begin with what acts on a part, and not with the rules you know.** Make a table: a row for each kind of part, a column for each thing that can act on it. Each field names its rule, or the number that shows it is small, or says "not calculated". An empty field is a finding. Then ask what jobs the part has, because each job brings its own clauses. *Example, twin house: the tie beam was tested as a beam. It is also a tie between footings, and that clause, with its closer hoops, was never opened. The table does not exist there yet.*
+5. **Write each rule as a line:** clause, what, value, limit, passed or not. Then an engineer can read it in ten minutes and disagree with one line instead of all of it.
+6. **Draw every bar** as a line with a diameter, and test all pairs. In the first house 7,436 pairs shared space in a design that passed every rule on paper. The cause was the order of the layers, the hooks and hoops at the joints. `bar_clash.py` finds them in seconds.
+7. **Calculate again elsewhere.** *Example, twin house: OpenSees gives the same displacements and forces to nine digits.* That proves the arithmetic. It says nothing about loads or assumptions, because both programs were given the same.
+8. **Turn the knobs that nobody has measured.** Weaker soil, a stronger earthquake. Report where it stops passing. *Example, twin house: at 75 kPa instead of 100 the footings fail; the frame passes up to an SDS of about 0.83.*
 
 ## What decides more than you expect
 
@@ -39,4 +42,4 @@
 
 ## What this recipe does not calculate
 
-Wind, stiffness of walls, long-term sagging, stages of construction, the stair, canopies, yard walls, railings, lintels. Each stays on the list for the engineer until somebody adds it.
+Twisting of beams, pull in tie beams, wind, stiffness of walls, long-term sagging, stages of construction, the stair, canopies, yard walls, railings, lintels. Each stays on the list for the engineer until somebody adds it.

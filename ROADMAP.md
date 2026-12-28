@@ -12,7 +12,9 @@ Each entry says what should be true for the person who plans a building. The way
 
 **A project outlives the assistant that began it.** What should hold: another assistant, or a person without one, takes up the work after the whole conversation is lost, and knows what was wished, decided, assumed, checked and left open, and which files are out of date. *For example: a folder that belongs to the owner, with the brief, the data of the plot and one page to resume from. It is tried by changing the assistant in the middle.*
 
-**Every handover says what was checked, what failed, and what was never run.** Today the second solver, other soils and earthquakes, the planted faults and the inspectors stand outside the gate, and only a text says so. *For example: the build writes that list for this very version onto the first sheet, asks for the planted faults as well, and knows which version the inspectors saw.*
+**Every beam is designed for all that acts on it: bending, shear, pull and twisting.** An engineer's first look led there. *For example: pull and twisting are taken from the frame for every beam, the hoops of tie beams follow 18.13.3.2, the build refuses a table of parts and actions that has an empty field, and what is "not calculated" stands on the handover page. The largest distance between slab bars becomes a rule as well.*
+
+**What was checked stands on the drawings themselves.** The build writes it on a page beside them. *For example: the first sheet names the design, what passed on it, and what is open.*
 
 **Rooms are tested in use, and not only tidy.** What should hold: a person gets by while somebody else sits, cooks, loads the washing machine or gets out of the car, with things of the size that is really sold. *For example: each object has an outside, a size in use and a product that it was measured from, and each check tells how many centimetres are to spare.*
 

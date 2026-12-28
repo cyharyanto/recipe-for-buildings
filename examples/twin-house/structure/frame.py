@@ -5,7 +5,9 @@ unit is the mirror image. Nothing structural crosses the border, so the units ca
 project.json says what nobody has measured, such as the soil. assumptions.py shows what changes when they do.
 """
 
+import json
 import math
+import sys
 import numpy as np
 import scipy.sparse as sp_
 from project import CHOICE, PLOT, STD
@@ -456,21 +458,24 @@ def geometry_faults(m):
     return bad
 
 
+def as_data(m):
+    """The frame with its loads, so that a change in either makes another design."""
+    loads = {case: [round(float(w), 6) for w in rows[:, 0]] for case, rows in m.loads.items()}
+    supports = {f"{line}{row}": [n, bx, by] for (line, row), (n, bx, by) in m.support.items()}
+    return dict(
+        nodes=m.nodes,
+        elements=m.el,
+        sections=m.sec,
+        loads=loads,
+        supports=supports,
+        weights={str(k): round(sum(w for w, _, _ in v), 6) for k, v in m.mass.items()},
+    )
+
+
 if __name__ == "__main__":
-    m = Model().solve()
-    print("geometry faults:", geometry_faults(m) or "none")
-    print("nodes", m.n, "elements", len(m.el))
-    print("W", {k: round(v, 1) for k, v in m.W.items()}, "CM", m.CM, "Cs", round(m.Cs, 4), "V", round(m.V, 1), "T", round(m.T, 3), m.period())
-    for c in ("D", "L", "Lr"):
-        up = sum(m.spring[k][2] * -m.U[c][6 * n + 2] for k, (n, _, _) in m.support.items())
-        print(
-            c,
-            "applied",
-            round(-sum(m.F[c][i] for i in range(0)) or 0, 1),
-            "reaction",
-            round(up, 1),
-            "load",
-            round(sum(m.loads[c][i, 0] * m.k[i][2] for i in range(len(m.el))) + (m.colw * (Z[3] - Z[0]) * 11 if c == "D" else 0), 1),
-        )
-    print("torsion", m.tors)
-    print("drift", m.drift())
+    m = Model()
+    if faults := geometry_faults(m):
+        raise SystemExit(f"the frame does not fit its grid: {faults}")
+    with open(sys.argv[1], "w", encoding="utf-8") as f:
+        json.dump(as_data(m), f)
+    print(m.n, "nodes,", len(m.el), "elements")

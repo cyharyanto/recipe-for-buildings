@@ -26,7 +26,9 @@ One house on two plots of 6 x 15 m, somewhere in Indonesia. A family lives in it
 | `doors.py`, `services.py`, `objects.py`, `specification.py` | doors and windows, water and power, furniture, what must hold in words |
 | `structure/` | frame, concrete design, every bar, drawings, quantities |
 | `house.py`, `facade.py`, `roof.py` | all of it as solids |
-| `house_checks.py`, `faults.py` | what is tested, and the faults that prove the tests |
+| `brief.json`, `verdicts.json` | what the owner wants and decided, and what inspectors and an engineer said about which version |
+| `layers.py`, `levels.py` | the layers and heights that everything else uses |
+| `house_checks/`, `faults.py` | what must hold, one file for each concern, and the faults that prove it |
 | `rooms.json` | the rooms, for the inspectors |
 
 Drawings and labels are in Indonesian, because they are for people on site there.
@@ -48,6 +50,11 @@ Everything at 95 % or more. "SDS" is how hard the ground shakes a short, stiff b
 
 ## What is open
 
+- **An engineer has taken a first look at the drawings, and has not checked them.** They asked how foundations can be designed without soil data, and found the slab bars of 10 mm every 200 mm too far apart, the bars of columns (16 mm) and beams (13 mm) thin, and side bars missing in the tie beams, which are pulled as well as twisted. The soil is an assumption, as this page says. Slab, columns and beams pass the rules that are programmed, at 67, 42 and 82 % of their strength. **The remark about the tie beams led to three things that are open:**
+  - **Nobody had counted the pull in the tie beams.** The frame gives up to 107 kN, which is 27 % of what their bars can take. Pull and bending added up simply reach about 70 %. That was calculated by hand, and is no rule of the build yet.
+  - **Their hoops stand too far apart in the middle:** 150 mm, where SNI 2847:2019, 18.13.3.2, allows half the smallest side, 125 mm.
+  - **Nobody had calculated twisting.** Two floor beams beside the stair twist with about 4.3 kNm, and have to be designed for it from about 2.0. Their bars are not final. In a beam that is designed for twisting, bars stand at most 300 mm apart around the hoop (9.7.5.1).
+  - Side bars as such: 9.7.2.3 asks for them in beams deeper than 900 mm, and the tie beams have 500. The engineer may still want them.
 - **For the engineer:** the frame as a whole, how the open front bay twists it, soil, stair, removable deck, canopy, yard walls, railings, lintels, septic pit.
 - **For people who move with difficulty** it is not good enough yet. Measured against the Indonesian rule for accessible buildings, taken as a guide: steps of 182 mm where at most 180 are asked and 250 to 270 mm deep instead of 300, 17 steps without a landing instead of 12, a front door of 860 mm clear instead of 900, inner doors of 764 instead of 800, and a step at the entrance without a ramp. A bedroom and a bathroom are on the ground floor.
 - **Beds are drawn as bare mattresses,** 140 or 160 by 200 cm. A queen bed that is sold in Indonesia measures 176 x 209 cm with its frame. Tried in copies: as the beds stand now, all four bedrooms fail the check for a 60 cm way. Turned with the head to the window, the two front bedrooms pass. In the places that were tried, bedroom 4 passed with a bed 136 cm wide and not with this one, and bedroom 3 with none that is 209 cm long. The model has not been changed.

@@ -18,9 +18,9 @@ def test_the_model_in_the_guide_works():
     with tempfile.TemporaryDirectory() as d:
         subprocess.run([sys.executable, "-c", code], cwd=d, env=dict(os.environ, PYTHONPATH=str(support.SCRIPTS)), check=True)
         model = str(pathlib.Path(d) / "model.json")
-        found, open_edges, _, _ = read_model.load(model)
+        found, open_edges, note, _ = read_model.load(model)
         assert open_edges == [] and len(found) == 5
-        assert "not checked" in read_model.note(model).lower()
+        assert "not checked" in note.lower()
         front = next(s for s in found if s[1] == "Front wall")[3]
         assert abs(front.volume - (4 * 2.8 - 0.9 * 2.15) * 0.15) < 1e-9
         room = dict(what="A room", box=[0, 4, 0, 3], floor=0.0, views=[])

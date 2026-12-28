@@ -1,22 +1,77 @@
 Draft for review. Not for construction. No engineer has checked it.
 
-ok   nothing
-       passes, as it should
+ok   nothing: the building as it is
+       all checks pass, as they should
 ok   an outdoor unit stands beside the balcony rail, as a step for a child
-       nothing to climb on stands within 0.60 m of a balcony rail
+       noticed by: nothing to climb on stands near a balcony rail
 ok   the hatch to the roof space opens under a beam
-       a person on a ladder gets through the hatch to the roof space
+       noticed by: a person on a ladder gets through the hatch to the roof space
 ok   one part of the handrail is missing at the turn
-       one unbroken handrail of 6 parts from the first step to the hall
+       noticed by: one unbroken handrail runs from the first step to the hall
 ok   the sofa stands in the way from the front door
-       an 0.80 m wide route leads from the front door to stair, front room, left bathroom, dining and kitchen, left glass doors, right bedroom, store, right 
+       noticed by: a wide route leads from the front door to every part of the ground floor
 ok   a wall crosses into the earthquake gap
-       all that moves in an earthquake keeps 75 mm to both lines
+       noticed by: all that moves in an earthquake keeps the gap to both lines
 ok   a switch hangs in the air
-       all 127 devices sit on a wall or ceiling
+       noticed by: every device sits on a wall or ceiling
 ok   the outdoor unit in the yard has come off its wall
-       nothing floats, today
+       noticed by: nothing floats, today
 ok   a pipe runs through a column
-       no two solids share space, today
+       noticed by: no two solids share space, today
+ok   a pillar has been taken out
+       noticed by: the pillars stay
+ok   a wall closes the bay between the halves
+       noticed by: the bay between the halves is open today
+ok   the ceiling hangs lower in one half
+       noticed by: the ground floor has one flat ceiling that hides every beam
+ok   one turning step is missing
+       noticed by: the stair turns with winders in its middle
+ok   the television stands across the room
+       noticed by: the television stands at the wall between the halves
+ok   all seats stand in the left half
+       noticed by: a reception for guests lies across both halves
+ok   an outdoor unit shows above the rail
+       noticed by: the outdoor units of the front are hidden behind the balcony rail
+ok   the glass doors to the yard are gone
+       noticed by: only glass doors lead to the yard
+ok   the front wall stands in the setback
+       noticed by: no wall stands in the setback
+ok   a wardrobe stands in the way of the bed
+       noticed by: every room can be entered and used with its door open
+ok   the carport runs towards the house
+       noticed by: ground, yard, balconies and canopies fall away from the house
 ok   a wall has a skin without thickness
-       no solid has a skin without thickness
+       noticed by: no solid has a skin without thickness
+
+20 of 51 checks have noticed a planted fault. Not tried yet:
+  a heavy rain fills no gutter or pipe too far
+  circuits, breakers and earth-leakage switches fit
+  every drain falls the whole way
+  every fixture gets its water and its drain
+  every glass door is clear on both sides
+  every lamp has its switch, and every switch a lamp
+  every pipe leads back to the pump or on to the septic unit
+  every room is lit, switched, served and cabled
+  every solid is closed
+  gutters and the yard channel fall to their outlets
+  hinged doors swing fully open without touching anything
+  no air conditioner blows at a pillow
+  no open door meets another or closes off a doorway
+  no socket is near a shower
+  no step stands out into the living room, and its foot is free
+  no switch hides behind an open door
+  no two solids share space, after the split
+  nothing floats, after the split
+  nothing of one unit crosses the border or its side line
+  panels hide the seam and let the units move
+  sleeves through tie beams stand clear of columns and main bars
+  switches, sockets and data points can be reached
+  the balcony door folds back to the side wall, away from the way out
+  the base building stands complete with the facade hidden
+  the design stands on the earthquake value that the owner chose
+  the floor lies above street, carport and yard
+  the house covers no more of the plot than allowed
+  the sink drains through its grease trap
+  the water of every air conditioner runs to a drain
+  there is headroom over every step
+  used air leaves the house

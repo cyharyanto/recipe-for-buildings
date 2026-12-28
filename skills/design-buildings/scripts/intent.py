@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+"""What the person wants, as the measure for everything else. It lies in the folder of the building as brief.json.
+
+  intent.py show BUILDING EVIDENCE DESIGN         each wish, who looks after it, and how it stands on this very design
+  intent.py brief BUILDING [ROOM]                 what an inspector gets: the cold questions, then the wishes with theirs
+  intent.py verdict BUILDING DESIGN LINE WHO holds|fails|unsure "WHY"     writes down what a person or an inspector said
+
+DESIGN is the fingerprint that a build prints. A wish holds only when everybody who has to look after it did so on this design.
+
+  aim       now: what this version is for, such as "a sketch, to see whether two homes fit". in_the_end: what it is to become
+  people    who will live or work there, and who else has to manage in it
+  wishes    each with an id. said: what the person said, retold. understood: how it was understood. why: what stands behind it.
+            measured: what a program has to find; the code for it is among the building's checks, and names this id.
+            programs: which looks have to pass, when the house checks alone are not enough, such as the concrete rules
+            inspector, engineer: questions that no program can answer
+  decided   what the person decided, with ids like wishes. It is held against the result in the same way
+  proposed  what was suggested and never answered. Silence is not a yes
+"""
+
+import dataclasses
+import json
+import pathlib
+import sys
+
+from evidence import Looks, Standing, Verdicts
+
+ASKED = ("inspector", "engineer")
+CHECKS = "house checks"  # the look that the building's own checks leave behind
+COLD = ("What is this building, and who is it for? What tells you?", "Walk in. What do you do first, and what is in your way?")
+NOBODY = Standing("NOBODY LOOKS AFTER THIS", "nobody")
+
+
+@dataclasses.dataclass(frozen=True)
+class Line:
+    """One wish or decision of the person."""
+
+    id: str
+    said: str
+    understood: str
+    why: str = ""
+    measured: str = ""
+    programs: tuple = (CHECKS,)
+    inspector: tuple = ()
+    engineer: tuple = ()
+    decided: bool = False
+
+    def standings(self, looks, verdicts, design):
+        """How it stands with each of those who have to look after it."""
+        out = [looks.standing(who, design, self.id if who == CHECKS else None) for who in self.programs] if self.measured else []
+        out += [verdicts.standing(self.id, who, design) for who in ASKED if getattr(self, who)]
+        return out or [NOBODY]
+
+
+@dataclasses.dataclass(frozen=True)
+class Intent:
+    lines: tuple = ()
+    aim: dict = dataclasses.field(default_factory=dict)
+    people: tuple = ()
+    cold: tuple = COLD
+    proposed: tuple = ()
+
+    @classmethod
+    def read(cls, building):
+        file = pathlib.Path(building) / "brief.json"
+        if not file.exists():
+            raise SystemExit(f"Nobody has written down yet what the person wants. Make {file}, and show it to them. The top of intent.py tells how")
+        told = json.loads(file.read_text(encoding="utf-8"))
+        try:
+            lines = [Line(**line) for line in told.get("wishes", ())] + [Line(**line, decided=True) for line in told.get("decided", ())]
+        except TypeError as error:
+            raise SystemExit(f"{file}: {error}") from None
+        intent = cls(tuple(lines), told.get("aim", {}), tuple(told.get("people", ())), tuple(told.get("cold") or COLD), tuple(told.get("proposed", ())))
+        if faults := intent.faults():
+            raise SystemExit(f"{file}:\n" + "\n".join(faults))
+        return intent
+
+    def faults(self):
+        ids = [line.id for line in self.lines]
+        out = [f"{name}: is there twice" for name in sorted({i for i in ids if ids.count(i) > 1})]
+        out += [f"{line.id or 'a line'}: {key} is empty" for line in self.lines for key in ("id", "said", "understood") if not getattr(line, key)]
+        return out + [f"aim: {key} is missing. Ask the person" for key in ("now", "in_the_end") if not self.aim.get(key)]
+
+    def gaps(self, served):
+        """Where wishes and checks miss each other. served: the ids that the building's checks name."""
+        wanted, known = {line.id for line in self.lines if line.measured}, {line.id for line in self.lines}
+        out = [f"{name}: something has to be measured for this, and no check names it" for name in sorted(wanted - set(served))]
+        return out + [f"{name}: a check serves this, and the brief has no such line" for name in sorted(set(served) - known)]
+
+
+def describe(intent, looks, verdicts, design):
+    """[(line, does it hold, [standing])], the wishes first."""
+    out = []
+    for line in intent.lines:
+        standings = line.standings(looks, verdicts, design)
+        out.append((line, all(s.holds for s in standings), standings))
+    return out
+
+
+def as_text(intent, looks, verdicts, design):
+    rows = describe(intent, looks, verdicts, design)
+    out = [f"Now: {intent.aim['now']}", f"In the end: {intent.aim['in_the_end']}", f"Design: {design}", ""]
+    for line, holds, standings in rows:
+        out.append(f"{'holds' if holds else 'OPEN '}  {'decided' if line.decided else 'wish   '}  {line.id}: {line.said}")
+        out += [f"           {s}" for s in standings]
+    out += ["", f"{sum(holds for _, holds, _ in rows)} of {len(rows)} lines hold on this design."]
+    return "\n".join(out + [f"proposed, and never answered: {p}" for p in intent.proposed])
+
+
+def write_brief(intent, room=None):
+    """What an inspector reads. The cold questions come first, because an answer that was given beforehand is worth nothing."""
+    out = [f"The room: {room}", ""] if room else []
+    out += ["FIRST, with the pack of the room and nothing else:", *(f"  - {q}" for q in intent.cold)]
+    out += ["", "THEN, when those are answered. Who has to manage here:", *(f"  - {p}" for p in intent.people)]
+    out += ["", "Decided by the owner, and not for you to reopen:", *(f"  - {line.said}" for line in intent.lines if line.decided)]
+    for line in intent.lines:
+        if line.inspector:
+            out += ["", f"{line.id}: {line.said}", *(f"  - {q}" for q in line.inspector)]
+    return "\n".join([*out, "", "Answer each line with holds, fails or unsure, and with what you measured."])
+
+
+def rooms_of(building):
+    file = pathlib.Path(building) / "rooms.json"
+    return list(json.loads(file.read_text(encoding="utf-8"))["rooms"]) if file.exists() else []
+
+
+def main(arguments):
+    command, *rest = arguments or [""]
+    if command == "show" and len(rest) == 3:
+        building, folder, design = rest
+        intent, looks, verdicts = Intent.read(building), Looks(folder), Verdicts(building)
+        print(as_text(intent, looks, verdicts, design))
+        return not all(holds for _, holds, _ in describe(intent, looks, verdicts, design))
+    if command == "brief" and rest:
+        print(write_brief(Intent.read(rest[0]), *rest[1:2]))
+        return 0
+    if command == "verdict" and len(rest) == 6:
+        building, design, line, who, verdict, why = rest
+        known = [entry.id for entry in Intent.read(building).lines] + rooms_of(building)
+        if line not in known:
+            raise SystemExit(f"There is no line called {line!r}. There are: {', '.join(known)}")
+        Verdicts(building).record(line, who, verdict, why, design)
+        return 0
+    raise SystemExit(__doc__)
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

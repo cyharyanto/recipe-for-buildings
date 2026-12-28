@@ -1,0 +1,99 @@
+Draft for review. Not for construction. No engineer has checked it.
+
+Design 59a81582c4c8
+
+The gate, without which no file is made:
+  concrete rules: holds, 30 rules, 0 broken; highest demand over capacity {'beams': 0.82, 'cols': 0.42, 'joints': 0.87, 'foot': 0.99}
+  bars: holds, 5692 bars, 106 marks, 5507 kg; 0 pairs share space, 0 bars too near a surface
+  house checks: holds, 51 checks
+
+Run by hand:
+  planted faults: holds, 20 of 51 checks have noticed a planted fault
+  second solver: holds, OpenSees agrees with our frame to 2e-09. It was given the same geometry and loads, so it would repeat a mistake in them
+  other soil, other earthquakes: holds, tried, and nothing to rely on: passes at SDS 0.4, 0.6, 0.8 and fails at 1, 1.2; passes on soil of 100, 150, 200 kPa and fails on 75
+
+Inspectors, room by room:
+  front: inspector: saw an earlier version, and said fails: an outdoor unit stood beside the rail, as a step for a child
+  reception: inspector: saw an earlier version, and said fails: the right half can only be lit from its own far corner
+  kitchen: inspector: saw an earlier version, and said fails: the sink pipe ran straight through its grease trap
+  bedroom-1: inspector: saw an earlier version, and said fails: cold air blew at the pillows
+  tv-room: inspector: saw an earlier version, and said fails: no smoke alarm that wakes anybody
+  bathroom-1: inspector: saw an earlier version, and said fails: the door opens inwards, and somebody who falls blocks it
+  stair: inspector: saw an earlier version, and said fails: the handrail had a gap, and the upper flight had none
+  upper-hall: inspector: saw an earlier version, and said fails: the hatch to the roof opened under a beam
+  bedroom-2: inspector: saw an earlier version, and said fails: 47 cm beside the bed at the window
+  bathroom-2: inspector: saw an earlier version, and said fails: the basin had no cold water of its own
+  bedroom-3: inspector: saw an earlier version, and said fails: the water of the air conditioner had no way out
+  bedroom-4: inspector: saw an earlier version, and said fails: the water of the air conditioner had no way out
+  yard: inspector: saw an earlier version, and said fails: the tank was filled below its overflow
+
+What the owner wants and decided:
+
+Now: a draft that an engineer can check and a field team can review
+In the end: one home that is split into two later, built after an engineer has signed
+Design: 59a81582c4c8
+
+OPEN   wish     one-home-two-later: one house on two plots, to be split later exactly on the border
+           house checks: holds, 51 checks
+           inspector: never looked at
+holds  wish     as-large-as-allowed: as large as the rules allow
+           house checks: holds, 51 checks
+OPEN   wish     most-living-space: as much living space as possible
+           inspector: never looked at
+OPEN   wish     safe-in-an-earthquake: every check under 100 % at the chosen earthquake value
+           house checks: holds, 51 checks
+           concrete rules: holds, 30 rules, 0 broken; highest demand over capacity {'beams': 0.82, 'cols': 0.42, 'joints': 0.87, 'foot': 0.99}
+           bars: holds, 5692 bars, 106 marks, 5507 kg; 0 pairs share space, 0 bars too near a surface
+           engineer: saw an earlier version, and said unsure: a first look at the drawings, and no check: how can foundations be designed without soil data? The slab bars of 10 mm every 200 mm look too far apart, the bars of columns and beams look thin, and the tie beams, which are pulled as well as twisted, have no side bars
+OPEN   wish     rain-runs-away: the rainy season is fierce: raise the house, and think of falls and spouts
+           house checks: holds, 51 checks
+           inspector: never looked at
+OPEN   wish     doors-and-rooms: real doors, because they show what they hit and how much room is left
+           house checks: holds, 51 checks
+           inspector: never looked at
+OPEN   wish     nobody-trips-on-the-stair: nobody should trip over the stair
+           house checks: holds, 51 checks
+           inspector: never looked at
+OPEN   wish     nobody-gets-hurt: safe for everybody who lives in it
+           house checks: holds, 51 checks
+           inspector: never looked at
+OPEN   wish     open-and-no-pillar-in-sight: open space, and no pillar in the middle of a room
+           inspector: never looked at
+OPEN   wish     no-seam-to-see: the seam between the halves should not show
+           house checks: holds, 51 checks
+           inspector: never looked at
+holds  wish     facade-is-a-layer: the facade is a layer to show and hide
+           house checks: holds, 51 checks
+OPEN   wish     services-of-today: water, light, switches and network as in a home of today
+           house checks: holds, 51 checks
+           inspector: never looked at
+OPEN   wish     good-nights: people sleep well
+           house checks: holds, 51 checks
+           inspector: never looked at
+OPEN   wish     others-can-go-on: drawings and models that a field team, an engineer and a draughtsman can work with
+           house checks: holds, 51 checks
+           engineer: never looked at
+holds  decided  pillars-stay: the pillars stay
+           house checks: holds, 51 checks
+holds  decided  open-bay: the bay between the halves is open today, without doors
+           house checks: holds, 51 checks
+holds  decided  flat-ceiling: one flat ceiling downstairs, with a storey of 3.10 m
+           house checks: holds, 51 checks
+holds  decided  earthquake-value: 0.80 stays the earthquake value of the design
+           house checks: holds, 51 checks
+holds  decided  turning-steps: the stair turns with winders in its middle
+           house checks: holds, 51 checks
+holds  decided  glass-doors-to-the-yard: no back doors, the glass doors lead to the yard
+           house checks: holds, 51 checks
+holds  decided  television-at-the-border: the television stands at the wall between the halves
+           house checks: holds, 51 checks
+holds  decided  one-reception: a reception for guests across both halves
+           house checks: holds, 51 checks
+holds  decided  outdoor-units-out-of-sight: the outdoor units are hidden on the balcony
+           house checks: holds, 51 checks
+OPEN   decided  tight-car-doors: tight car doors are accepted, and the entrance stays
+           inspector: never looked at
+
+11 of 24 lines hold on this design.
+proposed, and never answered: the left front room is a sitting or work room without a door until the split
+proposed, and never answered: a wider kitchen window

@@ -4,7 +4,7 @@ At the split the right side gets a stair and a front door, and the two openings 
 
 Datum 0.00 = 200 mm below the ground floor. Street -0.20, so the floor stands 400 mm above the road. Storey 3.10 m; a flat
 ceiling at 2.64 m hides beams, drains and cables. SDS 0.80, columns 300 x 300: the owner's choices, 28 Dec 2026.
-INVARIANTS (house_checks.py, on the saved file): nothing of one unit comes within 75 mm of the border or side line except covers
+INVARIANTS (house_checks, on the saved file): nothing of one unit comes within 75 mm of the border or side line except covers
 over the gap; no wall, door, pipe or device shares space with the frame; water always runs away from the house; every room
 can be entered with its door open. What is only there until the split is tagged 17, what comes with it 18 and 19.
 Needs the Python environment of structure/ (numpy, shapely).
@@ -16,60 +16,7 @@ import project
 import services as mep
 import doors
 import roof
-from roof import SKY, under, roof_slope
-from shapely.geometry import Polygon, box as sb
-from shapely.geometry.polygon import orient
-from shapely.ops import unary_union
-import bars
-import objects as ob
-import facade as skin
-from solids import COMP, INST, box, prism, mirror, parts, define, block, solid, copy_of, place, frame_to
-
-G, T = bars.G, 0.15
-F1, F2, C1, C2 = mep.F1, mep.F2, mep.C1, mep.C2
-XO, XP = G, 6 - G  # outer faces of the unit
-assert abs(roof.TOP - 6.0 - bars.fr.RISE) < 1e-9
-ST, CG = bars.SLAB_TOP, C1  # top of the upper slab, underside of the ground floor ceiling
-SU = ST - 0.12  # underside of the slab
-STREET = -0.20
-TAGS = [
-    "01 Existing site",
-    "02 Ground and paving",
-    "03 Frame",
-    "03 Frame, roof beams",
-    "04 Walls",
-    "05 Doors and windows",
-    "06 Upper floor",
-    "07 Upper walls",
-    "08 Upper doors and windows",
-    "09 Roof and ceiling",
-    "10 Gutters and rain canopies",
-    "11 Carport canopy",
-    "12 Kitchen and bath",
-    "13 Upper bath",
-    "14 Stair",
-    "15 Furniture and cars",
-    "16 Upper furniture",
-    "17 Only until the split, ground floor",
-    "17 Only until the split, upper floor",
-    "18 Right side after the split",
-    "19 Future split walls",
-    "20 Flashing over the gap",
-    "30 Storm water",
-    "31 Waste water",
-    "32 Cold and hot water",
-    "33 Water equipment",
-    "34 Lights",
-    "35 Switches and sockets",
-    "36 Power equipment and AC",
-    "37 Network and signals",
-    "38 Door swings, ground floor",
-    "38 Door swings, upper floor",
-    "40 Facade, Japandi example",
-    "41 Facade, garden example",
-    "42 Facade, board over the joint until the split",
-]
-(
+from layers import (
     SITE,
     LAND,
     FRAME,
@@ -105,7 +52,23 @@ TAGS = [
     SKIN,
     SKING,
     SKINJ,
-) = TAGS
+    TAGS,
+)
+from levels import C1, C2, F1, F2, STREET
+from roof import SKY, under, roof_slope
+from shapely.geometry import Polygon, box as sb
+from shapely.geometry.polygon import orient
+from shapely.ops import unary_union
+import bars
+import objects as ob
+import facade as skin
+from solids import COMP, INST, box, prism, mirror, parts, define, block, solid, copy_of, place, frame_to
+
+G, T = bars.G, 0.15
+XO, XP = G, 6 - G  # outer faces of the unit
+assert abs(roof.TOP - 6.0 - bars.fr.RISE) < 1e-9
+ST, CG = bars.SLAB_TOP, C1  # top of the upper slab, underside of the ground floor ceiling
+SU = ST - 0.12  # underside of the slab
 MAT = dict(roof.MATERIALS)
 MAT.update(
     {

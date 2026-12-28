@@ -1,0 +1,100 @@
+[
+ {
+  "line": "front",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "an outdoor unit stood beside the rail, as a step for a child",
+  "design": "model F12, 28 Dec 2026"
+ },
+ {
+  "line": "reception",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "the right half can only be lit from its own far corner",
+  "design": "model F12, 28 Dec 2026"
+ },
+ {
+  "line": "kitchen",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "the sink pipe ran straight through its grease trap",
+  "design": "model F12, 28 Dec 2026"
+ },
+ {
+  "line": "bedroom-1",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "cold air blew at the pillows",
+  "design": "model F12, 28 Dec 2026"
+ },
+ {
+  "line": "tv-room",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "no smoke alarm that wakes anybody",
+  "design": "model F12, 28 Dec 2026"
+ },
+ {
+  "line": "bathroom-1",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "the door opens inwards, and somebody who falls blocks it",
+  "design": "model F12, 28 Dec 2026"
+ },
+ {
+  "line": "stair",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "the handrail had a gap, and the upper flight had none",
+  "design": "model F12, 28 Dec 2026"
+ },
+ {
+  "line": "upper-hall",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "the hatch to the roof opened under a beam",
+  "design": "model F12, 28 Dec 2026"
+ },
+ {
+  "line": "bedroom-2",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "47 cm beside the bed at the window",
+  "design": "model F12, 28 Dec 2026"
+ },
+ {
+  "line": "bathroom-2",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "the basin had no cold water of its own",
+  "design": "model F12, 28 Dec 2026"
+ },
+ {
+  "line": "bedroom-3",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "the water of the air conditioner had no way out",
+  "design": "model F12, 28 Dec 2026"
+ },
+ {
+  "line": "bedroom-4",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "the water of the air conditioner had no way out",
+  "design": "model F12, 28 Dec 2026"
+ },
+ {
+  "line": "yard",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "the tank was filled below its overflow",
+  "design": "model F12, 28 Dec 2026"
+ },
+ {
+  "line": "safe-in-an-earthquake",
+  "who": "engineer",
+  "verdict": "unsure",
+  "why": "a first look at the drawings, and no check: how can foundations be designed without soil data? The slab bars of 10 mm every 200 mm look too far apart, the bars of columns and beams look thin, and the tie beams, which are pulled as well as twisted, have no side bars",
+  "design": "drawings Rev C, 28 Dec 2026"
+ }
+]
