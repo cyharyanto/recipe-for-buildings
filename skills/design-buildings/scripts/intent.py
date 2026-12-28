@@ -23,6 +23,7 @@ The LINE "taste" with the WHO "owner" keeps what the person said to a draft: whe
             When what the person asked for cannot be built, who is "designer", against names what collides, and tested says what shows it
 
 The work ends when the building matches the intent, or stops when it cannot be built as asked. `show` says which, and what is left to do.
+Whoever refused a wish, a room or a draft has to look again. Until then it is left to do, also when the design has changed since.
 """
 
 import dataclasses
@@ -118,7 +119,7 @@ class Intent:
         out += [f"{line.id or 'a line'}: {key} is empty" for line in self.lines for key in ("id", "said", "understood") if not getattr(line, key)]
         for a in self.advice:
             out += [f"advice of the {a.who}: collides with {name}, and there is no such line" for name in a.against if name not in ids]
-            if a.who == DESIGNER and a.against and not a.tested:
+            if a.who == DESIGNER and a.against and not a.tested.strip():
                 out.append(
                     f"{', '.join(a.against)}: say in `tested` what shows that this cannot be built as asked. A design that is not good enough yet is no conflict"
                 )
@@ -126,6 +127,8 @@ class Intent:
                 out.append(
                     f"advice of the {a.who}: it collides with {', '.join(a.against)}, so only the owner settles it. Ask them, and leave the design as they wanted it"
                 )
+        if not self.lines:
+            out.append("wishes: nothing is written down that the person wants. Ask the person")
         return out + [f"aim: {key} is missing. Ask the person" for key in ("now", "in_the_end") if not self.aim.get(key)]
 
     @property
@@ -149,13 +152,16 @@ def describe(intent, looks, verdicts, design):
 
 
 def unfinished(intent, looks, verdicts, design):
-    """The names of what does not match the intent yet. An engineer who has not looked is no reason to go on designing: they come after it."""
+    """The names of what does not match the intent yet: wishes, rooms, and the draft that the person did not like.
+    An engineer who has not looked is no reason to go on designing, because they come after it. Their doubts are."""
+    refused = verdicts.not_accepted()
 
-    def to_do(s):
-        return not s.holds and not (s.who == ENGINEER and s.state != FAILS)
+    def to_do(line):
+        return line.id in refused or any(not s.holds and s.who != ENGINEER for s in line.standings(looks, verdicts, design))
 
-    out = [line.id for line in intent.lines if any(to_do(s) for s in line.standings(looks, verdicts, design))]
-    return out + [TASTE] * (verdicts.standing(TASTE, OWNER, design).state == FAILS)
+    out = [line.id for line in intent.lines if to_do(line)]
+    out += [name for name in (*rooms_of(verdicts.file.parent), TASTE) if name in refused]
+    return out + [CHECKS] * (looks.standing(CHECKS, design).state == FAILS)
 
 
 def ending(intent, looks, verdicts, design):
@@ -179,6 +185,11 @@ def said_by_the_person(verdicts, design):
     )
 
 
+def heading(intent, looks, verdicts, design):
+    """What stands first wherever a design is told about: whether it is finished, and what the person said to it."""
+    return [ending(intent, looks, verdicts, design)[1], said_by_the_person(verdicts, design)]
+
+
 def unserved(intent, looks):
     """Wishes that have to be measured while no check of the building names them. Known once the checks have run."""
     served = looks.lines(CHECKS)
@@ -188,7 +199,7 @@ def unserved(intent, looks):
 def as_text(intent, looks, verdicts, design):
     rows = describe(intent, looks, verdicts, design)
     out = [f"WAITS FOR THE OWNER, and the design stays as it was wanted: {a}" for a in intent.conflicts]
-    out += [said_by_the_person(verdicts, design), *(f"NOBODY CHECKS THIS: {gap}" for gap in unserved(intent, looks))]
+    out += [f"NOBODY CHECKS THIS: {gap}" for gap in unserved(intent, looks)]
     out += [f"Now: {intent.aim['now']}", f"In the end: {intent.aim['in_the_end']}", f"Design: {design}", ""]
     for line, holds, standings in rows:
         out.append(f"{'holds' if holds else 'OPEN '}  {'decided' if line.decided else 'wish   '}  {line.id}: {line.said}")
@@ -221,8 +232,7 @@ def main(arguments):
         building, folder, design = rest
         intent, looks, verdicts = Intent.read(building), Looks(folder), Verdicts(building)
         print(as_text(intent, looks, verdicts, design))
-        _, why = ending(intent, looks, verdicts, design)
-        print("\n" + why)
+        print("", *heading(intent, looks, verdicts, design), sep="\n")
         return bool(intent.conflicts) or bool(unfinished(intent, looks, verdicts, design))
     if command == "brief" and rest:
         print(write_brief(Intent.read(rest[0]), *rest[1:2]))
@@ -232,6 +242,8 @@ def main(arguments):
         known = [TASTE] + [entry.id for entry in Intent.read(building).lines] + rooms_of(building)
         if line not in known:
             raise SystemExit(f"There is no line called {line!r}. There are: {', '.join(known)}")
+        if line == TASTE and who != OWNER:
+            raise SystemExit(f"Only the {OWNER} can say whether they would feel at home in it, and not the {who}. Ask them")
         Verdicts(building).record(line, who, verdict, why, design)
         return 0
     raise SystemExit(__doc__)

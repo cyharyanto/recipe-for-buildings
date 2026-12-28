@@ -88,8 +88,8 @@ class Build:
         """What was checked on this design, what was seen on an earlier one, and what never. It goes out with every file."""
         about, over = plot.look(self.building)
         told = intent.Intent.read(self.building)
-        _, end = intent.ending(told, self.looks, self.verdicts, self.design)
-        text = [NOTE, "", f"Design {self.design}", "", end, "", "The gate, without which no file is made:"]
+        first = intent.heading(told, self.looks, self.verdicts, self.design)
+        text = [NOTE, "", f"Design {self.design}", "", *first, "", "The gate, without which no file is made:"]
         text += [f"  {self.looks.standing(name, self.design)}" for name in required]
         text += ["", "Run by hand:"] + [f"  {self.looks.standing(name, self.design)}" for name in by_hand]
         if over:
@@ -102,6 +102,5 @@ class Build:
             print(f"ASK THE OWNER before anything changes: {a}")
         for gap in intent.unserved(told, self.looks):
             print(f"NOBODY CHECKS THIS: {gap}")
-        print(intent.said_by_the_person(self.verdicts, self.design))
-        print(end)
+        print(*first, sep="\n")
         (self.out / "what-was-checked.txt").write_text("\n".join(text) + "\n", encoding="utf-8")

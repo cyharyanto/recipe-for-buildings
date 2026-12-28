@@ -43,13 +43,13 @@ This recipe holds **outcomes**, and **guidance** on how to reach them. What one 
 
 - **Ask early whether there is a site survey,** and tell the person in plain words which default you use without one. Look for the local building rules as well.
 - **Stay conceptual when you talk with the person,** until they clearly go to technical details.
-- **Let them have a draft of taste first,** without too much checking, and before reviewers shape it. It says that it was not checked and is not finished. Write down what they said to it: until then the page of what was checked says that they still have to be asked.
+- **Let them have a draft of taste first,** without too much checking. It says that it was not checked and is not finished. Write down what they said to it: until then the page of what was checked says that they still have to be asked.
 - **Settle early what physics dictates,** because it shapes the architecture.
 - **Decompose into encapsulated units,** and look at the interface of each to the rest.
 - **Build from components that can be used again,** with the look as a layer on top of the base building.
 - **Test what people will really do there,** with things as large as they really are.
 - **Take a remark as one case of a kind.** `references/the-eye.md` has questions of an experienced eye.
-- **Send a reviewer into each room,** who looks at it from the human perspective, as a strict building inspector. Validate what they say against the intent before you follow it. Ask somebody else only how it feels to be there.
+- **Send a reviewer into each room,** who looks at it from the human perspective, as a strict building inspector. Validate what they say against the intent before you follow it.
 
 ## The tools
 

@@ -2,7 +2,8 @@ Draft for review. Not for construction. No engineer has checked it.
 
 Design 17284fe04c13
 
-NOT FINISHED. The building does not match the intent yet, so go on: one-home-two-later, most-living-space, rain-runs-away, doors-and-rooms, nobody-trips-on-the-stair, nobody-gets-hurt, open-and-no-pillar-in-sight, no-seam-to-see, services-of-today, good-nights, tight-car-doors
+NOT FINISHED. The building does not match the intent yet, so go on: one-home-two-later, most-living-space, safe-in-an-earthquake, rain-runs-away, doors-and-rooms, nobody-trips-on-the-stair, nobody-gets-hurt, open-and-no-pillar-in-sight, no-seam-to-see, services-of-today, good-nights, tight-car-doors, front, reception, kitchen, bedroom-1, tv-room, bathroom-1, stair, upper-hall, bedroom-2, bathroom-2, bedroom-3, bedroom-4, yard
+ASK THE PERSON whether they would feel at home in it: nobody has written down what they said to a draft of taste
 
 The gate, without which no file is made:
   concrete rules: holds, 44 rules, 0 broken; highest demand over capacity {'beams': 0.91, 'cols': 0.42, 'joints': 0.87, 'foot': 0.99}
@@ -52,7 +53,6 @@ Inspectors, room by room:
 
 What the owner wants and decided:
 
-ASK THE PERSON whether they would feel at home in it: nobody has written down what they said to a draft of taste
 Now: a draft that an engineer can check and a field team can review
 In the end: one home that is split into two later, built after an engineer has signed
 Design: 17284fe04c13

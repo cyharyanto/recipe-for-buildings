@@ -1,8 +1,9 @@
 """What was looked at, by whom, and on which version of the design.
 
-A look says nothing about a design that has changed since. So each one is kept with the fingerprint of the design that it saw, and a look at
-another version counts as none. Programs leave theirs in the folder of the build. What people and inspectors say is kept with the building,
-in verdicts.json, because no program can make it again.
+A look says nothing about a design that has changed since. So each one is kept with the fingerprint of the design that it saw, and a yes to
+another version counts as none. A no stays: a changed design does not answer it until whoever said it has looked again. Programs leave their
+looks in the folder of the build. What people and inspectors say is kept with the building, in verdicts.json, because no program can make it
+again.
 """
 
 import dataclasses
@@ -96,6 +97,11 @@ class Verdicts:
             raise SystemExit(f"A verdict is {', '.join(VERDICTS)}, and not {verdict!r}.")
         entries = [*self.read(), dict(line=line, who=who, verdict=verdict, why=why, design=design)]
         self.file.write_text(json.dumps(entries, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    def not_accepted(self):
+        """The lines that somebody did not say yes to when they last looked, on whichever version that was."""
+        last = {(v["line"], v["who"]): v["verdict"] for v in self.read()}
+        return {line for (line, _), verdict in last.items() if verdict != HOLDS}
 
     def standing(self, line, who, design):
         said = [v for v in self.read() if v["line"] == line and v["who"] == who]
