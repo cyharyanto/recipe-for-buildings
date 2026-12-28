@@ -89,9 +89,16 @@
       "18.7.5.4": "read", "18.7.5.5": "read", "18.8.2.3": "read", "18.8.5.1": "read", "18.13.3.2": "read", "24.3.2": "read", "25.3.1": "read", "25.5.2.1": "read"},
     "SNI 1726:2019": {"7.12.1.1": "read", "7.12.3": "read", "7.13.7.2": "read"}
   },
+  "without_data": {
+    "about": "The safe side, for a value that nobody has measured. A design may be bolder only with a reason in project.json. None of these holds for peat, mud, loose fill, a slope that moves or ground under water: there the soil is tested before anything is designed",
+    "soil_pressure": {"value": 50.0, "unit": "kPa", "safer": "lower", "known": "chosen by this recipe, and by no standard", "source": "below two published values: 72 kPa for clay and silt without a test (International Building Code, table 1806.2, 1500 psf), and 59 kPa that one soil report on Java allowed for silty clay at 1.5 m, under a metre of rubble and fill", "superseded_by": "an Indonesian table for untested soil, when somebody finds one"},
+    "soil_class": {"value": "SE", "known": "read", "source": "SNI 1726:2019, 5.1", "superseded_by": "the next edition of that standard"}
+  },
   "ask_for_every_plot": {
     "SDS and SD1": "the official earthquake map, at the plot's coordinates and soil class",
-    "allowable soil pressure": "a soil investigation",
+    "soil class": "a soil investigation; SNI 1726:2019, 5.1 asks for class SE when the data do not suffice to name another",
+    "allowable soil pressure, settling, ground water": "a soil investigation; SNI 1726:2019, 6.7.2 asks for a report from design category C upwards",
+    "levels of street, drain and ground, and the last flood": "a measured plan, or a first look with a hose level and the neighbours",
     "coverage (KDB), floor area (KLB), height, setbacks (GSB)": "the local planning office; they differ from one estate to the next",
     "what does not count towards coverage": "the same office; for example an open balcony up to a certain depth, or a carport roof",
     "design rain": "a local study of short, heavy rain"

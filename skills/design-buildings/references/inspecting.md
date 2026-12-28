@@ -13,8 +13,9 @@
 5. Check the serious findings against the data yourself. Some will be wrong. Tell the person what came in, also when it is bad for you.
 6. Look for causes that rooms share. *Example, twin house: in three of three bedrooms the air conditioner blew at the pillow; one rule for placing them solved it.*
 7. Write down what each inspector said with `intent.py verdict`, bound to the design that they saw. When the design changes, it no longer counts, and `intent.py show` says so.
-8. Close every finding: fixed, disproved, or open with a name on it. A finding that a program could have found becomes a check, and `try_checks.py` proves that it works.
-9. Send somebody again after the repairs. Repairs bring faults of their own.
+8. Hold each finding against what the person wants. When it collides with a wish or a decision, it goes to them as `advice` in `brief.json`, and you do not settle it.
+9. Close every finding: fixed, disproved, or open with a name on it. A finding that a program could have found becomes a check, and `try_checks.py` proves that it works.
+10. Send somebody again after the repairs. Repairs bring faults of their own.
 
 ## The brief
 

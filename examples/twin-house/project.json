@@ -2,17 +2,17 @@
   "revision": "D",
   "standard": "indonesia",
   "plot": {
-    "SDS": {"value": 0.80, "unit": "g", "known": "assumed, and accepted by the owner; the official map has not been asked"},
-    "SD1": {"value": 0.50, "unit": "g", "known": "assumed"},
-    "soil_pressure": {"value": 100.0, "unit": "kPa", "known": "assumed; no soil investigation yet"},
+    "SDS": {"value": 0.80, "unit": "g", "known": "assumed by the AI at first, and kept by the owner. The printed official map, and official values published for towns around, were read since. They are too coarse for one plot, and give about 0.71 to 0.76 for the area, or up to 0.88 on very firm ground", "superseded_by": "the official value at the coordinates of the plot, with the class of soil from a survey"},
+    "SD1": {"value": 0.50, "unit": "g", "known": "assumed by the AI at first. The same sources give more for the area, about 0.55 to 0.73. A house as low and stiff as this one is governed by SDS, so its design force stays the same", "superseded_by": "the same official value"},
+    "soil_pressure": {"value": 100.0, "unit": "kPa", "known": "assumed; no soil investigation yet", "superseded_by": "a soil investigation of the plot", "bolder_because": "designed before the recipe took the safe side as its default. On weaker soil its footings have to grow, see README.md"},
     "coverage_limit": {"value": 0.60, "known": "told by the owner"},
     "setback": {"value": 2.5, "unit": "m", "known": "told by the owner"},
     "open_balcony_not_counted": {"value": 1.5, "unit": "m deep", "known": "told by the owner"},
-    "design_rain": {"value": 250.0, "unit": "mm/h", "known": "chosen; a study of two stations near Jakarta shows about 160 to 185 at a return period of ten years"}
+    "design_rain": {"value": 250.0, "unit": "mm/h", "known": "chosen; a study of two stations near Jakarta shows about 160 to 185 at a return period of ten years", "superseded_by": "a rain study for the place, or the value that its drainage office asks for"}
   },
   "choices": {
     "seismic_gap": {"value": 0.075, "unit": "m to each side line", "known": "calculated: the roof moves 72 mm"},
-    "soil_pressure_in_an_earthquake": {"value": 1.33, "unit": "times the usual", "known": "assumed, from general practice for short loads; whoever investigates the soil decides"},
+    "soil_pressure_in_an_earthquake": {"value": 1.33, "unit": "times the usual", "known": "assumed, from general practice for short loads", "superseded_by": "whoever investigates the soil"},
     "concrete_strength": {"value": 25.0, "unit": "MPa", "known": "chosen"},
     "steel_yield": {"value": 420.0, "unit": "MPa", "known": "chosen"}
   }

@@ -15,6 +15,10 @@ DESIGN is the fingerprint that a build prints. A wish holds only when everybody 
             inspector, engineer: questions that no program can answer
   decided   what the person decided, with ids like wishes. It is held against the result in the same way
   proposed  what was suggested and never answered. Silence is not a yes
+  advice    what a reviewer, an engineer, an inspector or anybody else outside said should change. It is a claim to test, and never an order.
+            who: their part. said: the advice. against: the ids that it collides with. tested: what came out when it was tried.
+            answer, answered_by: how it was settled. What collides with a wish or a decision is settled by the owner and by nobody else.
+            Until then the design stays with the intent, and the conflict stands at the top of the page that comes with every file
 """
 
 import dataclasses
@@ -27,6 +31,7 @@ from evidence import Looks, Standing, Verdicts
 ASKED = ("inspector", "engineer")
 CHECKS = "house checks"  # the look that the building's own checks leave behind
 COLD = ("What is this building, and who is it for? What tells you?", "Walk in. What do you do first, and what is in your way?")
+OWNER = "owner"
 NOBODY = Standing("NOBODY LOOKS AFTER THIS", "nobody")
 
 
@@ -52,12 +57,38 @@ class Line:
 
 
 @dataclasses.dataclass(frozen=True)
+class Advice:
+    """Something that somebody outside wants changed."""
+
+    who: str
+    said: str
+    against: tuple = ()
+    tested: str = ""
+    answer: str = ""
+    answered_by: str = ""
+
+    @property
+    def waits(self):
+        """Whether it collides with the intent, and the owner has not settled it."""
+        return bool(self.against) and not self.answer
+
+    def __str__(self):
+        text = (
+            f"{self.who}: {self.said}"
+            + (f" Collides with: {', '.join(self.against)}." if self.against else "")
+            + (f" Tried: {self.tested}" if self.tested else "")
+        )
+        return text + (f" Settled by the {self.answered_by}: {self.answer}" if self.answer else "")
+
+
+@dataclasses.dataclass(frozen=True)
 class Intent:
     lines: tuple = ()
     aim: dict = dataclasses.field(default_factory=dict)
     people: tuple = ()
     cold: tuple = COLD
     proposed: tuple = ()
+    advice: tuple = ()
 
     @classmethod
     def read(cls, building):
@@ -67,9 +98,10 @@ class Intent:
         told = json.loads(file.read_text(encoding="utf-8"))
         try:
             lines = [Line(**line) for line in told.get("wishes", ())] + [Line(**line, decided=True) for line in told.get("decided", ())]
+            advice = tuple(Advice(**a) for a in told.get("advice", ()))
         except TypeError as error:
             raise SystemExit(f"{file}: {error}") from None
-        intent = cls(tuple(lines), told.get("aim", {}), tuple(told.get("people", ())), tuple(told.get("cold") or COLD), tuple(told.get("proposed", ())))
+        intent = cls(tuple(lines), told.get("aim", {}), tuple(told.get("people", ())), tuple(told.get("cold") or COLD), tuple(told.get("proposed", ())), advice)
         if faults := intent.faults():
             raise SystemExit(f"{file}:\n" + "\n".join(faults))
         return intent
@@ -78,7 +110,17 @@ class Intent:
         ids = [line.id for line in self.lines]
         out = [f"{name}: is there twice" for name in sorted({i for i in ids if ids.count(i) > 1})]
         out += [f"{line.id or 'a line'}: {key} is empty" for line in self.lines for key in ("id", "said", "understood") if not getattr(line, key)]
+        for a in self.advice:
+            out += [f"advice of the {a.who}: collides with {name}, and there is no such line" for name in a.against if name not in ids]
+            if a.against and a.answer and a.answered_by != OWNER:
+                out.append(
+                    f"advice of the {a.who}: it collides with {', '.join(a.against)}, so only the owner settles it. Ask them, and leave the design as they wanted it"
+                )
         return out + [f"aim: {key} is missing. Ask the person" for key in ("now", "in_the_end") if not self.aim.get(key)]
+
+    @property
+    def conflicts(self):
+        return [a for a in self.advice if a.waits]
 
     def gaps(self, served):
         """Where wishes and checks miss each other. served: the ids that the building's checks name."""
@@ -98,11 +140,13 @@ def describe(intent, looks, verdicts, design):
 
 def as_text(intent, looks, verdicts, design):
     rows = describe(intent, looks, verdicts, design)
-    out = [f"Now: {intent.aim['now']}", f"In the end: {intent.aim['in_the_end']}", f"Design: {design}", ""]
+    out = [f"WAITS FOR THE OWNER, and the design stays as it was wanted: {a}" for a in intent.conflicts]
+    out += [f"Now: {intent.aim['now']}", f"In the end: {intent.aim['in_the_end']}", f"Design: {design}", ""]
     for line, holds, standings in rows:
         out.append(f"{'holds' if holds else 'OPEN '}  {'decided' if line.decided else 'wish   '}  {line.id}: {line.said}")
         out += [f"           {s}" for s in standings]
     out += ["", f"{sum(holds for _, holds, _ in rows)} of {len(rows)} lines hold on this design."]
+    out += [f"advice, {'settled' if a.answer else 'open'}: {a}" for a in intent.advice if not a.waits]
     return "\n".join(out + [f"proposed, and never answered: {p}" for p in intent.proposed])
 
 
@@ -129,7 +173,7 @@ def main(arguments):
         building, folder, design = rest
         intent, looks, verdicts = Intent.read(building), Looks(folder), Verdicts(building)
         print(as_text(intent, looks, verdicts, design))
-        return not all(holds for _, holds, _ in describe(intent, looks, verdicts, design))
+        return bool(intent.conflicts) or not all(holds for _, holds, _ in describe(intent, looks, verdicts, design))
     if command == "brief" and rest:
         print(write_brief(Intent.read(rest[0]), *rest[1:2]))
         return 0

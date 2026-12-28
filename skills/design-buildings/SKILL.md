@@ -81,13 +81,17 @@ So as soon as a sketch has shown what they like, settle a rough version of each,
 
 Look at photographs and drawings of the plot first. Then ask one short round of questions, at most four, with your suggestion first. Ask what would send the work another way: who will live or work there, what may change later, what the local office allows, and what they need at the end (an idea, a model to edit, drawings to price).
 
+**One of the first questions is always: "Has anybody surveyed the plot or tested the soil?"** When they have nothing, say in plain words what you will take for granted instead, and what that means for them. *Example:* "Then I will plan for soft but ordinary ground, and for a strong earthquake. That is enough to see what fits. I plan the foundations rather too large than too small. If a test later finds firmer ground, you may save concrete. If it finds a swamp or loose fill, we have to think again, so have it tested before you pay for anything." The numbers behind it go into `project.json`, and not into the talk.
+
+**Talk about life and consequences first, and about technique when they do.** **Outcome:** a person without technical knowledge understands every question, and what each choice means for them. Say "the house sways, so it needs a hand's width of air to the neighbour", and not "the drift governs the seismic gap". When they answer with kPa, clauses or bar sizes, or say that they build for a living, go there with them at once and give numbers and sources. In doubt, give the plain sentence first and offer the numbers behind it. **Limit:** plain never means less true. A risk or an assumption is told in every language.
+
 **Write down what they want, and hold everything against it.** **Outcome:** no wish and no decision is lost, and nobody believes that one holds when the design has changed since somebody looked. `brief.json` in the building's folder keeps each one: as it was said, how you understood it, **why it is needed**, and who looks after it: a program, an inspector, or the engineer. Show them your reading, because a wrong one is cheapest to correct now. A remark that comes later is a new line. What they decided stands apart from what you proposed, and silence is not a yes. `scripts/intent.py` shows for each line how it stands on this very design. A line that nobody looks after is shown as such.
 
 ### 2. Choose the standard, and ask what no standard knows
 
 `scripts/standards.py` shows which countries are there. Indonesia is the first. Each number carries its clause and how it is known: read in the text, quoted by somebody, taken from the family code, or assumed. `references/standards.md` tells how to add a country.
 
-Some numbers belong to the plot: earthquake values, soil, coverage, setbacks. Ask for them, and write into `project.json` how each is known. When nobody knows, take a cautious value, mark it as assumed, and show later what happens when it is wrong.
+**Survey first, or design for a range.** Some numbers belong to the plot: earthquake values, soil, levels, coverage, setbacks. An engineer settles them on the site before drawing. Ask what the person already has, and what they can look at or measure themselves this week. **For the rest the safe side is the default: rather too strong than too weak, unless data say otherwise.** Take it from `without_data` in the file of the country, calculate a better site as well, and say what a real test could save. Peat, mud, loose fill and moving slopes have no safe default: there the test comes first. Write into `project.json` how each is known: measured, read, told, typical, assumed, chosen or made up. `scripts/plot.py` lists those that nobody has measured, and they go out with every file. `references/before-rooms.md` has the steps.
 
 ### 3. Test the bones
 
@@ -143,7 +147,10 @@ The work goes on until the inspectors or the person are satisfied, for three rou
 | which fault comes next, another check, another round | giving up something they asked for |
 | moving a wall by centimetres to make a door open | moving a wall that changes how a room feels |
 | a cautious assumption, marked as one | accepting a risk, such as a check at 99 % |
+| advice from outside that serves what they want | advice that collides with a wish or a decision, also when it looks better |
 | new file names for every version | installing, buying, publishing, deleting |
+
+**Advice from outside is tested against the intent before anything else.** **Outcome:** nobody finds later that a stranger's remark has replaced what they wanted. Reviewers, engineers, inspectors and other agents see one part, and often rightly. So ask three things of each remark: what is this version for, does the remark serve that, and is it true when it is tried? Write it under `advice` in `brief.json`, with the lines that it collides with. **What collides goes to the person, in plain words: what was advised, what it would give, and what it would cost of their wish.** Until they answer, the design stays as they wanted it. `intent.py` refuses an answer that is not given as the owner's, and an open conflict stands at the top of the page that goes out with every file. It cannot tell who typed the answer. So write the owner's answer only when they gave it, in their sense, and show it to them. *Example, twin house:* a contributor widened a bathroom door for people who move with difficulty. The bedroom door beside it could not grow, and the owner asked who would ever use it. **Limit:** safety is no matter of taste. When advice says that somebody can be hurt, say so at once and first.
 
 Send each version under a new name. The person may have the last one open, or have drawn in it.
 
@@ -155,6 +162,7 @@ To see what this feels like, read `examples/twin-house/iterations.md`: nine roun
 |---|---|
 | `scripts/doctor.py` | tells what this computer has, and what each kind of result needs |
 | `scripts/standards.py` | the numbers of a country, with their sources and the weak ones |
+| `scripts/plot.py` | what is known about the plot, and what nobody has measured |
 | `scripts/solids.py` | walls, slabs and components as solids, in metres |
 | `scripts/sketchup.py` | writes a SketchUp file with SketchUp's own library, and has it reopen the file |
 | `scripts/read_model.py` | reads a saved file with a program that shares nothing with the writer |

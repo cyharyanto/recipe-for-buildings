@@ -15,6 +15,7 @@ import subprocess
 import sys
 
 import intent
+import plot
 from actions import OPEN
 from evidence import Looks, Verdicts
 
@@ -84,10 +85,16 @@ class Build:
 
     def write_status(self, required, by_hand, rooms):
         """What was checked on this design, what was seen on an earlier one, and what never. It goes out with every file."""
+        about, over = plot.look(self.building)
         text = [NOTE, "", f"Design {self.design}", "", "The gate, without which no file is made:"]
         text += [f"  {self.looks.standing(name, self.design)}" for name in required]
         text += ["", "Run by hand:"] + [f"  {self.looks.standing(name, self.design)}" for name in by_hand]
+        if over:
+            text += ["", "Bolder than the safe side, without data:"] + [f"  {line}" for line in over]
+        text += ["", "About the plot, not measured by anybody:"] + [f"  {line}" for line in plot.unmeasured(about)]
         text += ["", "Not calculated by anybody:"] + [f"  {what}" for what in self.open]
         text += ["", "Inspectors, room by room:"] + [f"  {room}: {self.verdicts.standing(room, 'inspector', self.design)}" for room in rooms]
-        text += ["", "What the owner wants and decided:", "", intent.as_text(intent.Intent.read(self.building), self.looks, self.verdicts, self.design)]
+        text += ["", "What the owner wants and decided:", "", intent.as_text(told := intent.Intent.read(self.building), self.looks, self.verdicts, self.design)]
+        for a in told.conflicts:
+            print(f"ASK THE OWNER before anything changes: {a}")
         (self.out / "what-was-checked.txt").write_text("\n".join(text) + "\n", encoding="utf-8")
