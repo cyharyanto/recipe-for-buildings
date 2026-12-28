@@ -14,6 +14,8 @@ Most small buildings begin with intuition, with a neighbour's plan, or with what
 
 This recipe brings the questions, the order, the calculations and the checks of good practice to that first sketch. You bring what you want and what you see. The engineer receives a design in which the clashes are gone and the assumptions are written down, and can spend their time on judgement.
 
+**Local taste, global standard:** the house belongs to its place, its climate and the people in it, and the care behind it is the same everywhere.
+
 **Limit: it does not replace the engineer.** What comes out is a draft for review. Nobody should build from it before a licensed engineer has checked, corrected and signed it, and the local office has agreed.
 
 ## Why: a picture is not a plan
@@ -107,7 +109,7 @@ How it came about is there too: [the conversation, round by round](examples/twin
 
 **Indonesia is the first.** Its numbers live in [one file](skills/design-buildings/standards/indonesia.json), each with its clause and how it is known. The earthquake standard SNI 1726:2019 was read in full text. The concrete standard SNI 2847:2019 was only seen through papers that quote it, and the electrical and plumbing standards were not read. The file says so for each number.
 
-Other countries can follow. A country whose standards belong to the same family of codes needs a new file. One from another family, such as Eurocode, needs its own formulas as well, and until it has them the calculation stops instead of giving a number. [How to add one](skills/design-buildings/references/standards.md).
+**Other countries, regions and languages are meant to follow,** and the [roadmap](ROADMAP.md#more-countries-regions-and-languages) says what that takes beyond a standard: climate, local rules, units, what is sold there, and how people live. A country whose standards belong to the same family of codes needs a new file. One from another family, such as Eurocode, needs its own formulas as well, and until it has them the calculation stops instead of giving a number. [How to add one](skills/design-buildings/references/standards.md).
 
 ## Bring whatever you have
 

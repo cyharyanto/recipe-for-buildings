@@ -36,9 +36,23 @@ Each entry says what should be true for the person who plans a building. The way
 
 **Whether it reaches people is measured, too.** *For example: can somebody make a useful brief on a phone, go on with another assistant, understand without training why a plan failed, and hand it to a professional who uses no AI?*
 
-## More standards
+## More countries, regions and languages
 
-**Somebody in another country can do the same.** One file of numbers is enough where the codes belong to the same family. Eurocode, and the codes of Japan, Australia or India, need formulas of their own beside it. What people expect of a home differs as well, and belongs to it: door sizes that are sold, how rooms are used, what the rain does.
+**Local taste and suitability, at a global standard.** A family in Yogyakarta, one in Nairobi and one in Hokkaido want different houses, and each is right for its place. They deserve the same care: it stands, it stays dry, nobody gets hurt, every number has a source, and an engineer can go on from it. So the bar is the same everywhere, and the house is not. Without the first half, poor places get poor plans. Without the second, everybody gets the same house from somewhere else.
+
+Indonesia is the first place and not the limit. Today its standard is data, and much else about it still sits in the example: the language of the drawings, the rain, the sizes that are sold, the way rooms are used.
+
+**Somebody anywhere can begin in their own language and get a design that fits their place.** What should hold: whatever differs from place to place is data with a source, apart from the method, and a place that is not known yet is said to be unknown and never treated as Indonesia. *For example, one folder for each place, which may build on a larger one, as a city on its country:*
+
+- *Rules: the national standard, and what a province, a city or an estate adds, such as setbacks, coverage and permits.*
+- *Nature: earthquake, wind, snow, frost, flood, heat, termites. Each place brings dangers that the first house never met.*
+- *Language and units: questions, drawings and reports in the language of the family and of the site, with metres or feet, and the terms that builders there really use.*
+- *What can be had: sizes of doors, bars, blocks and timber that are sold there, usual ways to build, prices with region and date.*
+- *How people live: the kitchen, guests, prayer, shoes, laundry, how many generations share a home. These are questions to ask and never assumptions about a family.*
+
+**Formulas follow the place too.** One file of numbers is enough where the codes belong to the same family. Eurocode, and the codes of Japan, Australia or India, need formulas of their own, each with a case that was solved by hand.
+
+**People of a place look after it.** What should hold: somebody who builds there has gone through its data, and it says who did and when. *For example: a second region within Indonesia first, because it tests what differs inside one country, and then a country of another family of codes.*
 
 ## More kinds of buildings
 
