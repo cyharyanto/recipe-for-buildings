@@ -7,6 +7,10 @@ Outcomes for each part of a building, seen by the person who uses it. Where a li
 ## Every room
 
 - With its door open, a person walks from the doorway to the bed, the desk or the basin. A door that hits nothing can still block the way: *example, twin house: in two bedrooms 20 cm were left.*
+- **Things stand there as large as they really are when they are used.** Draw the outside of a product that is sold in that place, with frame, headboard, handles and mirrors, and add the room that its use takes: a drawer pulled out, a chair pushed back, a car door open. *Example, twin house: beds were drawn as bare mattresses, and passed. The common queen bed of 160 x 200 cm sold in Indonesia is 176 x 209 cm with its frame, and with it all four bedrooms failed the check for a 60 cm way. A double from the same maker in Australia is 10 cm shorter and fitted. So look up what is sold in that place.*
+- **A room is tried in use:** people sit at the table, the fridge stands open, somebody loads the washing machine. Say how many centimetres are left, and not only that it passes.
+- **What has to come in gets in:** mattress, fridge, sofa, water tank, through the front door, round the stair and out to the yard.
+- **Everything a household owns has a place:** shoes, brooms, suitcases, rice, a gas bottle where one is used.
 - Doors have a real leaf, frame, material and swing. *Example, twin house: solid wood outside, engineered leaves for bedrooms, waterproof ones for bathrooms.* Check what sizes are sold and what the standard asks.
 - The hinge is on the side that sends you into the room and not into a corner.
 - Somebody who falls behind the door can be reached from outside.
@@ -20,6 +24,11 @@ Outcomes for each part of a building, seen by the person who uses it. Where a li
 - One handrail runs from the first step to the last without a break. Headroom is measured on every step.
 - A night light, edges that do not slip, and a smoke alarm that wakes people behind closed doors.
 - Large furniture gets upstairs somehow. Say how.
+
+## Cars
+
+- The driver can get out. On which side do they sit in this country, and which way does the car stand? *Example, twin house: in Indonesia the driver sits on the right. The left car driven in forwards leaves 24 cm to the border at that door. Backed in, it has 98 cm. The owner saw it. The price is the boot, which then faces the house with 48 cm behind it.*
+- Count the mirrors, an open door, and the boot.
 
 ## Kitchen
 

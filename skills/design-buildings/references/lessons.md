@@ -19,6 +19,10 @@ Examples, all from the twin house, and what each one teaches for any building. E
 - **A path of which nobody could walk one metre passed,** because the test asked only that a path exists. (measured)
 - **A door that hits nothing still blocked the way** to a balcony. The owner asked one question about its direction, and that was the fault. (seen)
 - **Closed solids with a skin of no thickness.** (seen in a picture, then measured)
+- **A thing was drawn smaller than it is.** The way past each bed passed, because the bed had no frame. The owner asked one question: how large is that bed? (measured)
+- **A test that cannot fail.** A mattress of 2 m passed a turn of 1.79 m, because the test let it slip from one floor to the other. A plank of 3 m, which has to fail, and a broom, which has to pass, now stand beside it. (measured)
+- **The right product from the wrong country.** A bed that fitted was an Australian size. The owner asked to look at the Indonesian page first. (seen)
+- **A pass by one centimetre is not a pass to rely on.** Moving a bed by 2 cm turned the same check from failed to passed. Say how much is to spare, and not only that it passes. (measured)
 - **A rule that was never written cannot fail.** Strong columns at the roof. (calculated)
 - **So: a check counts after it has failed for a planted fault.**
 
