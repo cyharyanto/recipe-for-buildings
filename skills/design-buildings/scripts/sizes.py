@@ -1,6 +1,6 @@
 """Standard sizes first, then what shops sell there, and anything else only for a good reason that is written down.
 
-A door that nobody makes is drawn in a second, and then costs a family weeks and money. So each thing that has to be bought gives its size, the
+A thing that nobody makes is drawn in a second, and then costs a family weeks and money. So each thing that has to be bought gives its size, the
 sizes that the standard knows, and, when it leaves them, why: who gains, who makes it, and who agreed. The reason goes out with the checks.
 """
 

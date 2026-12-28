@@ -2,7 +2,7 @@
 
 One house on two plots of 6 x 15 m, somewhere in Indonesia. A family lives in it as one home. Later it can be split on the border into two homes, and nothing that carries is cut. **It is a draft for review. No engineer has checked it.**
 
-**This is an example.** Its sizes, rooms and materials answer its own plot and its own owner, and none of them is a rule or a default for another building. What holds for every building is in the [guides](../../skills/design-buildings/references), as outcomes.
+**This is an example.** Its sizes, rooms and materials answer its own plot and its own owner, and none of them is a rule or a default for another building. What holds for every building is in [the skill](../../skills/design-buildings/SKILL.md), as outcomes.
 
 ![Plans of both floors](../../docs/images/plans.jpg)
 
@@ -15,6 +15,19 @@ One house on two plots of 6 x 15 m, somewhere in Indonesia. A family lives in it
 **The site,** as far as it matters: two flat plots next to each other, open to a street with a drain along its edge, neighbours who may build up to both side lines, a yard at the back, a front setback of 2.5 m, 60 % coverage, heavy rain and earthquakes. Where it is stays private. Street level and drain are estimates from a photograph and not surveyed.
 
 [`iterations.md`](iterations.md) retells how it came about, and [`steering.md`](steering.md) tells for every remark what it was for. [`result/`](result) holds everything that came out.
+
+## For the engineer: where to look, and how to answer
+
+- **Loads, assumptions and results:** sheets S-00, S-08 and S-09 of the drawings. S-09 lists each rule for the details with its clause, the value, the limit, and what happens when soil or earthquake are worse than assumed.
+- **Foundations, beams and bars:** sheets S-01 to S-07, drawn from the model in which every bar is tested against every other.
+- **What nobody has calculated:** [`what-was-checked.txt`](result/what-was-checked.txt).
+- **How to answer:** one line is enough, such as "the tie beams have no side bars". It is written down with the design that you saw. The AI looks for what is behind it, and turns it into a rule, a question or an open point.
+
+The drawings are in Indonesian, for people on site there. The reports are partly in English.
+
+## The numbers of its country
+
+The numbers of Indonesia live in [one file](../standards/indonesia.json), each with its clause and how it is known. The earthquake standard SNI 1726:2019 was read in full text. In the concrete standard SNI 2847:2019 every clause that the reports name was looked up in the text. The rest of it was not read, and formulas without a clause beside them follow the American code that it is based on. The loads come from papers that quote their standard, and the electrical and plumbing standards were not read. The file says so for each number.
 
 ## Run it
 

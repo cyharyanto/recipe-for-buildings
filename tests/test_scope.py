@@ -11,7 +11,7 @@ TWO = ["house", "school"]
 
 
 def test_words_build_nothing():
-    assert scope(["README.md", "skills/design-buildings/references/living.md", "examples/house/README.md", "judges/a.yaml", "docs/images/bars.jpg"], TWO) == []
+    assert scope(["README.md", "skills/design-buildings/references/the-eye.md", "examples/house/README.md", "judges/a.yaml", "docs/images/bars.jpg"], TWO) == []
 
 
 def test_an_example_builds_itself_and_no_other():
@@ -20,7 +20,7 @@ def test_an_example_builds_itself_and_no_other():
 
 
 def test_a_tool_or_a_standard_builds_every_example():
-    for file in ("skills/design-buildings/scripts/checking.py", "skills/design-buildings/standards/indonesia.json", "tests/support.py"):
+    for file in ("skills/design-buildings/scripts/checking.py", "examples/standards/indonesia.json", "tests/support.py"):
         assert scope([file], TWO) == ["tests", "house", "school"], file
 
 

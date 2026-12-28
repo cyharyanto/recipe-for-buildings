@@ -2,6 +2,7 @@
 
 import json
 import pathlib
+import shutil
 import tempfile
 
 import support
@@ -34,7 +35,7 @@ def test_a_guess_says_what_supersedes_it_and_is_told_from_what_was_looked_up():
 
 
 def test_what_the_recipe_invented_is_marked_as_such():
-    data = json.loads((standards.FOLDER / "indonesia.json").read_text(encoding="utf-8"))
+    data = json.loads(standards.find("indonesia", support.HOUSE).read_text(encoding="utf-8"))
     assert data["without_data"]["soil_pressure"]["known"].startswith("chosen by this recipe")
     del data["without_data"]["soil_pressure"]["source"]
     assert any("without_data soil_pressure has no source" in f for f in standards.faults("indonesia", data))
@@ -57,6 +58,7 @@ def test_the_safe_side_and_a_measured_value_pass():
 
 def test_a_build_on_a_bold_guess_stops():
     with tempfile.TemporaryDirectory() as d:
+        shutil.copytree(support.ROOT / "examples/standards", pathlib.Path(d) / "standards")
         (pathlib.Path(d) / "project.json").write_text(json.dumps({"standard": "indonesia", "plot": {"soil_pressure": SOIL}}), encoding="utf-8")
         support.stops(lambda: plot.look(d), "soil_pressure = 100", "bolder_because")
 

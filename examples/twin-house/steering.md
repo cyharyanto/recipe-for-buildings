@@ -8,8 +8,6 @@ In each section, *must hold* is the outcome and is meant for every building. The
 
 **The objective above all of them:** anyone can start from a good first design, and the engineer starts from a high baseline.
 
-*Eye n* is a question in [the-eye.md](../../skills/design-buildings/references/the-eye.md); other names are guides in the same folder.
-
 ## 1. The building follows the life of its people
 
 **Must hold:** what is one home today can become two, and nothing that carries is cut for it.
@@ -23,7 +21,6 @@ In each section, *must hold* is the outcome and is meant for every building. The
 | give up one bedroom downstairs | a clean loss in one place is better than a small loss everywhere *(read)* | room for a proper stair |
 | not right yet: think from the split backwards, with a hallway at the stair | design the end state first, then what is lived in until then | a doorway to close instead of a wide gap; the later stair costs a hallway |
 
-Kept in: eye 4, before-rooms.
 
 ## 2. It gives the most room to live that the rules allow
 
@@ -38,7 +35,6 @@ Kept in: eye 4, before-rooms.
 | turn it, and test again for living space | the first plan that works is rarely the best one; let numbers choose | the turned stair, 27.5 instead of 20.9 m2 |
 | an open balcony does not count | rules also give, when somebody reads them | two balconies for each half |
 
-Kept in: eye 6 and 10, before-rooms.
 
 ## 3. Nobody gets hurt
 
@@ -55,7 +51,6 @@ Kept in: eye 6 and 10, before-rooms.
 | nobody should trip over that stair | furniture and steps must not meet in the way of people who only pass | turning steps inside the stair |
 | doors show what they hit, and how much room is left | a plan without doors hides its faults | every swing is tested, and the way past the open door |
 
-Kept in: eye 1, 2, 8 and 10, structure, living.
 
 ## 4. It stays dry, cool and healthy where it stands
 
@@ -69,7 +64,6 @@ Kept in: eye 1, 2, 8 and 10, structure, living.
 | the house must stand higher than the street, and falls and spouts must be thought through | small things decide on the one day that counts | all levels, and a second way out for water |
 | water, light, switches and network, in real detail | what is not drawn is improvised on site | every pipe and device is a solid that can collide |
 
-Kept in: eye 3, before-rooms, living.
 
 ## 5. It suits how people here really live
 
@@ -85,7 +79,6 @@ Kept in: eye 3, before-rooms, living.
 | one reception for guests across both halves | hospitality is a main use of the house, and not a corner of it | the room at the front |
 | tight car doors are normal here | do not solve what nobody suffers from | accepted, and written down |
 
-Kept in: eye 7.
 
 ## 6. Everything in it has a reason, and things that belong together look so
 
@@ -105,7 +98,6 @@ Kept in: eye 7.
 | air conditioners out of sight | the street sees the house every day | on the balcony; an inspector then found the danger in it |
 | does that door open in the correct direction? that window looks weird | trust the feeling, and let somebody find its reason | the hinge moved; the window got the height of its neighbour |
 
-Kept in: eye 2, 5, 6 and 9.
 
 ## 7. Others can take it from here
 
@@ -126,7 +118,6 @@ Kept in: eye 2, 5, 6 and 9.
 | results, calculations and models in public | what can be checked can be trusted, and learnt from *(read)* | the folder `result` |
 | in future a full bill of quantities and a local budget | a design becomes real when somebody knows what it costs | on the roadmap |
 
-Kept in: model, drawings, standards.
 
 ## 8. People spend their eyes on what only eyes can see
 
@@ -146,4 +137,3 @@ Kept in: model, drawings, standards.
 | but let the first rounds be free | taste has to be found before it can be defended | sketch, working draft, version for the engineer |
 | for each thing, tell why it is needed | a rule without its reason is copied where it does not belong, and dropped where it does | this page |
 
-Kept in: the-eye, inspecting, SKILL.

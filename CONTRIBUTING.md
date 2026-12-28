@@ -5,12 +5,12 @@ You are welcome here, with or without an agent, and whether or not you write cod
 ## What helps most
 
 - **An engineer's or architect's eye.** Open the [drawings](examples/twin-house/result/drawings.pdf) or the [reports](examples/twin-house/result/reports), and open an issue for the first thing that you would not sign. "This load is too low" is worth more than a new tool.
-- **What people know on site:** which bars are really sold, what clogs, what always gets forgotten.
-- **A standard of another country,** see [standards.md](skills/design-buildings/references/standards.md).
+- **What people know on site.** It goes into an example.
+- **A standard of another country,** beside [the first one](examples/standards/indonesia.json).
 - **How it went.** Plan something with it, and tell what you asked for, what came out and what you had to correct.
 - **A question for [the eye](skills/design-buildings/references/the-eye.md)** that caught something the ten did not.
 
-**Thanks** are one line in the README, with a link to what you did. If you helped in private, you are asked first. Your case itself lives on where it changed something, as a test, a planted fault or a lesson, also when your change is not merged as you sent it.
+**Thanks** are one line in the README, with a link to what you did. If you helped in private, you are asked first. Your case itself lives on where it changed something, as a test or a planted fault, also when your change is not merged as you sent it.
 
 Please keep addresses, names, plots and photographs of buildings out, unless they are yours and you want them public for good.
 

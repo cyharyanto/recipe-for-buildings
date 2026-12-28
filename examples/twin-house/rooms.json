@@ -2,7 +2,10 @@
  "tags": {
   "hide": ["01", "18", "19", "38", "40", "41", "42"],
   "walls": ["03", "04", "06", "07"],
-  "not_in_plan": ["01", "02", "09", "10", "18", "19", "20", "38", "40", "41", "42"]
+  "not_in_plan": ["01", "02", "09", "10", "18", "19", "20", "38", "40", "41", "42"],
+  "parts": ["leg", "blade", "foot", "bracket", "base", "seat", "back", "arm", "frame", "cushion", "ottoman", "hinge", "handle", "leaf", "jamb", "head", "glass", "pane", "fan blade"],
+  "cut": 1.05,
+  "reach": 2.9
  },
  "rooms": {
   "front": {
