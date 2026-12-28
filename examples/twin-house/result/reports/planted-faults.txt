@@ -1,7 +1,7 @@
 Draft for review. Not for construction. No engineer has checked it.
 
 ok   nothing: the building as it is
-       all checks pass, as they should
+       all these checks pass, as they should
 ok   an outdoor unit stands beside the balcony rail, as a step for a child
        noticed by: nothing to climb on stands near a balcony rail
 ok   the hatch to the roof space opens under a beam

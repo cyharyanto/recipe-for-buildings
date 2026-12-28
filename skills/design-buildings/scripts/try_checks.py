@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Do the checks of a building notice anything? Breaks its model on purpose, one fault at a time, and runs the checks on each.
+"""Do the checks of a building notice anything? Breaks its model on purpose, one fault at a time, and runs the check that has to notice it.
 
   python3 try_checks.py MODEL.json CHECKS FAULTS.py [--evidence FOLDER --design FINGERPRINT]
 
 A row of passes says nothing by itself: in the first house, a check accepted pipes by their names, and another a path of which 0 % could be
-walked. So a check counts once it has failed for a fault that was planted. The end of the report names the ones that have not.
+walked. So a check counts once it has failed for a fault that was planted, and passed on the sound building. The end of the report names the ones that have not.
 
 FAULTS.py belongs to the building, because only its agent knows what must hold there. It holds
 FAULTS = [("what is wrong, in words", change, "name of the check that should notice"), ...]
@@ -32,7 +32,7 @@ WHO = "planted faults"
 class Trial:
     what: str
     expected: str  # the check that should notice, empty for the sound building
-    failed: tuple  # the names of the checks that did
+    failed: tuple  # the names of the checks that failed, of those that were asked
 
     @property
     def good(self):
@@ -40,16 +40,16 @@ class Trial:
 
     def __str__(self):
         if self.good:
-            note = f"noticed by: {self.expected}" if self.expected else "all checks pass, as they should"
+            note = f"noticed by: {self.expected}" if self.expected else "all these checks pass, as they should"
         else:
-            note = f"failed: {', '.join(self.failed)}" if self.failed else "NOBODY NOTICED"
+            note = f"NOT NOTICED by: {self.expected}" if self.expected else f"failed without a fault: {', '.join(self.failed)}"
         return f"{'ok  ' if self.good else 'MISS'} {self.what}\n       {note}"
 
 
-def _failed(package, data):
-    """In a process of its own: the names of the checks that fail on this model."""
+def _failed(package, asked, data):
+    """In a process of its own: which of the checks that were asked fail on this model."""
     read, checks = checking.load(package)
-    return tuple(r.check.name for r in checking.run(read(data), checks) if not r.passed)
+    return tuple(r.check.name for r in checking.run(read(data), [c for c in checks if c.name in asked]) if not r.passed)
 
 
 def try_faults(data, package, faults, workers=None):
@@ -62,8 +62,10 @@ def try_faults(data, package, faults, workers=None):
         if not change(broken["parts"]):
             raise SystemExit(f"This fault touched nothing: {what}")
         cases.append((what, expected, broken))
+    proving = tuple(sorted({expected for _, _, expected in faults}))  # each has to pass on the sound building, or its failing means nothing
+    asked = [(expected,) if expected else proving for _, expected, _ in cases]
     with concurrent.futures.ProcessPoolExecutor(workers or max(1, (os.cpu_count() or 2) // 2)) as pool:
-        failed = pool.map(_failed, [str(package)] * len(cases), [d for _, _, d in cases])
+        failed = pool.map(_failed, [str(package)] * len(cases), asked, [d for _, _, d in cases])
         return [Trial(what, expected, f) for (what, expected, _), f in zip(cases, failed)], known
 
 
