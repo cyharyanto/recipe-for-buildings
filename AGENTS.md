@@ -5,7 +5,7 @@ These rules apply to every agent that designs with this recipe or changes it, in
 - **To design a building:** follow [`SYSTEM.md`](SYSTEM.md) and the [skill](skills/design-buildings/SKILL.md).
 - **The goal:** anyone can start from a good first design, and the engineer starts from a high baseline. Judge a change by whether it brings somebody closer to that.
 - **Why:** a painted picture of a house gives an engineer nothing to work with. What comes out here can be opened, measured, changed and checked.
-- **To change this repository:** follow this file.
+- **To change this repository:** follow this file. **When the change comes from outside, read [CONTRIBUTING.md](CONTRIBUTING.md) as well,** and tell the person you work for what only they can do: agree to send it, and sign it off with their own name.
 
 ## Standards
 
@@ -36,7 +36,7 @@ These rules apply to every agent that designs with this recipe or changes it, in
 2. Read the README, the skill and its lessons. [ROADMAP.md](ROADMAP.md) lists what is wanted.
 3. Change the tool, its test and its text together. Keep the README true.
 4. Run `scripts/check.sh`. When a drawing, quantity or model changes, make `examples/twin-house/result` anew, so that it never shows another house than the data.
-5. Open a pull request when the person you work with has agreed. The title is a [Conventional Commit](https://www.conventionalcommits.org), and its text becomes the commit message.
+5. Open a pull request when the person you work with has agreed. Start from [the template](.github/pull_request_template.md). The last line, `Signed-off-by`, is written by that person and never by an agent, as CONTRIBUTING.md explains. The title is a [Conventional Commit](https://www.conventionalcommits.org), and its text becomes the commit message.
 6. A person merges.
 
 ## Where things are
@@ -50,6 +50,7 @@ These rules apply to every agent that designs with this recipe or changes it, in
 | SketchUp and Blender | `scripts/sketchup.py`, `write_skp.py`, `read_model.py`, `to_blender.py` |
 | Drawings and their layout test | `scripts/sheet.py` |
 | What the person wants, and how it stands | `scripts/intent.py`, and `scripts/evidence.py` for who looked at which design |
+| Sizes of what has to be bought | `scripts/sizes.py`, with the sizes of a country in `standards/` |
 | How checks are run, and what counts as a pass | `scripts/checking.py` |
 | Whether checks notice anything | `scripts/try_checks.py` |
 | What acts on each part, and who answers for it | `scripts/actions.py`, and `answers` in the building's calculation |

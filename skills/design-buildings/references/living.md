@@ -11,7 +11,9 @@ Outcomes for each part of a building, seen by the person who uses it. Where a li
 - **A room is tried in use:** people sit at the table, the fridge stands open, somebody loads the washing machine. Say how many centimetres are left, and not only that it passes.
 - **What has to come in gets in:** mattress, fridge, sofa, water tank, through the front door, round the stair and out to the yard.
 - **Everything a household owns has a place:** shoes, brooms, suitcases, rice, a gas bottle where one is used.
-- Doors have a real leaf, frame, material and swing. *Example, twin house: solid wood outside, engineered leaves for bedrooms, waterproof ones for bathrooms.* Check what sizes are sold and what the standard asks.
+- Doors have a real leaf, frame, material and swing. *Example, twin house: solid wood outside, engineered leaves for bedrooms, waterproof ones for bathrooms.*
+- **Standard and shops first, a deviation only for a good reason.** **Outcome:** what has to be bought can be bought there, and replaced in twenty years. Why: a door that nobody makes is drawn in a second, and costs a family weeks and money. **Mechanism:** take a size that the standard lists. When none fits, take one that shops there sell, and name the shop. When that does not do either, deviate, and write down who gains, who makes it, what it costs and who agreed. This holds for doors and windows as for beds, tiles, bars, boards and pipes. `scripts/sizes.py` refuses a size that leaves the standard in silence. *Example, twin house: openings of 800 and 900 mm, and 1000 only at the front door.*
+- **A door is as wide as what stands in its way.** The leaf may swing freely while a wall meets the partition inside the opening. Measure the way through, from the frame to whatever comes next.
 - The hinge is on the side that sends you into the room and not into a corner.
 - Somebody who falls behind the door can be reached from outside.
 - Daylight and air come from outside, also after the neighbour has built.

@@ -17,6 +17,8 @@ PASS circuits, breakers and earth-leakage switches fit: 10 circuits, the fullest
 PASS no socket is near a shower: 2 sockets in bathrooms, 0.6 m
 PASS hinged doors swing fully open without touching anything: 9 doors, today and after the split
 PASS no open door meets another or closes off a doorway: 9 doors
+PASS no wall or column stands in a doorway: 9 doorways, the narrowest 710 mm between its frames
+PASS doors and windows have standard sizes, or say why not: 9 doors and 8 windows; width of the opening 1000 mm at Front door, because a leaf of 900 is what shops sell for a front door, and furniture has to come in; height of the opening 2150 mm at Front door, Front bedroom door, Bathroom door, Upper front bedroom door, Upper back bedroom door, Upper garden bedroom door, Upper bath door, because shops sell leaves of 2000 and 2100, and the frame with its play comes on top; height of the opening 2050 mm at Hall balcony door, because shops sell leaves of 2000 and 2100, and the frame with its play comes on top
 PASS no switch hides behind an open door: 23 switches
 PASS every glass door is clear on both sides: 6 glass doors, 0.6 m
 PASS the balcony door folds back to the side wall, away from the way out: hinge at 3.12 m, side wall at 3.00
@@ -52,4 +54,4 @@ PASS every fixture gets its water and its drain: 17 fixtures
 PASS the sink drains through its grease trap: Bekas bak dapur, then Keluar perangkap lemak
 PASS every pipe leads back to the pump or on to the septic unit: 16 pipes from the pump, 16 to the septic unit
 
-ALL 51 CHECKS PASS
+ALL 53 CHECKS PASS
