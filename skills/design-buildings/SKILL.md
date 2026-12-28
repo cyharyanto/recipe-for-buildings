@@ -159,6 +159,7 @@ To see what this feels like, read `examples/twin-house/iterations.md`: nine roun
 | `scripts/sketchup.py` | writes a SketchUp file with SketchUp's own library, and has it reopen the file |
 | `scripts/read_model.py` | reads a saved file with a program that shares nothing with the writer |
 | `scripts/intent.py` | each wish and decision, who looks after it, and how it stands on this design; the brief for an inspector; what somebody said |
+| `scripts/actions.py` | who answers for everything that acts on each part: bending, shear, pull, twisting, sagging, cracks. An empty field is a fault |
 | `scripts/checking.py` | runs the checks that a building brings, and keeps what they found for each wish |
 | `scripts/pipeline.py` | runs the steps of a build, holds the gate, and writes what was checked on this design and what was not |
 | `scripts/try_checks.py` | breaks the building on purpose, and tells which checks notice |

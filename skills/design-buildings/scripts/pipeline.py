@@ -15,6 +15,7 @@ import subprocess
 import sys
 
 import intent
+from actions import OPEN
 from evidence import Looks, Verdicts
 
 SUMMARY = "=> "  # a step may say in one line, wherever it stands, what it found
@@ -44,6 +45,7 @@ class Build:
         self.reports, self.evidence = self.out / "reports", self.out / "evidence"
         self.looks, self.verdicts = Looks(self.evidence), Verdicts(self.building)
         self.environment = dict(os.environ, PYTHONPATH=os.pathsep.join(map(str, paths)), OMP_NUM_THREADS="1")
+        self.open = []  # what the steps said that nobody has answered
         self.design = ""  # the fingerprint, once the design is there
 
     def _one(self, step):
@@ -63,6 +65,7 @@ class Build:
         lines = said.splitlines() or [""]
         self.reports.mkdir(parents=True, exist_ok=True)
         (self.reports / (re.sub(r"\W+", "-", step.name) + ".txt")).write_text(f"{NOTE}\n\n{said}\n", encoding="utf-8")
+        self.open += [line[len(OPEN) :] for line in lines if line.startswith(OPEN)]
         if step.proves:
             self.looks.record(step.name, self.design, summary(said), {"": [] if good else [summary(said)]})
         print(f"== {step.name}: {'ok' if good else 'FAILED'}")
@@ -84,6 +87,7 @@ class Build:
         text = [NOTE, "", f"Design {self.design}", "", "The gate, without which no file is made:"]
         text += [f"  {self.looks.standing(name, self.design)}" for name in required]
         text += ["", "Run by hand:"] + [f"  {self.looks.standing(name, self.design)}" for name in by_hand]
+        text += ["", "Not calculated by anybody:"] + [f"  {what}" for what in self.open]
         text += ["", "Inspectors, room by room:"] + [f"  {room}: {self.verdicts.standing(room, 'inspector', self.design)}" for room in rooms]
         text += ["", "What the owner wants and decided:", "", intent.as_text(intent.Intent.read(self.building), self.looks, self.verdicts, self.design)]
         (self.out / "what-was-checked.txt").write_text("\n".join(text) + "\n", encoding="utf-8")

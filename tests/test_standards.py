@@ -23,7 +23,7 @@ def test_a_number_without_a_source_is_refused():
 
 def test_nobody_claims_to_have_read_what_was_not_at_hand():
     data = json.loads((standards.FOLDER / "indonesia.json").read_text(encoding="utf-8"))
-    data["values"]["concrete.column_over_beam"]["known"] = "read"
+    data["values"]["load.floor"]["known"] = "read"
     assert any("nobody had the text" in x for x in standards.faults("x", data))
 
 

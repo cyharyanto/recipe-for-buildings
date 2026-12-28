@@ -19,7 +19,7 @@ def run(**k):
         V=m.V,
         drift=max(d[a][s] for a in "xy" for s in ("s1", "s2")) / (STD["seismic.drift_limit"] / fr.RHO),
         gap=d["x"]["d3"] * 1000,
-        balok=max(max(b["dcr_top"], b["dcr_bot"], b["dcr_V"]) for b in D["beams"]),
+        balok=max(max(v for k, v in b.items() if k.startswith("dcr")) for b in D["beams"]),
         kolom=max(max(c["dcr"], c["dcr_V"]) for c in D["cols"]),
         joint=max(j["dcr_j"] for j in D["joints"]),
         fondasi=max(max(f["dcr_G"], f["dcr_E"], f["dcr_P"]) for f in D["foot"]),

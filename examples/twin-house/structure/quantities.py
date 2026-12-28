@@ -2,6 +2,7 @@
 
 import math
 import bars, coord, frame as fr
+from project import REVISION
 from shapely.geometry import Polygon
 
 
@@ -240,7 +241,7 @@ def workbook(path):
                 c.number_format = fmt[i]
 
     wb.remove(wb.active)
-    st = "DRAF REV C - untuk review dan perkiraan pengadaan, bukan untuk pelaksanaan. Hitam = rumus, biru = angka dari model, hijau = tautan antar lembar."
+    st = f"DRAF REV {REVISION} - untuk review dan perkiraan pengadaan, bukan untuk pelaksanaan. Hitam = rumus, biru = angka dari model, hijau = tautan antar lembar."
     s0 = sheet(
         "Rekap",
         "REKAP MATERIAL (BOM) - BANGUNAN DASAR, RUMAH KEMBAR 2 x (6 x 15 m)",
@@ -265,7 +266,7 @@ def workbook(path):
     s3 = sheet(
         "Arsitektur",
         "KUANTITAS ARSITEKTUR - 1 UNIT",
-        "Diukur dari model Rev C, unit kiri seperti setelah pemisahan.",
+        f"Diukur dari model Rev {REVISION}, unit kiri seperti setelah pemisahan.",
         ["Uraian", "Satuan", "Jumlah", "Catatan"],
         [48, 9, 12, 62],
     )

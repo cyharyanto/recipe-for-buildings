@@ -215,6 +215,21 @@ def beam(fam, name, ax, at, lo, hi, top, supports, cant=(), keep_out=()):
     solid(kind, name, *q, zb, top)
 
 
+def side_bars():
+    """Bars at half height in the beams that twist. They run on past the column until they hold, and between its hoops."""
+    for line, (_, d) in rc.SIDE.items():
+        l, a, b = line[2], int(line[3]), int(line[4])
+        hold = rc.FY * d / (2.1 * math.sqrt(rc.FC)) / 1e3 + 0.02
+        y0, y1 = YR[a] + 0.15 - hold, YR[b] - 0.15 + hold
+        want = SLAB_TOP - rc.FAM["B"]["h"] / 2e3
+        # a hoop and its two ties take from 5 mm under to 25 mm above their height; the bar goes into the middle of the free place
+        gaps = [(p + 0.025, q - 0.005) for p, q in zip(columns.zs, columns.zs[1:]) if q - p - 0.03 >= d / 1e3 + 0.002]
+        z = min((sum(g) / 2 for g in gaps), key=lambda v: abs(v - want))
+        for side in (-1, 1):
+            x = AXB[l] + side * 0.0685  # between the hooks of the beams that end here and the hooks of the small beam
+            bar("Balok lantai", f"B1 as {l}", d, [(x, y0, z), (x, y1, z)], label="tul. pinggang")
+
+
 def beams():
     face = lambda y: (y - 0.15, y + 0.15)
     e = rc.FAM["A"]["b"] / 2e3 - C - HB - 0.0065
@@ -338,6 +353,7 @@ def build():
     solids.clear()
     footings()
     columns()
+    side_bars()
     beams()
     slab()
     return bars, solids

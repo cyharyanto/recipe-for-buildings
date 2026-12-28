@@ -12,7 +12,7 @@
 
 Most small buildings begin with intuition, with a neighbour's plan, or with whatever the site patched last time. Proper architecture and civil engineering come late, or never, because they seem out of reach. Then a stair meets a beam, a bathroom has no air, rain runs into the house, and two halves of a building strike each other in an earthquake. Those faults were in the first sketch.
 
-This recipe brings the questions, the order, the calculations and the checks of good practice to that first sketch. You bring what you want and what you see. The engineer receives a design in which the clashes are gone and the assumptions are written down, and can spend their time on judgement.
+This recipe brings the questions, the order, the calculations and the checks of good practice to that first sketch. You bring what you want and what you see. The engineer receives drawings and calculations that they can read and argue with: the clashes that a program can find are gone, the assumptions are written down, and so is what nobody has calculated. Their time goes into judgement.
 
 **Local taste, global standard:** the house belongs to its place, its climate and the people in it, and the care behind it is the same everywhere.
 
@@ -32,6 +32,8 @@ Today many people ask an AI for a picture or a film of their dream house and bri
 | hides what does not work | says what fails, what is close to its limit, and what nobody has calculated |
 | ends the conversation with the engineer | begins it, with the calculation rule by rule |
 
+**What happened when an engineer opened the drawings of the first house:** they read the bars off the sheets, and named in a few chat messages what they doubted: foundations without soil data, thin bars, slab bars far apart, tie beams without side bars. That was one engineer and a first look, not a check. It led to three gaps that every program had passed: the pull in the tie beams had never been counted, their hoops stood 150 mm apart where 125 are allowed, and twisting had been calculated for no beam. Pull and twisting are now calculated, the hoops and two beams are corrected, and a test guards each of the three. That is the conversation this recipe is for, and a picture cannot begin it.
+
 The AI works here as a draughtsman, a calculator and a checker who never gets tired, and leaves behind sources that ordinary tools can open. There is a beautiful picture as well. It comes last, and it is rendered from the same model that was calculated.
 
 ## Why the playbook is enforced, and not only advised
@@ -40,9 +42,9 @@ Advice is forgotten under pressure, by people and by AI. A plan that cannot be b
 
 - **Taste comes first, and is free.** A first sketch, or three of them, takes minutes and is not checked. Its name says so. Nobody has to defend an idea before they have seen it.
 - **Then scripts stop the work.** In the example, drawings, quantities and SketchUp files are made only from a design that has just passed three things: the programmed rules for the frame, the test for bars that share space, and the checks of the house. When one fails, no file appears. **Not part of that gate,** and run by hand: the second solver, other soils and earthquakes, the planted faults, and the inspectors.
-- **Checks are tested with planted faults,** so that a pass means something. So far 20 of the 51 checks of the house have noticed a planted fault, and two tests prove that a stronger earthquake and weaker soil stop the frame. The others still have to earn that trust.
+- **Checks are tested with planted faults,** so that a pass means something. So far 20 of the 51 checks of the house have noticed a planted fault, and tests prove the same for the frame: a stronger earthquake, weaker soil, hoops or slab bars too far apart, and a twisting beam without its side bars. The others still have to earn that trust.
 - **Reviewers look at what no script can judge:** an inspector for each room, and rubrics for how the assistant worked.
-- **Every wish and decision is held against this very design.** Each says who looks after it: a program, an inspector or the engineer. When the design changes, what somebody said about the earlier one no longer counts. Today 11 of 24 hold for the twin house, and the page [what-was-checked.txt](examples/twin-house/result/what-was-checked.txt) names what is open and why.
+- **Every wish and decision is held against this very design.** Each says who looks after it: a program, an inspector or the engineer. When the design changes, what somebody said about the earlier one no longer counts. Today 11 of 24 hold for the twin house, and the page [what-was-checked.txt](examples/twin-house/result/what-was-checked.txt) names what is open and why, down to each force that nobody has calculated.
 - **Numbers without a source are refused,** and formulas stop for a country that they do not belong to.
 
 This lowers the probability of a draft that cannot be engineered. It does not bring it to zero. **What it should make possible:** somebody without engineering knowledge arrives at a draft that is good enough to work on, and a small engineering team takes it from there, round by round, until it can be built.
@@ -98,6 +100,15 @@ Everything is public, in [`examples/twin-house/result`](examples/twin-house/resu
 
 How it came about is there too: [the conversation, round by round](examples/twin-house/iterations.md), with its detours and mistakes, and [what each remark of its owner was for](examples/twin-house/steering.md), with the outcome behind it. It took 58 short messages.
 
+### For the engineer: where to look, and how to answer
+
+- **Loads, assumptions and results:** sheets S-00, S-08 and S-09 of the drawings. S-09 lists each rule for the details with its clause, the value, the limit, and what happens when soil or earthquake are worse than assumed.
+- **Foundations, beams and bars:** sheets S-01 to S-07, drawn from the model in which every bar is tested against every other.
+- **What nobody has calculated:** [`what-was-checked.txt`](examples/twin-house/result/what-was-checked.txt).
+- **How to answer:** one line is enough, such as "the tie beams have no side bars". It is written down with the design that you saw. The AI looks for what is behind it, and turns it into a rule, a question or an open point.
+
+The drawings are in Indonesian, for people on site there. The reports are partly in English.
+
 ## What is a rule here, and what is not
 
 | | What it is | Where it lives |
@@ -108,7 +119,7 @@ How it came about is there too: [the conversation, round by round](examples/twin
 
 ## Standards
 
-**Indonesia is the first.** Its numbers live in [one file](skills/design-buildings/standards/indonesia.json), each with its clause and how it is known. The earthquake standard SNI 1726:2019 was read in full text. The concrete standard SNI 2847:2019 was only seen through papers that quote it, and the electrical and plumbing standards were not read. The file says so for each number.
+**Indonesia is the first.** Its numbers live in [one file](skills/design-buildings/standards/indonesia.json), each with its clause and how it is known. The earthquake standard SNI 1726:2019 was read in full text. In the concrete standard SNI 2847:2019 every clause that the reports name was looked up in the text. The rest of it was not read, and formulas without a clause beside them follow the American code that it is based on. The loads come from papers that quote their standard, and the electrical and plumbing standards were not read. The file says so for each number.
 
 **Other countries, regions and languages are meant to follow,** and the [roadmap](ROADMAP.md#more-countries-regions-and-languages) says what that takes beyond a standard: climate, local rules, units, what is sold there, and how people live. A country whose standards belong to the same family of codes needs a new file. One from another family, such as Eurocode, needs its own formulas as well, and until it has them the calculation stops instead of giving a number. [How to add one](skills/design-buildings/references/standards.md).
 
@@ -153,7 +164,7 @@ uv venv && uv pip install -r skills/design-buildings/scripts/requirements.txt
 
 ## How good is it?
 
-One building has been designed with it. No engineer has checked that design yet. It passes the rules that are programmed, and a rule that nobody programmed cannot fail: one such rule was missing until the last day, and the design broke it. Wind, the stiffness of walls, the stair, railings and yard walls are not calculated. [The example's page](examples/twin-house/README.md) lists what is close to its limit and what is open.
+One building has been designed with it. No engineer has checked that design yet. It passes the rules that are programmed, and a rule that nobody programmed cannot fail. Twice such a rule was missing and the design broke it: once we found it ourselves, and once an engineer did at a first look. So the calculation now has to answer a table of what can act on each part, and stops when a field is empty. That narrows the gap and does not close it. Wind, the stiffness of walls, the stair, railings and yard walls are not calculated. [The example's page](examples/twin-house/README.md) lists what is close to its limit and what is open.
 
 **What helped most** was the person who looked, and the order of the work. Every check passed on a house whose pump had no pipe. Inspectors found that, one in each room. Each such find is now a check or a question, so that the next building starts further on.
 
