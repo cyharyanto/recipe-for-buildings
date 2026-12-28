@@ -4,7 +4,7 @@ import doors
 import numpy as np
 import trimesh
 from checking import Seen, check
-from layers import SWINGS
+from layers import ANY_WALL, FRAME, SWINGS, numbers
 from measure import boxes_overlap, shared, shared_with_box
 from shapely.geometry import Polygon, box
 
@@ -62,6 +62,50 @@ def doors_together(house):
             for one, other in ((a, b), (b, a)):
                 if doors.leaf_open(one).intersection(before(other)).area > 1e-4:
                     yield f"{one['name']}, left open, stands in front of {other['name']}"
+
+
+def widest(low, high, taken):
+    """The widest free stretch between low and high, once what is taken has been left out."""
+    best, at = 0.0, low
+    for a, b in sorted(taken):
+        best, at = max(best, a - at), max(at, b)
+    return max(best, high - at)
+
+
+def standing_in(door, unit, state):
+    """Walls and columns within a step of a doorway, on either side, and the stretch of the opening that each one takes."""
+    (a, b), (w0, w1) = (door["o"][0] + doors.FR, door["o"][1] - doors.FR), door["w"]
+    out = {}
+    for near, far in ((w0 - FREE, w0 - 0.01), (w1 + 0.01, w1 + FREE)):
+        across, along = (near, far), (a, b)
+        (x0, x1), (y0, y1) = (across, along) if door["ax"] == 0 else (along, across)
+        x0, x1 = sorted((unit.x(x0), unit.x(x1)))
+        lo, hi = np.array([x0, y0, door["z"] + 0.10]), np.array([x1, y1, door["z"] + 1.90])
+        for s in unit.on(*ANY_WALL, *numbers(FRAME)).off(*state.gone):
+            if hit := shared_with_box(s, lo, hi, by=0.001, least=1e-5):
+                ends = hit.bounds[:, 1] if door["ax"] == 0 else sorted(unit.x(x) for x in hit.bounds[:, 0])
+                out.setdefault(near, []).append((s.name, *map(float, ends)))
+    return out
+
+
+@check("no wall or column stands in a doorway", serves=["doors-and-rooms"])
+def doorways_free(house):
+    """The leaf may swing freely while a wall meets the partition inside the opening. Then the door is as wide as what the wall leaves."""
+    least = {}
+    for door in house.doors:
+        low, high = door["o"][0] + doors.FR, door["o"][1] - doors.FR
+        for unit in house.units:
+            for state in STATES:
+                if not unit.uses(door, state):
+                    continue
+                least.setdefault(door["name"], high - low)
+                for things in standing_in(door, unit, state).values():
+                    free = widest(low, high, [(a, b) for _, a, b in things])
+                    least[door["name"]] = min(least[door["name"]], free)
+                    if free < high - low - 0.005:
+                        names = ", ".join(sorted({n for n, _, _ in things}))
+                        yield f"{unit.name} {door['name']}, {state.name}: {names} leaves {free * 1000:.0f} mm of {(high - low) * 1000:.0f}"
+    yield Seen(f"{len(house.doors)} doorways, the narrowest {min(least.values()) * 1000:.0f} mm between its frames")
 
 
 def is_behind(switch, door):

@@ -69,5 +69,6 @@ FAULTS = [
     ("the front wall stands in the setback", move("Front bedroom wall", dy=-0.4), "no wall stands in the setback"),
     ("a wardrobe stands in the way of the bed", move("Bedroom 2 wardrobe", dy=-0.75), "every room can be entered and used with its door open"),
     ("the carport runs towards the house", move("Carport paving 3", tilt=0.06), "ground, yard, balconies and canopies fall away from the house"),
+    ("the end wall of the hall stands in a doorway", move("Upper wall, end of hall", dy=-0.10), "no wall or column stands in a doorway"),
     ("a wall has a skin without thickness", skin_without_thickness, "no solid has a skin without thickness"),
 ]
