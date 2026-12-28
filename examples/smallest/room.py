@@ -16,7 +16,7 @@ place("Room", "Table", FURNITURE, table, solids.frame_to((2.4, 2.0, 0)))
 
 plan = dict(name="Plan", tags=[WALLS, FURNITURE], eye=(2, 1.5, 20), target=(2, 1.5, 0), ortho=6)
 model = dict(
-    note="Sketch, not checked. Not for construction.",
+    note="Sketch, not finished and not checked. Not for construction.",
     parts=parts,
     components=list(COMP.values()),
     instances=list(INST.values()),

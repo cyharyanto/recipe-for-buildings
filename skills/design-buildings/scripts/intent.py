@@ -19,7 +19,10 @@ The LINE "taste" with the WHO "owner" keeps what the person said to a draft: whe
   advice    what a reviewer, an engineer, an inspector or anybody else outside said should change. It is a claim to test, and never an order.
             who: their part. said: the advice. against: the ids that it collides with. tested: what came out when it was tried.
             answer, answered_by: how it was settled. What collides with a wish or a decision is settled by the owner and by nobody else.
-            Until then the design stays with the intent, and the conflict stands at the top of the page that comes with every file
+            Until then the design stays with the intent, and the conflict stands at the top of the page that comes with every file.
+            When what the person asked for cannot be built, who is "designer", against names what collides, and tested says what shows it
+
+The work ends when the building matches the intent, or stops when it cannot be built as asked. `show` says which, and what is left to do.
 """
 
 import dataclasses
@@ -27,12 +30,13 @@ import json
 import pathlib
 import sys
 
-from evidence import NEVER, Looks, Standing, Verdicts
+from evidence import FAILS, NEVER, Looks, Standing, Verdicts
 
-ASKED = ("inspector", "engineer")
+INSPECTOR, ENGINEER = ASKED = ("inspector", "engineer")
 CHECKS = "house checks"  # the look that the building's own checks leave behind
 COLD = ("What is this building, and who is it for? What tells you?", "Walk in. What do you do first, and what is in your way?")
 OWNER = "owner"
+DESIGNER = "designer"  # who says that something cannot be built as asked
 TASTE = "taste"  # the line that keeps what the person said to a draft
 NOBODY = Standing("NOBODY LOOKS AFTER THIS", "nobody")
 
@@ -114,6 +118,10 @@ class Intent:
         out += [f"{line.id or 'a line'}: {key} is empty" for line in self.lines for key in ("id", "said", "understood") if not getattr(line, key)]
         for a in self.advice:
             out += [f"advice of the {a.who}: collides with {name}, and there is no such line" for name in a.against if name not in ids]
+            if a.who == DESIGNER and a.against and not a.tested:
+                out.append(
+                    f"{', '.join(a.against)}: say in `tested` what shows that this cannot be built as asked. A design that is not good enough yet is no conflict"
+                )
             if a.against and a.answer and a.answered_by != OWNER:
                 out.append(
                     f"advice of the {a.who}: it collides with {', '.join(a.against)}, so only the owner settles it. Ask them, and leave the design as they wanted it"
@@ -138,6 +146,27 @@ def describe(intent, looks, verdicts, design):
         standings = line.standings(looks, verdicts, design)
         out.append((line, all(s.holds for s in standings), standings))
     return out
+
+
+def unfinished(intent, looks, verdicts, design):
+    """The names of what does not match the intent yet. An engineer who has not looked is no reason to go on designing: they come after it."""
+
+    def to_do(s):
+        return not s.holds and not (s.who == ENGINEER and s.state != FAILS)
+
+    out = [line.id for line in intent.lines if any(to_do(s) for s in line.standings(looks, verdicts, design))]
+    return out + [TASTE] * (verdicts.standing(TASTE, OWNER, design).state == FAILS)
+
+
+def ending(intent, looks, verdicts, design):
+    """(may the work stop here, why). It ends when the building matches the intent, and stops when it cannot be built as asked."""
+    if cannot := [a for a in intent.conflicts if a.who == DESIGNER]:
+        return True, "CANNOT BE BUILT AS ASKED. Stop, and let the person decide. " + " ".join(
+            f"{a.said} Collides: {', '.join(a.against)}. {a.tested}" for a in cannot
+        )
+    if left := unfinished(intent, looks, verdicts, design):
+        return False, f"NOT FINISHED. The building does not match the intent yet, so go on: {', '.join(left)}"
+    return True, "THE BUILDING MATCHES THE INTENT, as far as this design was looked at. An engineer has to check it before anybody builds"
 
 
 def seen_by_the_person(verdicts, design):
@@ -192,7 +221,9 @@ def main(arguments):
         building, folder, design = rest
         intent, looks, verdicts = Intent.read(building), Looks(folder), Verdicts(building)
         print(as_text(intent, looks, verdicts, design))
-        return bool(intent.conflicts) or not all(holds for _, holds, _ in describe(intent, looks, verdicts, design))
+        _, why = ending(intent, looks, verdicts, design)
+        print("\n" + why)
+        return bool(intent.conflicts) or bool(unfinished(intent, looks, verdicts, design))
     if command == "brief" and rest:
         print(write_brief(Intent.read(rest[0]), *rest[1:2]))
         return 0

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Everything that belongs to the twin house, from its data to its files.
 
-  python3 build.py sketch             the model as it is now, in seconds, with nothing tested: for taste. Its name says so
+  python3 build.py sketch             the model as it is now, in seconds, for taste: not tested and not finished. It says so
   python3 build.py check              calculate the frame, test the bars, test the house, and hold it against what the owner wants
   python3 build.py intent             the same, and each wish and decision with how it stands on this very design
   python3 build.py trial              break the house on purpose and see whether the checks notice. About a minute
@@ -29,7 +29,7 @@ sys.path.insert(0, str(SKILL))
 
 import intent  # noqa: E402 - they lie in the skill
 from evidence import fingerprint  # noqa: E402
-from pipeline import Build, Step  # noqa: E402
+from pipeline import DRAFT, Build, Step  # noqa: E402
 
 GATE = ("concrete rules", "bars", "house checks")
 BY_HAND = ("planted faults", "second solver", "other soil, other earthquakes")
@@ -62,7 +62,7 @@ class TwinHouse(Build):
         self.run(Step.of("sketch for Blender", SKILL / "to_blender.py", self.model, self.out / "sketch-not-checked.glb"))
         if "SKETCHUP_API" in self.environment:
             self.run(Step.of("sketch for SketchUp", SKILL / "sketchup.py", self.model, self.out / "sketch-not-checked.skp"))
-        print("This is for taste. Nothing in it was tested, and nobody should price it or build from it.")
+        print(DRAFT)
 
     def check(self, _):
         self.pass_the_gate()

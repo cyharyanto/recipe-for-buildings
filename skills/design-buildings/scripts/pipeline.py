@@ -21,6 +21,7 @@ from evidence import Looks, Verdicts
 
 SUMMARY = "=> "  # a step may say in one line, wherever it stands, what it found
 NOTE = "Draft for review. Not for construction. No engineer has checked it."
+DRAFT = "A first draft, for taste. It is NOT FINISHED: nothing in it was tested, and nobody should price it or build from it."
 
 
 @dataclasses.dataclass(frozen=True)
@@ -86,7 +87,9 @@ class Build:
     def write_status(self, required, by_hand, rooms):
         """What was checked on this design, what was seen on an earlier one, and what never. It goes out with every file."""
         about, over = plot.look(self.building)
-        text = [NOTE, "", f"Design {self.design}", "", "The gate, without which no file is made:"]
+        told = intent.Intent.read(self.building)
+        _, end = intent.ending(told, self.looks, self.verdicts, self.design)
+        text = [NOTE, "", f"Design {self.design}", "", end, "", "The gate, without which no file is made:"]
         text += [f"  {self.looks.standing(name, self.design)}" for name in required]
         text += ["", "Run by hand:"] + [f"  {self.looks.standing(name, self.design)}" for name in by_hand]
         if over:
@@ -94,10 +97,11 @@ class Build:
         text += ["", "About the plot, not measured by anybody:"] + [f"  {line}" for line in plot.unmeasured(about)]
         text += ["", "Not calculated by anybody:"] + [f"  {what}" for what in self.open]
         text += ["", "Inspectors, room by room:"] + [f"  {room}: {self.verdicts.standing(room, 'inspector', self.design)}" for room in rooms]
-        text += ["", "What the owner wants and decided:", "", intent.as_text(told := intent.Intent.read(self.building), self.looks, self.verdicts, self.design)]
+        text += ["", "What the owner wants and decided:", "", intent.as_text(told, self.looks, self.verdicts, self.design)]
         for a in told.conflicts:
             print(f"ASK THE OWNER before anything changes: {a}")
         for gap in intent.unserved(told, self.looks):
             print(f"NOBODY CHECKS THIS: {gap}")
         print(intent.seen_by_the_person(self.verdicts, self.design))
+        print(end)
         (self.out / "what-was-checked.txt").write_text("\n".join(text) + "\n", encoding="utf-8")

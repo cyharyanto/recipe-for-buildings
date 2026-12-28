@@ -27,6 +27,11 @@ This recipe holds **outcomes**, and **guidance** on how to reach them. What one 
 7. **What cannot be traced to the person is no more than an example.** Whatever you add yourself is shown as yours, and is free to go. *Why:* your own answers pile up into a list, and then the design is judged by that list, and no longer by what the person wants.
 8. **Everybody can tell what was measured, what was looked up and what was guessed,** and what supersedes it. Without data the design stays on the safe side, rather overbuilt. *Why:* the next person has to see which number was invented.
 
+## When to stop
+
+- **Go on until the building matches the intent.** Until then there is no reason to stop, and a fault that was written down is still there. A first quick draft is fine on the way. It is not finished, and you tell the person so. *Why:* a better building raises the baseline, and a list of what is wrong with it does not.
+- **Stop and escalate when it cannot be built as asked,** for example because requirements conflict. Say which ones, and what shows that they cannot hold together. *Why:* only the person can change what they want, and a design that is not good enough yet is no conflict.
+
 ## Who does what
 
 - **The person** sees and decides.
@@ -38,7 +43,7 @@ This recipe holds **outcomes**, and **guidance** on how to reach them. What one 
 
 - **Ask early whether there is a site survey,** and tell the person in plain words which default you use without one. Look for the local building rules as well.
 - **Stay conceptual when you talk with the person,** until they clearly go to technical details.
-- **Let them have a draft of taste first,** without too much checking, and before reviewers shape it. Its name says that it was not checked. Write down what they said to it: until then the page of what was checked says that they have not seen it.
+- **Let them have a draft of taste first,** without too much checking, and before reviewers shape it. It says that it was not checked and is not finished. Write down what they said to it: until then the page of what was checked says that they have not seen it.
 - **Settle early what physics dictates,** because it shapes the architecture.
 - **Decompose into encapsulated units,** and look at the interface of each to the rest.
 - **Build from components that can be used again,** with the look as a layer on top of the base building.
@@ -56,7 +61,7 @@ This recipe holds **outcomes**, and **guidance** on how to reach them. What one 
 | `scripts/solids.py` | walls, slabs and components as solids, in metres |
 | `scripts/sketchup.py` | writes a SketchUp file with SketchUp's own library, and has it reopen the file |
 | `scripts/read_model.py` | reads a saved file with a program that shares nothing with the writer |
-| `scripts/intent.py` | each wish and decision, who looks after it, and how it stands on this design; the brief for an inspector; what somebody said |
+| `scripts/intent.py` | each wish and decision, who looks after it, and how it stands on this design; whether the building matches the intent, or cannot be built as asked; the brief for an inspector; what somebody said |
 | `scripts/actions.py` | who answers for everything that acts on each part: bending, shear, pull, twisting, sagging, cracks. An empty field is a fault |
 | `scripts/sizes.py` | which sizes leave the standard, and why |
 | `scripts/checking.py` | runs the checks that a building brings, and keeps what they found for each wish |

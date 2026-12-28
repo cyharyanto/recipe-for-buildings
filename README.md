@@ -38,11 +38,11 @@ The AI works here as a draughtsman, a calculator and a checker who never gets ti
 
 Advice is forgotten under pressure, by people and by AI. A plan that cannot be built often looks as convincing as one that can. So good practice stands in the way here, instead of on a page:
 
-- **Taste comes first, and is free.** A first sketch, or three of them, takes minutes and is not checked. Its name says so. Nobody has to defend an idea before they have seen it.
+- **Taste comes first, and is free.** A first sketch, or three of them, takes minutes. It is neither checked nor finished, and says so. Nobody has to defend an idea before they have seen it.
 - **Then scripts stop the work.** Files for others are made only from a design that has just passed its checks. When one fails, no file appears.
 - **Checks are tested with planted faults,** so that a pass means something.
 - **Reviewers look at what no script can judge:** an inspector for each room, and rubrics for how the assistant worked.
-- **Every wish and decision is held against this very design.** Each says who looks after it: a program, an inspector or the engineer. When the design changes, what somebody said about the earlier one no longer counts. Advice from outside is tested against the same wishes, and what collides goes to the owner. A page that goes out with every file names what is open and why.
+- **Every wish and decision is held against this very design.** Each says who looks after it: a program, an inspector or the engineer. When the design changes, what somebody said about the earlier one no longer counts. Advice from outside is tested against the same wishes, and what collides goes to the owner. A page that goes out with every file names what is open and why, and says at its top whether the building matches the intent. Until it does there is no reason to stop, unless it cannot be built as asked. Then the person decides.
 - **A number of a country or a plot without a source is refused.**
 
 This lowers the probability of a draft that cannot be engineered. It does not bring it to zero. **What it should make possible:** somebody without engineering knowledge arrives at a draft that is good enough to work on, and a small engineering team takes it from there, round by round, until it can be built.
@@ -113,7 +113,7 @@ How it came about is there too: [the conversation, round by round](examples/twin
 
 ## Bring whatever you have
 
-The building, the decisions and the project stay yours, whichever AI you use, and also when you stop using one. What you bring decides how far you get, and **never how much is asked of the building:** what could not be calculated or checked is told as open, and not passed.
+The building, the decisions and the project stay yours, whichever AI you use, and also when you stop using one. What you bring decides how far you get, and **never how much is asked of the building:** what could not be calculated or checked is told as open, and not passed or called finished.
 
 Today the recipe needs an assistant that can run programs. To begin with a phone and an ordinary chat is not possible yet, and stands near the top of the [roadmap](ROADMAP.md).
 

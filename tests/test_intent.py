@@ -6,7 +6,7 @@ import tempfile
 
 import support
 from evidence import EARLIER, FAILS, HOLDS, NEVER, Looks, Verdicts, fingerprint
-from intent import CHECKS, Intent, as_text, describe, write_brief
+from intent import CHECKS, Intent, as_text, describe, ending, write_brief
 
 BRIEF = {
     "aim": {"now": "a sketch", "in_the_end": "a home"},
@@ -148,6 +148,52 @@ def test_advice_that_collides_with_nothing_is_open_and_no_conflict():
         assert "advice, open: engineer: Thicker bars." in text(d) and not Intent.read(d).conflicts
         building(d, advice=[WIDER | {"against": ["garden"]}])
         support.stops(lambda: Intent.read(d), "there is no such line")
+
+
+def end(folder, design="one"):
+    return ending(Intent.read(folder), Looks(pathlib.Path(folder) / "evidence"), Verdicts(folder), design)
+
+
+def test_the_work_goes_on_until_the_building_matches_the_intent():
+    with tempfile.TemporaryDirectory() as d:
+        building(d, wishes=BRIEF["wishes"][:2])
+        looks, verdicts = Looks(pathlib.Path(d) / "evidence"), Verdicts(d)
+        assert end(d)[0] is False and "go on: dry, calm, pillars" in end(d)[1]
+        looks.record(CHECKS, "one", "", {"dry": [], "calm": [], "pillars": []})
+        verdicts.record("calm", "inspector", "fails", "a pump hums", "one")
+        assert end(d) == (False, "NOT FINISHED. The building does not match the intent yet, so go on: calm")
+        verdicts.record("calm", "inspector", "holds", "only birds", "one")
+        assert end(d)[0] and "MATCHES THE INTENT" in end(d)[1]
+        assert end(d, "two")[0] is False  # it was changed, and nobody has looked at it since
+        verdicts.record("taste", "owner", "fails", "somebody would feel weird in it", "one")
+        assert end(d)[0] is False and "taste" in end(d)[1]
+
+
+def test_an_engineer_comes_after_the_design_and_what_they_refuse_is_still_to_do():
+    with tempfile.TemporaryDirectory() as d:
+        building(d, wishes=[{"id": "stands", "said": "it stands", "understood": "rules", "measured": "rules", "engineer": ["Would you sign it?"]}], decided=[])
+        Looks(pathlib.Path(d) / "evidence").record(CHECKS, "one", "", {"stands": []})
+        assert end(d)[0] and "An engineer has to check it" in end(d)[1]
+        Verdicts(d).record("stands", "engineer", "fails", "the raft is too thin", "one")
+        assert end(d)[0] is False
+
+
+def test_only_a_conflict_that_was_shown_stops_the_work_early():
+    with tempfile.TemporaryDirectory() as d:
+        both = {
+            "who": "designer",
+            "said": "There is no room for both.",
+            "against": ["dry", "pillars"],
+            "tested": "Every place for the drain is under a pillar.",
+        }
+        building(d, advice=[both])
+        assert end(d)[0] and end(d)[1].startswith("CANNOT BE BUILT AS ASKED") and "dry, pillars" in end(d)[1]
+        building(d, advice=[both | {"answer": "One pillar may move.", "answered_by": "owner"}])
+        assert end(d)[0] is False  # the person has decided, so the work goes on
+        building(d, advice=[both | {"tested": ""}])
+        support.stops(lambda: Intent.read(d), "what shows that this cannot be built", "no conflict")
+        building(d, advice=[WIDER])
+        assert end(d)[0] is False  # advice that collides waits for the owner, and the design goes on as it was wanted
 
 
 support.run(globals())
