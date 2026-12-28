@@ -89,4 +89,36 @@ def test_a_design_is_known_by_its_content():
         assert fingerprint(a) == fingerprint(b) != fingerprint(c)
 
 
+WIDER = {"who": "reviewer", "said": "Take two pillars out.", "against": ["pillars"], "tested": "1 mm of the gap is left."}
+
+
+def text(folder):
+    return as_text(Intent.read(folder), Looks(folder), Verdicts(folder), "one")
+
+
+def test_advice_that_collides_with_a_decision_waits_for_the_owner_and_stands_first():
+    with tempfile.TemporaryDirectory() as d:
+        building(d, advice=[WIDER])
+        assert text(d).startswith("WAITS FOR THE OWNER") and "Collides with: pillars" in text(d).splitlines()[0]
+        assert len(Intent.read(d).conflicts) == 1
+
+
+def test_an_agent_cannot_settle_a_conflict_with_what_the_owner_wants():
+    with tempfile.TemporaryDirectory() as d:
+        building(d, advice=[WIDER | {"answer": "Better so.", "answered_by": "agent"}])
+        support.stops(lambda: Intent.read(d), "only the owner settles it")
+        building(d, advice=[WIDER | {"answer": "Better so."}])
+        support.stops(lambda: Intent.read(d), "only the owner settles it")
+        building(d, advice=[WIDER | {"answer": "They stay.", "answered_by": "owner"}])
+        assert not Intent.read(d).conflicts and "Settled by the owner: They stay." in text(d)
+
+
+def test_advice_that_collides_with_nothing_is_open_and_no_conflict():
+    with tempfile.TemporaryDirectory() as d:
+        building(d, advice=[{"who": "engineer", "said": "Thicker bars."}])
+        assert "advice, open: engineer: Thicker bars." in text(d) and not Intent.read(d).conflicts
+        building(d, advice=[WIDER | {"against": ["garden"]}])
+        support.stops(lambda: Intent.read(d), "there is no such line")
+
+
 support.run(globals())

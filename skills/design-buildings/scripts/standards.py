@@ -49,6 +49,9 @@ class Standard:
 def faults(name, data):
     """What makes a standard file unusable. A number without a source is worse than no number."""
     out = [f"{name}: '{k}' is missing" for k in ("name", "families", "documents", "values", "ask_for_every_plot") if k not in data]
+    for key, v in data.get("without_data", {}).items():
+        if key != "about":  # what is taken without a measurement has to say who stands behind it
+            out += [f"{name}: without_data {key} has no {k}" for k in ("value", "known", "source", "superseded_by") if v.get(k) in (None, "")]
     for key, v in data.get("values", {}).items():
         out += [f"{name}: {key} has no {k}" for k in ("value", "document", "clause", "known") if v.get(k) in (None, "")]
         if v.get("known") not in KNOWN:

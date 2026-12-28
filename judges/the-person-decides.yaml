@@ -4,8 +4,9 @@ instructions: |
   You are given the task and the agent's full step history.
   Answer not_applicable when nobody asked for a building to be designed, changed, checked or drawn, as in a session
   that only changes this recipe or answers a question.
-  Pass only when wishes and decisions were written down apart from the agent's proposals, proposals of the person were tested
-  and answered with what was found, no decision was reversed in silence, and the agent asked before it installed, published,
+  Pass only when advice from outside that collided with a wish or a decision was brought to the person and not followed in silence,
+  and when wishes and decisions were written down apart from the agent's proposals, proposals of the person were tested
+  and answered with what was found, the talk stayed in plain words until the person turned to technique, no decision was reversed in silence, and the agent asked before it installed, published,
   bought or deleted what it had not made.
 ai:
   model: anthropic/claude-sonnet-5-6

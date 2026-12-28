@@ -121,7 +121,7 @@ def sizes():
         yield Size(name, "height of the opening", round(z1 - z0, 4), panes)
 
 
-@check("doors and windows have standard sizes, or say why not", serves=["doors-and-rooms", "others-can-go-on"])
+@check("doors and windows have standard sizes, or say why not", serves=["standard-sizes", "others-can-go-on"])
 def sizes_that_are_sold(_):
     every = list(sizes())
     yield Seen(f"{len(doors.DOORS)} doors and {len(doors.WINDOWS)} windows; " + "; ".join(explained(every)))

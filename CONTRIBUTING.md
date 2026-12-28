@@ -10,6 +10,8 @@ You are welcome here, with or without an agent, and whether or not you write cod
 - **How it went.** Plan something with it, and tell what you asked for, what came out and what you had to correct.
 - **A question for [the eye](skills/design-buildings/references/the-eye.md)** that caught something the ten did not.
 
+**Thanks** are one line in the README, with a link to what you did. If you helped in private, you are asked first. Your case itself lives on where it changed something, as a test, a planted fault or a lesson, also when your change is not merged as you sent it.
+
 Please keep addresses, names, plots and photographs of buildings out, unless they are yours and you want them public for good.
 
 ## How to send a change

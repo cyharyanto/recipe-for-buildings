@@ -215,6 +215,13 @@
    "measured": "Their height behind the rail."
   },
   {
+   "id": "standard-sizes",
+   "said": "standard sizes and what shops sell come first, and anything else needs a good reason",
+   "understood": "Openings follow the standard for doors and windows. The front door is the one exception in width.",
+   "why": "What has to be bought can be bought, and replaced in twenty years.",
+   "measured": "Every opening for a door or window, and the reason where it leaves the standard."
+  },
+  {
    "id": "tight-car-doors",
    "said": "tight car doors are accepted, and the entrance stays",
    "understood": "Bays of 3 m, with a car of 1.73 m.",
@@ -222,6 +229,23 @@
    "inspector": [
     "Get out of the car on the driver's side. Is it as the owner accepted it?"
    ]
+  }
+ ],
+ "advice": [
+  {
+   "who": "contributor",
+   "said": "Widen the doors of the ground bathroom and the upper back bedroom, for people who move with difficulty.",
+   "against": [
+    "standard-sizes"
+   ],
+   "tested": "At the back bedroom a wall stands in the wider opening, and 799 mm are left. At the bathroom it fits, with a leaf that is mostly made to order.",
+   "answer": "The standard doors stay. The bedroom door beside the bathroom cannot grow, so nobody would gain from a wide bathroom door alone.",
+   "answered_by": "owner"
+  },
+  {
+   "who": "engineer",
+   "said": "The tie beams need bars at their sides, because they are pulled.",
+   "tested": "The pull was calculated and the bars carry it at 69 %. The standard asks for side bars in beams deeper than 900 mm, and these have 500."
   }
  ],
  "proposed": [

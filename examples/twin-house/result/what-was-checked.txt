@@ -1,6 +1,6 @@
 Draft for review. Not for construction. No engineer has checked it.
 
-Design d48fcf2df70d
+Design 17284fe04c13
 
 The gate, without which no file is made:
   concrete rules: holds, 44 rules, 0 broken; highest demand over capacity {'beams': 0.91, 'cols': 0.42, 'joints': 0.87, 'foot': 0.99}
@@ -11,6 +11,16 @@ Run by hand:
   planted faults: holds, 21 of 53 checks have noticed a planted fault
   second solver: holds, OpenSees agrees with our frame to 2e-09. It was given the same geometry and loads, so it would repeat a mistake in them
   other soil, other earthquakes: holds, tried, and nothing to rely on: passes at SDS 0.4, 0.6, 0.8 and fails at 1, 1.2; passes on soil of 100, 150, 200 kPa and fails on 75
+
+Bolder than the safe side, without data:
+  soil_pressure = 100.0 kPa, where the safe side is 50.0 (chosen by this recipe, and by no standard; below two published values: 72 kPa for clay and silt without a test (International Building Code, table 1806.2, 1500 psf), and 59 kPa that one soil report on Java allowed for silty clay at 1.5 m, under a metre of rubble and fill). Reason given: designed before the recipe took the safe side as its default. On weaker soil its footings have to grow, see README.md
+
+About the plot, not measured by anybody:
+  SDS = 0.8 g [OUR OWN GUESS] assumed by the AI at first, and kept by the owner. The printed official map, and official values published for towns around, were read since. They are too coarse for one plot, and give about 0.71 to 0.76 for the area, or up to 0.88 on very firm ground. Holds until: the official value at the coordinates of the plot, with the class of soil from a survey
+  SD1 = 0.5 g [OUR OWN GUESS] assumed by the AI at first. The same sources give more for the area, about 0.55 to 0.73. A house as low and stiff as this one is governed by SDS, so its design force stays the same. Holds until: the same official value
+  soil_pressure = 100.0 kPa [OUR OWN GUESS] assumed; no soil investigation yet. Holds until: a soil investigation of the plot
+  design_rain = 250.0 mm/h [OUR OWN GUESS] chosen; a study of two stations near Jakarta shows about 160 to 185 at a return period of ten years. Holds until: a rain study for the place, or the value that its drainage office asks for
+  soil_pressure_in_an_earthquake = 1.33 times the usual [OUR OWN GUESS] assumed, from general practice for short loads. Holds until: whoever investigates the soil
 
 Not calculated by anybody:
   Balok lantai B1, push and pull: the floor is taken as rigid, so forces that run along a beam to the frames are not known
@@ -42,7 +52,7 @@ What the owner wants and decided:
 
 Now: a draft that an engineer can check and a field team can review
 In the end: one home that is split into two later, built after an engineer has signed
-Design: d48fcf2df70d
+Design: 17284fe04c13
 
 OPEN   wish     one-home-two-later: one house on two plots, to be split later exactly on the border
            house checks: holds, 53 checks
@@ -102,9 +112,13 @@ holds  decided  one-reception: a reception for guests across both halves
            house checks: holds, 53 checks
 holds  decided  outdoor-units-out-of-sight: the outdoor units are hidden on the balcony
            house checks: holds, 53 checks
+holds  decided  standard-sizes: standard sizes and what shops sell come first, and anything else needs a good reason
+           house checks: holds, 53 checks
 OPEN   decided  tight-car-doors: tight car doors are accepted, and the entrance stays
            inspector: never looked at
 
-11 of 24 lines hold on this design.
+12 of 25 lines hold on this design.
+advice, settled: contributor: Widen the doors of the ground bathroom and the upper back bedroom, for people who move with difficulty. Collides with: standard-sizes. Tried: At the back bedroom a wall stands in the wider opening, and 799 mm are left. At the bathroom it fits, with a leaf that is mostly made to order. Settled by the owner: The standard doors stay. The bedroom door beside the bathroom cannot grow, so nobody would gain from a wide bathroom door alone.
+advice, open: engineer: The tie beams need bars at their sides, because they are pulled. Tried: The pull was calculated and the bars carry it at 69 %. The standard asks for side bars in beams deeper than 900 mm, and these have 500.
 proposed, and never answered: the left front room is a sitting or work room without a door until the split
 proposed, and never answered: a wider kitchen window

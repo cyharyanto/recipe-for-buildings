@@ -44,7 +44,7 @@ Advice is forgotten under pressure, by people and by AI. A plan that cannot be b
 - **Then scripts stop the work.** In the example, drawings, quantities and SketchUp files are made only from a design that has just passed three things: the programmed rules for the frame, the test for bars that share space, and the checks of the house. When one fails, no file appears. **Not part of that gate,** and run by hand: the second solver, other soils and earthquakes, the planted faults, and the inspectors.
 - **Checks are tested with planted faults,** so that a pass means something. So far 21 of the 53 checks of the house have noticed a planted fault, and tests prove the same for the frame: a stronger earthquake, weaker soil, hoops or slab bars too far apart, and a twisting beam without its side bars. The others still have to earn that trust.
 - **Reviewers look at what no script can judge:** an inspector for each room, and rubrics for how the assistant worked.
-- **Every wish and decision is held against this very design.** Each says who looks after it: a program, an inspector or the engineer. When the design changes, what somebody said about the earlier one no longer counts. Today 11 of 24 hold for the twin house, and the page [what-was-checked.txt](examples/twin-house/result/what-was-checked.txt) names what is open and why, down to each force that nobody has calculated.
+- **Every wish and decision is held against this very design.** Each says who looks after it: a program, an inspector or the engineer. When the design changes, what somebody said about the earlier one no longer counts. Advice from outside is tested against the same wishes, and what collides goes to the owner. Today 12 of 25 hold for the twin house, and the page [what-was-checked.txt](examples/twin-house/result/what-was-checked.txt) names what is open and why, down to each force that nobody has calculated.
 - **Numbers without a source are refused,** and formulas stop for a country that they do not belong to.
 
 This lowers the probability of a draft that cannot be engineered. It does not bring it to zero. **What it should make possible:** somebody without engineering knowledge arrives at a draft that is good enough to work on, and a small engineering team takes it from there, round by round, until it can be built.
@@ -150,7 +150,9 @@ python3 skills/design-buildings/scripts/doctor.py
 
 > Get the recipe at https://github.com/cyharyanto/recipe-for-buildings and follow it. We have a plot of 8 x 20 m, and my parents will live with us. What could we build?
 
-It fetches what it needs, asks before it installs anything, and begins with a few questions and a first sketch.
+It fetches what it needs, asks before it installs anything, and begins with a few questions in plain words and a first sketch.
+
+**Bring the rules and the survey along with the dream, if you have them.** The checks are only as good as what they check against. Useful are the building rules of your town or estate, a soil test, a measured plan of the plot, or a few photographs and the height of the last flood. When you have none of these, it asks, and tells you in plain words what it takes for granted instead. **It stays on the safe side: rather too strong than too weak, unless data say otherwise.** Every such value is marked in the files, with what to have tested before anybody builds.
 
 **With git** (2.42 or newer, because this repository uses the newer SHA-256 format): clone this repository, start your assistant in its folder, and describe what you want.
 
@@ -182,6 +184,8 @@ One building has been designed with it. No engineer has checked that design yet.
 Reports and pull requests are welcome from people and their agents. Especially useful: **an engineer's eye on the example,** a standard of another country, and a building of your own. [CONTRIBUTING.md](CONTRIBUTING.md) explains how.
 
 ## Thanks
+
+To a civil engineer who guided what to look for, and to [irvan-putra](https://github.com/irvan-putra) for the idea of [universal design](ROADMAP.md), [#5](https://github.com/cyharyanto/recipe-for-buildings/issues/5) and [#6](https://github.com/cyharyanto/recipe-for-buildings/pull/6).
 
 This recipe follows the shape of [recipe-for-unreal-engine](https://github.com/cyharyanto/recipe-for-unreal-engine). SketchUp files are read with [openskp](https://github.com/iamahsanmehmood/openskp). The frame is compared with [OpenSees](https://opensees.berkeley.edu). The picture uses models, textures and a sky from [Poly Haven](https://polyhaven.com) under CC0, listed in [`assets.csv`](examples/twin-house/render/assets.csv), and the typeface Jost by Owen Earl.
 
