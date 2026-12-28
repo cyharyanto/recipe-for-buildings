@@ -66,6 +66,35 @@ def test_gaps_between_wishes_and_checks_are_found_both_ways():
         assert "pillars: something has to be measured" in gaps and "garden: a check serves this" in gaps and "dry" not in gaps
 
 
+def test_a_wish_without_a_check_is_named_on_the_page():
+    with tempfile.TemporaryDirectory() as d:
+        building(d, wishes=[*BRIEF["wishes"], {"id": "cheap", "said": "not too dear", "understood": "a sum", "measured": "a sum", "programs": ["costs"]}])
+        looks = Looks(pathlib.Path(d) / "evidence")
+
+        def page():
+            return as_text(Intent.read(d), looks, Verdicts(d), "one")
+
+        assert "NOBODY CHECKS THIS" not in page()  # no check has run yet, so nothing is known
+        looks.record(CHECKS, "one", "1 check", {"dry": [], "calm": []})
+        assert "NOBODY CHECKS THIS: pillars" in page() and "CHECKS THIS: dry" not in page()
+        assert "CHECKS THIS: cheap" not in page()  # another program looks after it
+
+
+def test_the_page_says_whether_the_person_has_seen_a_draft():
+    with tempfile.TemporaryDirectory() as d:
+        building(d)
+        assert "THE PERSON HAS NOT SEEN IT" in text(d)
+        Verdicts(d).record("taste", "owner", "fails", "somebody would feel weird in it", "one")
+        assert "THE PERSON HAS NOT SEEN IT" not in text(d) and "somebody would feel weird in it" in text(d)
+        assert "saw an earlier version" in as_text(Intent.read(d), Looks(d), Verdicts(d), "two")  # their word stays, and so does that the design changed since
+
+
+def test_what_the_designer_added_is_called_an_example():
+    with tempfile.TemporaryDirectory() as d:
+        building(d, proposed=["a tower"])
+        assert "no more than an example until the owner answers: a tower" in text(d)
+
+
 def test_a_brief_without_an_aim_or_with_a_name_twice_is_refused():
     with tempfile.TemporaryDirectory() as d:
         support.stops(lambda: Intent.read(building(d, aim={"now": "a sketch"})), "in_the_end", "Ask the person")

@@ -2,7 +2,7 @@
 
 The `design-buildings` skill has the outcomes and the guidance. These hold on every request, whatever is asked.
 
-1. **The person decides.** Their intent wins, and a conflict with it goes to them.
+1. **The person decides.** Their intent wins, and a conflict with it goes to them. What cannot be traced to them is no more than an example.
 2. **An engineer can work with what comes out.** An image that an AI painted is a wish that somebody brings, and never a plan.
 3. **Nothing that comes out is approved for building,** and everything says so.
 4. **Every number says how it is known.** Without data, the safe side.

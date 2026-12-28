@@ -97,4 +97,7 @@ class Build:
         text += ["", "What the owner wants and decided:", "", intent.as_text(told := intent.Intent.read(self.building), self.looks, self.verdicts, self.design)]
         for a in told.conflicts:
             print(f"ASK THE OWNER before anything changes: {a}")
+        for gap in intent.unserved(told, self.looks):
+            print(f"NOBODY CHECKS THIS: {gap}")
+        print(intent.seen_by_the_person(self.verdicts, self.design))
         (self.out / "what-was-checked.txt").write_text("\n".join(text) + "\n", encoding="utf-8")

@@ -6,6 +6,7 @@
   intent.py verdict BUILDING DESIGN LINE WHO holds|fails|unsure "WHY"     writes down what a person or an inspector said
 
 DESIGN is the fingerprint that a build prints. A wish holds only when everybody who has to look after it did so on this design.
+The LINE "taste" with the WHO "owner" keeps what the person said to a draft: whether they would feel at home in it.
 
   aim       now: what this version is for, such as a sketch for taste. in_the_end: what it is to become
   people    who will live or work there, and who else has to manage in it
@@ -14,7 +15,7 @@ DESIGN is the fingerprint that a build prints. A wish holds only when everybody 
             programs: which looks have to pass, when the house checks alone are not enough, such as the concrete rules
             inspector, engineer: questions that no program can answer
   decided   what the person decided, with ids like wishes. It is held against the result in the same way
-  proposed  what was suggested and never answered. Silence is not a yes
+  proposed  what the designer added and nobody asked for. It is no more than an example until the person answers. Silence is not a yes
   advice    what a reviewer, an engineer, an inspector or anybody else outside said should change. It is a claim to test, and never an order.
             who: their part. said: the advice. against: the ids that it collides with. tested: what came out when it was tried.
             answer, answered_by: how it was settled. What collides with a wish or a decision is settled by the owner and by nobody else.
@@ -26,12 +27,13 @@ import json
 import pathlib
 import sys
 
-from evidence import Looks, Standing, Verdicts
+from evidence import NEVER, Looks, Standing, Verdicts
 
 ASKED = ("inspector", "engineer")
 CHECKS = "house checks"  # the look that the building's own checks leave behind
 COLD = ("What is this building, and who is it for? What tells you?", "Walk in. What do you do first, and what is in your way?")
 OWNER = "owner"
+TASTE = "taste"  # the line that keeps what the person said to a draft
 NOBODY = Standing("NOBODY LOOKS AFTER THIS", "nobody")
 
 
@@ -124,7 +126,7 @@ class Intent:
 
     def gaps(self, served):
         """Where wishes and checks miss each other. served: the ids that the building's checks name."""
-        wanted, known = {line.id for line in self.lines if line.measured}, {line.id for line in self.lines}
+        wanted, known = {line.id for line in self.lines if line.measured and CHECKS in line.programs}, {line.id for line in self.lines}
         out = [f"{name}: something has to be measured for this, and no check names it" for name in sorted(wanted - set(served))]
         return out + [f"{name}: a check serves this, and the brief has no such line" for name in sorted(set(served) - known)]
 
@@ -138,16 +140,33 @@ def describe(intent, looks, verdicts, design):
     return out
 
 
+def seen_by_the_person(verdicts, design):
+    """What the person said to a draft, or that nobody has written down that they saw one."""
+    said = verdicts.standing(TASTE, OWNER, design)
+    return (
+        "THE PERSON HAS NOT SEEN IT: nobody has written down what they said to a draft of taste"
+        if said.state == NEVER
+        else f"What the person said to a draft of taste: {said}"
+    )
+
+
+def unserved(intent, looks):
+    """Wishes that have to be measured while no check of the building names them. Known once the checks have run."""
+    served = looks.lines(CHECKS)
+    return [gap for gap in intent.gaps(served) if "no check names it" in gap] if served else []
+
+
 def as_text(intent, looks, verdicts, design):
     rows = describe(intent, looks, verdicts, design)
     out = [f"WAITS FOR THE OWNER, and the design stays as it was wanted: {a}" for a in intent.conflicts]
+    out += [seen_by_the_person(verdicts, design), *(f"NOBODY CHECKS THIS: {gap}" for gap in unserved(intent, looks))]
     out += [f"Now: {intent.aim['now']}", f"In the end: {intent.aim['in_the_end']}", f"Design: {design}", ""]
     for line, holds, standings in rows:
         out.append(f"{'holds' if holds else 'OPEN '}  {'decided' if line.decided else 'wish   '}  {line.id}: {line.said}")
         out += [f"           {s}" for s in standings]
     out += ["", f"{sum(holds for _, holds, _ in rows)} of {len(rows)} lines hold on this design."]
     out += [f"advice, {'settled' if a.answer else 'open'}: {a}" for a in intent.advice if not a.waits]
-    return "\n".join(out + [f"proposed, and never answered: {p}" for p in intent.proposed])
+    return "\n".join(out + [f"added by the designer, and no more than an example until the owner answers: {p}" for p in intent.proposed])
 
 
 def write_brief(intent, room=None):
@@ -179,7 +198,7 @@ def main(arguments):
         return 0
     if command == "verdict" and len(rest) == 6:
         building, design, line, who, verdict, why = rest
-        known = [entry.id for entry in Intent.read(building).lines] + rooms_of(building)
+        known = [TASTE] + [entry.id for entry in Intent.read(building).lines] + rooms_of(building)
         if line not in known:
             raise SystemExit(f"There is no line called {line!r}. There are: {', '.join(known)}")
         Verdicts(building).record(line, who, verdict, why, design)

@@ -66,6 +66,11 @@ class Looks:
         text = json.dumps(dict(design=design, covered=covered, findings=findings), indent=1, ensure_ascii=False)
         self._file(who).write_text(text + "\n", encoding="utf-8")
 
+    def lines(self, who):
+        """The wishes that this look says something about."""
+        look = _read(self._file(who), None)
+        return sorted(k for k in look["findings"] if k) if look else []
+
     def standing(self, who, design, wish=None):
         """How the design stands after this look: all of it, or what belongs to one wish."""
         look = _read(self._file(who), None)
