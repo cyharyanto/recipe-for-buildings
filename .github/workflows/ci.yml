@@ -31,7 +31,8 @@ jobs:
           git fetch --quiet origin "$REF"
           git checkout --quiet --detach FETCH_HEAD
       # GitHub counts only the latest run of a check. So a run for an edited text may leave out the costly part only
-      # when this very commit has already passed it. Otherwise an edited title would turn a failed change green.
+      # when the last finished run on this very commit passed. An older pass is not enough, because the pull request may
+      # have been moved to another base since. Otherwise an edited title would turn a failed change green.
       - name: What can this change affect?
         id: scope
         env:
@@ -48,8 +49,8 @@ jobs:
           else
             scope="$(python3 scripts/scope.py --since HEAD^1)"
             if [ "$ACTION" = edited ] && [ -z "$OTHER_BASE" ] && [ -n "$scope" ]; then
-              passed="$(gh api "repos/$GITHUB_REPOSITORY/commits/$HEAD/check-runs?check_name=checks&filter=all" --jq '[.check_runs[] | select(.conclusion == "success")] | length' || echo 0)"
-              if [ "$passed" -gt 0 ]; then echo "only the title or the text was edited, and this commit has passed before"; scope=""; fi
+              last="$(gh api "repos/$GITHUB_REPOSITORY/commits/$HEAD/check-runs?check_name=checks&filter=all" --jq '[.check_runs[] | select(.status == "completed")] | sort_by(.started_at) | last | .conclusion' || echo unknown)"
+              if [ "$last" = success ]; then echo "only the title or the text was edited, and the last run on this commit passed"; scope=""; fi
             fi
           fi
           echo "scope: ${scope:-words only}"
