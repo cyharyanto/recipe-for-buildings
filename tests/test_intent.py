@@ -78,6 +78,8 @@ def test_a_wish_without_a_check_is_named_on_the_page():
             return as_text(Intent.read(d), looks, Verdicts(d), "one")
 
         assert "NOBODY CHECKS THIS" not in page()  # no check has run yet, so nothing is known
+        looks.record(CHECKS, "one", "1 check", {"": []})
+        assert "NOBODY CHECKS THIS: dry" in page()  # they ran, and serve no wish at all
         looks.record(CHECKS, "one", "1 check", {"dry": [], "calm": []})
         assert "NOBODY CHECKS THIS: pillars" in page() and "CHECKS THIS: dry" not in page()
         assert "CHECKS THIS: cheap" not in page()  # another program looks after it

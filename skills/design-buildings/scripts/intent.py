@@ -153,7 +153,7 @@ def describe(intent, looks, verdicts, design):
 
 def unfinished(intent, looks, verdicts, design):
     """The names of what does not match the intent yet: wishes, rooms, and the draft that the person did not like.
-    An engineer who has not looked is no reason to go on designing, because they come after it. Their doubts are."""
+    An engineer who has not looked at this version is no reason to go on designing, because they come after it. Their doubts are."""
     refused = verdicts.not_accepted()
 
     def to_do(name, standings):
@@ -193,8 +193,9 @@ def heading(intent, looks, verdicts, design):
 
 def unserved(intent, looks):
     """Wishes that have to be measured while no check of the building names them. Known once the checks have run."""
-    served = looks.lines(CHECKS)
-    return [gap for gap in intent.gaps(served) if "no check names it" in gap] if served else []
+    if looks.standing(CHECKS, "").state == NEVER:
+        return []
+    return [gap for gap in intent.gaps(looks.lines(CHECKS)) if "no check names it" in gap]
 
 
 def as_text(intent, looks, verdicts, design):
