@@ -23,7 +23,7 @@ The LINE "taste" with the WHO "owner" keeps what the person said to a draft: whe
             When what the person asked for cannot be built, who is "designer", against names what collides, and tested says what shows it
 
 The work ends when the building matches the intent, or stops when it cannot be built as asked. `show` says which, and what is left to do.
-Whoever refused a wish, a room or a draft has to look again. Until then it is left to do, also when the design has changed since.
+Whoever refused a wish, a room or a draft has to look again, and so has a program that found a fault. Until then it is left to do, also when the design has changed since.
 """
 
 import dataclasses
@@ -31,7 +31,7 @@ import json
 import pathlib
 import sys
 
-from evidence import FAILS, NEVER, Looks, Standing, Verdicts
+from evidence import NEVER, Looks, Standing, Verdicts
 
 INSPECTOR, ENGINEER = ASKED = ("inspector", "engineer")
 CHECKS = "house checks"  # the look that the building's own checks leave behind
@@ -152,7 +152,7 @@ def describe(intent, looks, verdicts, design):
 
 
 def unfinished(intent, looks, verdicts, design):
-    """The names of what does not match the intent yet: wishes, rooms, and the draft that the person did not like.
+    """The names of what does not match the intent yet: wishes, rooms, the draft that the person did not like, and programs that found a fault.
     An engineer who has not looked at this version is no reason to go on designing, because they come after it. Their doubts are."""
     refused = verdicts.not_accepted()
 
@@ -162,7 +162,7 @@ def unfinished(intent, looks, verdicts, design):
     out = [line.id for line in intent.lines if to_do(line.id, line.standings(looks, verdicts, design))]
     out += [room for room in rooms_of(verdicts.file.parent) if to_do(room, verdicts.standings(room, [INSPECTOR], design))]
     out += [TASTE] * ((TASTE, OWNER) in refused)
-    return out + [CHECKS] * (looks.standing(CHECKS, design).state == FAILS)
+    return out + looks.not_passed()
 
 
 def ending(intent, looks, verdicts, design):

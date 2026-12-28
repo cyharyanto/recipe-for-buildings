@@ -90,7 +90,7 @@ def test_what_the_person_said_to_a_draft_is_told_or_that_they_have_to_be_asked()
         building(d)
 
         def told(design):
-            return heading(Intent.read(d), Looks(d), Verdicts(d), design)[1]
+            return heading(Intent.read(d), Looks(pathlib.Path(d) / "evidence"), Verdicts(d), design)[1]
 
         assert "ASK THE PERSON" in told("one")
         Verdicts(d).record("taste", "owner", "fails", "somebody would feel weird in it", "one")
@@ -213,6 +213,18 @@ def test_a_room_or_a_draft_that_was_refused_stays_to_do_until_they_have_looked_a
         verdicts.record("bath", "inspector", "holds", "it opens outwards", "two")
         verdicts.record("hall", "inspector", "holds", "still wide", "two")
         verdicts.record("taste", "owner", "holds", "I would live here", "two")
+        assert end(d, "two")[0]
+
+
+def test_a_fault_that_a_program_found_stays_to_do_until_it_has_run_again_and_passed():
+    with tempfile.TemporaryDirectory() as d:
+        building(d, wishes=BRIEF["wishes"][:1], decided=[])
+        looks = Looks(pathlib.Path(d) / "evidence")
+        looks.record("second solver", "one", "", {"": ["it differs by a third"]})  # no wish names this program
+        for design in ("one", "two"):
+            looks.record(CHECKS, design, "", {"dry": []})
+            assert end(d, design)[1].endswith("so go on: second solver")
+        looks.record("second solver", "two", "it agrees", {"": []})
         assert end(d, "two")[0]
 
 

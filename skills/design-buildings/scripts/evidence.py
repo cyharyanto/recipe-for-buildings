@@ -1,9 +1,9 @@
 """What was looked at, by whom, and on which version of the design.
 
 A look says nothing about a design that has changed since. So each one is kept with the fingerprint of the design that it saw, and a yes to
-another version counts as none. A no stays: a changed design does not answer it until whoever said it has looked again. Programs leave their
-looks in the folder of the build. What people and inspectors say is kept with the building, in verdicts.json, because no program can make it
-again.
+another version counts as none. A no stays: a changed design does not answer it until whoever said it, or the program that found it, has
+looked again. Programs leave their looks in the folder of the build. What people and inspectors say is kept with the building, in
+verdicts.json, because no program can make it again.
 """
 
 import dataclasses
@@ -71,6 +71,10 @@ class Looks:
         """The wishes that this look says something about."""
         look = _read(self._file(who), None)
         return sorted(k for k in look["findings"] if k) if look else []
+
+    def not_passed(self):
+        """The looks that found a fault when they last ran, on whichever version that was."""
+        return [file.stem.replace("-", " ") for file in sorted(self.folder.glob("*.json")) if any(_read(file, {})["findings"].values())]
 
     def standing(self, who, design, wish=None):
         """How the design stands after this look: all of it, or what belongs to one wish."""
