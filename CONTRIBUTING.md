@@ -10,13 +10,7 @@ You are welcome here, with or without an agent, and whether or not you write cod
 - **How it went.** Plan something with it, and tell what you asked for, what came out and what you had to correct.
 - **A question for [the eye](skills/design-buildings/references/the-eye.md)** that caught something the ten did not.
 
-## How you are thanked
-
-**What should hold:** whoever changed how this recipe works can see it, and so can everybody else. A list of commits misses the most valuable help, such as one good question. So:
-
-- The [README](README.md#thanks) names you with **what came of your help,** and links to it. If you gave it in private, you are asked first, and may stay unnamed.
-- Your case lives on at the place that it changed, as a test, a planted fault or a lesson. That also holds when your change is not merged as you sent it.
-- Being named is no approval of a design, and nobody may read it so.
+**Thanks** are one line in the README, with a link to what you did. If you helped in private, you are asked first. Your case itself lives on where it changed something, as a test, a planted fault or a lesson, also when your change is not merged as you sent it.
 
 Please keep addresses, names, plots and photographs of buildings out, unless they are yours and you want them public for good.
 

@@ -185,10 +185,7 @@ Reports and pull requests are welcome from people and their agents. Especially u
 
 ## Thanks
 
-**People whose eye is in here.** Each is named with what came of it, when they agree to be named.
-
-- **A civil engineer** looked at the first drawings and asked for the soil data, for the pull in the tie beams and for side bars, and told how designs that are proven on similar ground serve as a measure for new ones. From that came the calculation of pull and twisting, the table of everything that acts on a part, and the survey as the first step. That is guidance, and not approval: nobody has checked or signed a design in this repository.
-- **[irvan-putra](https://github.com/irvan-putra)** measured the first house against the rule for accessible buildings, in [#5](https://github.com/cyharyanto/recipe-for-buildings/issues/5) and [#6](https://github.com/cyharyanto/recipe-for-buildings/pull/6). From that came the check for walls that stand in a doorway, and the rule that standard sizes come first.
+To a civil engineer who guided what to look for, and to [irvan-putra](https://github.com/irvan-putra) for [#5](https://github.com/cyharyanto/recipe-for-buildings/issues/5) and [#6](https://github.com/cyharyanto/recipe-for-buildings/pull/6).
 
 This recipe follows the shape of [recipe-for-unreal-engine](https://github.com/cyharyanto/recipe-for-unreal-engine). SketchUp files are read with [openskp](https://github.com/iamahsanmehmood/openskp). The frame is compared with [OpenSees](https://opensees.berkeley.edu). The picture uses models, textures and a sky from [Poly Haven](https://polyhaven.com) under CC0, listed in [`assets.csv`](examples/twin-house/render/assets.csv), and the typeface Jost by Owen Earl.
 
