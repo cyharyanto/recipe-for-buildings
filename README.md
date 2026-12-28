@@ -185,7 +185,7 @@ Reports and pull requests are welcome from people and their agents. Especially u
 
 ## Thanks
 
-To a civil engineer who guided what to look for, and to [irvan-putra](https://github.com/irvan-putra) for [#5](https://github.com/cyharyanto/recipe-for-buildings/issues/5) and [#6](https://github.com/cyharyanto/recipe-for-buildings/pull/6).
+To a civil engineer who guided what to look for, and to [irvan-putra](https://github.com/irvan-putra) for the idea of [universal design](ROADMAP.md), [#5](https://github.com/cyharyanto/recipe-for-buildings/issues/5) and [#6](https://github.com/cyharyanto/recipe-for-buildings/pull/6).
 
 This recipe follows the shape of [recipe-for-unreal-engine](https://github.com/cyharyanto/recipe-for-unreal-engine). SketchUp files are read with [openskp](https://github.com/iamahsanmehmood/openskp). The frame is compared with [OpenSees](https://opensees.berkeley.edu). The picture uses models, textures and a sky from [Poly Haven](https://polyhaven.com) under CC0, listed in [`assets.csv`](examples/twin-house/render/assets.csv), and the typeface Jost by Owen Earl.
 
