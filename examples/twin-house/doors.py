@@ -1,6 +1,7 @@
 """The hinged doors of ONE unit (left), as data: what each is made of, its real leaf and frame, and how it swings.
 
-Openings are 800 or 900 wide as in SNI 03-0675-1989, the front door 1000 for the 900 leaf that shops sell.
+Standard sizes first: openings are 800 or 900 wide as in SNI 03-0675-1989, and windows have its widths and heights. What leaves the
+standard says why in `because`, and a check refuses it otherwise.
 Opening in the wall = leaf + 2 frames of 45 mm + 10 mm play; height = leaf + 45 mm frame + 5 mm. house.py cuts that hole and
 builds frame, leaf, hinges and handle; house_checks sweeps the leaf through its whole arc against everything else in the house.
 ax: axis across the wall (0 = x). w: the two wall faces. o: opening along the wall. hinge: which end. way: side it opens to.
@@ -23,8 +24,11 @@ SPEC = {
 # When a door hangs: A left unit, B right unit; t today, s after the split
 ALL = {"At", "As", "Bt", "Bs"}
 
+# The standard counts openings of 2000, 2100 and 2400; shops sell leaves by their own height, and frame and play come on top
+TALLER = "shops sell leaves of 2000 and 2100, and the frame with its play comes on top"
 
-def D(id, name, label, room, ax, w, o, z, hinge, way, kind, h=2.10, use=ALL, upto=90):
+
+def D(id, name, label, room, ax, w, o, z, hinge, way, kind, h=2.10, use=ALL, upto=90, because=""):
     lw = round(o[1] - o[0] - 2 * FR - PLAY, 3)
     return dict(
         id=id,
@@ -44,11 +48,26 @@ def D(id, name, label, room, ax, w, o, z, hinge, way, kind, h=2.10, use=ALL, upt
         top=round(z + h + FR + 0.005, 3),
         use=set(use),
         upto=upto,
+        because=because,
     )
 
 
 DOORS = [
-    D("P1", "Front door", "Pintu utama", "R. keluarga", 1, (5.0, 5.15), (3.10, 4.10), F1, "hi", 1, SOLID, use=("At", "As", "Bs")),
+    D(
+        "P1",
+        "Front door",
+        "Pintu utama",
+        "R. keluarga",
+        1,
+        (5.0, 5.15),
+        (3.10, 4.10),
+        F1,
+        "hi",
+        1,
+        SOLID,
+        use=("At", "As", "Bs"),
+        because="a leaf of 900 is what shops sell for a front door, and furniture has to come in",
+    ),
     D("P3", "Front bedroom door", "Pintu K. tidur 1", "R. depan", 0, (2.85, 2.95), (5.30, 6.20), F1, "hi", -1, ENG, use=("As", "Bt", "Bs")),
     D("P4", "Bathroom door", "Pintu K. mandi 1", "K. mandi 1", 0, (2.85, 2.95), (8.83, 9.73), F1, "hi", 1, WET),
     D("P5", "Upper front bedroom door", "Pintu K. tidur 2", "K. tidur 2", 0, (2.85, 2.95), (5.30, 6.20), F2, "hi", -1, ENG),

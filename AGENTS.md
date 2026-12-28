@@ -50,6 +50,7 @@ These rules apply to every agent that designs with this recipe or changes it, in
 | SketchUp and Blender | `scripts/sketchup.py`, `write_skp.py`, `read_model.py`, `to_blender.py` |
 | Drawings and their layout test | `scripts/sheet.py` |
 | What the person wants, and how it stands | `scripts/intent.py`, and `scripts/evidence.py` for who looked at which design |
+| Sizes of what has to be bought | `scripts/sizes.py`, with the sizes of a country in `standards/` |
 | How checks are run, and what counts as a pass | `scripts/checking.py` |
 | Whether checks notice anything | `scripts/try_checks.py` |
 | What acts on each part, and who answers for it | `scripts/actions.py`, and `answers` in the building's calculation |

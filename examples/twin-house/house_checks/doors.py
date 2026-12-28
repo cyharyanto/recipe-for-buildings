@@ -6,7 +6,9 @@ import trimesh
 from checking import Seen, check
 from layers import ANY_WALL, FRAME, SWINGS, numbers
 from measure import boxes_overlap, shared, shared_with_box
+from project import STD
 from shapely.geometry import Polygon, box
+from sizes import Size, explained, unexplained
 
 from .view import STATES, TODAY
 
@@ -106,6 +108,24 @@ def doorways_free(house):
                         names = ", ".join(sorted({n for n, _, _ in things}))
                         yield f"{unit.name} {door['name']}, {state.name}: {names} leaves {free * 1000:.0f} mm of {(high - low) * 1000:.0f}"
     yield Seen(f"{len(house.doors)} doorways, the narrowest {min(least.values()) * 1000:.0f} mm between its frames")
+
+
+def sizes():
+    """Every opening for a door or window, as somebody would order it."""
+    widths, heights, panes = (tuple(STD[k]) for k in ("door.opening_widths", "door.opening_heights", "window.opening_sizes"))
+    for d in doors.DOORS:
+        yield Size(d["name"], "width of the opening", round(d["o"][1] - d["o"][0], 4), widths, d["because"])
+        yield Size(d["name"], "height of the opening", round(d["top"] - d["z"], 4), heights, doors.TALLER)
+    for name, (_, x0, x1, z0, z1, *_) in doors.WINDOWS.items():
+        yield Size(name, "width of the opening", round(x1 - x0, 4), panes)
+        yield Size(name, "height of the opening", round(z1 - z0, 4), panes)
+
+
+@check("doors and windows have standard sizes, or say why not", serves=["doors-and-rooms", "others-can-go-on"])
+def sizes_that_are_sold(_):
+    every = list(sizes())
+    yield Seen(f"{len(doors.DOORS)} doors and {len(doors.WINDOWS)} windows; " + "; ".join(explained(every)))
+    yield from unexplained(every)
 
 
 def is_behind(switch, door):

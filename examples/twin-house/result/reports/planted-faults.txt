@@ -40,12 +40,15 @@ ok   a wardrobe stands in the way of the bed
        noticed by: every room can be entered and used with its door open
 ok   the carport runs towards the house
        noticed by: ground, yard, balconies and canopies fall away from the house
+ok   the end wall of the hall stands in a doorway
+       noticed by: no wall or column stands in a doorway
 ok   a wall has a skin without thickness
        noticed by: no solid has a skin without thickness
 
-20 of 51 checks have noticed a planted fault. Not tried yet:
+21 of 53 checks have noticed a planted fault. Not tried yet:
   a heavy rain fills no gutter or pipe too far
   circuits, breakers and earth-leakage switches fit
+  doors and windows have standard sizes, or say why not
   every drain falls the whole way
   every fixture gets its water and its drain
   every glass door is clear on both sides

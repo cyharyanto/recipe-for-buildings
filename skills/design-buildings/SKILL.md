@@ -97,7 +97,7 @@ Compare several arrangements under the same rules before you fall in love with o
 
 ### 4. Draw it as a person will use it
 
-Real furniture, real doors with their swing, real devices. Then walk through: come home in the rain, find the switch, carry a mattress up, fall in the bathroom, clean the drain. `references/living.md` has what should hold in each kind of room.
+Real furniture, real doors with their swing, real devices. **Standard sizes first, then what shops there sell, and anything else only for a good reason that is written down.** Then walk through: come home in the rain, find the switch, carry a mattress up, fall in the bathroom, clean the drain. `references/living.md` has what should hold in each kind of room.
 
 ### 5. Show it early, as something they can edit
 
@@ -160,6 +160,7 @@ To see what this feels like, read `examples/twin-house/iterations.md`: nine roun
 | `scripts/read_model.py` | reads a saved file with a program that shares nothing with the writer |
 | `scripts/intent.py` | each wish and decision, who looks after it, and how it stands on this design; the brief for an inspector; what somebody said |
 | `scripts/actions.py` | who answers for everything that acts on each part: bending, shear, pull, twisting, sagging, cracks. An empty field is a fault |
+| `scripts/sizes.py` | which sizes leave the standard, and why |
 | `scripts/checking.py` | runs the checks that a building brings, and keeps what they found for each wish |
 | `scripts/pipeline.py` | runs the steps of a build, holds the gate, and writes what was checked on this design and what was not |
 | `scripts/try_checks.py` | breaks the building on purpose, and tells which checks notice |
