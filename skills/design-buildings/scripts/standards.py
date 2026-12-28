@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 """The numbers a building has to meet in one country, each with its clause and with how it is known.
 
-  python3 standards.py                       which standards there are
-  python3 standards.py indonesia             its numbers, and what was never read
-  python3 standards.py indonesia --weak      only what still has to be looked up in the text itself
+  python3 standards.py FILE.json             its numbers, and what was never read
+  python3 standards.py FILE.json --weak      only what still has to be looked up in the text itself
 
-Formulas belong to a family of codes and live in the code that calculates. Limits and factors belong to a country and live in
-standards/<name>.json. Code says which family its formulas come from, and stops when a country follows another one: a wrong family gives
+Formulas belong to a family of codes and live in the code that calculates. Limits and factors belong to a country and live in a file of its own,
+in a folder `standards` beside the buildings that use it. This skill brings none. Code says which family its formulas come from, and stops when a country follows another one: a wrong family gives
 numbers that look right.
 """
 
@@ -14,7 +13,6 @@ import json
 import pathlib
 import sys
 
-FOLDER = pathlib.Path(__file__).resolve().parent.parent / "standards"
 KNOWN = {
     "read": "looked up in the text of the standard",
     "quoted": "taken from a paper or page that quotes the standard",
@@ -63,13 +61,21 @@ def faults(name, data):
     return out
 
 
-def load(name, **families):
-    """load("indonesia", seismic="ASCE 7-16", concrete="ACI 318-14"): the families are those that the calling code's formulas come from."""
-    path = FOLDER / f"{name}.json"
-    if not path.exists():
-        raise SystemExit(
-            f"There is no standard '{name}'. There are: {', '.join(sorted(p.stem for p in FOLDER.glob('*.json')))}. references/standards.md tells how to add one"
-        )
+def find(name, building):
+    """The file of a country: standards/<name>.json beside the building, or in a folder above it."""
+    here = pathlib.Path(building).resolve()
+    for folder in (here, *here.parents):
+        if (file := folder / "standards" / f"{name}.json").exists():
+            return file
+    raise SystemExit(
+        f"There is no standards/{name}.json at {here} or above it. The file of a country lies in a folder `standards` beside the buildings that use it"
+    )
+
+
+def load(path, **families):
+    """families: name of a part, and the family of codes that the calling code's formulas come from."""
+    path = pathlib.Path(path)
+    name = path.stem
     data = json.loads(path.read_text(encoding="utf-8"))
     bad = faults(name, data)
     if bad:
@@ -83,8 +89,8 @@ def load(name, **families):
     return Standard(name, data)
 
 
-def show(name, weak=False):
-    s = load(name)
+def show(path, weak=False):
+    s = load(path)
     for key, v in s.data["values"].items():
         if not weak or v["known"] in WEAK:
             print(f"{key:42} {str(v['value']):>18} {v.get('unit', ''):6.30} {v['known']:8} {s.source(key)}")
@@ -102,6 +108,5 @@ def show(name, weak=False):
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
-        print("\n".join(sorted(p.stem for p in FOLDER.glob("*.json"))))
-    else:
-        show(sys.argv[1], "--weak" in sys.argv)
+        raise SystemExit(__doc__)
+    show(sys.argv[1], "--weak" in sys.argv)

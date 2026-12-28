@@ -3,7 +3,7 @@
 
   python3 to_blender.py MODEL.skp OUT.glb          a .json model works as well
 
-Every solid keeps its name and its colour, and hangs under its tag, so that a whole layer, such as the facade, can be hidden at once.
+Every solid keeps its name and its colour, and hangs under its tag, so that a whole layer can be hidden at once.
 Group, tag and material are also written into each mesh as custom properties, for scripts such as the render of the example.
 """
 

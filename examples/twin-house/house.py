@@ -983,7 +983,7 @@ def build():
     COMP.clear()
     INST.clear()
     unit("tmp", "storage")
-    b = list(mirror(parts, "Unit B (right)"))
+    b = list(mirror(parts, "Unit B (right)", 12.0))
     over = np.diag([-1.0, 1, 1, 1])
     over[0, 3] = 12
     right = {k.replace("tmp|", "Unit B (right)|"): dict(q, group="Unit B (right)", M=(over @ np.array(q["M"])).tolist()) for k, q in INST.items()}

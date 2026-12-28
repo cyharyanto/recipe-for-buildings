@@ -49,7 +49,7 @@ def look(building):
     """The plot, and what is bolder than the safe side. Stops when a value does not say how it is known, or is bolder without a reason."""
     data = project(building)
     plot = data.get("plot", {}) | guesses(data.get("choices", {}))
-    over = bolder(plot, safe_side(data["standard"])) if "standard" in data else []
+    over = bolder(plot, safe_side(standards.find(data["standard"], building))) if "standard" in data else []
     bad = faults(plot) + [f"{line}. Take the safe side, have it measured, or say `bolder_because`" for _, line, reason in over if not reason]
     if bad:
         raise SystemExit("\n".join(bad))
@@ -70,8 +70,8 @@ def guesses(choices):
     return {name: v for name, v in choices.items() if word(v) in ("typical", "assumed", "made up")}
 
 
-def safe_side(country):
-    data = json.loads((standards.FOLDER / f"{country}.json").read_text(encoding="utf-8"))
+def safe_side(file):
+    data = json.loads(file.read_text(encoding="utf-8"))
     return {k: v for k, v in data.get("without_data", {}).items() if isinstance(v, dict)}
 
 

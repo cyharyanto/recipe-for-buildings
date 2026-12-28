@@ -1,9 +1,8 @@
-"""The small building in references/model.md is what a new agent starts from. It has to work as it is written."""
+"""The smallest building shows how a model is written. It has to work as it stands."""
 
 import json
 import os
 import pathlib
-import re
 import subprocess
 import sys
 import tempfile
@@ -13,10 +12,11 @@ import read_model
 import room_packs
 
 
-def test_the_model_in_the_guide_works():
-    code = re.search(r"```python\n(.*?)```", (support.SCRIPTS.parent / "references/model.md").read_text(encoding="utf-8"), re.S).group(1)
+def test_the_smallest_building_works():
     with tempfile.TemporaryDirectory() as d:
-        subprocess.run([sys.executable, "-c", code], cwd=d, env=dict(os.environ, PYTHONPATH=str(support.SCRIPTS)), check=True)
+        subprocess.run(
+            [sys.executable, str(support.ROOT / "examples/smallest/room.py")], cwd=d, env=dict(os.environ, PYTHONPATH=str(support.SCRIPTS)), check=True
+        )
         model = str(pathlib.Path(d) / "model.json")
         found, open_edges, note, _ = read_model.load(model)
         assert open_edges == [] and len(found) == 5
@@ -24,7 +24,7 @@ def test_the_model_in_the_guide_works():
         front = next(s for s in found if s[1] == "Front wall")[3]
         assert abs(front.volume - (4 * 2.8 - 0.9 * 2.15) * 0.15) < 1e-9
         room = dict(what="A room", box=[0, 4, 0, 3], floor=0.0, views=[])
-        tags = dict(hide=[], walls=["04"], not_in_plan=[])
+        tags = dict(hide=[], walls=["04"], not_in_plan=[], cut=1.05, reach=2.5)
         assert room_packs.plan("room", room, found, tags, os.path.join(d, "plan.png")) == 1
         r = subprocess.run([sys.executable, str(support.SCRIPTS / "to_blender.py"), model, os.path.join(d, "m.glb")], capture_output=True, text=True)
         assert r.returncode == 0, r.stderr

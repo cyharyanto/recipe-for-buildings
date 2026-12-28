@@ -1,4 +1,4 @@
-"""Solids and reusable components of a building, in metres. Nothing here knows about SketchUp, a standard or a particular house.
+"""Solids and reusable components of a building, in metres. Nothing here knows about SketchUp, a standard or a particular building.
 
 A solid is a closed prism: an outline, holes in it, and the vector along which it runs. `parts` collects all of them, so that checks,
 drawings and quantities see everything. A component is defined once and placed many times; the writer stores it as a SketchUp component.
@@ -25,7 +25,7 @@ def rect_xz(y, x0, x1, z0, z1):
     return [(x0, y, z0), (x1, y, z0), (x1, y, z1), (x0, y, z1)]
 
 
-def mirror(ps, group, width=12.0):
+def mirror(ps, group, width):
     """The same solids turned over about the middle of `width`, as another unit."""
     m = lambda p: (width - p[0], p[1], p[2])
     for p in ps:

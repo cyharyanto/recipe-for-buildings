@@ -6,11 +6,11 @@
 CHECKS is a Python package of the building. It has read(MODEL), which returns the building as its checks want to see it, and its modules
 hold checks like this one:
 
-  @check("every door opens fully", serves=["usable-doors"])
-  def doors_open(house):
-      yield Seen(f"{len(house.doors)} doors")
-      for door in house.doors: ...
-          yield f"{door.name} hits {thing.name}"
+  @check("what must hold, in words", serves=["id-of-a-wish"])
+  def a_name(building):
+      yield Seen(f"{len(looked_at)} looked at")
+      for one in looked_at: ...
+          yield f"{one.name}: what is wrong, measured"
 
 What a check yields as text is a finding. Seen tells what it looked at. A check that says nothing about what it saw has not looked, and
 that is a finding too: a pass must be told apart from a look that never happened. So is a check that breaks down.

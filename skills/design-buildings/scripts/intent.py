@@ -7,7 +7,7 @@
 
 DESIGN is the fingerprint that a build prints. A wish holds only when everybody who has to look after it did so on this design.
 
-  aim       now: what this version is for, such as "a sketch, to see whether two homes fit". in_the_end: what it is to become
+  aim       now: what this version is for, such as a sketch for taste. in_the_end: what it is to become
   people    who will live or work there, and who else has to manage in it
   wishes    each with an id. said: what the person said, retold. understood: how it was understood. why: what stands behind it.
             measured: what a program has to find; the code for it is among the building's checks, and names this id.

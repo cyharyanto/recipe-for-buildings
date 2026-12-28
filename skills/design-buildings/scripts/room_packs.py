@@ -4,8 +4,10 @@
   python3 room_packs.py MODEL rooms.json OUT [ROOM ...]        MODEL is the saved .skp, or the .json model
 
 rooms.json belongs to the building:
-  {"tags": {"hide": [...], "walls": [...], "not_in_plan": [...]},      the first two characters of tags
-   "rooms": {"kitchen": {"what": "...", "box": [x0, x1, y0, y1], "floor": z, "views": [[eye, target], ...]}}}
+  {"tags": {"hide": [...], "walls": [...], "not_in_plan": [...],      the first two characters of tags
+            "parts": [...],              words with which this building names the pieces of a thing
+            "cut": h, "reach": h},       the plan is cut this far above the floor; what begins higher than reach is left out
+   "rooms": {"NAME": {"what": "...", "box": [x0, x1, y0, y1], "floor": z, "views": [[eye, target], ...]}}}
 
 The pack holds facts and pictures, and nothing about what the maker thinks of them. Keep it so: an inspector who is told what was
 checked looks where the maker looked.
@@ -24,19 +26,14 @@ import numpy as np  # noqa: E402
 import read_model  # noqa: E402
 from shapely.geometry import MultiPoint  # noqa: E402
 
-CUT, REACH = 1.05, 2.9  # the plan is cut this far above the floor; things up to this height belong to the room
-
 
 def colour(material):
     return [q ** (1 / 2.2) for q in material["pbrMetallicRoughness"]["baseColorFactor"][:3]]
 
 
-PART = re.compile(r"\s(leg|blade|foot|bracket|base|seat|back|arm|frame|cushion|ottoman|hinge|handle|leaf|jamb|head|glass|pane|fan blade)\b.*$")
-
-
-def thing(name):
-    """The object that a solid belongs to: 'Dining chair 3 leg 2' and 'Dining chair 3 seat' are one chair."""
-    return PART.sub("", name)
+def thing(name, parts):
+    """The object that a solid belongs to. parts: words with which this building names the pieces of a thing."""
+    return re.sub(rf"\s({'|'.join(parts)})\b.*$", "", name) if parts else name
 
 
 def in_room(solids, box, low, high):
@@ -56,23 +53,23 @@ def plan(name, room, solids, tags, path):
     w, h = fig.get_size_inches()
     ax = fig.add_axes([0.5 / w, 0.45 / h, (x1 - x0) * k / w, (y1 - y0) * k / h])
     found = {}
-    for s, lo, hi in sorted(in_room(solids, room["box"], z + 0.01, z + REACH), key=lambda q: q[2][2]):
+    for s, lo, hi in sorted(in_room(solids, room["box"], z + 0.01, z + tags["reach"]), key=lambda q: q[2][2]):
         t = s[2][:2]
         if t in tags["not_in_plan"]:
             continue
-        cut = lo[2] < z + CUT < hi[2]
+        cut = lo[2] < z + tags["cut"] < hi[2]
         if cut:
-            sec = s[3].section(plane_origin=[0, 0, z + CUT], plane_normal=[0, 0, 1])
+            sec = s[3].section(plane_origin=[0, 0, z + tags["cut"]], plane_normal=[0, 0, 1])
             shapes = [p[:, :2] for p in sec.discrete] if sec is not None else []
         else:
             hull = MultiPoint(s[3].vertices[:, :2]).convex_hull
             shapes = [np.array(hull.exterior.coords)] if hull.geom_type == "Polygon" else []
-        above, wall = lo[2] >= z + CUT, t in tags["walls"]
+        above, wall = lo[2] >= z + tags["cut"], t in tags["walls"]
         fill = "none" if above else "#777777" if wall else colour(s[4])
         for p in shapes:
             ax.fill(p[:, 0], p[:, 1], fc=fill, ec="#b03060" if above else "#222222", lw=0.8, ls="--" if above else "-", alpha=0.95)
         if not wall and "#" not in s[1]:
-            b = found.setdefault((thing(s[1]), s[0]), [9e9, -9e9, 9e9, -9e9, 9e9])
+            b = found.setdefault((thing(s[1], tags.get("parts", ())), s[0]), [9e9, -9e9, 9e9, -9e9, 9e9])
             b[:] = [min(b[0], lo[0]), max(b[1], hi[0]), min(b[2], lo[1]), max(b[3], hi[1]), min(b[4], lo[2] - z)]
     key = []
     for n, ((what, _), b) in enumerate(sorted(found.items()), 1):
@@ -88,7 +85,7 @@ def plan(name, room, solids, tags, path):
     ax.set_ylim(y0, y1)
     ax.set_aspect("equal")
     ax.grid(alpha=0.35)
-    fig.suptitle(f"{name}: cut {CUT} m above the floor; dashed is higher; metres; h is the height above the floor", fontsize=8)
+    fig.suptitle(f"{name}: cut {tags['cut']} m above the floor; dashed is higher; metres; h is the height above the floor", fontsize=8)
     fig.savefig(path)
     plt.close(fig)
     return len(key)
@@ -98,7 +95,7 @@ def listing(name, room, solids, tags, path):
     z = room["floor"]
     rows = [
         f"{g[:6]:7}{n:52} x {lo[0]:6.3f}..{hi[0]:6.3f}  y {lo[1]:6.3f}..{hi[1]:6.3f}  above floor {lo[2] - z:6.3f}..{hi[2] - z:6.3f}   [{t}]"
-        for (g, n, t, _, _), lo, hi in in_room(solids, room["box"], z - 0.5, z + room.get("reach", REACH))
+        for (g, n, t, _, _), lo, hi in in_room(solids, room["box"], z - 0.5, z + room.get("reach", tags["reach"]))
         if t[:2] not in tags["hide"]
     ]
     head = f"{name}: {room['what']}\nMetres. The finished floor of this space is at z = {z:.2f}. Each line gives the box around an object; what slopes fills only a part of it.\n\n"
@@ -118,7 +115,7 @@ def pictures(room, solids, tags, folder):
             if t[:2] in tags["hide"]:
                 continue
             e = pv.wrap(m)
-            pl.add_mesh(e, color=colour(mt), opacity=0.35 if "glass" in n.lower() and "frame" not in n else 1, ambient=0.42, diffuse=0.62)
+            pl.add_mesh(e, color=colour(mt), opacity=mt["pbrMetallicRoughness"]["baseColorFactor"][3], ambient=0.42, diffuse=0.62)
             pl.add_mesh(e.extract_feature_edges(25, boundary_edges=False, manifold_edges=False), color="#444444", line_width=1)
         pl.camera.position, pl.camera.focal_point, pl.camera.up = eye, target, (0, 0, 1)
         pl.camera.view_angle = 45 if wide else 74

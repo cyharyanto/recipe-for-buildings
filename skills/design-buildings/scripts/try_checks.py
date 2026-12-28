@@ -3,8 +3,7 @@
 
   python3 try_checks.py MODEL.json CHECKS FAULTS.py [--evidence FOLDER --design FINGERPRINT]
 
-A row of passes says nothing by itself: in the first house, a check accepted pipes by their names, and another a path of which 0 % could be
-walked. So a check counts once it has failed for a fault that was planted, and passed on the sound building. The end of the report names the ones that have not.
+A row of passes says nothing by itself, because a check that looks at a name or at nothing passes as well. So a check counts once it has failed for a fault that was planted, and passed on the sound building. The end of the report names the ones that have not.
 
 FAULTS.py belongs to the building, because only its agent knows what must hold there. It holds
 FAULTS = [("what is wrong, in words", change, "name of the check that should notice"), ...]
