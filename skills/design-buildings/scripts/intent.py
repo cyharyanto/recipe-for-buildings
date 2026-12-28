@@ -59,7 +59,7 @@ class Line:
     def standings(self, looks, verdicts, design):
         """How it stands with each of those who have to look after it."""
         out = [looks.standing(who, design, self.id if who == CHECKS else None) for who in self.programs] if self.measured else []
-        out += [verdicts.standing(self.id, who, design) for who in ASKED if getattr(self, who)]
+        out += verdicts.standings(self.id, [who for who in ASKED if getattr(self, who)], design)
         return out or [NOBODY]
 
 
@@ -156,11 +156,12 @@ def unfinished(intent, looks, verdicts, design):
     An engineer who has not looked is no reason to go on designing, because they come after it. Their doubts are."""
     refused = verdicts.not_accepted()
 
-    def to_do(line):
-        return line.id in refused or any(not s.holds and s.who != ENGINEER for s in line.standings(looks, verdicts, design))
+    def to_do(name, standings):
+        return any(not s.holds and (s.who != ENGINEER or (name, ENGINEER) in refused) for s in standings)
 
-    out = [line.id for line in intent.lines if to_do(line)]
-    out += [name for name in (*rooms_of(verdicts.file.parent), TASTE) if name in refused]
+    out = [line.id for line in intent.lines if to_do(line.id, line.standings(looks, verdicts, design))]
+    out += [room for room in rooms_of(verdicts.file.parent) if to_do(room, verdicts.standings(room, [INSPECTOR], design))]
+    out += [TASTE] * ((TASTE, OWNER) in refused)
     return out + [CHECKS] * (looks.standing(CHECKS, design).state == FAILS)
 
 

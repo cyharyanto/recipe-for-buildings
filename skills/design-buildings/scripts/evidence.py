@@ -99,9 +99,14 @@ class Verdicts:
         self.file.write_text(json.dumps(entries, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
     def not_accepted(self):
-        """The lines that somebody did not say yes to when they last looked, on whichever version that was."""
+        """Each line with who did not say yes to it when they last looked, on whichever version that was."""
         last = {(v["line"], v["who"]): v["verdict"] for v in self.read()}
-        return {line for (line, _), verdict in last.items() if verdict != HOLDS}
+        return {key for key, verdict in last.items() if verdict != HOLDS}
+
+    def standings(self, line, asked, design):
+        """What those say who have to look at it, and anybody else who said no."""
+        others = sorted(who for name, who in self.not_accepted() if name == line and who not in asked)
+        return [self.standing(line, who, design) for who in (*asked, *others)]
 
     def standing(self, line, who, design):
         said = [v for v in self.read() if v["line"] == line and v["who"] == who]

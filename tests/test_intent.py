@@ -197,13 +197,19 @@ def test_a_room_or_a_draft_that_was_refused_stays_to_do_until_they_have_looked_a
         (pathlib.Path(d) / "rooms.json").write_text('{"rooms": {"bath": {}, "hall": {}}}', encoding="utf-8")
         looks, verdicts = Looks(pathlib.Path(d) / "evidence"), Verdicts(d)
         looks.record(CHECKS, "one", "", {"dry": []})
+        assert end(d)[1].endswith("so go on: bath, hall")  # nobody has looked at them
+        for room in ("bath", "hall"):
+            verdicts.record(room, "inspector", "holds", "nothing is in the way", "one")
         assert end(d)[0]
         verdicts.record("bath", "inspector", "fails", "the door traps a person", "one")
         verdicts.record("taste", "owner", "fails", "somebody would feel weird in it", "one")
         looks.record(CHECKS, "two", "", {"dry": []})
         for design in ("one", "two"):
-            assert end(d, design)[1].endswith("so go on: " + ("bath, taste" if design == "two" else "dry, bath, taste"))  # the checks saw the second one
+            assert end(d, design)[1].endswith(
+                "so go on: " + ("bath, hall, taste" if design == "two" else "dry, bath, taste")
+            )  # a yes to the hall was for the first one
         verdicts.record("bath", "inspector", "holds", "it opens outwards", "two")
+        verdicts.record("hall", "inspector", "holds", "still wide", "two")
         verdicts.record("taste", "owner", "holds", "I would live here", "two")
         assert end(d, "two")[0]
 
@@ -214,6 +220,14 @@ def test_whether_it_is_finished_stands_first_on_the_page_and_on_the_console():
         page = (pathlib.Path(d) / "what-was-checked.txt").read_text(encoding="utf-8")
     for told in (page.split("The gate")[0], said.getvalue()):
         assert "NOT FINISHED" in told and "ASK THE PERSON" in told
+
+
+def test_a_no_from_somebody_who_was_not_asked_is_shown_with_who_and_why():
+    with tempfile.TemporaryDirectory() as d:
+        building(d, wishes=BRIEF["wishes"][:1], decided=[])
+        Looks(pathlib.Path(d) / "evidence").record(CHECKS, "one", "", {"dry": []})
+        Verdicts(d).record("dry", "neighbour", "fails", "it runs into my yard", "one")
+        assert end(d)[0] is False and "neighbour: fails, fails: it runs into my yard" in text(d) and "0 of 1 lines hold" in text(d)
 
 
 def ask(*arguments):

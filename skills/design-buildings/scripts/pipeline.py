@@ -96,7 +96,9 @@ class Build:
             text += ["", "Bolder than the safe side, without data:"] + [f"  {line}" for line in over]
         text += ["", "About the plot, not measured by anybody:"] + [f"  {line}" for line in plot.unmeasured(about)]
         text += ["", "Not calculated by anybody:"] + [f"  {what}" for what in self.open]
-        text += ["", "Inspectors, room by room:"] + [f"  {room}: {self.verdicts.standing(room, 'inspector', self.design)}" for room in rooms]
+        text += ["", "Inspectors, room by room:"] + [
+            f"  {room}: {'; '.join(map(str, self.verdicts.standings(room, [intent.INSPECTOR], self.design)))}" for room in rooms
+        ]
         text += ["", "What the owner wants and decided:", "", intent.as_text(told, self.looks, self.verdicts, self.design)]
         for a in told.conflicts:
             print(f"ASK THE OWNER before anything changes: {a}")
