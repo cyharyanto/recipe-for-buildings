@@ -50,7 +50,8 @@ Everything at 95 % or more. "SDS" is how hard the ground shakes a short, stiff b
 
 - **For the engineer:** the frame as a whole, how the open front bay twists it, soil, stair, removable deck, canopy, yard walls, railings, lintels, septic pit.
 - **For people who move with difficulty** it is not good enough yet. Measured against the Indonesian rule for accessible buildings, taken as a guide: steps of 182 mm where at most 180 are asked and 250 to 270 mm deep instead of 300, 17 steps without a landing instead of 12, a front door of 860 mm clear instead of 900, inner doors of 764 instead of 800, and a step at the entrance without a ramp. A bedroom and a bathroom are on the ground floor.
-- **Tight places:** 0.61 m past the foot of a bed upstairs; car doors in bays of 3 m, which the owner accepts; furniture around the turning steps.
+- **Beds are drawn as bare mattresses,** 140 or 160 by 200 cm. With frame and headboard the way past the foot would fall to about 0.51 m. A double bed of 150 x 199 cm outside was tried in a copy and fits, after moving the beds by 2 to 8 cm. The model has not been changed.
+- **Tight places:** 0.61 m past the foot of the beds, as drawn; car doors in bays of 3 m, which the owner accepts; furniture around the turning steps.
 - **What the gate does not cover:** the second solver, other soils and earthquakes, the planted faults and the inspectors are run by hand. Some checks of water, power and doors compare with the data that the house was made from, and so do not prove those things from the saved file alone. OpenSees was given the same frame and loads, so it would repeat a mistake in them.
 - **No inspector has seen the last version.** The second round looked at the one before the last repairs.
 - **The plot is not known.** Earthquake value, soil, street level and drain are assumptions.

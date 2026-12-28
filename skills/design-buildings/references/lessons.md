@@ -19,6 +19,8 @@ Examples, all from the twin house, and what each one teaches for any building. E
 - **A path of which nobody could walk one metre passed,** because the test asked only that a path exists. (measured)
 - **A door that hits nothing still blocked the way** to a balcony. The owner asked one question about its direction, and that was the fault. (seen)
 - **Closed solids with a skin of no thickness.** (seen in a picture, then measured)
+- **A thing was drawn smaller than it is.** The way past each bed passed, because the bed had no frame. The owner asked one question: how large is that bed? (measured)
+- **A pass by one centimetre is not a pass to rely on.** Moving a bed by 2 cm turned the same check from failed to passed. Say how much is to spare, and not only that it passes. (measured)
 - **A rule that was never written cannot fail.** Strong columns at the roof. (calculated)
 - **So: a check counts after it has failed for a planted fault.**
 

@@ -7,6 +7,7 @@ Outcomes for each part of a building, seen by the person who uses it. Where a li
 ## Every room
 
 - With its door open, a person walks from the doorway to the bed, the desk or the basin. A door that hits nothing can still block the way: *example, twin house: in two bedrooms 20 cm were left.*
+- **Things stand there as large as they really are when they are used.** Draw the outside of a product that is sold in that place, with frame, headboard, handles and mirrors, and add the room that its use takes: a drawer pulled out, a chair pushed back, a car door open. *Example, twin house: beds were drawn as bare mattresses. With 10 cm for frame and headboard, all four bedrooms failed the check for a 60 cm way. A double bed that is really sold, 150 x 199 cm outside, fits after moving the beds by a few centimetres.*
 - Doors have a real leaf, frame, material and swing. *Example, twin house: solid wood outside, engineered leaves for bedrooms, waterproof ones for bathrooms.* Check what sizes are sold and what the standard asks.
 - The hinge is on the side that sends you into the room and not into a corner.
 - Somebody who falls behind the door can be reached from outside.

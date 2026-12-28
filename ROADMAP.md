@@ -14,6 +14,8 @@ Each entry says what should be true for the person who plans a building. The way
 
 **Every handover says what was checked, what failed, and what was never run.** Today the second solver, other soils and earthquakes, the planted faults and the inspectors stand outside the gate, and only a text says so. *For example: the build writes that list for this very version onto the first sheet, asks for the planted faults as well, and knows which version the inspectors saw.*
 
+**Rooms are tested in use, and not only tidy.** What should hold: a person gets by while somebody else sits, cooks, loads the washing machine or gets out of the car, with things of the size that is really sold. *For example: each object has an outside, a size in use and a product that it was measured from, and each check tells how many centimetres are to spare.*
+
 **The saved file proves itself.** Some checks compare with the data that the house was made from. *For example: water, power and doors are read back from the SketchUp file and followed there.*
 
 **The person knows what it will cost, and what each wish costs, in local terms.** Today there are quantities and no prices. What should hold: a full bill of quantities by kind of work, and a detailed budget in the form that builders and banks of that place expect, with prices of that region and that month, and with their source and date. When a wall moves or a wish is added, the budget moves with it, and the difference is shown. *For example, for Indonesia: a bill of quantities and a budget (RAB) built from unit price analyses for labour, material and equipment, with the prices of one district as a file of their own, beside the standard. A price without a source and a date is refused, like a load without a clause.*

@@ -36,7 +36,7 @@ These come from the person who steered the first house, an engineer by habit. Ne
 | **7. How do people really live here?** | open rooms, a wall for the television, guests at the front, squeezing past a car door | ask it of each room, for this country and this family; keep the answers in the brief |
 | **8. Would somebody trip, fall or climb?** | steps in the way of people who only pass, narrow turning steps | headroom, handrail, rails, what stands near a rail |
 | **9. Does it look odd?** | one window higher than its neighbour, two halves that differ without a reason | compare neighbours: heights, lines, left and right. Where they differ, there is a reason or a fault |
-| **10. What is this number standing on?** | an earthquake value that was only assumed; standard door sizes; what is allowed not to count | the source of every number, and what changes when it is wrong |
+| **10. What is this number standing on?** | an earthquake value that was only assumed; standard door sizes; a bed without its frame; what is allowed not to count | the source of every number, and what changes when it is wrong |
 
 And three about the work itself:
 
