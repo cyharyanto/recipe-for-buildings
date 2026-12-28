@@ -1,12 +1,13 @@
 """The twin house: what is written about it is true, and its calculation stands on the right numbers."""
 
-import json
 import re
 
 import support
+import checking
 import concrete
 import frame
 import project
+from intent import Intent
 
 
 def test_the_frame_is_sound_and_balances():
@@ -54,15 +55,16 @@ def test_guides_keep_outcome_mechanism_and_example_apart():
         assert "Example" in text or "example" in text
 
 
-def test_the_brief_is_looked_after():
-    """Each wish names the checks that look after it, and those checks exist."""
-    brief = json.loads((support.HOUSE / "brief.json").read_text(encoding="utf-8"))
-    code = (support.HOUSE / "house_checks.py").read_text(encoding="utf-8")
-    for w in brief["wishes"]:
-        assert w["looked_after_by"], w["wish"]
-        for c in w["looked_after_by"]:
-            if c.startswith("check: "):
-                assert c[7:] in code, f"no check says '{c[7:]}'"
+def test_every_wish_and_decision_has_its_checks_and_every_check_its_wish():
+    _, checks = checking.load(support.HOUSE / "house_checks")
+    served = {wish for c in checks for wish in c.serves}
+    assert Intent.read(support.HOUSE).gaps(served) == []
+    assert len({c.name for c in checks}) == len(checks), "two checks have one name"
+
+
+def test_nobody_is_left_without_somebody_who_looks():
+    for line in Intent.read(support.HOUSE).lines:
+        assert line.measured or line.inspector or line.engineer, line.id
 
 
 support.run(globals())

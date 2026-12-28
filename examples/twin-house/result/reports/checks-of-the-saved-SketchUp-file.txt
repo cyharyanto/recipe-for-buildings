@@ -1,47 +1,55 @@
 Draft for review. Not for construction. No engineer has checked it.
 
-PASS 2436 solids, every edge joins two faces, every solid closed
-PASS no solid has a skin without thickness
-PASS nothing of one unit crosses the border or its side line
-PASS all that moves in an earthquake keeps 75 mm to both lines
-PASS 8 panels hide the seam, level with the floor, and let the units move 150 mm towards each other
-PASS no two solids share space, today
-PASS no two solids share space, after the split
-        shared space with a reason: {'in the ground or floor': 259, 'buried': 42, 'chased in': 134, 'sealed collar': 10, 'outlet': 8, 'welded': 33, 'connection': 84, 'bend': 276, 'junction': 84, 'sleeve': 34, 'into the drain': 2, 'car': 8}
-PASS nothing floats, today
-PASS the base building stands complete with the facade layer hidden (384 facade pieces)
-PASS nothing floats, after the split
-PASS 17 sleeves through tie beams stand clear of columns and main bars
-PASS every drain falls at least 1 % the whole way
-PASS ground, yard, balconies and canopies all fall away from the house
-PASS gutters fall 0.5 % and the yard channel 1 % to their outlets, and every AC has a pipe for its water
-PASS levels: floor over road 400 mm, floor over carport at the door 201 mm, floor over yard 100 mm, yard over the outlet of its pipe 337 mm, outlets over the bottom of the street drain 289 mm
-PASS rain at 250 mm/h fills no gutter or pipe over 70 %
-PASS all 17 fixtures get their water and drain, and every pipe leads back to the pump or on to the septic unit
-PASS all 9 hinged doors swing fully open without touching anything
-PASS no switch hides behind an open door
-PASS every glass door has 0.6 m clear on both sides
-        R. depan (kiri)           9.32 m2, furnished 2.49, 81% of the free floor reached from its door
-        K. tidur 1 (kanan)        9.32 m2, furnished 3.84, 93% of the free floor reached from its door
-        K. mandi 1                3.94 m2, furnished 0.66, 78% of the free floor reached from its door
-        R. TV (kanan)            13.60 m2, furnished 3.42, 95% of the free floor reached from its door
-        K. tidur 2                9.32 m2, furnished 3.84, 93% of the free floor reached from its door
-        K. tidur 3               10.63 m2, furnished 4.10, 93% of the free floor reached from its door
-        K. tidur 4               10.46 m2, furnished 4.16, 94% of the free floor reached from its door
-        K. mandi 2                3.42 m2, furnished 0.70, 71% of the free floor reached from its door
-PASS every room can be entered with its door open, and its bed, basin, toilet and shower reached
-PASS no air conditioner blows at a pillow
-PASS a person on a ladder gets through the hatch to the roof space
-PASS nothing to climb on stands within 0.60 m of a balcony rail
-PASS the balcony door folds back to the side wall, away from the way out
-PASS one unbroken handrail of 7 parts from the first step to the hall
-PASS an 0.80 m wide route leads from the front door to stair, front room, left bathroom, dining and kitchen, left glass doors, right bedroom, store, right bathroom, TV room, right glass doors
-PASS all 127 devices sit on a wall or ceiling
-PASS switches, sockets and data points can be reached
-PASS every room is lit, switched, served and cabled; circuits and breakers fit
-PASS stair headroom at least 2.0 m: 2.95 m at (2.55, 7.31, 3.12)
-PASS no step or rail stands out into the living room, and 1.2 m is free at the foot of the stair
-PASS coverage 55.4% of the plot, limit 60%
-PASS no wall stands in the 2.5 m setback
+PASS the pillars stay: Unit A: 11; Unit B: 11
+PASS the bay between the halves is open today: no wall and no door between the front and middle pillars
+PASS the ground floor has one flat ceiling that hides every beam: Unit A: 2.64 m clear, storey 3.10 m, the lowest beam 0.06 m above it; Unit B: 2.64 m clear, storey 3.10 m, the lowest beam 0.06 m above it
+PASS the stair turns with winders in its middle: 4 winders
+PASS only glass doors lead to the yard: 9 hinged doors, none in the back wall
+PASS the television stands at the wall between the halves: 1 cm from it
+PASS a reception for guests lies across both halves: 4 seats
+PASS the outdoor units of the front are hidden behind the balcony rail: Unit A 1: 0.41 m below the top of the rail; Unit A 2: 0.41 m below the top of the rail; Unit B 1: 0.41 m below the top of the rail; Unit B 2: 0.41 m below the top of the rail
+PASS the design stands on the earthquake value that the owner chose: SDS 0.80 g
+PASS every device sits on a wall or ceiling: 127 devices
+PASS switches, sockets and data points can be reached: 62 points
+PASS every room is lit, switched, served and cabled: 19 rooms
+PASS every lamp has its switch, and every switch a lamp: 35 lamps, 23 switches
+PASS circuits, breakers and earth-leakage switches fit: 10 circuits, the fullest at 75% of its breaker
+PASS no socket is near a shower: 2 sockets in bathrooms, 0.6 m
+PASS hinged doors swing fully open without touching anything: 9 doors, today and after the split
+PASS no open door meets another or closes off a doorway: 9 doors
+PASS no switch hides behind an open door: 23 switches
+PASS every glass door is clear on both sides: 6 glass doors, 0.6 m
+PASS the balcony door folds back to the side wall, away from the way out: hinge at 3.12 m, side wall at 3.00
+PASS nothing of one unit crosses the border or its side line: 1166 and 1186 solids
+PASS all that moves in an earthquake keeps the gap to both lines: 75 mm
+PASS panels hide the seam and let the units move: 8 panels, units moving 150 mm towards each other
+PASS the house covers no more of the plot than allowed: 55.4%, limit 60%
+PASS no wall stands in the setback: 2.5 m, the nearest wall at 2.49 m
+PASS every room can be entered and used with its door open: R. depan (kiri) 9.32 m2, 81% of its free floor reached; K. tidur 1 (kanan) 9.32 m2, 93% of its free floor reached; K. mandi 1 3.94 m2, 78% of its free floor reached; R. TV (kanan) 13.60 m2, 95% of its free floor reached; K. tidur 2 9.32 m2, 93% of its free floor reached; K. tidur 3 10.63 m2, 93% of its free floor reached; K. tidur 4 10.46 m2, 94% of its free floor reached; K. mandi 2 3.42 m2, 71% of its free floor reached
+PASS a wide route leads from the front door to every part of the ground floor: 0.80 m to stair, front room, left bathroom, dining and kitchen, left glass doors, right bedroom, store, right bathroom, TV room, right glass doors
+PASS no air conditioner blows at a pillow: 5 in each unit
+PASS a person on a ladder gets through the hatch to the roof space: the space 2.3 m below it
+PASS nothing to climb on stands near a balcony rail: 4 rails, 0.6 m
+PASS one unbroken handrail runs from the first step to the hall: 7 parts
+PASS there is headroom over every step: at least 2.95 m, at [2.55, 7.31, 3.12]
+PASS no step stands out into the living room, and its foot is free: 1.2 m before the first step
+PASS every solid is closed: 2427 solids
+PASS no solid has a skin without thickness: 2427 solids
+PASS no two solids share space, today: allowed: 136 bend, 21 buried, 8 car, 66 chased in, 40 connection, 129 in the ground or floor, 1 into the drain, 41 junction, 4 outlet, 5 sealed collar, 17 sleeve, 11 welded
+PASS no two solids share space, after the split: allowed: 140 bend, 21 buried, 68 chased in, 44 connection, 130 in the ground or floor, 1 into the drain, 43 junction, 4 outlet, 5 sealed collar, 17 sleeve, 22 welded
+PASS nothing floats, today: 2346 solids
+PASS nothing floats, after the split: 2127 solids
+PASS the base building stands complete with the facade hidden: 1933 solids
+PASS sleeves through tie beams stand clear of columns and main bars: 17 sleeves
+PASS every drain falls the whole way: 33 drains, at least 1 %
+PASS ground, yard, balconies and canopies fall away from the house: 8 surfaces in each unit
+PASS used air leaves the house: 3 ducts
+PASS gutters and the yard channel fall to their outlets: gutters 0.5 %, yard channel 1 %
+PASS the water of every air conditioner runs to a drain: 5 units
+PASS the floor lies above street, carport and yard: floor over road 400 mm, floor over carport at the door 201 mm, floor over yard 100 mm, yard over the outlet of its pipe 337 mm, outlets over the bottom of the street drain 289 mm
+PASS a heavy rain fills no gutter or pipe too far: 250 mm/h, the fullest: Pipa tegak belakang D3 inci (89 mm) 49%, limit 70%
+PASS every fixture gets its water and its drain: 17 fixtures
+PASS the sink drains through its grease trap: Bekas bak dapur, then Keluar perangkap lemak
+PASS every pipe leads back to the pump or on to the septic unit: 16 pipes from the pump, 16 to the septic unit
 
-ALL PASS
+ALL 51 CHECKS PASS

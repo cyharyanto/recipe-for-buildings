@@ -11,6 +11,8 @@
 | `twin-house.json` | `build.py check` | the same solids as data, for programs |
 | `cover.jpg` | `render/fetch_assets.py`, `render/scene.py twin-house.glb`, `render/poster.py` | an illustration of one possible facade |
 
+**`what-was-checked.txt` comes first:** which looks passed on exactly this design, which saw an earlier one, which never happened, and how each wish and decision of the owner stands.
+
 In `reports/`:
 
 | File | Says |
@@ -20,5 +22,5 @@ In `reports/`:
 | `other-soil-other-earthquakes.txt` | the same design with other assumptions; above 1 it fails |
 | `bars.txt` | how many bars, their weight, and whether any two share space |
 | `checks-of-the-saved-SketchUp-file.txt` | every check, on the saved file |
-| `planted-faults.txt` | the faults that were planted, and which check noticed each |
+| `planted-faults.txt` | the faults that were planted, which check noticed each, and which checks have not been tried |
 | `house-to-SketchUp.txt` | what SketchUp's own library said when it opened the file again |

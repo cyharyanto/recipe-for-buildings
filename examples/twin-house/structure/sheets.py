@@ -12,6 +12,7 @@ from shapely.geometry import Polygon, LineString
 import frame as fr, concrete as rc, bars, coord, quantities as bom
 
 import sheet
+from levels import C2, F2
 from sheet import Sheet, View, layout_faults, SHEETS, INK, GREY, RED, BLUE, GREEN, BROWN
 
 DATE, REV = "28-12-2026", "C"
@@ -271,7 +272,7 @@ T2 = {
         (3.0, 13.2, "Balkon"),
     ],
 }
-F2_, RB_, RG_ = 3.30, 6.07, 8.57
+F2_, RB_, RG_ = F2, C2, 8.57
 dsp = lambda z: ("%+.2f" % z).replace(".", ",")
 
 

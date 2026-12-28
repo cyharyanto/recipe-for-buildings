@@ -2,14 +2,16 @@
 
 Openings are 800 or 900 wide as in SNI 03-0675-1989, the front door 1000 for the 900 leaf that shops sell.
 Opening in the wall = leaf + 2 frames of 45 mm + 10 mm play; height = leaf + 45 mm frame + 5 mm. house.py cuts that hole and
-builds frame, leaf, hinges and handle; house_checks.py sweeps the leaf through its whole arc against everything else in the house.
+builds frame, leaf, hinges and handle; house_checks sweeps the leaf through its whole arc against everything else in the house.
 ax: axis across the wall (0 = x). w: the two wall faces. o: opening along the wall. hinge: which end. way: side it opens to.
 """
 
 import math
 from shapely.geometry import Polygon, box
 
-F1, F2, FR, PLAY = 0.20, 3.30, 0.045, 0.010
+from levels import F1, F2
+
+FR, PLAY = 0.045, 0.010
 SOLID, ENG, WET, ALU = "Kayu solid", "Engineered", "Tahan air", "Aluminium"
 SPEC = {
     SOLID: ("kayu keras (mis. merbau) kering oven, panel, cat luar; kusen kayu solid; engsel 4 bh, kunci tanam 3 titik", 0.040, "Door solid wood"),

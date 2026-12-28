@@ -8,12 +8,13 @@
 
 1. Make a pack for each room: `room_packs.py MODEL rooms.json OUT`. Look at one yourself, because an inspector with a broken picture finds nothing and does not tell you why.
 2. Send one inspector for each room, side by side. One reviewer for a whole house stays on the surface.
-3. Give them the brief below, the person's own decisions, and the written specification. Leave out what you think, what you checked and what you are proud of.
+3. Give them the brief below, with the questions that `intent.py brief` takes from the wishes, the person's own decisions, and the written specification. Leave out what you think, what you checked and what you are proud of.
 4. **Change nothing while they work.** They would describe a building that is no longer there.
 5. Check the serious findings against the data yourself. Some will be wrong. Tell the person what came in, also when it is bad for you.
 6. Look for causes that rooms share. *Example, twin house: in three of three bedrooms the air conditioner blew at the pillow; one rule for placing them solved it.*
-7. Close every finding: fixed, disproved, or open with a name on it. A finding that a program could have found becomes a check, and `try_checks.py` proves that it works.
-8. Send somebody again after the repairs. Repairs bring faults of their own.
+7. Write down what each inspector said with `intent.py verdict`, bound to the design that they saw. When the design changes, it no longer counts, and `intent.py show` says so.
+8. Close every finding: fixed, disproved, or open with a name on it. A finding that a program could have found becomes a check, and `try_checks.py` proves that it works.
+9. Send somebody again after the repairs. Repairs bring faults of their own.
 
 ## The brief
 

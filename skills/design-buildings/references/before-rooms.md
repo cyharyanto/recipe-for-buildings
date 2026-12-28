@@ -20,7 +20,7 @@ For each point: the outcome, one mechanism, how to tell cheaply, and what happen
 
 **Outcome:** **the first sketch is already legal.** Coverage, floor area, height, setbacks and overhangs decide the shape more than taste does, and differ from one estate to the next. Ask for them before you draw, and ask what does *not* count: an open balcony up to a certain depth, a carport roof.
 
-**How to tell:** calculate them from the finished model at every build, and not once by hand. *Example, twin house: `house_checks.py` measures the built area against the limit in `project.json`.*
+**How to tell:** calculate them from the finished model at every build, and not once by hand. *Example, twin house: a check in `house_checks/halves.py` measures the built area against the limit in `project.json`.*
 
 ## Where water goes
 

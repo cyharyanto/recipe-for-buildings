@@ -2,7 +2,7 @@
 
 import sys, pyvista as pv, read_model as skpread
 
-S, _, model, _ = skpread.load(sys.argv[1])
+S, _, _, model = skpread.load(sys.argv[1])
 only = sys.argv[3:]
 pv.OFF_SCREEN = True
 NAME = {i: p.name for i, p in enumerate(model.pages, 1)}

@@ -1,0 +1,92 @@
+"""A wish holds only when everybody who has to look after it did so, on this very design."""
+
+import json
+import pathlib
+import tempfile
+
+import support
+from evidence import EARLIER, FAILS, HOLDS, NEVER, Looks, Verdicts, fingerprint
+from intent import CHECKS, Intent, as_text, describe, write_brief
+
+BRIEF = {
+    "aim": {"now": "a sketch", "in_the_end": "a home"},
+    "people": ["a grandmother"],
+    "wishes": [
+        {"id": "dry", "said": "it stays dry", "understood": "water runs away", "measured": "falls"},
+        {"id": "calm", "said": "a calm room", "understood": "no noise", "measured": "walls", "inspector": ["What do you hear?"]},
+        {"id": "forgotten", "said": "a place for shoes", "understood": "at the door"},
+    ],
+    "decided": [{"id": "pillars", "said": "the pillars stay", "understood": "eleven", "measured": "their number"}],
+}
+
+
+def building(folder, **changes):
+    (pathlib.Path(folder) / "brief.json").write_text(json.dumps(BRIEF | changes), encoding="utf-8")
+    return folder
+
+
+def states(folder, design):
+    rows = describe(Intent.read(folder), Looks(pathlib.Path(folder) / "evidence"), Verdicts(folder), design)
+    return {line.id: (holds, [s.state for s in standings]) for line, holds, standings in rows}
+
+
+def test_a_wish_holds_only_on_the_design_that_was_looked_at():
+    with tempfile.TemporaryDirectory() as d:
+        building(d)
+        looks, verdicts = Looks(pathlib.Path(d) / "evidence"), Verdicts(d)
+        assert states(d, "one")["dry"] == (False, [NEVER])
+        looks.record(CHECKS, "one", "2 checks", {"dry": [], "calm": [], "pillars": ["ten, and not eleven"]})
+        verdicts.record("calm", "inspector", "holds", "only birds", "one")
+        now = states(d, "one")
+        assert now["dry"] == (True, [HOLDS]) and now["calm"] == (True, [HOLDS, HOLDS])
+        assert now["pillars"] == (False, [FAILS])
+        later = states(d, "two")  # one number was changed: nobody has looked at this house yet
+        assert later["dry"] == (False, [EARLIER]) and later["calm"] == (False, [EARLIER, EARLIER])
+
+
+def test_the_word_of_one_does_not_stand_for_the_other():
+    with tempfile.TemporaryDirectory() as d:
+        building(d)
+        Looks(pathlib.Path(d) / "evidence").record(CHECKS, "one", "", {"calm": []})
+        assert states(d, "one")["calm"] == (False, [HOLDS, NEVER])
+        Verdicts(d).record("calm", "inspector", "unsure", "the pump may hum", "one")
+        assert states(d, "one")["calm"] == (False, [HOLDS, FAILS])
+
+
+def test_a_wish_that_nobody_looks_after_is_said_aloud():
+    with tempfile.TemporaryDirectory() as d:
+        building(d)
+        assert states(d, "one")["forgotten"][0] is False
+        assert "NOBODY LOOKS AFTER THIS" in as_text(Intent.read(d), Looks(d), Verdicts(d), "one")
+
+
+def test_gaps_between_wishes_and_checks_are_found_both_ways():
+    with tempfile.TemporaryDirectory() as d:
+        gaps = "\n".join(Intent.read(building(d)).gaps(["dry", "calm", "garden"]))
+        assert "pillars: something has to be measured" in gaps and "garden: a check serves this" in gaps and "dry" not in gaps
+
+
+def test_a_brief_without_an_aim_or_with_a_name_twice_is_refused():
+    with tempfile.TemporaryDirectory() as d:
+        support.stops(lambda: Intent.read(building(d, aim={"now": "a sketch"})), "in_the_end", "Ask the person")
+        support.stops(lambda: Intent.read(building(d, decided=[BRIEF["wishes"][0]])), "dry: is there twice")
+        support.stops(lambda: Intent.read(pathlib.Path(d) / "elsewhere"), "Nobody has written down yet")
+
+
+def test_the_inspector_hears_the_cold_questions_first_and_no_opinion_of_the_maker():
+    with tempfile.TemporaryDirectory() as d:
+        text = write_brief(Intent.read(building(d)), "bedroom")
+        assert text.index("FIRST") < text.index("THEN") < text.index("the pillars stay") < text.index("What do you hear?")
+        assert "falls" not in text  # what programs measure is nothing to look for
+
+
+def test_a_design_is_known_by_its_content():
+    with tempfile.TemporaryDirectory() as d:
+        a, b, c = (pathlib.Path(d) / n for n in "abc")
+        a.write_text('{"x": 0.1, "y": [1, 2]}')
+        b.write_text('{ "y": [1.0, 2], "x": 0.10000000001 }')
+        c.write_text('{"x": 0.101, "y": [1, 2]}')
+        assert fingerprint(a) == fingerprint(b) != fingerprint(c)
+
+
+support.run(globals())

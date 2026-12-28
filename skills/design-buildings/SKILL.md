@@ -81,7 +81,7 @@ So as soon as a sketch has shown what they like, settle a rough version of each,
 
 Look at photographs and drawings of the plot first. Then ask one short round of questions, at most four, with your suggestion first. Ask what would send the work another way: who will live or work there, what may change later, what the local office allows, and what they need at the end (an idea, a model to edit, drawings to price).
 
-Write each wish down in `brief.json`, in their words, with how you understood it and what will look after it: a check, an inspector, or the engineer. A remark that comes later is a new line. Keep what they decided apart from what you proposed, so that nobody "improves" a decision away.
+**Write down what they want, and hold everything against it.** **Outcome:** no wish and no decision is lost, and nobody believes that one holds when the design has changed since somebody looked. `brief.json` in the building's folder keeps each one: as it was said, how you understood it, **why it is needed**, and who looks after it: a program, an inspector, or the engineer. Show them your reading, because a wrong one is cheapest to correct now. A remark that comes later is a new line. What they decided stands apart from what you proposed, and silence is not a yes. `scripts/intent.py` shows for each line how it stands on this very design. A line that nobody looks after is shown as such.
 
 ### 2. Choose the standard, and ask what no standard knows
 
@@ -107,11 +107,13 @@ Every remark is one case of a kind. Look for the others before you answer: a sof
 
 ### 6. Let programs find what can be measured
 
-You write the checks for this building, because only you know what was agreed. The example has more than thirty to start from: nothing shares space, nothing floats, doors open fully, water falls all the way, every tap has a pipe, a person gets from the door to every bed.
+You write the checks for this building, because only you know what was agreed. Each one names the wishes that it serves, and says what it saw: a check that looked at nothing does not pass. **Decisions are measured too,** such as "the pillars stay", so that nobody changes them in silence. The example has about fifty to start from: nothing shares space, nothing floats, doors open fully, water falls all the way, every tap has a pipe, a person gets from the door to every bed.
 
 **Then break the building on purpose.** `scripts/try_checks.py` plants faults and tells which ones your checks miss. In the first house a check accepted pipes by their names while the pump was not connected to anything. All checks passed.
 
 ### 7. Send an inspector into each room
+
+**Write down what each one said,** with `intent.py verdict`. It counts for the design that they saw, and for no later one.
 
 Fresh eyes, one for each room, each as a strict inspector who also imagines living there. They get a pack from `scripts/room_packs.py` and never your opinion. In the first house two rounds of inspectors found a pump without a pipe to its tank and a balcony rail that a child could climb over, after every check had passed. `references/inspecting.md` has the brief to give them.
 
@@ -156,6 +158,9 @@ To see what this feels like, read `examples/twin-house/iterations.md`: nine roun
 | `scripts/solids.py` | walls, slabs and components as solids, in metres |
 | `scripts/sketchup.py` | writes a SketchUp file with SketchUp's own library, and has it reopen the file |
 | `scripts/read_model.py` | reads a saved file with a program that shares nothing with the writer |
+| `scripts/intent.py` | each wish and decision, who looks after it, and how it stands on this design; the brief for an inspector; what somebody said |
+| `scripts/checking.py` | runs the checks that a building brings, and keeps what they found for each wish |
+| `scripts/pipeline.py` | runs the steps of a build, holds the gate, and writes what was checked on this design and what was not |
 | `scripts/try_checks.py` | breaks the building on purpose, and tells which checks notice |
 | `scripts/room_packs.py` | plan, pictures and measured list of each room, for the inspectors |
 | `scripts/bar_clash.py` | finds reinforcing bars that share space |

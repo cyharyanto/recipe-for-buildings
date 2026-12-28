@@ -1,21 +1,231 @@
 {
-  "about": "What the owner wants, how it was understood, and what looks after it. Decisions are the owner's; proposals were never answered.",
-  "wishes": [
-    {"wish": "one house today, two homes later, split exactly on the border", "understood": "nothing of one half crosses the line, and nothing that carries is cut", "looked_after_by": ["check: nothing of one unit crosses the border or its side line", "check: nothing floats, after the split"]},
-    {"wish": "as large as the rules allow", "understood": "60 % coverage, 2.5 m setback, open balconies under 1.5 m are not counted", "looked_after_by": ["check: of the plot, limit", "check: setback"]},
-    {"wish": "the most living space", "understood": "arrangements are compared by it", "looked_after_by": ["inspector"]},
-    {"wish": "safe in an earthquake, every check under 100 % at the assumed value", "understood": "each half is a building of its own, with a gap", "looked_after_by": ["check: all that moves in an earthquake keeps 75 mm to both lines", "engineer"]},
-    {"wish": "rain is crazy there", "understood": "raised floors, falls, second ways out", "looked_after_by": ["check: ground, yard, balconies and canopies all fall away from the house", "check: every drain falls at least 1 % the whole way"]},
-    {"wish": "doors that hit nothing and leave a room that can be used", "understood": "also the way from the open door to the bed", "looked_after_by": ["check: hinged doors swing fully open without touching anything", "check: every room can be entered with its door open"]},
-    {"wish": "nobody trips over the stair", "understood": "no step stands in the living room, and one handrail runs all the way", "looked_after_by": ["check: no step or rail stands out into the living room", "check: unbroken handrail"]},
-    {"wish": "open space, and no pillar in the middle of a room", "understood": "pillars stay and end a wall; no doors at the border", "looked_after_by": ["inspector"]},
-    {"wish": "no seam to be seen between the halves", "understood": "panels fixed to one half that let the other move", "looked_after_by": ["check: panels hide the seam"]},
-    {"wish": "the facade is a layer to show and hide", "understood": "the base building is complete without it", "looked_after_by": ["check: the base building stands complete with the facade layer hidden"]},
-    {"wish": "water, light and network as in a home of today", "understood": "every fixture is reached, every room is lit, switched and cabled", "looked_after_by": ["check: fixtures get their water and drain", "check: every room is lit, switched, served and cabled"]}
-  ],
-  "decided": [
-    "the pillars stay", "an open bay between the halves today, without doors", "a flat ceiling downstairs, storey 3.10 m", "SDS 0.80 as the design value", "turning steps in the middle of the stair", "no back doors, the glass doors lead to the yard",
-    "television on the wall between the halves", "a reception for guests across both halves", "outdoor units on the balcony, out of sight", "tight car doors are accepted, and the entrance stays"
-  ],
-  "proposed": ["the left front room is a sitting or work room without a door until the split", "a wider kitchen window"]
+ "about": "What the owner wants and decided, retold, with what stands behind it and who looks after it. scripts/intent.py of the skill tells how to read and use it. The reasons are partly our reading.",
+ "aim": {
+  "now": "a draft that an engineer can check and a field team can review",
+  "in_the_end": "one home that is split into two later, built after an engineer has signed"
+ },
+ "people": [
+  "a family with children",
+  "grandparents who sleep downstairs",
+  "guests, sometimes many",
+  "somebody who cleans and cooks",
+  "a technician who comes to repair"
+ ],
+ "wishes": [
+  {
+   "id": "one-home-two-later",
+   "said": "one house on two plots, to be split later exactly on the border",
+   "understood": "Nothing of one half crosses the line, each half stands and works alone, and nothing that carries is cut.",
+   "why": "Families change faster than concrete.",
+   "measured": "Border, gap, collisions and support, in both states.",
+   "inspector": [
+    "Imagine the day of the split. What has to be torn out, and whom does it disturb?"
+   ]
+  },
+  {
+   "id": "as-large-as-allowed",
+   "said": "as large as the rules allow",
+   "understood": "60 % coverage, 2.5 m setback, open balconies under 1.5 m are not counted.",
+   "why": "Land is the dearest part of a small house.",
+   "measured": "Coverage and setback, from the model."
+  },
+  {
+   "id": "most-living-space",
+   "said": "as much living space as possible",
+   "understood": "Arrangements are compared by it, and the best one is taken.",
+   "why": "The first plan that works is rarely the best one.",
+   "inspector": [
+    "Which floor area does nobody ever use?"
+   ]
+  },
+  {
+   "id": "safe-in-an-earthquake",
+   "said": "every check under 100 % at the chosen earthquake value",
+   "understood": "Each half is a building of its own, with a gap to its neighbour and to the other half.",
+   "why": "Everything else can be repaired later.",
+   "measured": "Gap, seam, sleeves, the rules for concrete, and every bar.",
+   "programs": [
+    "house checks",
+    "concrete rules",
+    "bars"
+   ],
+   "engineer": [
+    "Would you sign the frame, its loads and its assumptions? What first would you not?"
+   ]
+  },
+  {
+   "id": "rain-runs-away",
+   "said": "the rainy season is fierce: raise the house, and think of falls and spouts",
+   "understood": "Water runs away by itself on the worst day, and has a second way when a drain is clogged.",
+   "why": "None of this can be added later.",
+   "measured": "Falls, levels, and the fill of pipes and gutters.",
+   "inspector": [
+    "It rains as hard as it can, and one drain is clogged. Where does the water go?"
+   ]
+  },
+  {
+   "id": "doors-and-rooms",
+   "said": "real doors, because they show what they hit and how much room is left",
+   "understood": "Every door opens, and leaves a way to the bed, the basin and out again.",
+   "why": "A plan without doors hides its faults.",
+   "measured": "Swings, ways of 60 cm in every room, and 80 cm through the ground floor.",
+   "inspector": [
+    "Come in with your hands full. Go to bed, get up at night, and leave in a hurry. What is in your way?"
+   ]
+  },
+  {
+   "id": "nobody-trips-on-the-stair",
+   "said": "nobody should trip over the stair",
+   "understood": "No step stands where people only pass, there is headroom, and one handrail runs all the way.",
+   "why": "Furniture and steps must not meet in the way of people.",
+   "measured": "Steps, headroom and handrail.",
+   "inspector": [
+    "Go down in the dark, carrying a child. Where do you hold on, and where do you put your feet?"
+   ]
+  },
+  {
+   "id": "nobody-gets-hurt",
+   "said": "safe for everybody who lives in it",
+   "understood": "Nothing to climb on at a rail, no current near water, and somebody who falls can be reached.",
+   "why": "A child, a guest and a grandparent all have to manage.",
+   "measured": "Rails, sockets and circuits.",
+   "inspector": [
+    "Be a child of four, and then somebody of eighty. What is dangerous?"
+   ]
+  },
+  {
+   "id": "open-and-no-pillar-in-sight",
+   "said": "open space, and no pillar in the middle of a room",
+   "understood": "The pillars stay and end a wall.",
+   "why": "People here like open space, and some buyers refuse a pillar in a room.",
+   "inspector": [
+    "Stand in each room. Do you notice a pillar or a beam?"
+   ]
+  },
+  {
+   "id": "no-seam-to-see",
+   "said": "the seam between the halves should not show",
+   "understood": "Panels are fixed to one half, and let the other move.",
+   "why": "What must be there for physics need not be seen.",
+   "measured": "The panels cover the gap, and nothing pushes them when the halves move.",
+   "inspector": [
+    "Can you tell where the two halves meet?"
+   ]
+  },
+  {
+   "id": "facade-is-a-layer",
+   "said": "the facade is a layer to show and hide",
+   "understood": "The base building is complete without it.",
+   "why": "What is fixed for safety is kept apart from what is free for taste.",
+   "measured": "The base building stands with the facade hidden."
+  },
+  {
+   "id": "services-of-today",
+   "said": "water, light, switches and network as in a home of today",
+   "understood": "Every fixture is reached, every room is lit, switched, served and cabled.",
+   "why": "What is not drawn is improvised on site.",
+   "measured": "Every pipe, device and circuit.",
+   "inspector": [
+    "Use everything in this room once. What is missing, out of reach, or in the wrong place?"
+   ]
+  },
+  {
+   "id": "good-nights",
+   "said": "people sleep well",
+   "understood": "No cold air on a pillow.",
+   "why": "Found by inspectors in three of three bedrooms.",
+   "measured": "Where each air conditioner blows.",
+   "inspector": [
+    "Lie down. What do you hear, feel and see?"
+   ]
+  },
+  {
+   "id": "others-can-go-on",
+   "said": "drawings and models that a field team, an engineer and a draughtsman can work with",
+   "understood": "Files open in their tools, bodies are sound, and there is a way to every part that needs repair.",
+   "why": "A draft is worth what the next person can do with it.",
+   "measured": "Bodies are closed, and the roof space can be reached.",
+   "engineer": [
+    "Could you go on from these files without beginning again?"
+   ]
+  }
+ ],
+ "decided": [
+  {
+   "id": "pillars-stay",
+   "said": "the pillars stay",
+   "understood": "Eleven in each half, 300 mm square.",
+   "why": "They carry the upper floor, and taking two out left 1 mm of the earthquake gap.",
+   "measured": "Their number and size."
+  },
+  {
+   "id": "open-bay",
+   "said": "the bay between the halves is open today, without doors",
+   "understood": "No wall and no door between the front and middle pillars.",
+   "why": "People here like open space.",
+   "measured": "Nothing stands in it."
+  },
+  {
+   "id": "flat-ceiling",
+   "said": "one flat ceiling downstairs, with a storey of 3.10 m",
+   "understood": "It hides beams, pipes and cables.",
+   "why": "It ends the unease of sitting under a beam.",
+   "measured": "Its height, and that no beam comes through."
+  },
+  {
+   "id": "earthquake-value",
+   "said": "0.80 stays the earthquake value of the design",
+   "understood": "SDS 0.80 g.",
+   "why": "Accepted by the owner, as long as every check stays under 100 %.",
+   "measured": "The value in project.json."
+  },
+  {
+   "id": "turning-steps",
+   "said": "the stair turns with winders in its middle",
+   "understood": "Four winders at the turn.",
+   "why": "So that no step stands in the living room.",
+   "measured": "Their number."
+  },
+  {
+   "id": "glass-doors-to-the-yard",
+   "said": "no back doors, the glass doors lead to the yard",
+   "understood": "One way out at the back of each half.",
+   "why": "With the glass doors working, a back door had lost its reason.",
+   "measured": "No hinged door in the back wall, and the glass doors are clear."
+  },
+  {
+   "id": "television-at-the-border",
+   "said": "the television stands at the wall between the halves",
+   "understood": "It keeps its place after the split, and the glass doors stay free.",
+   "why": "When two things want one place, move the one that can move.",
+   "measured": "Its distance from that wall."
+  },
+  {
+   "id": "one-reception",
+   "said": "a reception for guests across both halves",
+   "understood": "One group of seats, with a wide way around it.",
+   "why": "Hospitality is a main use of the house.",
+   "measured": "Seats on both sides, and the way around them."
+  },
+  {
+   "id": "outdoor-units-out-of-sight",
+   "said": "the outdoor units are hidden on the balcony",
+   "understood": "They stand below the top of the rail and away from it.",
+   "why": "The street sees the house every day.",
+   "measured": "Their height behind the rail."
+  },
+  {
+   "id": "tight-car-doors",
+   "said": "tight car doors are accepted, and the entrance stays",
+   "understood": "Bays of 3 m, with a car of 1.73 m.",
+   "why": "It is normal here for a plot of this width.",
+   "inspector": [
+    "Get out of the car on the driver's side. Is it as the owner accepted it?"
+   ]
+  }
+ ],
+ "proposed": [
+  "the left front room is a sitting or work room without a door until the split",
+  "a wider kitchen window"
+ ]
 }

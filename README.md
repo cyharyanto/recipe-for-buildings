@@ -40,8 +40,9 @@ Advice is forgotten under pressure, by people and by AI. A plan that cannot be b
 
 - **Taste comes first, and is free.** A first sketch, or three of them, takes minutes and is not checked. Its name says so. Nobody has to defend an idea before they have seen it.
 - **Then scripts stop the work.** In the example, drawings, quantities and SketchUp files are made only from a design that has just passed three things: the programmed rules for the frame, the test for bars that share space, and the checks of the house. When one fails, no file appears. **Not part of that gate,** and run by hand: the second solver, other soils and earthquakes, the planted faults, and the inspectors.
-- **Checks are tested with planted faults,** so that a pass means something. So far nine faults prove nine of the 34 checks of the house, and two tests prove that a stronger earthquake and weaker soil stop the frame. The others still have to earn that trust.
+- **Checks are tested with planted faults,** so that a pass means something. So far 20 of the 51 checks of the house have noticed a planted fault, and two tests prove that a stronger earthquake and weaker soil stop the frame. The others still have to earn that trust.
 - **Reviewers look at what no script can judge:** an inspector for each room, and rubrics for how the assistant worked.
+- **Every wish and decision is held against this very design.** Each says who looks after it: a program, an inspector or the engineer. When the design changes, what somebody said about the earlier one no longer counts. Today 11 of 24 hold for the twin house, and the page [what-was-checked.txt](examples/twin-house/result/what-was-checked.txt) names what is open and why.
 - **Numbers without a source are refused,** and formulas stop for a country that they do not belong to.
 
 This lowers the probability of a draft that cannot be engineered. It does not bring it to zero. **What it should make possible:** somebody without engineering knowledge arrives at a draft that is good enough to work on, and a small engineering team takes it from there, round by round, until it can be built.
@@ -93,7 +94,7 @@ Everything is public, in [`examples/twin-house/result`](examples/twin-house/resu
 | [`twin-house.skp`](examples/twin-house/result/twin-house.skp) | the house for SketchUp 2017 and newer, made of components, with the facade as a layer |
 | [`twin-house-structure.skp`](examples/twin-house/result/twin-house-structure.skp) | the frame of one unit with every bar |
 | [`twin-house.glb`](examples/twin-house/result/twin-house.glb) | the same house for Blender, made from the SketchUp file |
-| [`reports/`](examples/twin-house/result/reports) | the calculation rule by rule, the second solver, other soils and earthquakes, the checks, and nine faults planted to test some of them |
+| [`reports/`](examples/twin-house/result/reports) | the calculation rule by rule, the second solver, other soils and earthquakes, the checks, and twenty faults planted to test some of them |
 
 How it came about is there too: [the conversation, round by round](examples/twin-house/iterations.md), with its detours and mistakes, and [what each remark of its owner was for](examples/twin-house/steering.md), with the outcome behind it. It took 58 short messages.
 

@@ -1,4 +1,4 @@
-"""The house for the drawings and quantities. Clashes with the frame are tested by house_checks.py on the saved file."""
+"""The house for the drawings and quantities. Clashes with the frame are tested by house_checks on the saved file."""
 
 
 def house():

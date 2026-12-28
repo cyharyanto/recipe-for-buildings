@@ -18,7 +18,7 @@ The loop, for every version:
 1. The person looks, and says what strikes them. "Weird" is enough.
 2. The AI asks what kind of thing this is an example of, and finds the others of that kind.
 3. It repairs all of them, and says what the repair costs elsewhere.
-4. It writes a check, plants the fault, and sees the check fail.
+4. It writes the remark into the brief with the reason behind it, writes a check that names it, plants the fault, and sees the check fail.
 5. From then on that check runs at every change. The person's eye is free for the next thing.
 
 ## Ten questions of an experienced eye

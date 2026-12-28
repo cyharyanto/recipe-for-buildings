@@ -1,14 +1,14 @@
 """Electrical, network, water and drainage of ONE unit (left), as data in metres. The right unit is the mirror image: each has
 its own meters, panel, tank, pump, septic unit and network box, so nothing has to be cut or shared when the units part.
 
-house.py turns this into solids, house_checks.py tests it, sheets draws it, quantities.py counts it.
+house.py turns this into solids, house_checks tests it, sheets draws it, quantities.py counts it.
 Device: (id, kind, room, x, y, z, faces, circuit, controls/notes). `faces` is the direction the device looks: +x -x +y -y up down.
 """
 
 import math
+from levels import C1, C2, F1, F2
 from project import PLOT
 
-F1, F2, C1, C2 = 0.20, 3.30, 2.84, 6.07  # finished floors; undersides of the two ceilings. Ground floor: 2.64 m clear
 SW, SO, KT = 1.20, 0.30, 1.15  # heights above floor: switches, sockets, sockets over a worktop
 
 D = []
@@ -467,7 +467,7 @@ KITCHEN = {
     "Udara penghisap asap",
 }  # on the right side these come with the kitchen, at the split
 
-# Every fixture and what must reach it: (name, box x0 x1 y0 y1 z0 z1, systems). house_checks.py measures the distance.
+# Every fixture and what must reach it: (name, box x0 x1 y0 y1 z0 z1, systems). house_checks measures the distance.
 FIXTURES = [
     ("Kloset K. mandi 1", (0.225, 0.925, 9.20, 9.58, 0.17, 0.95), ("cold", "soil")),
     ("Wastafel K. mandi 1", (1.95, 2.45, 8.30, 8.72, 0.85, 1.05), ("cold", "hot", "waste")),

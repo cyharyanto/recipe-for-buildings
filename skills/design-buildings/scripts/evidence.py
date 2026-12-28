@@ -1,0 +1,102 @@
+"""What was looked at, by whom, and on which version of the design.
+
+A look says nothing about a design that has changed since. So each one is kept with the fingerprint of the design that it saw, and a look at
+another version counts as none. Programs leave theirs in the folder of the build. What people and inspectors say is kept with the building,
+in verdicts.json, because no program can make it again.
+"""
+
+import dataclasses
+import hashlib
+import json
+import pathlib
+
+HOLDS, FAILS, EARLIER, NEVER = "holds", "fails", "saw an earlier version", "never looked at"
+VERDICTS = ("holds", "fails", "unsure")
+
+
+def _settled(value):
+    """The same value for every computer: another processor may round the last digit differently."""
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        return round(float(value), 6) + 0.0
+    if isinstance(value, dict):
+        return {str(k): _settled(v) for k, v in sorted(value.items(), key=lambda kv: str(kv[0]))}
+    if isinstance(value, (list, tuple)):
+        return [_settled(v) for v in value]
+    return value
+
+
+def fingerprint(*files):
+    """A short name for exactly this design, made from the content of its files and not from their dates."""
+    text = json.dumps([_settled(json.loads(pathlib.Path(f).read_text(encoding="utf-8"))) for f in files], sort_keys=True)
+    return hashlib.sha256(text.encode()).hexdigest()[:12]
+
+
+@dataclasses.dataclass(frozen=True)
+class Standing:
+    """How something stands: the state, who says so, and the words that belong to it."""
+
+    state: str
+    who: str
+    words: str = ""
+
+    @property
+    def holds(self):
+        return self.state == HOLDS
+
+    def __str__(self):
+        return f"{self.who}: {self.state}" + (f", {self.words}" if self.words else "")
+
+
+def _read(file, otherwise):
+    return json.loads(file.read_text(encoding="utf-8")) if file.exists() else otherwise
+
+
+class Looks:
+    """What programs found. One file for each kind of look, such as "house checks"."""
+
+    def __init__(self, folder):
+        self.folder = pathlib.Path(folder)
+
+    def _file(self, who):
+        return self.folder / (who.replace(" ", "-") + ".json")
+
+    def record(self, who, design, covered, findings):
+        """findings: {wish or "": [text]}. A wish without findings still has to be named, or nobody knows that it was looked at."""
+        self.folder.mkdir(parents=True, exist_ok=True)
+        text = json.dumps(dict(design=design, covered=covered, findings=findings), indent=1, ensure_ascii=False)
+        self._file(who).write_text(text + "\n", encoding="utf-8")
+
+    def standing(self, who, design, wish=None):
+        """How the design stands after this look: all of it, or what belongs to one wish."""
+        look = _read(self._file(who), None)
+        if look is None or (wish is not None and wish not in look["findings"]):
+            return Standing(NEVER, who)
+        if look["design"] != design:
+            return Standing(EARLIER, who)
+        found = look["findings"][wish] if wish is not None else [f for some in look["findings"].values() for f in some]
+        return Standing(FAILS, who, f"{len(found)} findings, the first: {found[0]}") if found else Standing(HOLDS, who, look["covered"])
+
+
+class Verdicts:
+    """What people and inspectors said, line by line. A line is a wish of the brief, or a room."""
+
+    def __init__(self, building):
+        self.file = pathlib.Path(building) / "verdicts.json"
+
+    def read(self):
+        return _read(self.file, [])
+
+    def record(self, line, who, verdict, why, design):
+        if verdict not in VERDICTS:
+            raise SystemExit(f"A verdict is {', '.join(VERDICTS)}, and not {verdict!r}.")
+        entries = [*self.read(), dict(line=line, who=who, verdict=verdict, why=why, design=design)]
+        self.file.write_text(json.dumps(entries, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    def standing(self, line, who, design):
+        said = [v for v in self.read() if v["line"] == line and v["who"] == who]
+        if not said:
+            return Standing(NEVER, who)
+        last = said[-1]
+        if last["design"] != design:
+            return Standing(EARLIER, who, f"and said {last['verdict']}: {last['why']}")
+        return Standing(HOLDS if last["verdict"] == "holds" else FAILS, who, f"{last['verdict']}: {last['why']}")

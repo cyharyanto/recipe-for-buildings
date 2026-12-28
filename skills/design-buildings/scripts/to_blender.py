@@ -42,10 +42,10 @@ def scene(solids):
 if __name__ == "__main__":
     if len(sys.argv) != 3:
         raise SystemExit(__doc__)
-    solids, open_edges, _, _ = read_model.load(sys.argv[1])
+    solids, open_edges, note, _ = read_model.load(sys.argv[1])
     if open_edges:
         raise SystemExit(f"{len(open_edges)} solids are not closed, for example {open_edges[0]}")
     whole = scene(solids)
-    whole.metadata["note"] = read_model.note(sys.argv[1]) or "Draft. Not for construction."
+    whole.metadata["note"] = note or "Draft. Not for construction."
     whole.export(sys.argv[2])
     print(len(solids), "solids in", len({s[2] for s in solids}), "tags")

@@ -1,6 +1,6 @@
 """One example facade, Japandi, as a layer over the base building: hide its layer and the base building is there unchanged.
 
-INVARIANTS (house_checks.py): it takes nothing away from the base building and enters none of it; each unit carries its own half, clear
+INVARIANTS (house_checks): it takes nothing away from the base building and enters none of it; each unit carries its own half, clear
 of the earthquake gap; only the cover board crosses the border, fixed to the left unit. Another facade = another file like this one.
 """
 
@@ -8,11 +8,11 @@ from shapely.geometry import box as sb
 from shapely.ops import unary_union
 from solids import define, block, side, solid
 import doors, services as mep
+from levels import F1, F2
 from roof import under
 
 O, B, R = "Facade oak", "Facade black steel", "Facade roof sheet"
 MATERIALS = {O: (190, 146, 100, 1), B: (38, 38, 40, 1), R: (58, 60, 64, 1), "Facade stone": (176, 172, 162, 1), "Facade plaster": (238, 235, 228, 1)}
-F1, F2 = doors.F1, doors.F2
 
 
 def pads():
@@ -127,9 +127,10 @@ def one_unit(ST, SKY, roof_holes):
 
 
 def closed_door():
-    """Until the split the right unit's front door is a window like its neighbour: the boards run on below and above it."""
+    """Until the split the right unit's front door is a window like its neighbour: the boards run on below and beside it. Above the door they are
+    already there, as part of the unit."""
     d, w = doors.BY["Front door"], doors.WINDOWS["Living window"]
-    return define("Facade, Japandi, boards below the window of the future door", cladding(d["o"][0], d["o"][1], F1, 2.47, [(*d["o"], w[3], d["top"])]))
+    return define("Facade, Japandi, boards below the window of the future door", cladding(d["o"][0], d["o"][1], F1, d["top"], [(*d["o"], w[3], d["top"])]))
 
 
 def cover(ST):

@@ -1,16 +1,35 @@
-"""Reads a building back as solids: (group, name, tag, mesh, material).
+"""Reads a building back as solids, see building.Solid.
 
 A .skp is read from SketchUp's own faces and edges with openskp, a reader that shares nothing with the library that wrote the file. So a check
 sees what is really in the file. A .json model is read as well, for a computer without SketchUp, such as the one that runs CI.
 """
 
-import json, os
-import numpy as np, trimesh, manifold3d
+import json
+import os
+import typing
+
+import manifold3d
+import numpy as np
+import trimesh
+
+from building import Solid
 
 
-def from_json(path):
-    """The solids of a model before it goes to SketchUp. Same tuple as load()."""
-    data, S, open_edges = json.load(open(path, encoding="utf-8")), [], []
+class Reading(typing.NamedTuple):
+    solids: list
+    open_edges: list  # names of solids whose surface is not closed
+    note: str  # what the file says about itself, such as that it is a draft
+    source: object  # the SketchUp model with its scenes, or None
+
+
+def look(name, rgb, opacity):
+    """A colour as glTF wants it: linear, from 0 to 1."""
+    return dict(pbrMetallicRoughness=dict(baseColorFactor=[(c / 255) ** 2.2 for c in rgb] + [opacity]), name=name)
+
+
+def from_data(data):
+    """The solids of a model before it goes to SketchUp."""
+    S, open_edges = [], []
     for p in data["parts"]:
         v = np.array(p["vec"], float)
         n = v / np.linalg.norm(v)
@@ -35,33 +54,15 @@ def from_json(path):
         m = trimesh.Trimesh(np.concatenate([pts, pts + v]), np.concatenate([cap[:, ::-1], cap + k, *side]), process=False)
         if not m.is_watertight:
             open_edges.append(p["name"])
-        r, g, b, a = data["materials"][p["material"]]
-        S.append(
-            (
-                p["group"],
-                p["name"],
-                p["tag"],
-                m,
-                dict(pbrMetallicRoughness=dict(baseColorFactor=[(c / 255) ** 2.2 for c in (r, g, b)] + [a]), name=p["material"]),
-            )
-        )
-    return S, open_edges, None, None
-
-
-def note(path):
-    """What the file says about itself, such as that it is a draft."""
-    if os.path.splitext(path)[1] == ".json":
-        with open(path, encoding="utf-8") as f:
-            return json.load(f).get("note", "")
-    from openskp import SkpFile
-
-    model = SkpFile.open(path).parse()
-    return getattr(model, "description", "") or ""
+        *rgb, opacity = data["materials"][p["material"]]
+        S.append(Solid(p["group"], p["name"], p["tag"], m, look(p["material"], rgb, opacity)))
+    return Reading(S, open_edges, data.get("note", ""), None)
 
 
 def load(path):
     if os.path.splitext(path)[1] == ".json":
-        return from_json(path)
+        with open(path, encoding="utf-8") as f:
+            return from_data(json.load(f))
     from openskp import SkpFile
 
     skp = SkpFile.open(path)
@@ -102,7 +103,7 @@ def load(path):
 
     def colour(mid):
         c = model.materials_by_id[mid]
-        return dict(pbrMetallicRoughness=dict(baseColorFactor=[(v / 255) ** 2.2 for v in c.color[:3]] + [float(c.transparency)]), name=c.name)
+        return look(c.name, c.color[:3], float(c.transparency))
 
     def matrix(i):
         M = np.array(instance_matrix_to_4x4(i.matrix), float).reshape(4, 4).T
@@ -121,7 +122,7 @@ def load(path):
                 x.apply_transform(M)
             if x.volume < 0:
                 x.invert()
-            S.append((unit, name, tag, x, colour(inst.material_id)))
+            S.append(Solid(unit, name, tag, x, colour(inst.material_id)))
             return
         for k in d.instances:
             if d.name.startswith("Structure"):
@@ -133,4 +134,4 @@ def load(path):
         T = matrix(top)
         for i in byid[top.ref_idx].instances:
             walk(top.name, i, T, i.name, i.layer)
-    return S, open_edges, model, None
+    return Reading(S, open_edges, getattr(model, "description", "") or "", model)
