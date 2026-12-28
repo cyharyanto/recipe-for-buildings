@@ -8,6 +8,14 @@ Each entry says what should be true for the person who plans a building. The way
 
 **A small engineering team can take a draft and iterate on it.** What should hold: they change a size, a load or a wall, all checks run, and they see what moved, without asking whoever made the draft. *For example: the engineer's corrections come back as data, with a list of what changed in drawings and quantities between two versions.*
 
+**Somebody with a cheap phone and an ordinary chat can begin.** This recipe asks for an assistant that runs programs, and so it misses many of the people it is for. What should hold: a person begins in their own language with what they have, gets something useful, and loses nothing when they go on elsewhere. *For example, three doors: paper or a chat, an assistant that can work with files, and the full setup. The first is one page to paste, in Indonesian and English, that asks about plot, people, habits and plans and ends in a brief for the engineer. It gives no size for anything that carries. The test: a phone, a free chat, and "Saya punya tanah 6 x 15".*
+
+**A project outlives the assistant that began it.** What should hold: another assistant, or a person without one, takes up the work after the whole conversation is lost, and knows what was wished, decided, assumed, checked and left open, and which files are out of date. *For example: a folder that belongs to the owner, with the brief, the data of the plot and one page to resume from. It is tried by changing the assistant in the middle.*
+
+**Every handover says what was checked, what failed, and what was never run.** Today the second solver, other soils and earthquakes, the planted faults and the inspectors stand outside the gate, and only a text says so. *For example: the build writes that list for this very version onto the first sheet, asks for the planted faults as well, and knows which version the inspectors saw.*
+
+**The saved file proves itself.** Some checks compare with the data that the house was made from. *For example: water, power and doors are read back from the SketchUp file and followed there.*
+
 **The person knows what it will cost, and what each wish costs, in local terms.** Today there are quantities and no prices. What should hold: a full bill of quantities by kind of work, and a detailed budget in the form that builders and banks of that place expect, with prices of that region and that month, and with their source and date. When a wall moves or a wish is added, the budget moves with it, and the difference is shown. *For example, for Indonesia: a bill of quantities and a budget (RAB) built from unit price analyses for labour, material and equipment, with the prices of one district as a file of their own, beside the standard. A price without a source and a date is refused, like a load without a clause.*
 
 **The weak numbers are looked up.** Nearly all concrete limits come from papers that quote SNI 2847:2019. *For example: somebody who owns the standard goes through `standards.py indonesia --weak`, clause 18.7.3.1 first.*
@@ -20,7 +28,13 @@ Each entry says what should be true for the person who plans a building. The way
 
 **The engineer's list gets shorter.** Stair, lintels, railings, canopy, yard walls, wind, the stiffness of walls, sagging over years. Each comes with a case that was solved by hand.
 
+**A second, different building has been designed with it.** What should hold: what is general and what belonged to the twin house is known from two cases, and not guessed from one. It comes before the next entry.
+
 **A new building starts without copying the first one.** Today the calculation of the frame is written for the twin house. *For example: grid, storeys and loads become data, and the solver moves into the skill.*
+
+**A small model on an ordinary laptop is enough for much of it.** What should hold: the weaker the model, the smaller and clearer its task, and the bar stays where it is. *For example: a building is described as data, tested programs measure and check it, and the model explains one conflict at a time and talks with the owner. This needs the two entries before it.*
+
+**Whether it reaches people is measured, too.** *For example: can somebody make a useful brief on a phone, go on with another assistant, understand without training why a plan failed, and hand it to a professional who uses no AI?*
 
 ## More standards
 
@@ -35,3 +49,5 @@ Each entry says what should be true for the person who plans a building. The way
 - The SketchUp file is written on Linux and macOS too.
 - Drawings come in the language of the site, from one set of data.
 - It works with other agents and models.
+- `doctor.py` asks what the assistant can do, and not only what the computer has.
+- A page in the browser draws a plot, places rooms and checks doors and ways, without any AI. That is a project of its own, and it could read and write the same data.

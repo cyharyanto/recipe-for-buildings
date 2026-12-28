@@ -67,7 +67,7 @@ So as soon as a sketch has shown what they like, settle a rough version of each,
 |---|---|---|---|
 | **A sketch for taste** | to find out what they like, in minutes | nothing stops it. Keep three things in mind: roughly inside the lines of the plot, a stair that could fit, walls that could stand above each other | plain models in two or three variants, named as sketches |
 | **A working draft** | to settle the building | the bones are tested first, in the order of "Physics before rooms". All checks run after each change, and what fails is listed. It does not stop the talk | the model, and a short list of what does not hold yet |
-| **For the engineer** | to be worked on by others | a script holds the gate: everything passes, or no file appears | drawings, quantities, calculation, models |
+| **For the engineer** | to be worked on by others | a script holds the gate: its checks pass, or no file appears. Say what the gate does not cover, and whether it was run | drawings, quantities, calculation, models |
 
 - **Say in one line which stage a file is,** and put it into its name: `sketch-not-checked`.
 - **In a sketch, name at most the one thing that may not survive,** such as "this open corner will probably need a column". Then let them dream on.
@@ -123,7 +123,7 @@ Design to the standard, then draw every bar as a solid and test whether two of t
 
 ### 9. Make what others need
 
-**Let a script hold the gate.** Files for others are made only from a design that has just passed all its checks, and nothing appears when one fails. A convincing drawing of something that cannot be built is the fault that this recipe exists to prevent. *Example, twin house: `build.py` of the twin house calculates and checks before each drawing, table and model.*
+**Let a script hold the gate.** Files for others are made only from a design that has just passed the checks of the gate, and nothing appears when one fails. Name what stands outside it, such as a second solver or the inspectors, and say whether that was done for this version. A convincing drawing of something that cannot be built is the fault that this recipe exists to prevent. *Example, twin house: `build.py` of the twin house calculates and checks before each drawing, table and model.*
 
 Drawings, quantities, the model and the picture come from the same data, so they cannot disagree. `references/drawings.md` tells what makes them usable on site and how they are tested.
 

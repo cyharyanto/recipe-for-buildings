@@ -37,7 +37,7 @@ The AI works here as a draughtsman, a calculator and a checker who never gets ti
 Advice is forgotten under pressure, by people and by AI. A plan that cannot be built often looks as convincing as one that can. So good practice stands in the way here, instead of on a page:
 
 - **Taste comes first, and is free.** A first sketch, or three of them, takes minutes and is not checked. Its name says so. Nobody has to defend an idea before they have seen it.
-- **Then scripts stop the work.** In the example, drawings, quantities and SketchUp files are made only from a design that has just passed the frame, every bar and every check of the house. When one fails, no file appears.
+- **Then scripts stop the work.** In the example, drawings, quantities and SketchUp files are made only from a design that has just passed three things: the programmed rules for the frame, the test for bars that share space, and the checks of the house. When one fails, no file appears. **Not part of that gate,** and run by hand: the second solver, other soils and earthquakes, the planted faults, and the inspectors.
 - **Checks are tested with planted faults,** so that a pass means something. So far nine faults prove nine of the 34 checks of the house, and two tests prove that a stronger earthquake and weaker soil stop the frame. The others still have to earn that trust.
 - **Reviewers look at what no script can judge:** an inspector for each room, and rubrics for how the assistant worked.
 - **Numbers without a source are refused,** and formulas stop for a country that they do not belong to.
@@ -108,6 +108,12 @@ How it came about is there too: [the conversation, round by round](examples/twin
 **Indonesia is the first.** Its numbers live in [one file](skills/design-buildings/standards/indonesia.json), each with its clause and how it is known. The earthquake standard SNI 1726:2019 was read in full text. The concrete standard SNI 2847:2019 was only seen through papers that quote it, and the electrical and plumbing standards were not read. The file says so for each number.
 
 Other countries can follow. A country whose standards belong to the same family of codes needs a new file. One from another family, such as Eurocode, needs its own formulas as well, and until it has them the calculation stops instead of giving a number. [How to add one](skills/design-buildings/references/standards.md).
+
+## Bring whatever you have
+
+The building, the decisions and the project stay yours, whichever AI you use, and also when you stop using one. What you bring decides how far you get, and **never how much is asked of the building:** what could not be calculated or checked is told as open, and not passed.
+
+Today the recipe needs an assistant that can run programs. To begin with a phone and an ordinary chat is not possible yet, and stands near the top of the [roadmap](ROADMAP.md).
 
 ## What you need
 

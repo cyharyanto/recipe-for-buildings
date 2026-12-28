@@ -11,8 +11,9 @@
   python3 build.py sketchup           both SketchUp files, tested after writing. Needs SketchUp's library, see sketchup.py
   python3 build.py rooms              a pack for each room, for the inspectors
 
-What others will work with - drawings, quantities, SketchUp files - is made only from a design that has just passed every check. When one fails,
+What others will work with - drawings, quantities, SketchUp files - is made only from a design that has just passed the frame rules, the bars and the house checks. When one fails,
 no such file appears, so that nobody can take a design that cannot be built for a finished one.
+Not part of this gate, and run by hand: trial, solver, assumptions, and the inspectors.
 
 Add --out FOLDER to choose where the files go; without it, to out/ beside this file.
 """
