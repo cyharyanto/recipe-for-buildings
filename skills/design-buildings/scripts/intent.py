@@ -169,11 +169,11 @@ def ending(intent, looks, verdicts, design):
     return True, "THE BUILDING MATCHES THE INTENT, as far as this design was looked at. An engineer has to check it before anybody builds"
 
 
-def seen_by_the_person(verdicts, design):
-    """What the person said to a draft, or that nobody has written down that they saw one."""
+def said_by_the_person(verdicts, design):
+    """What the person said to a draft, or that nobody has written it down. Whether they saw one is not known here."""
     said = verdicts.standing(TASTE, OWNER, design)
     return (
-        "THE PERSON HAS NOT SEEN IT: nobody has written down what they said to a draft of taste"
+        "ASK THE PERSON whether they would feel at home in it: nobody has written down what they said to a draft of taste"
         if said.state == NEVER
         else f"What the person said to a draft of taste: {said}"
     )
@@ -188,7 +188,7 @@ def unserved(intent, looks):
 def as_text(intent, looks, verdicts, design):
     rows = describe(intent, looks, verdicts, design)
     out = [f"WAITS FOR THE OWNER, and the design stays as it was wanted: {a}" for a in intent.conflicts]
-    out += [seen_by_the_person(verdicts, design), *(f"NOBODY CHECKS THIS: {gap}" for gap in unserved(intent, looks))]
+    out += [said_by_the_person(verdicts, design), *(f"NOBODY CHECKS THIS: {gap}" for gap in unserved(intent, looks))]
     out += [f"Now: {intent.aim['now']}", f"In the end: {intent.aim['in_the_end']}", f"Design: {design}", ""]
     for line, holds, standings in rows:
         out.append(f"{'holds' if holds else 'OPEN '}  {'decided' if line.decided else 'wish   '}  {line.id}: {line.said}")

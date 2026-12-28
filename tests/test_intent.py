@@ -80,12 +80,12 @@ def test_a_wish_without_a_check_is_named_on_the_page():
         assert "CHECKS THIS: cheap" not in page()  # another program looks after it
 
 
-def test_the_page_says_whether_the_person_has_seen_a_draft():
+def test_the_page_says_what_the_person_said_to_a_draft_or_that_they_have_to_be_asked():
     with tempfile.TemporaryDirectory() as d:
         building(d)
-        assert "THE PERSON HAS NOT SEEN IT" in text(d)
+        assert "ASK THE PERSON" in text(d)
         Verdicts(d).record("taste", "owner", "fails", "somebody would feel weird in it", "one")
-        assert "THE PERSON HAS NOT SEEN IT" not in text(d) and "somebody would feel weird in it" in text(d)
+        assert "ASK THE PERSON" not in text(d) and "somebody would feel weird in it" in text(d)
         assert "saw an earlier version" in as_text(Intent.read(d), Looks(d), Verdicts(d), "two")  # their word stays, and so does that the design changed since
 
 

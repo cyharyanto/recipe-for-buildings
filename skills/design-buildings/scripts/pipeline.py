@@ -102,6 +102,6 @@ class Build:
             print(f"ASK THE OWNER before anything changes: {a}")
         for gap in intent.unserved(told, self.looks):
             print(f"NOBODY CHECKS THIS: {gap}")
-        print(intent.seen_by_the_person(self.verdicts, self.design))
+        print(intent.said_by_the_person(self.verdicts, self.design))
         print(end)
         (self.out / "what-was-checked.txt").write_text("\n".join(text) + "\n", encoding="utf-8")

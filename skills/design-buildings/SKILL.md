@@ -43,7 +43,7 @@ This recipe holds **outcomes**, and **guidance** on how to reach them. What one 
 
 - **Ask early whether there is a site survey,** and tell the person in plain words which default you use without one. Look for the local building rules as well.
 - **Stay conceptual when you talk with the person,** until they clearly go to technical details.
-- **Let them have a draft of taste first,** without too much checking, and before reviewers shape it. It says that it was not checked and is not finished. Write down what they said to it: until then the page of what was checked says that they have not seen it.
+- **Let them have a draft of taste first,** without too much checking, and before reviewers shape it. It says that it was not checked and is not finished. Write down what they said to it: until then the page of what was checked says that they still have to be asked.
 - **Settle early what physics dictates,** because it shapes the architecture.
 - **Decompose into encapsulated units,** and look at the interface of each to the rest.
 - **Build from components that can be used again,** with the look as a layer on top of the base building.
