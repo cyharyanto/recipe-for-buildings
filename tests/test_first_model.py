@@ -10,6 +10,7 @@ import tempfile
 import support
 import read_model
 import room_packs
+import solids
 
 
 def test_the_smallest_building_works():
@@ -33,7 +34,9 @@ def test_the_smallest_building_works():
 
 
 def test_every_file_of_the_house_says_that_it_is_a_draft():
-    data = json.loads((support.HOUSE / "result/twin-house.json").read_text(encoding="utf-8"))
+    text = (support.HOUSE / "result/twin-house.json").read_text(encoding="utf-8")
+    data = json.loads(text)
+    assert text == solids.as_text(data), "write the model with solids.write, so that a change shows what it touched"
     assert "NOT FOR CONSTRUCTION" in data["note"]
     for f in (support.HOUSE / "result/reports").glob("*.txt"):
         assert "Not for construction" in f.read_text(encoding="utf-8").splitlines()[0], f.name

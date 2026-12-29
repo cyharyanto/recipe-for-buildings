@@ -10,12 +10,13 @@ can be entered with its door open. What is only there until the split is tagged 
 Needs the Python environment of structure/ (numpy, shapely).
 """
 
-import json, math, sys
+import math, sys
 import numpy as np
 import project
 import services as mep
 import doors
 import roof
+import solids
 from layers import (
     SITE,
     LAND,
@@ -1030,5 +1031,5 @@ def build():
 
 
 if __name__ == "__main__":
-    json.dump(build(), open(sys.argv[1], "w"), indent=1)
+    solids.write(sys.argv[1], build())
     print(len(parts), "solids;", len(COMP), "components, placed", len(INST), "times")

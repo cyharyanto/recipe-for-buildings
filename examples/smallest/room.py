@@ -1,6 +1,5 @@
 """The smallest building: one room, to see how a model is written. Run it with the skill's scripts in PYTHONPATH. It writes model.json here."""
 
-import json
 import solids
 from solids import COMP, INST, block, box, define, parts, place, prism, rect_xz
 
@@ -24,5 +23,4 @@ model = dict(
     materials={"Wall": (244, 241, 234, 1), "Wood": (164, 118, 76, 1)},
     scenes=[plan],
 )
-with open("model.json", "w") as f:
-    json.dump(model, f)
+solids.write("model.json", model)
