@@ -8,7 +8,7 @@ One home on two joined plots of 6 x 15 m. Later it can become two homes, split e
 
 ## What its owner said
 
-- **One brief:** the plot, the split later on, and twelve points that a home should meet, such as real sizes, reduced mobility, tropical weather and foreseeable mistakes.
+- **One brief:** the plot, the split later on, and twelve points that a home should meet, such as real sizes, reduced mobility, tropical weather and foreseeable mistakes. Values of the soil could be looked up or made up.
 - **Five short remarks after the first complete version:** the drawings should become one PDF like that of the first house. The pictures lacked "human quality". And three about where the bars, the bins, the drying frame and the bare concrete came from: not from the owner, and what comes from the designer is no more than an example.
 
 Everything else was worked out with the recipe. **It was no fresh start, though.** The designer had designed the twin house with the same owner, had written the recipe, and knew what had been said there.
@@ -24,7 +24,7 @@ Everything else was worked out with the recipe. **It was no fresh start, though.
 
 ## The files
 
-`python3 build.py files` makes them in `result/`, and only when the gate holds.
+`python3 build.py files` makes the model, the drawings, the workbook and the page of what was checked in `out/`, and only when the gate holds. `build.py trial` and `build.py more` write further reports there. What is published in `result/` was copied from it. The workbook was computed in Excel in between, so that every formula has its value. The pictures come from `render/make.py`, and the drawings take them up when they show the same design.
 
 | File | What it holds |
 |---|---|
@@ -35,6 +35,7 @@ Everything else was worked out with the recipe. **It was no fresh start, though.
 | `quantities.xlsx` | quantities, costs, bar list, 50 years, energy, carbon |
 | `what-was-checked.txt` | what was looked at on this very design, by whom, and what nobody looked at |
 | `skylight-house.json` | the same solids as data, for programs |
+| `skylight-house.glb` | the home for Blender, made from the SketchUp file with `to_blender.py` |
 | `reports/` | what each program said: the calculation rule by rule, a second solver, other soils and earthquakes, light and heat, the checks, and the planted faults |
 
 ## What does not hold
@@ -73,7 +74,7 @@ The home had never been shown to the owner as a draft for taste.
 
 ## How it was looked at
 
-Two rounds of seven inspectors, one for each part of the home, who knew nothing of the design. Then, after the owner's remark and the changes that followed, five more and one visitor who was asked only how it feels. What they answered is in [verdicts.json](verdicts.json); the third round is retold there in short.
+Two rounds of seven inspectors, one for each part of the home, who knew nothing of the design. Then, after the owner's remark and the changes that followed, five more, who shared the seven parts among them, and one visitor who was asked only how it feels. What they answered is in [verdicts.json](verdicts.json); the third round is retold there in short.
 
 | | First look | Second look | Third look |
 |---|---|---|---|
