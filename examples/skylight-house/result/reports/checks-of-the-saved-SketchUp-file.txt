@@ -1,0 +1,66 @@
+Draft for review. Not for construction. No engineer has checked it.
+
+PASS What a unit needs arrives there, and what it gives leaves: 538 connections followed to their other end
+PASS The space that a unit needs is free: to use it, to move it, to look after it: 378 spaces around units looked into
+PASS Every unit stands where its border was drawn: 428 units compared with the file; 142 components
+PASS Something real holds every unit: 793 units, each with what is under or behind it
+PASS Water, gas and electricity keep apart: 162 switches, sockets and boxes held against every place where water splashes
+PASS Every circuit carries what hangs on it: 26 circuits in both halves; the fullest 60% of its breaker
+PASS Every body is closed: 3497 bodies
+PASS Bodies share space only for a reason: 3714 pairs that come close; meant: 14 a valve sits in its pipe; 246 cables lie on a tray; 703 a pipe or cable goes through a wall, a ceiling or the ground; 36 a pipe goes through the raft in a sleeve; 8 a plate let into the wall holds the rail; 20 a leaf moves; its way is tested as a space; 12 a post stands on the raft, through the floor finish; 6 a base stands in the ground; 54 a pit in the ground takes pipes in; 801 pipes of the same kind meet; 4 a pipe lies in its sleeve; 140 a pipe or cable goes into the thing that it serves; 28 a pipe goes through its cover; 2 a lid for a rod sits on its pipe; 246 parts of one thing
+PASS Each half stays on its side, and leaves the gap that an earthquake needs: frame and walls stand at least 100 mm from every line
+PASS The home covers no more of the plot than allowed, and keeps the setback: 107.3 m2 covered, 59.6% of the plot; the house begins 2.50 m from the street
+PASS Floors and ceilings close every room, and no opening is left between two rooms: both floors and both ceilings of every half, and every opening that is no door
+PASS People get to everything that they use, while others sit at the table: 266 places to stand, reached on a way of 600 mm from the street and from the stair, with every chair taken
+PASS With wheels: from the street and the car to bed, bath, kitchen, living room and terrace: 30 places and circles, on ways of 800 mm
+PASS Doors on the ground floor let a chair with wheels through: P1 860 mm, P2 860 mm, P3 860 mm, P4 810 mm, P9 810 mm; the front door with both leaves 1030
+PASS No child falls more than half a metre from any place where one can walk: today: today, floor at 0.25: 114 m2 walked; today, floor at 3.49: 62 m2 walked
+PASS No child falls more than half a metre from any place where one can walk: left after the split: left after the split, floor at 0.25: 53 m2 walked; left after the split, floor at 3.49: 31 m2 walked
+PASS No child falls more than half a metre from any place where one can walk: right after the split: right after the split, floor at 0.25: 53 m2 walked; right after the split, floor at 3.49: 31 m2 walked
+PASS Steps are equal and not steep, with a landing, and no head meets anything: today: 18 steps of 180 mm, 300 deep, 870 wide, 2.89 m above them; left after the split: 18 steps of 180 mm, 300 deep, 870 wide, 2.89 m above them; right after the split: 18 steps of 180 mm, 300 deep, 870 wide, 2.89 m above them
+PASS The way in is gentle, and no step on it is higher than 20 mm: 1:13.3 from the street, with edges of at most 0 mm at the gate, the grate and the lids; then steps of at most 20 mm between 6 floors
+PASS A shut window keeps out rain, mosquitoes and hands: 16 windows, each looked at from the street or the garden: glass, and a steel mesh before every part that opens. How strong that mesh and its frame are says its maker: nobody has asked
+PASS No daylight comes in between a wall and the frame: 28 places where a wall ends below a beam, each closed by a soft joint
+PASS Whoever sleeps can get out in two ways: 12 beds, each with a door to the outside or a window whose mesh opens from inside
+PASS An alarm wakes who sleeps, and no fan blows the smoke away from it: 24 alarms, in every bedroom, hall and kitchen
+PASS Nobody touches a hot pipe under the shower: 4 pieces of hot pipe near the showers
+PASS Wash is hung and taken with both feet on a floor, dry and out of the way: today: 41 m of line under the roof; left after the split: 20 m of line under the roof; right after the split: 21 m of line under the roof
+PASS The plates over the gap carry people and wheels: 3 plates over the gap carry a wheel of 150 kg
+PASS Nothing to climb on stands before a railing: 16 things within reach of a railing; the least that is left of it is 1.57 m
+PASS What has a plug has a socket or a switch within reach of its cord: 14 plugs
+PASS A rod gets into every upright drain, and a hand to every pipe above a ceiling: 6 upright drains and downpipes; hatches below the bath, over the kitchen and in the upper hall
+PASS What somebody leans on is held by a wall or by steel, and not by a board: 16 rails, seats and basins; where no wall stands behind them, a tube of 50 x 35 x 4 from raft to floor slab, at most 86 of 240 MPa
+PASS A frame that carries the wash does not bend: posts at most 76 of 240 MPa with every line full, 1.5 times the load
+PASS A door that stands open covers nothing that has to be opened or switched: 28 doors, each wide open
+PASS A valve behind a cover has a door before it, that opens beside whatever stands there: 6 valves behind covers
+PASS A folded wheelchair rolls into a place of its own: the wide cupboard under the stair, 1.28 m between its sides, without a threshold
+PASS A machine that shakes stands level: 2 washing machines on a level base
+PASS The car place is 5 m long and free over its whole height: 5.00 m from the line of the street to the wall, 2.45 m wide; the shut gate takes 0.10 m of it
+PASS Everybody who lives here sits down to eat at once: today: 8 seats for 8; left after the split: 5 seats for 5; right after the split: 5 seats for 5
+PASS What a thing is called, it has: nothing exists in a name only: 97 promises in the names of 140 kinds of things
+PASS A chair with wheels turns round in every room below, and leaves it forwards: 12 rooms, tried with a body of 700 x 1200 mm that rolls and turns on the spot
+PASS No pipe and no cable is seen in a room to live in: 109 pieces that come near a room looked at
+PASS A small child does not get out alone: 8 doors to the street, the terrace and the balcony, each with a catch 1.55 m high. There is no gate at the street: nobody asked for one, and it would take 0.12 m of the car place
+PASS One gets out of the car onto firm ground: 1.2 m of closed paving beside the front seat of 2 cars, on the side of the front door
+PASS People who sit or sleep choose who sees them: 22 windows and glass doors: blinds where people sleep, frosted glass at the street
+PASS Every door has a handle for a weak hand, and glass is seen before it is met: 18 doors
+PASS Rain and waste run in pipes all the way to where they belong, also when leaves block the first way: 16 beginnings followed to their end; the yard has two ways out in each half
+PASS Rooms get light from the sky, also when everything around is built up, or the owner is told: between the solids: Ruang tamu 2.67, Dapur & makan 0.00, Kamar bawah 0.00, Kamar depan 4.53, Kamar belakang 1.60, Ruang keluarga 1.53; 10 points calculated; with 8 m walls on every side these FALL SHORT and the owner is told: Dapur & makan middle 0.00 of 0.62 (2.2 with reflections; 1.33 with one storey behind); Dapur & makan side 0.00 of 0.62 (2.0 with reflections; 1.05 with one storey behind); Kamar bawah middle 0.00 of 0.56 (2.1 with reflections; 1.28 with one storey behind); Kamar bawah side 0.00 of 0.15 (1.9 with reflections; 1.06 with one storey behind)
+PASS Every room can be aired through openings that may stay open: 7 rooms; without any wind the stair pulls 873 m3/h, 3.6 changes an hour
+PASS Walls and roof keep the heat out: walls 26, roof 6 of 35 W/m2 by a simplified count; ceiling 32.8 C at the hottest hour, 39.8 without insulation
+PASS Everything a household owns has a place: today: 20.5 m3 in 26 cupboards and shelves; left after the split: 10.6 m3 in 14 cupboards and shelves; right after the split: 10.6 m3 in 14 cupboards and shelves
+PASS Doors and windows have standard sizes, or say why not: 17 openings of a half
+PASS Beds, vehicles and machines are drawn no smaller than one that is sold, and what nobody looked up says so: 14 kinds of things hold a product that was looked up: Pemanas air KM bawah, Mesin cuci, Tempat tidur depan, Mobil, Motor, Kulkas, Tempat tidur tamu, Tangki septik, Tangki air hujan, Tangki air, Pompa, AC dalam kamar bawah, AC luar kamar bawah, AC luar kamar depan. 76 kinds have a common size that nobody looked up, and these of them are beds or machines: Penyedot asap, Tempat tidur bawah
+PASS What has to come in fits through the door, and up the stair: 87 things; 1.03 m at the front door with both leaves open, 0.77 m between the rails of the stair, 0.81 m to the garden. A long thing stands up on the landing, which is 2.5 m high
+PASS After the split each half is a whole home: 15 things that a home needs, looked for in both
+PASS No pipe, cable or wall is shared after the split: 15 pieces that join the halves today, all on one layer; 3 of them are pipes and cables
+PASS The openings between the halves are closed after the split, and nothing that carries is touched: three openings in each half; nothing lies in the place of the second stair
+PASS While the second stair is built, everybody still has bed, bath, kitchen and a way out: 6 people sleep in the left half meanwhile; the four of the upper right rooms reach them through the upper opening until its wall is closed
+PASS Waste and rain pipes that lie down have a fall: 56 lying pipes, the flattest falls 1:106
+PASS Waste runs downhill all the way to the septic unit: 62 pipes followed from the septic unit upwards
+PASS The floor of each bath falls to its drain: 28 pieces of floor around the drains
+PASS Rain leaves: gutters, pipes and the yard carry the worst five minutes: 250 mm/h: roof 4.5 l/s for a gutter of 17.2; yard 1.0 for a pipe of 7.3; when leaves block the pit, a second inlet carries 4.2; if both are blocked, 14 minutes until the terrace gets wet
+PASS Water outside stays lower than the floor inside: floor 250 mm above the street, garden 150 mm below the floor, terrace and porch 20
+PASS Every room with water can be shut off, and every drain keeps a water seal: five valves in each half; seals looked for at every sink, basin and floor drain. The washing machine drains into a stand pipe, whose seal is not drawn
+
+ALL 62 CHECKS PASS

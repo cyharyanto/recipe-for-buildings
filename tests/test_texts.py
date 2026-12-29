@@ -13,7 +13,9 @@ TEXTS = [SKILL / "SKILL.md", *SKILL.glob("references/*.md"), support.ROOT / "SYS
 TEXTS += [f for folder in ("prompts", "judges", "agents", ".claude/agents") for f in (support.ROOT / folder).iterdir() if f.is_file()]
 ORDINARY = set(  # words in the names of an example's things that say something else in the recipe
     "the and one two three with over under left back open data space hand family living table frame structure room unit light turn set stop range fixed "
-    "high low solid below night outlet front length profile cover store corner future access floor wall column beam slab roof screen".split()
+    "high low solid below night outlet front length profile cover store corner future access floor wall column beam slab roof screen "
+    "base before beside call case down drawn end for four from gate half house inspection its itself led lines mesh number opens out outside right "
+    "small stand starts steps ten that top units ways when who".split()
 )
 
 

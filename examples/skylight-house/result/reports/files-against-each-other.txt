@@ -1,0 +1,8 @@
+Draft for review. Not for construction. No engineer has checked it.
+
+skylight-house.skp: 3497 solids, 0 differ from the design
+skylight-house-structure.skp: 7990 solids, 0 differ from the design
+drawings: 35 sheets, all with the mark aca6b32cafba
+workbook: concrete 82.14 m3, in the SketchUp file 82.14; 3204 bars in a half; 58 kinds of members
+
+=> model, SketchUp files, drawings and workbook agree

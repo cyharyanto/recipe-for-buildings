@@ -1,0 +1,136 @@
+Draft for review. Not for construction. No engineer has checked it.
+
+Design aca6b32cafba
+
+NOT FINISHED. The building does not match the intent yet, so go on: real-use, reduced-mobility, worst-surroundings, weather, storage, maintenance, mistakes, safety, arrival, living, kitchen-dining, lower-bedroom-bath, upper-front, upper-middle-back, garden-services, taste
+What the person said to a draft of taste: owner: saw an earlier version, and said fails: it lacks human quality, and somebody would feel weird in it
+
+The gate, without which no file is made:
+  concrete rules: holds, 47 rules, 0 broken; most used: soil  91%
+  bars: holds, 3204 bars, 6477 kg, no two in one place, all in concrete, and none in a pipe or an opening (403 pieces of pipe and cable)
+  house checks: holds, 62 checks
+  quantities and costs: holds, Rp 1,710 million to build, Rp 3,938 million over 50 years, Rp 114 million to split; most prices are assumed
+
+Run by hand:
+  planted faults: holds, 56 of 62 checks have noticed a planted fault
+  planted faults in the design: holds, 7 checks that ask the design noticed a fault
+  planted fault in the bars: holds, 1 of 1 fault in the bars was noticed
+  second solver: holds, OpenSees agrees with this frame to 3e-12. It was given the same shape and loads, so it would repeat a mistake in them
+  other soil, other earthquakes: holds, within SDS 0.6 to 1.2 g and soil of 45 kPa and more. It DOES NOT hold for soil of 30 kPa, soil of 35 kPa, soil of 40 kPa, soil 2 times as stiff that bears no more, soil 4 times as stiff that bears no more
+  files against each other: holds, model, SketchUp files, drawings and workbook agree
+
+About the plot, not measured by anybody:
+  SD1 = 0.6 g [OUR OWN GUESS] assumed, in the ratio that soft ground usually has to SDS. A house as low as this one is governed by SDS, so its design force stays the same. Holds until: the same official value
+  soil_pressure = 50.0 kPa [OUR OWN GUESS] assumed, the safe side of this recipe for untested ground. Holds until: a soil investigation of the plot
+  soil_spring = 6000.0 kN/m3 [OUR OWN GUESS] assumed, 120 times the soil pressure, a rule of thumb for 25 mm of settling at the ultimate load. Holds until: a soil investigation
+  ground_water = 1.5 m below the ground [OUR OWN GUESS] made up for this example, on the high side for a rainy season. Holds until: a soil investigation, read at the end of a rainy season
+  infiltration = 10.0 mm/h [OUR OWN GUESS] made up for this example, as for a silty clay. Holds until: a pit of water on the plot, and a watch
+  street_drain = -0.6 m, bottom of the drain below the street [OUR OWN GUESS] made up for this example. Holds until: a levelled plan of the street
+  design_rain = 250.0 mm/h over five minutes [OUR OWN GUESS] chosen; a study of two stations near Jakarta shows about 160 to 185 at a return period of ten years. Holds until: a rain study for the place
+  faces = unknown [OUR OWN GUESS] assumed to be the worst for each question in turn: the street to the west for heat, to the south for the sun panels. Holds until: a compass on the plot
+  soil_pressure_in_an_earthquake = 1.33 times the usual [OUR OWN GUESS] assumed, from general practice for short loads. Holds until: whoever investigates the soil
+  soil_class = SE [looked up] typical, because the standard asks for it when nobody has tested the ground: SNI 1726:2019, 5.1. Holds until: a soil investigation
+
+Not calculated by anybody:
+  Balok lantai B1, push and pull: the floor is taken as rigid, so forces that run along a beam to the frames are not known
+  Balok anak BA1, push and pull: the floor is taken as rigid, so forces that run along a beam to the frames are not known
+  Balok anak BA2, push and pull: the floor is taken as rigid, so forces that run along a beam to the frames are not known
+  Balok atap RB1, push and pull: the floor is taken as rigid, so forces that run along a beam to the frames are not known
+  Kolom K1, cracks: bars from the outside in, not calculated
+  Pelat lantai, push and pull: forces in the plane of the floor in an earthquake, also around the opening of the stair
+  Pelat lantai, twisting: corners of the slab that want to lift
+  Pelat rakit, push and pull: friction under the raft against sliding, with soil that nobody has tested
+  Pelat rakit, sagging: settling over years: the springs only tell the first part, and nobody has tested the soil
+
+Inspectors, room by room:
+  arrival: inspector: fails, fails: fourth look: no blocker; without a gate a child who gets out through an open door is on the street within 4.5 m; 0.26 m behind a parked car, so the pipe cover needs the car moved; one shoe bench for each half
+  living: inspector: fails, unsure: fourth look: no blocker; the bookcase has to be anchored (the specification asks for two anchors), shower tap 0.9 m from the seat, no stair in the right half before the split
+  kitchen-dining: inspector: saw an earlier version, and said fails: third look: no blocker proven; the table stands in the opening between the halves, little worktop, small fridge
+  lower-bedroom-bath: inspector: saw an earlier version, and said fails: third look: no blocker; no circle of 1.5 m in the bedroom, low clothes rod, warm air of an outdoor unit near the window
+  upper-front: inspector: saw an earlier version, and said fails: third look: no blocker; balcony tight for whoever repairs the unit, a step of 90 mm at its door
+  upper-middle-back: inspector: saw an earlier version, and said fails: third look: no blocker; wash on the airer hangs across the way in the right hall, lines over the stair, water runs into the hall when a bath drain is blocked, shower curtain on one side
+  garden-services: inspector: saw an earlier version, and said unsure: third look: no blocker; link valves behind the benches, short pieces of rail at the kerb, way of the water when the pit is blocked not visible in the pack
+
+What the owner wants and decided:
+
+Now: A complete first design of one home on two joined plots, to be compared with other designs for the same plot
+In the end: One home today, two independent homes later, split exactly on the border; an engineer can go on from it
+Design: aca6b32cafba
+
+OPEN   wish     real-use: Validate actual human activities. Test occupied chairs, open wardrobes, moving furniture, carrying groceries, bathing children, changing bedsheets and simultaneous circulation.
+           house checks: holds, 62 checks
+           inspector: saw an earlier version, and said fails: second look, garden-services: pinch points of 0.77 and 0.39 m
+holds  wish     real-sizes: Use real product dimensions. Include bed frames, refrigerator ventilation clearances, vehicle mirrors, appliance doors and maintenance access.
+           house checks: holds, 62 checks
+OPEN   wish     reduced-mobility: Design for reduced mobility. Provide a usable ground-floor bedroom, bathroom and accessible entrance.
+           house checks: holds, 62 checks
+           inspector: saw an earlier version, and said fails: second look, garden-services: width, kerb and step
+OPEN   wish     worst-surroundings: Test the worst realistic surroundings. Assume both neighbours have fully developed their plots. Evaluate daylight, ventilation, privacy, heat and drainage under those conditions.
+           house checks: holds, 62 checks
+           inspector: saw an earlier version, and said unsure: second look, garden-services: seen from above
+OPEN   wish     weather: Design for tropical weather. Verify wind-driven rain, solar exposure, roof heat, humidity, blocked drains and prolonged wet-season laundry drying.
+           house checks: holds, 62 checks
+           inspector: saw an earlier version, and said fails: second look, garden-services: for a blocked drain
+holds  wish     rain: The rainy season is fierce there. Small things count, such as slopes and where a spout lets go of its water.
+           house checks: holds, 62 checks
+OPEN   wish     storage: Provide sufficient permanent storage. Account for household possessions throughout the building's lifecycle, including equipment that must remain accessible.
+           house checks: holds, 62 checks
+           inspector: saw an earlier version, and said fails: second look, lower-bedroom-bath: wheelchair and clothes
+OPEN   wish     maintenance: Make maintenance practical. Every pump, valve, pipe joint, electrical panel, AC unit, gutter and roof component should be accessible for inspection, repair and replacement.
+           house checks: holds, 62 checks
+           inspector: saw an earlier version, and said fails: second look, upper-front: outdoor unit and gutter
+OPEN   wish     structure: Validate engineering robustness. Investigate soil conditions, actual seismic parameters, construction tolerances and sensitivity to uncertain assumptions. Review narrow margins with an independent engineer.
+           house checks: holds, 62 checks
+           concrete rules: holds, 47 rules, 0 broken; most used: soil  91%
+           bars: holds, 3204 bars, 6477 kg, no two in one place, all in concrete, and none in a pipe or an opening (403 pieces of pipe and cable)
+           second solver: holds, OpenSees agrees with this frame to 3e-12. It was given the same shape and loads, so it would repeat a mistake in them
+           other soil, other earthquakes: holds, within SDS 0.6 to 1.2 g and soil of 45 kPa and more. It DOES NOT hold for soil of 30 kPa, soil of 35 kPa, soil of 40 kPa, soil 2 times as stiff that bears no more, soil 4 times as stiff that bears no more
+           engineer: never looked at
+holds  wish     each-configuration: Verify every intended configuration independently. Each should be fully furnished, occupied and operationally tested. Include the transition between configurations.
+           house checks: holds, 62 checks
+holds  wish     lifecycle-costs: Calculate lifecycle costs. Include construction, maintenance, energy, replacement, conversion and foreseeable repairs.
+           quantities and costs: holds, Rp 1,710 million to build, Rp 3,938 million over 50 years, Rp 114 million to split; most prices are assumed
+holds  wish     files: Validate the final deliverables independently. Check the exported geometry, drawings and quantities against each other. Every significant revision should invalidate affected approvals and previous verification results.
+           house checks: holds, 62 checks
+           files against each other: holds, model, SketchUp files, drawings and workbook agree
+OPEN   wish     mistakes: Design for foreseeable human mistakes. Consider leaking taps, forgotten switches, children climbing furniture, obstructed drains, misplaced appliances and imperfect workmanship.
+           house checks: holds, 62 checks
+           inspector: saw an earlier version, and said fails: second look, garden-services: in part: drain, climbing, pump switch
+OPEN   wish     safety: Children climbing furniture; and a strict building inspector looks at every room.
+           house checks: holds, 62 checks
+           inspector: saw an earlier version, and said fails: second look, garden-services: gas, escape, climbing, kerb
+holds  wish     sustainable: It is built in a sustainable way.
+           house checks: holds, 62 checks
+           quantities and costs: holds, Rp 1,710 million to build, Rp 3,938 million over 50 years, Rp 114 million to split; most prices are assumed
+holds  wish     services: Consider leaking taps, forgotten switches, pumps, valves, pipe joints, panels.
+           house checks: holds, 62 checks
+holds  wish     can-be-bought: Standard and availability first, before deviating for good reason.
+           house checks: holds, 62 checks
+holds  wish     feels-right: It must not lack human quality: nobody should feel weird in it.
+           inspector: holds, holds: fourth look: a visitor who saw 15 plain pictures of this home and 15 of another, without names: would rather live in this one, strongly. At home: yes, mostly. Weak: stair landing, narrow terrace with swinging doors, bare upper bedrooms, a bath that looks clinical
+holds  wish     one-pdf: Go on until there is one final PDF, like that of the first house.
+           files against each other: holds, model, SketchUp files, drawings and workbook agree
+holds  decided  split-on-the-border: One home today. Later it can be split into two independent homes, exactly on the border between the plots.
+           house checks: holds, 62 checks
+holds  decided  plot: Two plots of 6 x 15 m; setback 2.5 m; at most 60 % covered; an open balcony under 1.5 m is not counted; a place for one car of 5 m on each plot; two floors, about 200 m2.
+           house checks: holds, 62 checks
+
+12 of 21 lines hold on this design.
+added by the designer, and no more than an example until the owner answers: One stair today. Where the second one comes, the family sits two storeys high under the light of the roof.
+added by the designer, and no more than an example until the owner answers: Six bedrooms: grandparents and a guest below, parents, children and one more above. The large rooms in front can be divided.
+added by the designer, and no more than an example until the owner answers: Living, dining and kitchen are one open space through both halves, from the street to the garden.
+added by the designer, and no more than an example until the owner answers: The one kitchen is in the left half. The pipes for the second lie ready in the right one, and so do the ways through the wall for its gas and its hood.
+added by the designer, and no more than an example until the owner answers: Guests sit in front, across both halves. No separate room for a helper.
+added by the designer, and no more than an example until the owner answers: Both front doors are there from the beginning. The right one serves as a second way out.
+added by the designer, and no more than an example until the owner answers: Three air conditioners for each half are drawn. Fans, shade and the draught of the stair come first.
+added by the designer, and no more than an example until the owner answers: No gate at the street. A small child is kept in by a high catch on each door to the outside. A gate can be added, and takes 0.12 m of the 5 m of the car place.
+added by the designer, and no more than an example until the owner answers: The front glass beside the door is frosted, so that nobody looks at who sits there. It costs a view of the street.
+added by the designer, and no more than an example until the owner answers: The grandparents' bed is a plain divan of 140 cm. A wider frame would leave no room to turn a wheelchair.
+added by the designer, and no more than an example until the owner answers: After the split five people sit at the table, two of them on a bench at the wall.
+added by the designer, and no more than an example until the owner answers: Timber before the balcony, at the entrance and around the tank is one example of a look. The high part before the air conditioner is the railing there, and stays.
+added by the designer, and no more than an example until the owner answers: The daylight of the kitchen and of the lower bedroom falls short when somebody builds 8 m high right behind. A deeper yard would take a bedroom upstairs.
+added by the designer, and no more than an example until the owner answers: No bars before the windows. A fine mesh of woven steel keeps out mosquitoes and burglars, and a child in. Its strength has to be shown by its maker.
+added by the designer, and no more than an example until the owner answers: The wash hangs on lines above the stair. In a wet week more lines come out of a slim case above the family room.
+added by the designer, and no more than an example until the owner answers: Two benches and two small trees at the terrace.
+added by the designer, and no more than an example until the owner answers: A second door from the lower bedroom to the terrace.
+added by the designer, and no more than an example until the owner answers: A cupboard under the stair takes a folded wheelchair.

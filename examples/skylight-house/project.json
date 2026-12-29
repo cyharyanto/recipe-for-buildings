@@ -1,0 +1,132 @@
+{
+  "revision": "A",
+  "standard": "indonesia",
+  "plot": {
+    "SDS": {
+      "value": 0.8,
+      "unit": "g",
+      "known": "told by the owner, who keeps it as the design value. The printed official map was read, and is too coarse for one plot",
+      "superseded_by": "the official value at the coordinates of the plot, with the class of soil from a survey"
+    },
+    "SD1": {
+      "value": 0.6,
+      "unit": "g",
+      "known": "assumed, in the ratio that soft ground usually has to SDS. A house as low as this one is governed by SDS, so its design force stays the same",
+      "superseded_by": "the same official value"
+    },
+    "soil_class": {
+      "value": "SE",
+      "known": "typical, because the standard asks for it when nobody has tested the ground: SNI 1726:2019, 5.1",
+      "superseded_by": "a soil investigation"
+    },
+    "soil_pressure": {
+      "value": 50.0,
+      "unit": "kPa",
+      "known": "assumed, the safe side of this recipe for untested ground",
+      "superseded_by": "a soil investigation of the plot"
+    },
+    "soil_spring": {
+      "value": 6000.0,
+      "unit": "kN/m3",
+      "known": "assumed, 120 times the soil pressure, a rule of thumb for 25 mm of settling at the ultimate load",
+      "superseded_by": "a soil investigation"
+    },
+    "ground_water": {
+      "value": 1.5,
+      "unit": "m below the ground",
+      "known": "made up for this example, on the high side for a rainy season",
+      "superseded_by": "a soil investigation, read at the end of a rainy season"
+    },
+    "infiltration": {
+      "value": 10.0,
+      "unit": "mm/h",
+      "known": "made up for this example, as for a silty clay",
+      "superseded_by": "a pit of water on the plot, and a watch"
+    },
+    "coverage_limit": {
+      "value": 0.6,
+      "known": "told by the owner"
+    },
+    "car_place": {
+      "value": 5.0,
+      "unit": "m long, one on each plot",
+      "known": "told by the owner"
+    },
+    "setback": {
+      "value": 2.5,
+      "unit": "m",
+      "known": "told by the owner"
+    },
+    "open_balcony_not_counted": {
+      "value": 1.5,
+      "unit": "m deep",
+      "known": "told by the owner"
+    },
+    "street_drain": {
+      "value": -0.6,
+      "unit": "m, bottom of the drain below the street",
+      "known": "made up for this example",
+      "superseded_by": "a levelled plan of the street"
+    },
+    "design_rain": {
+      "value": 250.0,
+      "unit": "mm/h over five minutes",
+      "known": "chosen; a study of two stations near Jakarta shows about 160 to 185 at a return period of ten years",
+      "superseded_by": "a rain study for the place"
+    },
+    "faces": {
+      "value": "unknown",
+      "known": "assumed to be the worst for each question in turn: the street to the west for heat, to the south for the sun panels",
+      "superseded_by": "a compass on the plot"
+    }
+  },
+  "choices": {
+    "seismic_gap": {
+      "value": 0.1,
+      "unit": "m to each side line",
+      "known": "calculated by structure/concrete.py"
+    },
+    "soil_pressure_in_an_earthquake": {
+      "value": 1.33,
+      "unit": "times the usual",
+      "known": "assumed, from general practice for short loads",
+      "superseded_by": "whoever investigates the soil"
+    },
+    "concrete_strength": {
+      "value": 25.0,
+      "unit": "MPa",
+      "known": "chosen"
+    },
+    "steel_yield": {
+      "value": 420.0,
+      "unit": "MPa",
+      "known": "chosen"
+    }
+  },
+  "falls_short": [
+    {
+      "what": "daylight in the kitchen and in the lower bedroom, when a neighbour builds 8 m high right behind",
+      "by": "no point at one third of their depth sees the sky; walls send back about 2 %. With one storey behind (4 m) both hold",
+      "why": "the yard is 2.4 m deep, and the plot, the car and 60 % cover leave no more. Taller windows were tried and change nothing",
+      "tells": "the owner"
+    },
+    {
+      "what": "getting out of the left car dry and on level ground",
+      "by": "its front door opens 1.6 to 2.7 m from the street, on ground that rises 1:13, and the roof may begin at 2.5 m. The right car stands the other way round: its front passenger is under cover, and half of that ground is level",
+      "why": "nothing may be built before the setback, and the car takes the rest of the 5 m",
+      "tells": "the owner"
+    },
+    {
+      "what": "a way out of the yard when the house burns",
+      "by": "walls of neighbours on three sides; one waits at most 2.4 m from the house",
+      "why": "both plots lie in a row",
+      "tells": "the owner, and whoever judges the fire safety"
+    },
+    {
+      "what": "cleaning the front gutter, the glass and the sun panels on the roof",
+      "by": "the gutter hangs 3.3 m above a balcony of 0.78 m, and the roof needs a long ladder. Anchors for a line, a mesh against leaves and lids at the foot of both pipes are drawn, a walkway is not. It is work for two trained people",
+      "why": "a fixed way up would show in front of the house or shade the panels",
+      "tells": "the owner"
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+{
+ "aim": {
+  "now": "A complete first design of one home on two joined plots, to be compared with other designs for the same plot",
+  "in_the_end": "One home today, two independent homes later, split exactly on the border; an engineer can go on from it"
+ },
+ "people": [
+  "Two grandparents, one of whom may use a wheelchair for some months or for good",
+  "Two parents, who cook, carry groceries, wash and dry for eight",
+  "Three children, one of them small enough to climb",
+  "A guest or a helper",
+  "After the split: a family of four and one older person in each half",
+  "Whoever repairs a pump, an air conditioner or a drain, alone and with a ladder"
+ ],
+ "wishes": [
+  {
+   "id": "real-use",
+   "said": "Validate actual human activities. Test occupied chairs, open wardrobes, moving furniture, carrying groceries, bathing children, changing bedsheets and simultaneous circulation.",
+   "understood": "Each thing says how much room its use takes. That room is free, and one gets there while others sit at the table.",
+   "why": "A plan that works with empty rooms and tucked chairs has not been tested",
+   "measured": "space around every unit, and ways of 600 mm with all chairs taken",
+   "inspector": [
+    "Live a day here with eight people: morning, cooking, laundry, visitors, night. Where do two people get in each other's way?"
+   ]
+  },
+  {
+   "id": "real-sizes",
+   "said": "Use real product dimensions. Include bed frames, refrigerator ventilation clearances, vehicle mirrors, appliance doors and maintenance access.",
+   "understood": "Sizes come from things that are sold in Indonesia, or say that they are common ones.",
+   "why": "What is drawn too small does not fit later",
+   "measured": "the units with their sources, and whether they pass the doors and the stair"
+  },
+  {
+   "id": "reduced-mobility",
+   "said": "Design for reduced mobility. Provide a usable ground-floor bedroom, bathroom and accessible entrance.",
+   "understood": "From the street and from the car to bed, bath, kitchen and garden without a step above 20 mm, on ways of 800 mm, in the home of today and in both later ones.",
+   "why": "Injury, pregnancy, age and disability can affect any household",
+   "measured": "ways, doors, circles to turn in, ramp and steps",
+   "inspector": [
+    "You sit in a wheelchair, or you are eighty. Come home by car in the rain, go to bed, get up at night for the bathroom, take a shower."
+   ]
+  },
+  {
+   "id": "worst-surroundings",
+   "said": "Test the worst realistic surroundings. Assume both neighbours have fully developed their plots. Evaluate daylight, ventilation, privacy, heat and drainage under those conditions.",
+   "understood": "Walls of 8 m on both sides, behind, and across the street.",
+   "why": "Light and air over the neighbour's plot are not ours to keep",
+   "measured": "sky seen from each room, openings, draught without wind, heat, and rain in the yard",
+   "inspector": [
+    "Stand at each window and in the street: who sees whom?"
+   ]
+  },
+  {
+   "id": "weather",
+   "said": "Design for tropical weather. Verify wind-driven rain, solar exposure, roof heat, humidity, blocked drains and prolonged wet-season laundry drying.",
+   "understood": "Rain, heat and damp are met by the building before any machine.",
+   "why": "The rainy season is fierce there",
+   "measured": "heat through walls and roof; the rest is looked after by the line about rain",
+   "inspector": [
+    "It rains for a week, and the wind comes from the street. Where does water get in, and where does the laundry dry?"
+   ]
+  },
+  {
+   "id": "rain",
+   "said": "The rainy season is fierce there. Small things count, such as slopes and where a spout lets go of its water.",
+   "understood": "Every wet surface falls, every pipe has a fall and an end, and a blocked drain does not reach the floor inside.",
+   "why": "Small falls decide whether a house stays dry",
+   "measured": "falls, capacities, levels"
+  },
+  {
+   "id": "storage",
+   "said": "Provide sufficient permanent storage. Account for household possessions throughout the building's lifecycle, including equipment that must remain accessible.",
+   "understood": "Every kind of possession has a named place, in each configuration.",
+   "why": "What has no place stands in the way",
+   "measured": "places by name, and their volume",
+   "inspector": [
+    "Move in with everything a family of eight owns. What is left standing in the way?"
+   ]
+  },
+  {
+   "id": "maintenance",
+   "said": "Make maintenance practical. Every pump, valve, pipe joint, electrical panel, AC unit, gutter and roof component should be accessible for inspection, repair and replacement.",
+   "understood": "Each thing says what somebody needs to look after it, and that room is free. Under the house lie straight pipes only, open at both ends.",
+   "why": "What cannot be reached is not repaired",
+   "measured": "the care space of every unit, valves, water seals",
+   "inspector": [
+    "Replace the pump, clear a blocked drain, clean the gutter, change an air conditioner upstairs. What stops you?"
+   ]
+  },
+  {
+   "id": "structure",
+   "said": "Validate engineering robustness. Investigate soil conditions, actual seismic parameters, construction tolerances and sensitivity to uncertain assumptions. Review narrow margins with an independent engineer.",
+   "understood": "Soil and earthquake values are guesses on the safe side; the design has to hold far around them.",
+   "why": "Nobody has tested the ground or asked the official map for this plot",
+   "measured": "concrete rules, every bar, a second solver, and other soils and earthquakes",
+   "programs": [
+    "house checks",
+    "concrete rules",
+    "bars",
+    "second solver",
+    "other soil, other earthquakes"
+   ],
+   "engineer": [
+    "Is the raft with ribs the right foundation here, and are the loads complete?",
+    "Which margin would you not sign?"
+   ]
+  },
+  {
+   "id": "each-configuration",
+   "said": "Verify every intended configuration independently. Each should be fully furnished, occupied and operationally tested. Include the transition between configurations.",
+   "understood": "The home of today, the left home, the right home, and the weeks of the conversion are furnished and tested by the same checks.",
+   "why": "A split that was only planned is not a split",
+   "measured": "all checks run on each configuration"
+  },
+  {
+   "id": "lifecycle-costs",
+   "said": "Calculate lifecycle costs. Include construction, maintenance, energy, replacement, conversion and foreseeable repairs.",
+   "understood": "Over 50 years, in the money of today, with every price and its source.",
+   "why": "The cheapest house to build can be the dearest to own",
+   "measured": "quantities out of the model times prices",
+   "programs": [
+    "quantities and costs"
+   ]
+  },
+  {
+   "id": "files",
+   "said": "Validate the final deliverables independently. Check the exported geometry, drawings and quantities against each other. Every significant revision should invalidate affected approvals and previous verification results.",
+   "understood": "Model, SketchUp file, drawings and workbook carry the mark of the same design, and agree.",
+   "why": "Somebody will build from the wrong one otherwise",
+   "measured": "bodies are closed and share no space; the files are compared after they are written",
+   "programs": [
+    "house checks",
+    "files against each other"
+   ]
+  },
+  {
+   "id": "mistakes",
+   "said": "Design for foreseeable human mistakes. Consider leaking taps, forgotten switches, children climbing furniture, obstructed drains, misplaced appliances and imperfect workmanship.",
+   "understood": "One mistake does not hurt anybody and does not ruin the house.",
+   "why": "People forget, children climb, and workmanship varies",
+   "measured": "falls, circuits, valves, levels",
+   "inspector": [
+    "Let a tap run, forget the stove, leave a child of three alone for five minutes on each floor. What happens?"
+   ]
+  },
+  {
+   "id": "safety",
+   "said": "Children climbing furniture; and a strict building inspector looks at every room.",
+   "understood": "Nobody falls, trips, knocks their head or gets a shock.",
+   "why": "A dangerous house is no home",
+   "measured": "edges, steps, headroom, water and electricity apart, everything held",
+   "inspector": [
+    "What in this room could hurt somebody?"
+   ]
+  },
+  {
+   "id": "sustainable",
+   "said": "It is built in a sustainable way.",
+   "understood": "Little energy, water and material over its life, healthy without much machine cooling, repairable, changeable. Measured against Permen PUPR 21/2021 and the standards for light and air.",
+   "why": "It has to serve several generations",
+   "measured": "light, air, heat; water, energy and carbon stand in the workbook",
+   "programs": [
+    "house checks",
+    "quantities and costs"
+   ]
+  },
+  {
+   "id": "services",
+   "said": "Consider leaking taps, forgotten switches, pumps, valves, pipe joints, panels.",
+   "understood": "What a thing needs arrives there, and what it gives leaves.",
+   "why": "A house without its pipes is a picture",
+   "measured": "every connection followed to its other end"
+  },
+  {
+   "id": "can-be-bought",
+   "said": "Standard and availability first, before deviating for good reason.",
+   "understood": "Openings follow SNI 03-0675-1989.",
+   "why": "What nobody makes costs weeks and money",
+   "measured": "sizes of all openings"
+  },
+  {
+   "id": "feels-right",
+   "said": "It must not lack human quality: nobody should feel weird in it.",
+   "understood": "Somebody who knows nothing of the design walks through it and would like to live there. This is asked of the pictures and of the home itself.",
+   "why": "A home can pass every check and still be a place where nobody feels at home",
+   "inspector": [
+    "Walk in as somebody who may live here. Where would you like to be, and where would you feel weird?"
+   ]
+  },
+  {
+   "id": "one-pdf",
+   "said": "Go on until there is one final PDF, like that of the first house.",
+   "understood": "One PDF with a rendered cover and the sheets that the first example has: plans, sections, doors, reinforcement, joints, forces, cutting list, materials, pipes, electricity, specification.",
+   "why": "One file can be sent to an engineer",
+   "measured": "the sheets carry the mark of this design and agree with the model",
+   "programs": [
+    "files against each other"
+   ]
+  }
+ ],
+ "decided": [
+  {
+   "id": "split-on-the-border",
+   "said": "One home today. Later it can be split into two independent homes, exactly on the border between the plots.",
+   "understood": "Two buildings side by side, 200 mm apart, joined today by three openings and three links.",
+   "why": "The halves can be given, sold or rented apart",
+   "measured": "nothing of a half crosses the border, nothing that carries is touched, each half is a whole home"
+  },
+  {
+   "id": "plot",
+   "said": "Two plots of 6 x 15 m; setback 2.5 m; at most 60 % covered; an open balcony under 1.5 m is not counted; a place for one car of 5 m on each plot; two floors, about 200 m2.",
+   "understood": "As said.",
+   "why": "The rules of the place",
+   "measured": "coverage, setback, balcony"
+  }
+ ],
+ "proposed": [
+  "One stair today. Where the second one comes, the family sits two storeys high under the light of the roof.",
+  "Six bedrooms: grandparents and a guest below, parents, children and one more above. The large rooms in front can be divided.",
+  "Living, dining and kitchen are one open space through both halves, from the street to the garden.",
+  "The one kitchen is in the left half. The pipes for the second lie ready in the right one, and so do the ways through the wall for its gas and its hood.",
+  "Guests sit in front, across both halves. No separate room for a helper.",
+  "Both front doors are there from the beginning. The right one serves as a second way out.",
+  "Three air conditioners for each half are drawn. Fans, shade and the draught of the stair come first.",
+  "No gate at the street. A small child is kept in by a high catch on each door to the outside. A gate can be added, and takes 0.12 m of the 5 m of the car place.",
+  "The front glass beside the door is frosted, so that nobody looks at who sits there. It costs a view of the street.",
+  "The grandparents' bed is a plain divan of 140 cm. A wider frame would leave no room to turn a wheelchair.",
+  "After the split five people sit at the table, two of them on a bench at the wall.",
+  "Timber before the balcony, at the entrance and around the tank is one example of a look. The high part before the air conditioner is the railing there, and stays.",
+  "The daylight of the kitchen and of the lower bedroom falls short when somebody builds 8 m high right behind. A deeper yard would take a bedroom upstairs.",
+  "No bars before the windows. A fine mesh of woven steel keeps out mosquitoes and burglars, and a child in. Its strength has to be shown by its maker.",
+  "The wash hangs on lines above the stair. In a wet week more lines come out of a slim case above the family room.",
+  "Two benches and two small trees at the terrace.",
+  "A second door from the lower bedroom to the terrace.",
+  "A cupboard under the stair takes a folded wheelchair."
+ ]
+}

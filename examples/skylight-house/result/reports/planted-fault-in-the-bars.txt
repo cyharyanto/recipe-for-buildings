@@ -1,0 +1,4 @@
+Draft for review. Not for construction. No engineer has checked it.
+
+ok   waste pipes moved by 90 mm meet bars at 10 places
+=> 1 of 1 fault in the bars was noticed

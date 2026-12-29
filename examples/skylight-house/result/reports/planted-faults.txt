@@ -1,0 +1,140 @@
+Draft for review. Not for construction. No engineer has checked it.
+
+ok   nothing: the building as it is
+       all these checks pass, as they should
+ok   a pipe to the kitchen sink ends in the air
+       noticed by: What a unit needs arrives there, and what it gives leaves
+ok   the septic unit is missing
+       noticed by: What a unit needs arrives there, and what it gives leaves
+ok   the bed is pushed against its wall, and one side cannot be reached
+       noticed by: Bodies share space only for a reason
+ok   a bed stands before the doors of a cupboard
+       noticed by: The space that a unit needs is free: to use it, to move it, to look after it
+ok   a cupboard was moved in the file and not in the design
+       noticed by: Every unit stands where its border was drawn
+ok   the wall under a basin is gone
+       noticed by: Something real holds every unit
+ok   the tank floats above its base
+       noticed by: Something real holds every unit
+ok   a table blocks the way to the garden
+       noticed by: People get to everything that they use, while others sit at the table
+ok   after the split a sofa narrows the way for a wheelchair
+       noticed by: With wheels: from the street and the car to bed, bath, kitchen, living room and terrace
+ok   the sides of a door stand closer
+       noticed by: Doors on the ground floor let a chair with wheels through
+ok   the balcony lost its railing
+       noticed by: No child falls more than half a metre from any place where one can walk: today
+ok   the lower flight of the stair is open at its side
+       noticed by: No child falls more than half a metre from any place where one can walk: left after the split
+ok   the guard at the head of the second stair is missing
+       noticed by: No child falls more than half a metre from any place where one can walk: right after the split
+ok   one step is higher
+       noticed by: Steps are equal and not steep, with a landing, and no head meets anything
+ok   the grate at the street lies 30 mm too low
+       noticed by: The way in is gentle, and no step on it is higher than 20 mm
+ok   the terrace lies 40 mm lower
+       noticed by: The way in is gentle, and no step on it is higher than 20 mm
+ok   a waste pipe lies level
+       noticed by: Waste and rain pipes that lie down have a fall
+ok   a waste pipe runs uphill
+       noticed by: Waste runs downhill all the way to the septic unit
+ok   a bathroom floor is flat
+       noticed by: The floor of each bath falls to its drain
+ok   the gutter hangs over the house
+       noticed by: Rain leaves: gutters, pipes and the yard carry the worst five minutes
+ok   the garden was filled up to the floor
+       noticed by: Water outside stays lower than the floor inside
+ok   the valve of the kitchen is missing
+       noticed by: Every room with water can be shut off, and every drain keeps a water seal
+ok   a body has no thickness
+       noticed by: Every body is closed
+ok   a beam runs through a wall
+       noticed by: Bodies share space only for a reason
+ok   the board before the later wardrobe was forgotten
+       noticed by: Floors and ceilings close every room, and no opening is left between two rooms
+ok   a wall leans over the border
+       noticed by: Each half stays on its side, and leaves the gap that an earthquake needs
+ok   the upper floor reaches further back
+       noticed by: The home covers no more of the plot than allowed, and keeps the setback
+ok   an opaque roof hangs before the window of the upper back bedroom
+       noticed by: Rooms get light from the sky, also when everything around is built up, or the owner is told
+ok   the washing machine is drawn as deep as one that nobody sells
+       noticed by: Beds, vehicles and machines are drawn no smaller than one that is sold, and what nobody looked up says so
+ok   somebody lays a floor over the family room again
+       noticed by: Rooms get light from the sky, also when everything around is built up, or the owner is told
+ok   the joint above a wall was forgotten
+       noticed by: No daylight comes in between a wall and the frame
+ok   the insulation is missing
+       noticed by: Walls and roof keep the heat out
+ok   the stair of the right half was forgotten
+       noticed by: After the split each half is a whole home
+ok   a pipe crosses the border
+       noticed by: No pipe, cable or wall is shared after the split
+ok   an opening to the other half stays open
+       noticed by: The openings between the halves are closed after the split, and nothing that carries is touched
+ok   a slat of the louvres at the door fell out
+       noticed by: A shut window keeps out rain, mosquitoes and hands
+ok   the bars of the bedroom window are fixed for good
+       noticed by: Whoever sleeps can get out in two ways
+ok   the panel for electricity lies behind the open front door
+       noticed by: A door that stands open covers nothing that has to be opened or switched
+ok   the alarm hangs under the fan
+       noticed by: An alarm wakes who sleeps, and no fan blows the smoke away from it
+ok   the hot pipe in the shower lies bare
+       noticed by: Nobody touches a hot pipe under the shower
+ok   the wash hangs 2.4 m high
+       noticed by: Wash is hung and taken with both feet on a floor, dry and out of the way
+ok   the plate over the gap is of timber
+       noticed by: The plates over the gap carry people and wheels
+ok   a beam lies where the second stair comes up
+       noticed by: The openings between the halves are closed after the split, and nothing that carries is touched
+ok   the outdoor unit stands before the low railing
+       noticed by: Nothing to climb on stands before a railing
+ok   the washing machine has no socket
+       noticed by: What has a plug has a socket or a switch within reach of its cord
+ok   the stack has no lid for a rod
+       noticed by: A rod gets into every upright drain, and a hand to every pipe above a ceiling
+ok   the cover of the pipes stands 180 mm out of the wall
+       noticed by: The car place is 5 m long and free over its whole height
+ok   there are seven chairs for eight
+       noticed by: Everybody who lives here sits down to eat at once
+ok   the lines hang on pulleys that nobody drew
+       noticed by: What a thing is called, it has: nothing exists in a name only
+ok   the bed takes the place where a wheelchair turns
+       noticed by: A chair with wheels turns round in every room below, and leaves it forwards
+ok   the front door has no high catch
+       noticed by: A small child does not get out alone
+ok   beside the car lies open ground
+       noticed by: One gets out of the car onto firm ground
+ok   a bedroom at the street has no blind
+       noticed by: People who sit or sleep choose who sees them
+ok   the rail beside the toilet is fixed to the board only
+       noticed by: What somebody leans on is held by a wall or by steel, and not by a board
+ok   the valve lies above its door
+       noticed by: A valve behind a cover has a door before it, that opens beside whatever stands there
+ok   a shelf hangs too low for the folded wheelchair
+       noticed by: A folded wheelchair rolls into a place of its own
+ok   the washing machine stands on the falling floor
+       noticed by: A machine that shakes stands level
+ok   there is no beam below the posts of the lines
+       noticed by: A frame that carries the wash does not bend
+ok   the second hatch over the kitchen was left out
+       noticed by: A rod gets into every upright drain, and a hand to every pipe above a ceiling
+ok   a cable crosses the living room below its ceiling
+       noticed by: No pipe and no cable is seen in a room to live in
+ok   a door has a handle on one side only
+       noticed by: Every door has a handle for a weak hand, and glass is seen before it is met
+ok   the second way out of the yard was forgotten
+       noticed by: Rain and waste run in pipes all the way to where they belong, also when leaves block the first way
+ok   nothing leads out of the septic unit
+       noticed by: Rain and waste run in pipes all the way to where they belong, also when leaves block the first way
+ok   the left half has no stair of its own
+       noticed by: While the second stair is built, everybody still has bed, bath, kitchen and a way out
+
+56 of 62 checks have noticed a planted fault. Not tried yet:
+  Doors and windows have standard sizes, or say why not
+  Every circuit carries what hangs on it
+  Every room can be aired through openings that may stay open
+  Everything a household owns has a place
+  Water, gas and electricity keep apart
+  What has to come in fits through the door, and up the stair

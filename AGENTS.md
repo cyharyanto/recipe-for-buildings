@@ -23,7 +23,7 @@ These rules apply to every agent that designs with this recipe or changes it, in
 
 ## Everything here is public
 
-- Buildings of other people stay with them: no address, plot, name or photograph. Bring the general lesson. The results of the twin house are here because its owner asked for it.
+- Buildings of other people stay with them: no address, plot, name or photograph. Bring the general lesson. The results of the two examples are here because their owner asked for it.
 - Keep personal paths, names and credentials out.
 - Texts of standards, SketchUp's library, models, textures and fonts of others stay out. Name and link them.
 - Credit the human author. **Limit:** no "generated with" lines and no AI co-author trailers.
@@ -35,7 +35,7 @@ These rules apply to every agent that designs with this recipe or changes it, in
 1. Make a branch for one purpose: `feat/...`, `fix/...`, `docs/...`.
 2. Read the README and the skill. [ROADMAP.md](ROADMAP.md) lists what is wanted.
 3. Change the tool, its test and its text together. Keep the README true.
-4. Run `scripts/check.sh --since main`. It checks what your change can affect, as CI does, and says what it left out. `scripts/check.sh` alone runs everything. When a drawing, quantity or model changes, make `examples/twin-house/result` anew, so that it never shows another house than the data.
+4. Run `scripts/check.sh --since main`. It checks what your change can affect, as CI does, and says what it left out. `scripts/check.sh` alone runs everything. When a drawing, quantity or model changes, make the `result` folder of that example anew, so that it never shows another house than the data.
 5. Open a pull request when the person you work with has agreed. Start from [the template](.github/pull_request_template.md). The last line, `Signed-off-by`, is written by that person and never by an agent, as CONTRIBUTING.md explains. The title is a [Conventional Commit](https://www.conventionalcommits.org), and its text becomes the commit message.
 6. A person merges.
 
@@ -57,5 +57,5 @@ These rules apply to every agent that designs with this recipe or changes it, in
 | What acts on each part, and who answers for it | `scripts/actions.py`, and `answers` in the building's calculation |
 | The build, its gate, and the page of what was checked | `scripts/pipeline.py` |
 | Measuring bodies | `scripts/measure.py`, `scripts/building.py` |
-| The first building | `examples/twin-house/` |
+| The buildings: one steered step by step, one steered little | `examples/twin-house/`, `examples/skylight-house/` |
 | What CI enforces, and what it may leave out | `scripts/check.sh`, `scripts/scope.py` |

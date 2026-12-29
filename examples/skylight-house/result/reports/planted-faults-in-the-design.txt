@@ -1,0 +1,17 @@
+Draft for review. Not for construction. No engineer has checked it.
+
+ok   an oven of 4 kW more on the kitchen circuit
+       noticed by: Every circuit carries what hangs on it: L kitchen: 6210 W on 16 A, where 2944 W is 80 %
+ok   a socket above the kitchen sink
+       noticed by: Water, gas and electricity keep apart: today: L Stopkontak dapur 1 is within reach of the water of Bak cuci piring
+ok   no cupboard for linen
+       noticed by: Everything a household owns has a place: today, L: no place for linen
+ok   a fridge as wide as the door
+       noticed by: What has to come in fits through the door, and up the stair: Kulkas, 1.10 x 1.20 m at its smallest, does not pass 1.03 x 2.03 m
+ok   a door opening of 950 mm
+       noticed by: Doors and windows have standard sizes, or say why not: P6, width of the opening: 950 mm, where the standard has 800, 900, 1200
+ok   a tiny window in the upper bedroom
+       noticed by: Every room can be aired through openings that may stay open: Kamar belakang: windows open -0.4% of the floor, and 5% is the least
+ok   the shortfall in daylight is not told
+       noticed by: Rooms get light from the sky, also when everything around is built up, or the owner is told: Dapur & makan: 0.00 % of the sky between the solids, 0.62 is the least, and nobody was told
+=> 7 of 7 faults in the design were noticed
