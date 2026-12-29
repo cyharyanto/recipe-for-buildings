@@ -18,6 +18,21 @@ def model(parts):
         return read_model.load(str(p))
 
 
+def test_a_written_model_has_a_line_for_each_thing_and_loses_nothing():
+    solids.parts.clear()
+    for n in range(3):
+        solids.box("House", f"Dinding {n} é", "04", "Wall", n, n + 0.1, 0, 1 / 3, 0, 3)
+    whole = dict(note="A draft", parts=solids.parts, instances=[], materials={"Wall": (200, 200, 200, 1)})
+    with tempfile.TemporaryDirectory() as d:
+        file = pathlib.Path(d) / "m.json"
+        solids.write(file, whole)
+        text = file.read_text(encoding="utf-8")
+        assert len(read_model.load(str(file))[0]) == 3
+    assert json.loads(text) == json.loads(json.dumps(whole))
+    assert [line.count('"outline"') for line in text.splitlines() if "outline" in line] == [1, 1, 1]
+    assert len(text.splitlines()) == 10  # the brackets, the four fields, the end of the list, and a line for each wall
+
+
 def test_an_outline_that_doubles_back_is_cleaned():
     square = [(0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0)]
     spike = [(0, 0, 0), (1, 0, 0), (1.5, 1e-9, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0)]

@@ -8,9 +8,28 @@ component is called "<name of the copy> <solid>", or just the name of the copy w
 A definition whose name starts with "Structure" is a container: its members keep their own names and tags.
 """
 
+import json
+import pathlib
+
 import numpy as np
 
 parts = []
+
+
+def as_text(model):
+    """The model as JSON with a line for each solid, definition and copy. Short to read, and a change shows which thing it touched."""
+
+    def dense(value):
+        return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+
+    def entry(value):
+        return "[\n" + ",\n".join(map(dense, value)) + "\n]" if isinstance(value, (list, tuple)) and value else dense(value)
+
+    return "{\n" + ",\n".join(f"{dense(key)}:{entry(value)}" for key, value in model.items()) + "\n}\n"
+
+
+def write(file, model):
+    pathlib.Path(file).write_text(as_text(model), encoding="utf-8")
 
 
 def prism(group, name, tag, mat, outline, vec, holes=()):
