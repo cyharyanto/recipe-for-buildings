@@ -17,10 +17,11 @@ parts = []
 
 
 def as_text(model):
-    """The model as JSON with a line for each solid, definition and copy. Short to read, and a change shows which thing it touched."""
+    """The model as JSON with a line for each solid, definition and copy, so that a change shows which of them it touched. Letters outside
+    ASCII are escaped, because Python on Windows reads a file in another alphabet."""
 
     def dense(value):
-        return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+        return json.dumps(value, separators=(",", ":"))
 
     def entry(value):
         return "[\n" + ",\n".join(map(dense, value)) + "\n]" if isinstance(value, (list, tuple)) and value else dense(value)
@@ -29,7 +30,7 @@ def as_text(model):
 
 
 def write(file, model):
-    pathlib.Path(file).write_text(as_text(model), encoding="utf-8")
+    pathlib.Path(file).write_text(as_text(model), encoding="ascii")
 
 
 def prism(group, name, tag, mat, outline, vec, holes=()):

@@ -28,7 +28,8 @@ def test_a_written_model_has_a_line_for_each_thing_and_loses_nothing():
         solids.write(file, whole)
         text = file.read_text(encoding="utf-8")
         assert len(read_model.load(str(file))[0]) == 3
-    assert json.loads(text) == json.loads(json.dumps(whole))
+        assert json.loads(file.read_text(encoding="cp1252")) == json.loads(text)  # as the SketchUp writer reads it on Windows
+    assert json.loads(text) == json.loads(json.dumps(whole)) and "é" in json.loads(text)["parts"][0]["name"]
     assert [line.count('"outline"') for line in text.splitlines() if "outline" in line] == [1, 1, 1]
     assert len(text.splitlines()) == 10  # the brackets, the four fields, the end of the list, and a line for each wall
 

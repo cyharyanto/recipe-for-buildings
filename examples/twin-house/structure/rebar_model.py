@@ -1,9 +1,10 @@
 """The left unit's frame with every bar as a solid, in the same place as in the house, for sketchup.py."""
 
-import json, math, sys
+import math, sys
 import numpy as np
 import bars
 import project
+import solids
 
 TAG = {
     "Fondasi": "S1 Beton fondasi",
@@ -117,5 +118,5 @@ sc = [
         ortho=16,
     ),
 ]
-json.dump(dict(note=project.NOTE, parts=parts, tags=tags, materials=MAT, scenes=sc), open(sys.argv[1], "w"))
+solids.write(sys.argv[1], dict(note=project.NOTE, parts=parts, tags=tags, materials=MAT, scenes=sc))
 print(len(parts), "solids")
