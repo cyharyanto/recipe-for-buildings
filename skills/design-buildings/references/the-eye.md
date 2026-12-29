@@ -10,5 +10,5 @@ Questions of one experienced eye, so that you ask them before the person has to.
 6. Can one move solve two problems?
 7. How do people really live here?
 8. Would somebody trip, fall or climb?
-9. Does it look odd?
+9. Does it look odd, and would somebody feel weird in it?
 10. What is this number standing on?

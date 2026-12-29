@@ -1,8 +1,9 @@
 """What was looked at, by whom, and on which version of the design.
 
-A look says nothing about a design that has changed since. So each one is kept with the fingerprint of the design that it saw, and a look at
-another version counts as none. Programs leave theirs in the folder of the build. What people and inspectors say is kept with the building,
-in verdicts.json, because no program can make it again.
+A look says nothing about a design that has changed since. So each one is kept with the fingerprint of the design that it saw, and a yes to
+another version counts as none. A no stays: a changed design does not answer it until whoever said it, or the program that found it, has
+looked again. Programs leave their looks in the folder of the build. What people and inspectors say is kept with the building, in
+verdicts.json, because no program can make it again.
 """
 
 import dataclasses
@@ -66,6 +67,15 @@ class Looks:
         text = json.dumps(dict(design=design, covered=covered, findings=findings), indent=1, ensure_ascii=False)
         self._file(who).write_text(text + "\n", encoding="utf-8")
 
+    def lines(self, who):
+        """The wishes that this look says something about."""
+        look = _read(self._file(who), None)
+        return sorted(k for k in look["findings"] if k) if look else []
+
+    def not_passed(self):
+        """The looks that found a fault when they last ran, on whichever version that was."""
+        return [file.stem.replace("-", " ") for file in sorted(self.folder.glob("*.json")) if any(_read(file, {})["findings"].values())]
+
     def standing(self, who, design, wish=None):
         """How the design stands after this look: all of it, or what belongs to one wish."""
         look = _read(self._file(who), None)
@@ -91,6 +101,16 @@ class Verdicts:
             raise SystemExit(f"A verdict is {', '.join(VERDICTS)}, and not {verdict!r}.")
         entries = [*self.read(), dict(line=line, who=who, verdict=verdict, why=why, design=design)]
         self.file.write_text(json.dumps(entries, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    def not_accepted(self):
+        """Each line with who did not say yes to it when they last looked, on whichever version that was."""
+        last = {(v["line"], v["who"]): v["verdict"] for v in self.read()}
+        return {key for key, verdict in last.items() if verdict != HOLDS}
+
+    def standings(self, line, asked, design):
+        """What those say who have to look at it, and anybody else who said no."""
+        others = sorted(who for name, who in self.not_accepted() if name == line and who not in asked)
+        return [self.standing(line, who, design) for who in (*asked, *others)]
 
     def standing(self, line, who, design):
         said = [v for v in self.read() if v["line"] == line and v["who"] == who]

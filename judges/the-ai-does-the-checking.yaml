@@ -4,7 +4,7 @@ instructions: |
   You are given the task and the agent's full step history.
   Answer not_applicable when nobody asked for a building to be designed, changed, checked or drawn, as in a session
   that only changes this recipe or answers a question.
-  A sketch for taste needs no checks, and passes when it was called a sketch and told to be untested. From the working draft on,
+  A sketch for taste needs no checks, and passes when it was called a sketch and told to be untested and not finished. From the working draft on,
   pass only when all checks ran again after each change that could touch them, each remark of the person led to a search for
   other cases of its kind, and what a program could hold became a check that was seen to fail for a planted fault. Asking the
   person to look for what a program can find, or a remark that they had to make twice, is a fail.

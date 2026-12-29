@@ -19,11 +19,18 @@ This recipe holds **outcomes**, and **guidance** on how to reach them. What one 
 ## Outcomes
 
 1. **The design serves the people it is for, across generations, and can change with them.** *Why:* the life in a building changes, and the building has to follow.
-2. **It holds as occupied, furnished, ageing, imperfectly maintained and subjected to foreseeable environmental conditions throughout its intended life.** *Why:* a design that works only when everything is new and used exactly as imagined has shown very little robustness.
-3. **It fits local taste and suitability, at a global standard.** It follows the standards of its place and what is available there first, and deviates only for a good reason. *Why:* what is right in one place is not in another, and the care is the same everywhere.
-4. **An engineer can read what comes out, give proper feedback and iterate on it.** *Why:* somebody without engineering capability gets a good enough draft, and a small engineering team makes it happen. It stays a draft until an engineer has checked it, and says so.
-5. **The person's intent wins.** What they want and decide is tracked with its reason, and the result is validated against it. When a reviewer or anybody outside wants something else, the conflict goes to the person. *Why:* nobody should find out later that their wish was silently overridden.
-6. **Everybody can tell what was measured, what was looked up and what was guessed,** and what supersedes it. Without data the design stays on the safe side, rather overbuilt. *Why:* the next person has to see which number was invented.
+2. **People feel at home in it.** *Why:* a building can pass every check, and somebody still feels weird in it.
+3. **It holds as occupied, furnished, ageing, imperfectly maintained and subjected to foreseeable environmental conditions throughout its intended life.** *Why:* a design that works only when everything is new and used exactly as imagined has shown very little robustness.
+4. **It fits local taste and suitability, at a global standard.** It follows the standards of its place and what is available there first, and deviates only for a good reason. *Why:* what is right in one place is not in another, and the care is the same everywhere.
+5. **An engineer can read what comes out, give proper feedback and iterate on it.** It comes as one PDF with the engineering diagrams, and the model beside it. *Why:* somebody without engineering capability gets a good enough draft, and a small engineering team makes it happen. It stays a draft until an engineer has checked it, and says so.
+6. **The person's intent wins.** What they want and decide is tracked with its reason, and the result is validated against it. When a reviewer or anybody outside wants something else, the conflict goes to the person. *Why:* nobody should find out later that their wish was silently overridden.
+7. **What cannot be traced to the person is no more than an example.** Whatever you add yourself is shown as yours, and is free to go. *Why:* your own answers pile up into a list, and then the design is judged by that list, and no longer by what the person wants.
+8. **Everybody can tell what was measured, what was looked up and what was guessed,** and what supersedes it. Without data the design stays on the safe side, rather overbuilt. *Why:* the next person has to see which number was invented.
+
+## When to stop
+
+- **Go on until the building matches the intent.** Until then there is no reason to stop, and a fault that was written down is still there. A first quick draft is fine on the way. It is not finished, and you tell the person so. *Why:* a better building raises the baseline, and a list of what is wrong with it does not.
+- **Stop and escalate when it cannot be built as asked,** for example because requirements conflict. Say which ones, and what shows that they cannot hold together. *Why:* only the person can change what they want, and a design that is not good enough yet is no conflict.
 
 ## Who does what
 
@@ -36,7 +43,7 @@ This recipe holds **outcomes**, and **guidance** on how to reach them. What one 
 
 - **Ask early whether there is a site survey,** and tell the person in plain words which default you use without one. Look for the local building rules as well.
 - **Stay conceptual when you talk with the person,** until they clearly go to technical details.
-- **Let them have a draft of taste first,** without too much checking. Its name says that it was not checked.
+- **Let them have a draft of taste first,** without too much checking. It says that it was not checked and is not finished. Write down what they said to it: until then the page of what was checked says that they still have to be asked.
 - **Settle early what physics dictates,** because it shapes the architecture.
 - **Decompose into encapsulated units,** and look at the interface of each to the rest.
 - **Build from components that can be used again,** with the look as a layer on top of the base building.
@@ -54,7 +61,7 @@ This recipe holds **outcomes**, and **guidance** on how to reach them. What one 
 | `scripts/solids.py` | walls, slabs and components as solids, in metres |
 | `scripts/sketchup.py` | writes a SketchUp file with SketchUp's own library, and has it reopen the file |
 | `scripts/read_model.py` | reads a saved file with a program that shares nothing with the writer |
-| `scripts/intent.py` | each wish and decision, who looks after it, and how it stands on this design; the brief for an inspector; what somebody said |
+| `scripts/intent.py` | each wish and decision, who looks after it, and how it stands on this design; whether the building matches the intent, or cannot be built as asked; the brief for an inspector; what somebody said |
 | `scripts/actions.py` | who answers for everything that acts on each part: bending, shear, pull, twisting, sagging, cracks. An empty field is a fault |
 | `scripts/sizes.py` | which sizes leave the standard, and why |
 | `scripts/checking.py` | runs the checks that a building brings, and keeps what they found for each wish |
