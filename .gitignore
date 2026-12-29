@@ -1,8 +1,52 @@
+# What tools leave behind
 __pycache__/
 *.pyc
 .DS_Store
 .venv/
 .ruff_cache/
+.pytest_cache/
 node_modules/
-# What a build makes. The published results of the examples lie in their result folders
+*.log
+*.bak
+*.swp
+
+# What a build makes, and what somebody looks at while the work goes on. It is made anew with every change
 out/
+
+# Whatever is heavy stays out until somebody decides otherwise: renders, photographs, models, papers, data that programs keep.
+# Each shows one state of a design and is wrong after the next change, and its weight stays in the history for good
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.tif
+*.tiff
+*.hdr
+*.exr
+*.mp4
+*.mov
+*.pdf
+*.skp
+*.skb
+*.glb
+*.gltf
+*.obj
+*.fbx
+*.blend
+*.blend1
+*.xlsx
+*.docx
+*.zip
+*.npy
+*.npz
+*.pickle
+*.pkl
+
+# What is published on purpose, one line for each kind. A heavy file that no line names here is not meant to be here
+!docs/images/*.jpg
+!examples/*/result/cover.jpg
+!examples/*/result/drawings.pdf
+!examples/*/result/quantities.xlsx
+!examples/*/result/*.skp
+!examples/*/result/*.glb
