@@ -2,9 +2,12 @@
 
 *For AI assistants: open [`skills/design-buildings/SKILL.md`](skills/design-buildings/SKILL.md) and follow it.*
 
-![Two joined houses in a Japanese and Scandinavian style, white walls and light wood, under a dark metal roof at the end of the day](docs/images/cover.jpg)
+| Steered step by step | Steered little, and left to the recipe |
+|---|---|
+| ![Two joined houses in a Japanese and Scandinavian style, white walls and light wood, under a dark metal roof](docs/images/cover.jpg) | ![Two joined houses with white walls, wooden slats before the balconies and a carport under the upper floor](docs/images/skylight-cover.jpg) |
+| [The twin house](examples/twin-house/README.md). Its owner looked on as it grew, and sent 58 messages | [The skylight house](examples/skylight-house/README.md). Its owner gave a brief, and five short remarks later on |
 
-*The first building made with this recipe: one house on two plots that can be split into two homes later. The picture is an illustration of one possible facade. It is rendered from the same model as the drawings.*
+*Two answers to the same question: one home on two plots, that can become two homes later. Both pictures are illustrations, rendered from the same models as the drawings.*
 
 ## The goal
 
@@ -76,26 +79,39 @@ flowchart TD
 - **Somebody with an old house or a shop,** who wants to add a floor, split it or change its use.
 - **An engineer or architect,** who would like clients to arrive with better questions, and to spend less time on clashes.
 
-## See the first building
+## See both buildings
 
-![Plans of both floors with furniture, door swings and dimensions](docs/images/plans.jpg)
+**The first was steered step by step, and the recipe grew out of it. The second had little steering, and leaned on the recipe.** Side by side they show what a person's eye brings, and how far the recipe carries without it.
+
+| | The twin house | The skylight house |
+|---|---|---|
+| What the owner gave | 58 messages in about three and a half hours | a brief with the plot and twelve points that a home should meet. After the first complete version, five short remarks |
+| What came of it | an open house, arranged remark by remark | one space from the street to the garden, with the family under a roof light two storeys above them |
+| What the owner saw, and no check did | a pillar in sight, a stair to trip over, a table that nobody needs | that it "lacks human quality". It had passed its checks and been through two rounds of inspectors, and was a sad place |
+| Finished? | no. [What is left](examples/twin-house/result/what-was-checked.txt) | no. [What is left](examples/skylight-house/result/what-was-checked.txt) |
+
+**What this does not prove:** it is one building each. The second was designed by the assistant that had designed the first one with the same owner, and knew what they had said there. Somebody who brings only the recipe has less to go by.
+
+| Inside the skylight house | Plans of the twin house |
+|---|---|
+| ![A sofa in a high room, with daylight falling in from the roof](docs/images/skylight-inside.jpg) | ![Plans of both floors with furniture, door swings and dimensions](docs/images/plans.jpg) |
 
 | Every bar is drawn, and tested against every other | What a drain does under the floor |
 |---|---|
 | ![Two frames with all their reinforcing bars](docs/images/bars.jpg) | ![Water and drain pipes on the plans of two floors](docs/images/water.jpg) |
 
-Everything is public, in [`examples/twin-house/result`](examples/twin-house/result):
+Everything is public:
 
-| File | What it is |
-|---|---|
-| [`drawings.pdf`](examples/twin-house/result/drawings.pdf) | cover and 24 sheets in Indonesian: plans, structure, bars, water, power, network, specification |
-| [`quantities.xlsx`](examples/twin-house/result/quantities.xlsx) | materials with live formulas, bars to cut, a list for customer requests |
-| [`twin-house.skp`](examples/twin-house/result/twin-house.skp) | the house for SketchUp 2017 and newer, made of components, with the facade as a layer |
-| [`twin-house-structure.skp`](examples/twin-house/result/twin-house-structure.skp) | the frame of one unit with every bar |
-| [`twin-house.glb`](examples/twin-house/result/twin-house.glb) | the same house for Blender, made from the SketchUp file |
-| [`reports/`](examples/twin-house/result/reports) | the calculation rule by rule, the second solver, other soils and earthquakes, the checks, and 21 faults planted to test some of them |
+| | [The twin house](examples/twin-house/result) | [The skylight house](examples/skylight-house/result) |
+|---|---|---|
+| Drawings in Indonesian: plans, structure, bars, water, power, specification | [cover and 24 sheets](examples/twin-house/result/drawings.pdf) | [cover and 34 sheets](examples/skylight-house/result/drawings.pdf) |
+| Materials, bars to cut, costs | [workbook](examples/twin-house/result/quantities.xlsx) | [workbook](examples/skylight-house/result/quantities.xlsx), with 50 years of use |
+| The house for SketchUp 2017 and newer, made of components | [model](examples/twin-house/result/twin-house.skp) | [model](examples/skylight-house/result/skylight-house.skp) |
+| The frame of one unit with every bar | [model](examples/twin-house/result/twin-house-structure.skp) | [model](examples/skylight-house/result/skylight-house-structure.skp) |
+| The house for Blender | [model](examples/twin-house/result/twin-house.glb) | [pictures](examples/skylight-house/result/pictures) made with it |
+| The calculation rule by rule, a second solver, other soils and earthquakes, the checks and the faults planted to test them | [reports](examples/twin-house/result/reports) | [reports](examples/skylight-house/result/reports) |
 
-How it came about is there too: [the conversation, round by round](examples/twin-house/iterations.md), with its detours and mistakes, and [what each remark of its owner was for](examples/twin-house/steering.md), with the outcome behind it. It took 58 short messages.
+How they came about is there too. For the first: [the conversation, round by round](examples/twin-house/iterations.md), with its detours and mistakes, and [what each remark of its owner was for](examples/twin-house/steering.md). For the second: [what helped and what did not](examples/skylight-house/friction.md) while it was designed.
 
 ## What is a rule here, and what is not
 
@@ -107,7 +123,7 @@ How it came about is there too: [the conversation, round by round](examples/twin
 
 ## Standards
 
-**The numbers of a country are data with a source, apart from the method.** [Indonesia](examples/standards/indonesia.json) is the first, and part of the first example.
+**The numbers of a country are data with a source, apart from the method.** [Indonesia](examples/standards/indonesia.json) is the first, and both examples use it.
 
 **Other countries, regions and languages are meant to follow,** and the [roadmap](ROADMAP.md#more-countries-regions-and-languages) says what that takes beyond a standard: climate, local rules, units, what is sold there, and how people live.
 
@@ -152,28 +168,30 @@ uv venv && uv pip install -r skills/design-buildings/scripts/requirements.txt
 .venv/bin/python examples/twin-house/build.py trial
 ```
 
+The second one runs the same way, from `examples/skylight-house/build.py`.
+
 ## How good is it?
 
-One building has been designed with it. No engineer has checked that design yet. [The example's page](examples/twin-house/README.md) lists what is close to its limit and what is open.
+Two buildings have been designed with it. No engineer has checked either of them yet, and neither is finished. The pages of [the twin house](examples/twin-house/README.md) and [the skylight house](examples/skylight-house/README.md) list what is close to its limit, what does not hold and what is open.
 
 ## For technical users
 
 | Folder | What it is |
 |---|---|
 | `skills/design-buildings/` | outcomes, guidance and tools, as an [Agent Skill](https://agentskills.io) |
-| `examples/` | everything specific: a complete building with its data, calculation, checks, drawings and result, and the numbers of its country |
+| `examples/` | everything specific: two buildings with their data, calculation, checks, drawings and results, and the numbers of their country |
 | `agents/`, `prompts/`, `judges/`, `SYSTEM.md` | the default agent, the room inspector, starting points, rubrics and the rules for every run, as a [recipe](https://github.com/introspection-org/recipes/blob/main/docs/recipe-format.md) |
 | `scripts/check.sh` | every check that works without SketchUp. CI runs those that a change can affect |
 
 ## Contributing
 
-Reports and pull requests are welcome from people and their agents. Especially useful: **an engineer's eye on the example,** a standard of another country, and a building of your own. [CONTRIBUTING.md](CONTRIBUTING.md) explains how.
+Reports and pull requests are welcome from people and their agents. Especially useful: **an engineer's eye on the examples,** a standard of another country, and a building of your own. [CONTRIBUTING.md](CONTRIBUTING.md) explains how.
 
 ## Thanks
 
 To a civil engineer who guided what to look for, and to [irvan-putra](https://github.com/irvan-putra) for the idea of [universal design](ROADMAP.md), [#5](https://github.com/cyharyanto/recipe-for-buildings/issues/5) and [#6](https://github.com/cyharyanto/recipe-for-buildings/pull/6).
 
-This recipe follows the shape of [recipe-for-unreal-engine](https://github.com/cyharyanto/recipe-for-unreal-engine). SketchUp files are read with [openskp](https://github.com/iamahsanmehmood/openskp). The frame is compared with [OpenSees](https://opensees.berkeley.edu). The picture uses models, textures and a sky from [Poly Haven](https://polyhaven.com) under CC0, listed in [`assets.csv`](examples/twin-house/render/assets.csv), and the typeface Jost by Owen Earl.
+This recipe follows the shape of [recipe-for-unreal-engine](https://github.com/cyharyanto/recipe-for-unreal-engine). SketchUp files are read with [openskp](https://github.com/iamahsanmehmood/openskp). The frame is compared with [OpenSees](https://opensees.berkeley.edu). The pictures use models, textures and a sky from [Poly Haven](https://polyhaven.com) under CC0, listed for [the first](examples/twin-house/render/assets.csv) and [the second](examples/skylight-house/render/assets.csv) house, and the typeface Jost by Owen Earl.
 
 This is an unofficial project. SketchUp is a trademark of Trimble, which has no part in it. No file of Trimble's is in this repository, and no text of a standard.
 

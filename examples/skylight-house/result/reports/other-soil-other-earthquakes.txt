@@ -1,0 +1,22 @@
+Draft for review. Not for construction. No engineer has checked it.
+
+SDS = 0.6    everything holds
+SDS = 0.7    everything holds
+SDS = 0.8   (assumed) everything holds
+SDS = 0.88   everything holds
+SDS = 0.95   everything holds
+SDS = 1.0    everything holds
+SDS = 1.1    everything holds
+SDS = 1.2    everything holds
+QA = 30     2 broken, such as: soil dcr 1.32 at soil
+QA = 35     2 broken, such as: soil dcr 1.18 at soil
+QA = 40     1 broken, such as: soil dcr 1.07 at soil
+QA = 45     everything holds
+QA = 50    (assumed) everything holds
+QA = 75     everything holds
+QA = 100    everything holds
+QA = 150    everything holds
+springs of the soil times 0.5: everything holds
+springs of the soil times 2: 1 broken, such as: soil dcr 1.13 at soil
+springs of the soil times 4: 2 broken, such as: soil dcr 1.44 at soil
+=> within SDS 0.6 to 1.2 g and soil of 45 kPa and more. It DOES NOT hold for soil of 30 kPa, soil of 35 kPa, soil of 40 kPa, soil 2 times as stiff that bears no more, soil 4 times as stiff that bears no more

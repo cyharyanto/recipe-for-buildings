@@ -1,0 +1,30 @@
+Draft for review. Not for construction. No engineer has checked it.
+
+Daylight, sky factor in percent at one third of the depth. The limit grows with the depth of the room
+ok   Ruang tamu       middle  0.93 of 0.90; with light from walls  1.60
+ok   Ruang tamu       side    2.21 of 0.41; with light from walls  3.14
+LESS Dapur & makan    middle  0.00 of 0.62; with light from walls  2.22
+LESS Dapur & makan    side    0.00 of 0.62; with light from walls  1.96
+LESS Kamar bawah      middle  0.00 of 0.56; with light from walls  2.12
+LESS Kamar bawah      side    0.00 of 0.15; with light from walls  1.87
+ok   Kamar depan      middle  6.75 of 0.64; with light from walls  7.63
+ok   Kamar depan      side    4.88 of 0.18; with light from walls  5.74
+ok   Kamar belakang   middle  2.36 of 0.54; with light from walls  4.21
+ok   Kamar belakang   side    0.88 of 0.15; with light from walls  1.81
+     beside the stair on the ground floor 0.93 from the glass in the roof, 1.71 with its shaft
+Air: what can stay open, of the floor
+ok   Ruang tamu       0.97 m2 of windows, 12.5% of the floor; doors add 2.27, ways through the house 16.20
+LESS Ruang tengah     0.00 m2 of windows, 0.0% of the floor; doors add 0.00, ways through the house 0.00
+ok   Dapur & makan    0.49 m2 of windows, 6.5% of the floor; doors add 1.70, ways through the house 22.05
+ok   KM akses         0.32 m2 of windows, 6.3% of the floor; doors add 0.00, ways through the house 0.00
+ok   Kamar bawah      0.61 m2 of windows, 6.5% of the floor; doors add 1.70, ways through the house 0.00
+ok   KM atas          0.22 m2 of windows, 5.3% of the floor; doors add 0.00, ways through the house 0.00
+ok   Kamar depan      1.46 m2 of windows, 7.4% of the floor; doors add 1.70, ways through the house 0.25
+ok   Kamar belakang   1.01 m2 of windows, 10.1% of the floor; doors add 0.00, ways through the house 0.25
+     without any wind the warm stair pulls 873 m3/h, 3.6 times the air of a half each hour
+ok   heat through walls 25.9 and roof 6.5 W/m2, at most 35; glass 22% of the outer walls, less than 30% asked
+     ceiling of the upper floor at the hottest hour 32.8 C, and 39.8 without insulation, in a room of 32
+ok   rain on the roof of a half 4.5 l/s; gutter carries 17.2, two pipes 12.5; blocked, it spills 46 l/s over its front edge
+ok   rain in the yard 1.0 l/s; the pipe under the house carries 7.3; blocked, the garden holds 14 minutes
+     water 120 litres a person a day with ordinary fittings, 77 with ours, 9 of them rain
+     energy 12686 kWh a year for an ordinary home of this size, 6294 for ours (35 a m2), the sun gives 4400

@@ -86,7 +86,7 @@ if command -v introspection >/dev/null; then
   # The checker wants a deployment manifest. This recipe is not deployed, so it gets a temporary one.
   mkdir -p "$work/manifest/.introspection" "$work/manifest/recipe"
   printf 'name: buildings\npath: recipe\ndescription: Check only\n' >"$work/manifest/.introspection/check.yaml"
-  git ls-files -z --cached --others --exclude-standard | grep -zv '^examples/twin-house/result/' | tar --null -T - -cf - | tar -C "$work/manifest/recipe" -xf -
+  git ls-files -z --cached --others --exclude-standard | grep -zvE '^examples/[^/]+/result/' | tar --null -T - -cf - | tar -C "$work/manifest/recipe" -xf -
   report="$(introspection check --non-interactive --work-dir "$work/manifest" 2>&1)" || bad "recipe format" "$report"
   tail -1 <<<"$report"
 else missing "the recipe format" "npm install -g @introspection-ai/cli"; fi
@@ -94,7 +94,7 @@ else missing "the recipe format" "npm install -g @introspection-ai/cli"; fi
 echo "== only our own work, and nothing private"
 files="$(git ls-files --cached --others --exclude-standard)"
 # Standards, libraries, models, textures and fonts of others stay out. Our own pictures and results have their own places.
-found="$(grep -iE '\.(pdf|skp|xlsx?|docx?|glb|gltf|blend|fbx|obj|dll|exe|zip|7z|png|jpe?g|webp|gif|tiff?|hdr|exr|ttf|otf|npz)$' <<<"$files" | grep -vE '^(docs/images/[a-z0-9-]+\.jpg|examples/twin-house/result/[a-z-]+\.(pdf|skp|xlsx|glb|jpg))$' || true)"
+found="$(grep -iE '\.(pdf|skp|xlsx?|docx?|glb|gltf|blend|fbx|obj|dll|exe|zip|7z|png|jpe?g|webp|gif|tiff?|hdr|exr|ttf|otf|npz)$' <<<"$files" | grep -vE '^(docs/images/[a-z0-9-]+\.jpg|examples/[a-z-]+/result/(pictures/)?[a-z-]+\.(pdf|skp|xlsx|glb|jpg))$' || true)"
 [ -z "$found" ] || bad "files that do not belong in public:" "$found"
 R='/ro''ot/'; G='generated with'' \[?(claude|codex|chatgpt|copilot|cursor|gemini)|claude\.ai/code/''session'; C='co-author''ed-by:'   # in parts, so that this file does not match itself
 search() { git grep --untracked -nIiE "$1" -- . || true; }
@@ -104,7 +104,7 @@ found="$(search "(BEGIN [A-Z ]*PRIVATE KEY|gh[pousr]_[A-Za-z0-9]{20}|sk-[A-Za-z0
 [ -z "$found" ] || bad "secrets:" "$found"
 found="$(search "($G|$C)"; git log --format='%h %B' 2>/dev/null | grep -iE "($G|$C)"; printf '%s\n%s\n' "${PR_TITLE:-}" "${PR_BODY:-}" | grep -iE "($G|$C)" || true)"
 [ -z "$found" ] || bad "agent attribution:" "$found"
-for x in examples/twin-house/result/*.xlsx; do
+for x in examples/*/result/*.xlsx; do
   [ -z "$(unzip -p "$x" docProps/core.xml | grep -oE '<cp:lastModifiedBy>[^<]+' || true)" ] || bad "$x names the person who saved it"
 done
 

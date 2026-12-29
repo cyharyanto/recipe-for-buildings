@@ -1,0 +1,11 @@
+Draft for review. Not for construction. No engineer has checked it.
+
+D   displacements differ by 2.3e-12, end forces by 2.3e-12 of the largest
+L   displacements differ by 1.2e-12, end forces by 2.2e-12 of the largest
+Lr  displacements differ by 1.6e-12, end forces by 1.6e-12 of the largest
+Ex  displacements differ by 1.6e-12, end forces by 2.8e-12 of the largest
+Tx  displacements differ by 1.5e-12, end forces by 1.6e-12 of the largest
+Ey  displacements differ by 1.0e-12, end forces by 1.3e-12 of the largest
+Ty  displacements differ by 1.4e-12, end forces by 1.6e-12 of the largest
+=> OpenSees agrees with this frame to 3e-12. It was given the same shape and loads, so it would repeat a mistake in them
+Process 0 Terminating

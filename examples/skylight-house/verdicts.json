@@ -1,0 +1,968 @@
+[
+ {
+  "line": "arrival",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "first look: no gate to the street, open water tank, no firm ground beside the car, shoes, motorcycle and bins without a place",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "living",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "first look: 2 blockers: joists of the deck without a support, a hole above the louvres of J1; pipes cover shortens the car place to 4.82 m",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "kitchen-dining",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "first look: 1 blocker: seven seats for eight; cook and washer-up in one place, no alarm, 6 mm timber over the gap",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "lower-bedroom-bath",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "first look: no room to turn a wheelchair, bare hot pipe in the shower, slots into the stair, no call for help",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "upper-front",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "first look: 2 blockers: AC unit as a step before the railing, gutter not to be cleaned safely",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "upper-middle-back",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "first look: 3 blockers: drying racks out of reach over the stair, one way out of the bedroom, no socket for the washing machine",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "garden-services",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "first look: 1 blocker: drying racks hang from the glass; pumps without a switch, no second way out for the rain",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "real-use",
+  "who": "inspector",
+  "verdict": "holds",
+  "why": "first look, upper-front: bed, wardrobe and desk can be used",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "real-use",
+  "who": "inspector",
+  "verdict": "unsure",
+  "why": "first look, living: the fridge door narrows the way",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "real-use",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "first look, arrival: shoes, two-wheelers and bins have no place",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "real-use",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "first look, kitchen-dining: seats, cook and washer-up",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "real-use",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "first look, lower-bedroom-bath: cupboard door in a strip of 0.92 m",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "real-use",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "first look, garden-services: washing blocks the terrace",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "real-use",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "first look, upper-middle-back: the laundry",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "reduced-mobility",
+  "who": "inspector",
+  "verdict": "holds",
+  "why": "first look, kitchen-dining: with reservations",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "reduced-mobility",
+  "who": "inspector",
+  "verdict": "unsure",
+  "why": "first look, upper-front: upstairs, no lift",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "reduced-mobility",
+  "who": "inspector",
+  "verdict": "unsure",
+  "why": "first look, living: dark way at night",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "reduced-mobility",
+  "who": "inspector",
+  "verdict": "unsure",
+  "why": "first look, upper-middle-back: stair only",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "reduced-mobility",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "first look, arrival: at the car; the ramp holds",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "reduced-mobility",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "first look, lower-bedroom-bath: for a wheelchair",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "reduced-mobility",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "first look, garden-services: 130 mm edge, no place to turn",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "worst-surroundings",
+  "who": "inspector",
+  "verdict": "unsure",
+  "why": "first look, arrival: J1 lies open to the street",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "worst-surroundings",
+  "who": "inspector",
+  "verdict": "unsure",
+  "why": "first look, kitchen-dining: daylight not tested",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "worst-surroundings",
+  "who": "inspector",
+  "verdict": "unsure",
+  "why": "first look, lower-bedroom-bath: canopy over J4",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "worst-surroundings",
+  "who": "inspector",
+  "verdict": "unsure",
+  "why": "first look, garden-services: neighbours look down through the glass",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "worst-surroundings",
+  "who": "inspector",
+  "verdict": "unsure",
+  "why": "first look, upper-middle-back: one window for each room",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "worst-surroundings",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "first look, upper-front: light and air hold, privacy fails",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "worst-surroundings",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "first look, living: the street sees in; no air in the middle",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "weather",
+  "who": "inspector",
+  "verdict": "unsure",
+  "why": "first look, lower-bedroom-bath: bath dries by its fan only",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "weather",
+  "who": "inspector",
+  "verdict": "unsure",
+  "why": "first look, garden-services: drainage is the weak point",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "weather",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "first look, upper-front: rain at the balcony door, a vent that cannot be shut",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "weather",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "first look, arrival: people get wet beside the car; no fall drawn on the porch",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "weather",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "first look, kitchen-dining: P4 and the outlet of the hood",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "weather",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "first look, living: J1 is open, the sill is 20 mm",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "weather",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "first look, upper-middle-back: damp of the wash, water at the washer",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "storage",
+  "who": "inspector",
+  "verdict": "unsure",
+  "why": "first look, upper-front: 2.4 m of wardrobe, the rest not seen",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "storage",
+  "who": "inspector",
+  "verdict": "unsure",
+  "why": "first look, living: no place kept for a wheelchair",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "storage",
+  "who": "inspector",
+  "verdict": "unsure",
+  "why": "first look, upper-middle-back: wardrobe doors",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "storage",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "first look, arrival: motorcycles, bins, pushchair",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "storage",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "first look, kitchen-dining: little for eight",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "storage",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "first look, lower-bedroom-bath: three low cupboards",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "storage",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "first look, garden-services: no store outside",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "maintenance",
+  "who": "inspector",
+  "verdict": "unsure",
+  "why": "first look, arrival: the meter lies under the car",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "maintenance",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "first look, upper-front: gutter and outdoor AC unit",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "maintenance",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "first look, kitchen-dining: no way to the pipes above the ceiling",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "maintenance",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "first look, lower-bedroom-bath: no way above the ceiling of the bath",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "maintenance",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "first look, garden-services: pump, ladder, stack",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "maintenance",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "first look, living: the valve is boxed in",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "maintenance",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "first look, upper-middle-back: roof space, lamp, valve",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "mistakes",
+  "who": "inspector",
+  "verdict": "unsure",
+  "why": "first look, lower-bedroom-bath: parts of it outside the pack",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "mistakes",
+  "who": "inspector",
+  "verdict": "unsure",
+  "why": "first look, garden-services: a child reaches tank and gas box",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "mistakes",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "first look, upper-front: a child on the AC unit",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "mistakes",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "first look, arrival: open street, unlocked tank",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "mistakes",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "first look, kitchen-dining: no alarm, no locks",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "mistakes",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "first look, living: the stair is open to a child",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "mistakes",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "first look, upper-middle-back: washer leak, child at the stair",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "safety",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "first look, upper-front: a child on the AC unit",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "safety",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "first look, arrival: street, tank, shoe shelf",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "safety",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "first look, kitchen-dining: hob edge, unmarked glass, no alarm",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "safety",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "first look, lower-bedroom-bath: bare hot pipe, open slots",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "safety",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "first look, garden-services: racks, climbing, edge, gas box",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "safety",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "first look, living: deck, stair, glass",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "safety",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "first look, upper-middle-back: racks, one way out, stair",
+  "design": "ade47587920f"
+ },
+ {
+  "line": "arrival",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "second look: no blocker; bins below the latch of the gate, transfer from the left car on a slope and in the rain, bell behind the gate, front door before the panel",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "living",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "second look: no blocker; a coffee table in the way to the right bath, a cupboard too small for a wheelchair, front door against cupboard and panel, valve behind the car",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "kitchen-dining",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "second look: 1 blocker: the table stands in the opening between the halves; corner cabinet, reach of the hatch, little worktop, bedroom door beside the hob",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "lower-bedroom-bath",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "second look: 3 blockers: rail beside the toilet on a hollow board, no circle of 1.5 m in the bedroom, wheelchair does not fit its cupboard; valve above its door, thin wall to the car",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "upper-front",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "second look: no blocker; a child opens the balcony door, low rail at the border, outdoor unit, gutter, windows held at 100 mm",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "upper-middle-back",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "second look: 2 blockers: posts of the drying lines too weak, a child climbs to the bathroom window; washing machine on a slope, no curtain",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "garden-services",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "second look: no blocker; one outlet seen for the yard, gas valve behind a lock, release of J4 out of reach, narrow terrace, kerb, pump switch in the rain",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "real-use",
+  "who": "inspector",
+  "verdict": "holds",
+  "why": "second look, upper-front: bed, desk and wardrobe work",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "real-use",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "second look, arrival: bins trap the motorcycle, the tailgate cannot open",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "real-use",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "second look, living: in part: 0.50 m beside the coffee table, door against cupboard",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "real-use",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "second look, kitchen-dining: table in the opening, little worktop",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "real-use",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "second look, lower-bedroom-bath: 0.67 m on one side of the bed",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "real-use",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "second look, upper-middle-back: for the laundry",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "real-use",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "second look, garden-services: pinch points of 0.77 and 0.39 m",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "reduced-mobility",
+  "who": "inspector",
+  "verdict": "unsure",
+  "why": "second look, upper-front: upstairs",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "reduced-mobility",
+  "who": "inspector",
+  "verdict": "unsure",
+  "why": "second look, upper-middle-back: stair only",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "reduced-mobility",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "second look, arrival: at the car; the door holds",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "reduced-mobility",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "second look, living: holds within the right half; fails across the halves and for storage",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "reduced-mobility",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "second look, kitchen-dining: the way across is 0.63 m at best",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "reduced-mobility",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "second look, lower-bedroom-bath: rail, turning, cupboard, seat and tap",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "reduced-mobility",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "second look, garden-services: width, kerb and step",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "worst-surroundings",
+  "who": "inspector",
+  "verdict": "unsure",
+  "why": "second look, arrival: no neighbours in the pack",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "worst-surroundings",
+  "who": "inspector",
+  "verdict": "unsure",
+  "why": "second look, living: privacy looks right; light and air not judged",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "worst-surroundings",
+  "who": "inspector",
+  "verdict": "unsure",
+  "why": "second look, kitchen-dining: cannot be judged from the pack",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "worst-surroundings",
+  "who": "inspector",
+  "verdict": "unsure",
+  "why": "second look, lower-bedroom-bath: neighbours not in the pack",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "worst-surroundings",
+  "who": "inspector",
+  "verdict": "unsure",
+  "why": "second look, upper-front: the other half looks in",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "worst-surroundings",
+  "who": "inspector",
+  "verdict": "unsure",
+  "why": "second look, upper-middle-back: mostly holds for the bedroom",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "worst-surroundings",
+  "who": "inspector",
+  "verdict": "unsure",
+  "why": "second look, garden-services: seen from above",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "weather",
+  "who": "inspector",
+  "verdict": "holds",
+  "why": "second look, living: for rain driven by wind",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "weather",
+  "who": "inspector",
+  "verdict": "unsure",
+  "why": "second look, arrival: 20 mm at the door; the transfer gets wet",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "weather",
+  "who": "inspector",
+  "verdict": "unsure",
+  "why": "second look, kitchen-dining: a sill of 20 mm",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "weather",
+  "who": "inspector",
+  "verdict": "unsure",
+  "why": "second look, lower-bedroom-bath: fails at the thin wall to the car",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "weather",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "second look, upper-front: at P5",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "weather",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "second look, upper-middle-back: for drying",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "weather",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "second look, garden-services: for a blocked drain",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "storage",
+  "who": "inspector",
+  "verdict": "unsure",
+  "why": "second look, upper-front: one wardrobe",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "storage",
+  "who": "inspector",
+  "verdict": "unsure",
+  "why": "second look, upper-middle-back: little here",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "storage",
+  "who": "inspector",
+  "verdict": "unsure",
+  "why": "second look, garden-services: one cupboard",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "storage",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "second look, arrival: a small bench for shoes",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "storage",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "second look, living: wheelchair, pushchair, suitcases",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "storage",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "second look, kitchen-dining: no places for appliances and bulk",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "storage",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "second look, lower-bedroom-bath: wheelchair and clothes",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "maintenance",
+  "who": "inspector",
+  "verdict": "holds",
+  "why": "second look, arrival: mostly",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "maintenance",
+  "who": "inspector",
+  "verdict": "holds",
+  "why": "second look, garden-services: mostly",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "maintenance",
+  "who": "inspector",
+  "verdict": "unsure",
+  "why": "second look, living: valve and panel",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "maintenance",
+  "who": "inspector",
+  "verdict": "unsure",
+  "why": "second look, upper-middle-back: walkway in the roof space",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "maintenance",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "second look, kitchen-dining: corner cabinet, reach of the hatch",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "maintenance",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "second look, lower-bedroom-bath: stop valve",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "maintenance",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "second look, upper-front: outdoor unit and gutter",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "mistakes",
+  "who": "inspector",
+  "verdict": "unsure",
+  "why": "second look, kitchen-dining: no drain in the floor",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "mistakes",
+  "who": "inspector",
+  "verdict": "unsure",
+  "why": "second look, lower-bedroom-bath: no threshold at the bath",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "mistakes",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "second look, arrival: a child at the gate",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "mistakes",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "second look, living: gate latch, front door, television",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "mistakes",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "second look, upper-front: a child alone at the balcony",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "mistakes",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "second look, upper-middle-back: window and linen shelves as a ladder",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "mistakes",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "second look, garden-services: in part: drain, climbing, pump switch",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "safety",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "second look, arrival: bins below the latch",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "safety",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "second look, living: child at stair and television",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "safety",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "second look, kitchen-dining: gas box, way out, bedroom door beside the hob",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "safety",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "second look, lower-bedroom-bath: rail and wet floor",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "safety",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "second look, upper-front: balcony door, border rail, gutter",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "safety",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "second look, upper-middle-back: posts, window, wash over the stair",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "safety",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "second look, garden-services: gas, escape, climbing, kerb",
+  "design": "cea0b38d07dd"
+ },
+ {
+  "line": "taste",
+  "who": "owner",
+  "verdict": "fails",
+  "why": "it lacks human quality, and somebody would feel weird in it",
+  "design": "9edae38524dc"
+ },
+ {
+  "line": "feels-right",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "third look: a visitor who saw eight pictures: partly. Dining room yes, bedroom nearly; the rest looks like a well-kept show unit. Bathroom like a hospital, sitting place squeezed, no trace of anybody living there",
+  "design": "6681dbc97795"
+ },
+ {
+  "line": "arrival",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "third look: 1 blocker: the latch of the sliding gate meets the fixed panel, so no car gets out; bell behind the fence, the gate takes 0.12 m of the car place",
+  "design": "6681dbc97795"
+ },
+ {
+  "line": "living",
+  "who": "inspector",
+  "verdict": "unsure",
+  "why": "third look: no blocker; sofa 4.6 m from the TV, no fan near the seats, rail 40 mm beside the basin, light and air of the family room not visible in the pack",
+  "design": "6681dbc97795"
+ },
+ {
+  "line": "kitchen-dining",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "third look: no blocker proven; the table stands in the opening between the halves, little worktop, small fridge",
+  "design": "6681dbc97795"
+ },
+ {
+  "line": "lower-bedroom-bath",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "third look: no blocker; no circle of 1.5 m in the bedroom, low clothes rod, warm air of an outdoor unit near the window",
+  "design": "6681dbc97795"
+ },
+ {
+  "line": "garden-services",
+  "who": "inspector",
+  "verdict": "unsure",
+  "why": "third look: no blocker; link valves behind the benches, short pieces of rail at the kerb, way of the water when the pit is blocked not visible in the pack",
+  "design": "6681dbc97795"
+ },
+ {
+  "line": "upper-front",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "third look: no blocker; balcony tight for whoever repairs the unit, a step of 90 mm at its door",
+  "design": "6681dbc97795"
+ },
+ {
+  "line": "upper-middle-back",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "third look: no blocker; wash on the airer hangs across the way in the right hall, lines over the stair, water runs into the hall when a bath drain is blocked, shower curtain on one side",
+  "design": "6681dbc97795"
+ },
+ {
+  "line": "feels-right",
+  "who": "inspector",
+  "verdict": "holds",
+  "why": "fourth look: a visitor who saw 15 plain pictures of this home and 15 of another, without names: would rather live in this one, strongly. At home: yes, mostly. Weak: stair landing, narrow terrace with swinging doors, bare upper bedrooms, a bath that looks clinical",
+  "design": "aca6b32cafba"
+ },
+ {
+  "line": "arrival",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "fourth look: no blocker; without a gate a child who gets out through an open door is on the street within 4.5 m; 0.26 m behind a parked car, so the pipe cover needs the car moved; one shoe bench for each half",
+  "design": "aca6b32cafba"
+ },
+ {
+  "line": "living",
+  "who": "inspector",
+  "verdict": "unsure",
+  "why": "fourth look: no blocker; the bookcase has to be anchored (the specification asks for two anchors), shower tap 0.9 m from the seat, no stair in the right half before the split",
+  "design": "aca6b32cafba"
+ }
+]

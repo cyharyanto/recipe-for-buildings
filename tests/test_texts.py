@@ -13,7 +13,7 @@ TEXTS = [SKILL / "SKILL.md", *SKILL.glob("references/*.md"), support.ROOT / "SYS
 TEXTS += [f for folder in ("prompts", "judges", "agents", ".claude/agents") for f in (support.ROOT / folder).iterdir() if f.is_file()]
 ORDINARY = set(  # words in the names of an example's things that say something else in the recipe
     "the and one two three with over under left back open data space hand family living table frame structure room unit light turn set stop range fixed "
-    "high low solid below night outlet front length profile cover store corner future access floor wall column beam slab roof screen".split()
+    "high low solid below night outlet front length profile cover store corner future access floor wall column beam slab roof screen base gate stand lines down small call inspection led".split()
 )
 
 
@@ -22,11 +22,15 @@ def words(text):
 
 
 def things():
-    """What the examples have placed in their buildings, word by word."""
+    """What the examples have placed in their buildings, word by word. A name may go on to say what the thing is like or for; the thing itself
+    stands before that."""
     found = set()
     for model in support.ROOT.glob("examples/*/result/*.json"):
         data = json.loads(model.read_text(encoding="utf-8"))
-        found |= words(" ".join(x["name"] for x in (*data.get("components", ()), *data.get("instances", ()))))
+        names = [x["name"] for x in (*data.get("components", ()), *data.get("instances", ()))]
+        found |= words(
+            " ".join(re.split(r",| (?:with|that|for|of|from|in|at|on|by|to|when|where|beside|before|behind|under|over|between) ", name)[0] for name in names)
+        )
     assert len(found) > 50, "no example was read"
     return found - ORDINARY
 

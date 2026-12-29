@@ -1,0 +1,113 @@
+Draft for review. Not for construction. No engineer has checked it.
+
+Weight 761 kN, sideways force 76.1 kN for one half (0.100 of the weight). Twisting of the plan 1.10 and 1.04, from 1.2 it would count
+Share of its strength that is used, at the worst place:
+  beams, Balok lantai B1: top 0.67 (B-1), bot 0.63 (B-A23), V 0.56 (B-1), T 0.87 (B-A23)
+  beams, Balok atap RB1: top 0.53 (R-B23), bot 0.27 (R-B23), V 0.32 (R-A12)
+  beams, Balok anak BA1: top 0.27 (A-1), bot 0.60 (A-1), V 0.23 (A-1), T 0.81 (A-1)
+  beams, Balok anak BA2: top 0.53 (T-1), bot 0.18 (T-1), V 0.17 (T-1)
+  ribs, Rusuk rakit RR1: top 0.52 (G-y16), bot 0.48 (G-u1), V 0.31 (G-y16)
+  cols: P-M 0.48 (B3), V 0.45 (A2)
+  joints: j 0.91 (A2)
+  slab: P-M 0.80 (slab), V 0.28 (slab)
+  raft: P-M 0.24 (raft), V 0.34 (raft), P 0.32 (raft)
+  soil: P-M 0.91 (soil), E 0.77 (soil)
+Soil: usual 45 kPa, in an earthquake 51, sinks 7 mm at once, 4 mm more in one place than in another
+Clauses of SNI 2847:2019 unless another is named. read: looked up in its text. family: from ACI 318-14
+ok   | 18.7.2.1 | Dimensi kolom terkecil | 400 mm | >= 300 mm | read
+ok   | 18.7.4.1 | Tulangan kolom, paling sedikit | 1.42 % | >= 1.00 % | read
+ok   | 18.7.4.1 | Tulangan kolom, paling banyak | 1.42 % | <= 6.00 % | read
+ok   | 18.7.5.3 | Spasi sengkang kolom di daerah lo | 70 mm | <= 100 mm | read
+ok   | 18.7.5.4 | Luas sengkang pengekang Ash | 236 mm2 | >= 225 mm2 | read
+ok   | 18.7.5.5 | Spasi sengkang kolom di luar lo | 100 mm | <= 114 mm | read
+ok   | 18.7.5.1 | Panjang daerah lo | 600 mm | >= 502 mm | read
+ok   | 18.6.2.1 | Balok lantai B1: lebar | 300 mm | >= 250 mm | read
+ok   | 18.6.3.1 | Balok lantai B1: tulangan minimum tiap sisi | 603 mm2 | >= 376 mm2 | read
+ok   | 18.6.3.2 | Balok lantai B1: M+ tumpuan dibagi M- | 0.76  | >= 0.50  | read
+ok   | 18.6.4.4 | Balok lantai B1: spasi sengkang daerah 2h | 90 mm | <= 94 mm | read
+ok   | 18.6.4.6 | Balok lantai B1: spasi sengkang tengah | 125 mm | <= 188 mm | read
+ok   | 18.6.2.1 | Balok atap RB1: lebar | 250 mm | >= 250 mm | read
+ok   | 18.6.3.1 | Balok atap RB1: tulangan minimum tiap sisi | 398 mm2 | >= 275 mm2 | read
+ok   | 18.6.3.2 | Balok atap RB1: M+ tumpuan dibagi M- | 1.00  | >= 0.50  | read
+ok   | 18.6.4.4 | Balok atap RB1: spasi sengkang daerah 2h | 75 mm | <= 78 mm | read
+ok   | 18.6.4.6 | Balok atap RB1: spasi sengkang tengah | 150 mm | <= 165 mm | read
+ok   | 18.8.2.3 | Lebar joint / diameter tulangan balok | 25.0  | >= 20.0  | read
+ok   | 18.8.5.1 | Panjang kait tersedia (D16) | 350 mm | >= 249 mm | read
+ok   | 18.8.5.1 | Panjang kait tulangan kolom di atas ring balok (D19) | 398 mm | >= 296 mm | read
+ok   | 25.5.2.1 | Sambungan lewatan kolom kelas B (D19) | 1000 mm | >= 988 mm | read
+ok   | 18.7.3.2 | Kolom kuat balok lemah, terlemah B2 lt 2 arah y | 1.26  | >= 1.20  | read
+ok   | 9.3.1.1 | Balok lantai B1: tinggi terhadap lendutan | 450 mm | >= 292 mm | read
+ok   | 9.3.1.1 | Balok atap RB1: tinggi terhadap lendutan | 400 mm | >= 292 mm | read
+ok   | 9.3.1.1 | Balok anak BA1: tinggi terhadap lendutan | 400 mm | >= 338 mm | read
+ok   | 9.3.1.1 | Balok anak BA2: tinggi terhadap lendutan | 400 mm | >= 141 mm | read
+ok   | 7.3.1.1 | Tebal pelat terhadap lendutan | 130 mm | >= 129 mm | read
+ok   | 8.7.2.2 | Spasi tulangan pelat | 175 mm | <= 260 mm | read
+ok   | 24.3.2 | Spasi tulangan pelat terhadap retak | 175 mm | <= 300 mm | read
+ok   | 24.3.2 | Spasi tulangan rakit terhadap retak | 150 mm | <= 192 mm | read
+ok   | 24.4.3.2 | Tulangan susut pelat | 449 mm2 | >= 234 mm2 | family
+ok   | 24.4.3.2 | Tulangan susut rakit, atas dan bawah | 1770 mm2 | >= 360 mm2 | family
+ok   | 24.3.2 | Jarak tulangan balok terhadap retak, terbesar Balok lantai B1 | 92 mm | <= 255 mm | read
+ok   | 9.7.6.3.3 | Balok B-2 terpuntir: spasi sengkang | 125 mm | <= 142 mm | read
+ok   | 9.7.5.1 | Balok B-2 terpuntir: jarak tulangan keliling | 167 mm | <= 300 mm | read
+ok   | 9.7.6.3.3 | Balok B-A23 terpuntir: spasi sengkang | 125 mm | <= 142 mm | read
+ok   | 9.7.5.1 | Balok B-A23 terpuntir: jarak tulangan keliling | 167 mm | <= 300 mm | read
+ok   | 9.7.6.3.3 | Balok B-B23 terpuntir: spasi sengkang | 125 mm | <= 142 mm | read
+ok   | 9.7.5.1 | Balok B-B23 terpuntir: jarak tulangan keliling | 167 mm | <= 300 mm | read
+ok   | 9.7.6.3.3 | Balok A-1 terpuntir: spasi sengkang | 100 mm | <= 118 mm | read
+ok   | 9.7.5.1 | Balok A-1 terpuntir: jarak tulangan keliling | 287 mm | <= 300 mm | read
+ok   | praktik | Rusuk dengan lubang pipa 130 mm: geser terhadap kekuatan sisa | 39 % | <= 100 % | our own rule, the standard names no number
+ok   | praktik | Beton utuh di atas dan di bawah lubang rusuk, terhadap balok tekan | 122 mm | >= 50 mm | our own rule, the standard names no number
+ok   | praktik | Beton di antara dua lubang rusuk | 146 mm | >= 100 mm | our own rule, the standard names no number
+ok   | 1726: 7.12.1.1 | Simpangan antar tingkat arah x | 0.87 % h | <= 1.54 % h | read
+ok   | 1726: 7.12.1.1 | Simpangan antar tingkat arah y | 0.58 % h | <= 1.54 % h | read
+ok   | 1726: 7.12.3 | Gerak atap ke garis batas | 54 mm | <= 100 mm | read
+What acts on each part, and who answers for it:
+Balok lantai B1, bending: dcr_top, dcr_bot
+Balok lantai B1, shear: dcr_V, from the strength of the bars
+?> Balok lantai B1, push and pull: the floor is taken as rigid, so forces that run along a beam to the frames are not known
+Balok lantai B1, twisting: dcr_T for B-2, B-A23, B-B23
+Balok lantai B1, sagging: least depth, 9.3.1.1
+Balok lantai B1, cracks: distance between bars, 24.3.2
+Balok anak BA1, bending: dcr_top, dcr_bot
+Balok anak BA1, shear: dcr_V
+?> Balok anak BA1, push and pull: the floor is taken as rigid, so forces that run along a beam to the frames are not known
+Balok anak BA1, twisting: dcr_T for A-1
+Balok anak BA1, sagging: least depth, 9.3.1.1
+Balok anak BA1, cracks: distance between bars, 24.3.2
+Balok anak BA2, bending: dcr_top, dcr_bot
+Balok anak BA2, shear: dcr_V
+?> Balok anak BA2, push and pull: the floor is taken as rigid, so forces that run along a beam to the frames are not known
+Balok anak BA2, twisting: at most 82% of what has to be designed for, 22.7.4.1
+Balok anak BA2, sagging: least depth, 9.3.1.1
+Balok anak BA2, cracks: distance between bars, 24.3.2
+Balok atap RB1, bending: dcr_top, dcr_bot
+Balok atap RB1, shear: dcr_V, from the strength of the bars
+?> Balok atap RB1, push and pull: the floor is taken as rigid, so forces that run along a beam to the frames are not known
+Balok atap RB1, twisting: at most 8% of what has to be designed for, 22.7.4.1
+Balok atap RB1, sagging: least depth, 9.3.1.1
+Balok atap RB1, cracks: distance between bars, 24.3.2
+Rusuk rakit RR1, bending: dcr_top, dcr_bot
+Rusuk rakit RR1, shear: dcr_V
+Rusuk rakit RR1, push and pull: the raft holds the feet together in one piece, 7.13.7.2 of SNI 1726
+Rusuk rakit RR1, twisting: at most 63% of what has to be designed for, 22.7.4.1
+Rusuk rakit RR1, sagging: it lies on the ground; see the soil
+Rusuk rakit RR1, cracks: distance between bars, 24.3.2
+Kolom K1, bending: dcr, both ways together with the load; stronger than the beams, 18.7.3.2
+Kolom K1, shear: dcr_V, from the strength of the bars; joints: dcr_j
+Kolom K1, push and pull: part of dcr
+Kolom K1, twisting: at most 5% of what has to be designed for
+Kolom K1, sagging: sway, 1726: 7.12.1.1
+?> Kolom K1, cracks: bars from the outside in, not calculated
+Pelat lantai, bending: dcr of the slab, and of the balcony
+Pelat lantai, shear: dcr_V of the slab
+?> Pelat lantai, push and pull: forces in the plane of the floor in an earthquake, also around the opening of the stair
+?> Pelat lantai, twisting: corners of the slab that want to lift
+Pelat lantai, sagging: least thickness, 7.3.1.1
+Pelat lantai, cracks: distance between bars, 24.3.2
+Pelat rakit, bending: dcr of the raft between its ribs
+Pelat rakit, shear: dcr_V, and the column that wants to go through: dcr_P
+?> Pelat rakit, push and pull: friction under the raft against sliding, with soil that nobody has tested
+Pelat rakit, twisting: strips in both directions share it
+?> Pelat rakit, sagging: settling over years: the springs only tell the first part, and nobody has tested the soil
+Pelat rakit, cracks: distance between bars, 24.3.2, and shrinkage, 24.4.3.2
+=> 47 rules, 0 broken; most used: soil  91%

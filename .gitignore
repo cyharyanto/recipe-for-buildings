@@ -4,5 +4,5 @@ __pycache__/
 .venv/
 .ruff_cache/
 node_modules/
-# What a build makes. The published result of the example lies in examples/twin-house/result
+# What a build makes. The published results of the examples lie in their result folders
 out/
