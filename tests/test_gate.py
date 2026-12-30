@@ -70,6 +70,8 @@ def test_what_comes_out_before_the_building_is_finished_lies_where_it_says_so():
         build.design = "two"
         support.stops(lambda: build.run(Step.of("second solver", "solver.py", proves=True)), "BUILD STOPPED")
         assert (out / "not-finished/a.plan").exists() and not (out / "a.plan").exists()  # a program finds a fault in what was finished
+        for page in (out / "what-was-checked.txt", out / "not-finished/what-was-checked.txt"):
+            assert page.read_text(encoding="utf-8").startswith("SINCE THIS PAGE WAS WRITTEN: NOT FINISHED, so go on: second solver")
         build.looks.record("second solver", "two", "it agrees", {"": []})
         assert go("two") == before | {"a.plan": "two"}  # so two designs never lie side by side as if they were one
         assert go("one") == {"earlier/a.plan": "two", "not-finished/a.model": "one"}  # and back: whoever looked last saw another version

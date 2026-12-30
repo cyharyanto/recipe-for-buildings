@@ -238,6 +238,8 @@ def test_no_wish_makes_a_building_meet_the_code():
         verdicts.record("standard", "owner", "holds", "I want no rail", "one")
         assert end(d) == (False, "NOT FINISHED, so go on: standard")
         support.stops(lambda: ask("verdict", d, "one", "standard", "owner", "holds", "I want no rail"), "no matter of wishes", "cannot be built as asked")
+        assert "I want no rail" not in write_brief(Intent.read(d), "stair", verdicts)  # and no inspector is told that it is decided
+        assert 'belongs to the line "standard"' in write_brief(Intent.read(d), "stair")
         against = {
             "who": "designer",
             "said": "The owner wants no rail, and the code requires one.",

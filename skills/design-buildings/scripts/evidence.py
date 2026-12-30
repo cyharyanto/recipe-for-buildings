@@ -131,8 +131,8 @@ class Verdicts:
         return after[-1]["why"] if after and after[-1]["verdict"] == HOLDS else None
 
     def decisions(self):
-        """{line: why} of what the owner accepted as it is, by their last word"""
-        last = {v["line"]: v for v in self.read() if v["who"] == OWNER}
+        """{line: why} of what the owner accepted as it is, by their last word. Never whether the standard is met"""
+        last = {v["line"]: v for v in self.read() if v["who"] == OWNER and v["line"] != STANDARD}
         return {line: v["why"] for line, v in last.items() if v["verdict"] == HOLDS}
 
     def standings(self, line, asked, design):

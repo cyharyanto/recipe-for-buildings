@@ -105,7 +105,8 @@ class Build:
         made = self._made() if self.design else {}
         if not made:
             return False
-        done = not intent.unfinished(intent.Intent.read(self.building), self.looks, self.verdicts, self.design)
+        done, said = intent.ending(intent.Intent.read(self.building), self.looks, self.verdicts, self.design)
+        done = done and said.startswith(intent.FINISHED)
         for name, design in made.items():
             to = self.earlier if design != self.design else self.out if done else self.drafts
             here = next((folder / name for folder in (self.out, self.drafts, self.earlier) if (folder / name).exists()), None)
@@ -114,8 +115,11 @@ class Build:
                 here.replace(to / name)
         drafts = not done and self.design in made.values()
         (self.drafts / PAGE).unlink(missing_ok=True)
-        if drafts and (self.out / PAGE).exists():
-            shutil.copy(self.out / PAGE, self.drafts / PAGE)
+        page = self.out / PAGE
+        if drafts and page.exists():
+            if said not in (told := page.read_text(encoding="utf-8")):
+                page.write_text(f"SINCE THIS PAGE WAS WRITTEN: {said}\n\n{told}", encoding="utf-8")  # it may not call finished what lies among the drafts
+            shutil.copy(page, self.drafts / PAGE)
         return drafts
 
     def write_status(self, required, by_hand, rooms):

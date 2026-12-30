@@ -50,7 +50,7 @@ COLD = ("What is this building, and who is it for? What tells you?", "Walk in. W
 DESIGNER = "designer"  # who made it. They say when it cannot be built as asked, and never that it is good
 TASTE = "taste"  # the line that keeps what the person said to a draft
 NOBODY = Standing("NOBODY LOOKS AFTER THIS", "nobody")
-UNFINISHED = "NOT FINISHED"
+FINISHED, UNFINISHED = "FINISHED", "NOT FINISHED"
 
 
 @dataclasses.dataclass(frozen=True)
@@ -221,7 +221,7 @@ def ending(intent, looks, verdicts, design):
     if left := unfinished(intent, looks, verdicts, design):
         return False, f"{UNFINISHED}, so go on: {', '.join(left)}"
     return True, (
-        "FINISHED, as a draft for the engineer. Everything is justified, it matches the intent and the standard in force there, "
+        f"{FINISHED}, as a draft for the engineer. Everything is justified, it matches the intent and the standard in force there, "
         "and nobody who looked at this design has an open objection. An engineer has to check it before anybody builds"
     )
 
@@ -276,8 +276,8 @@ def write_brief(intent, room=None, verdicts=None):
         [
             *out,
             "",
-            "Answer each line with holds, fails or unsure, and with what you measured. An idea for something better is no objection: write it beside your holds."
-            + (f' Sign as "{INSPECTOR}, {room}".' if room else ""),
+            "Answer each line with holds, fails or unsure, and with what you measured. An idea for something better is no objection: write it beside your holds. "
+            f'What the code requires belongs to the line "{STANDARD}" as well, wherever you see it.' + (f' Sign as "{INSPECTOR}, {room}".' if room else ""),
         ]
     )
 
@@ -312,7 +312,7 @@ def main(arguments):
             raise SystemExit("Whoever made it cannot accept it. Have somebody look who did not make it, and write down what they say")
         if (line, who) == (STANDARD, OWNER):
             raise SystemExit(
-                "Whether it meets the code is no matter of wishes. When the code stands against what the owner wants, write down under advice, "
+                "Whether it meets the code is no matter of wishes, and an inspector says it. When the code stands against what the owner wants, write down under advice, "
                 f"as the {DESIGNER}, that it cannot be built as asked. Then the owner decides which of the two gives way"
             )
         if who == INSPECTOR:
