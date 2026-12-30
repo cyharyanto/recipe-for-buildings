@@ -2,50 +2,50 @@ THE STREAM HOUSE: WHAT IT COSTS TO BUILD
 A first estimate, not a quotation; not approved for building. AUD, today's money.
 
                                                                    central           low          high
-Building work, as counted                                        3,452,249     2,595,210     5,233,238
+Building work, as counted                                        3,461,278     2,601,579     5,247,854
 Connections: water, sewer, power, data, driveway crossing           40,000        24,000        80,000
 Termite barriers, per m2 of floor                                   10,703         7,492        16,055
-Direct cost                                                      3,502,952     2,626,702     5,329,293
-Preliminaries: site, scaffold, crane, supervision, insurance       490,413       294,191       969,931
-Builder's overhead and margin                                      718,806       368,032     1,474,019
-Contingency of a first design                                      565,461       197,336     1,865,578
-GST                                                                527,763       348,626       963,882
-Total to build, with GST                                         5,805,395     3,834,887    10,602,703
+Direct cost                                                      3,511,982     2,633,071     5,343,909
+Preliminaries: site, scaffold, crane, supervision, insurance       491,677       294,904       972,591
+Builder's overhead and margin                                      720,659       368,925     1,478,061
+Contingency of a first design                                      566,918       197,814     1,870,695
+GST                                                                529,124       349,471       966,526
+Total to build, with GST                                         5,820,359     3,844,185    10,631,782
 
 Low and high take every price at its end at the same time: outer bounds, not a likely spread.
-Over 428 m2 of floor inside (tile and timber, counted) the central total is AUD 13,560 a m2, garden, pool and pond included.
+Over 428 m2 of floor inside (tile and timber, counted) the central total is AUD 13,595 a m2, garden, pool and pond included.
 
 BY GROUP (building work, before preliminaries and margin)
-  Ground                                         392,039     11%
-  Structure                                      585,053     17%
-  Walls                                          181,202      5%
-  Roof                                           207,988      6%
-  Timber and steel                               197,959      6%
+  Ground                                         392,038     11%
+  Structure                                      585,170     17%
+  Walls                                          181,223      5%
+  Roof                                           207,992      6%
+  Timber and steel                               198,282      6%
   Doors and windows                              353,046     10%
-  Finishes                                       434,199     13%
-  Joinery                                        151,576      4%
-  Water and bathrooms                            263,996      8%
-  Cooling and air                                 95,161      3%
-  Power and data                                 209,340      6%
-  Fences and gates                                89,549      3%
-  Pool and pond                                  174,483      5%
-  Garden and outside                             116,658      3%
+  Finishes                                       435,207     13%
+  Joinery                                        152,171      4%
+  Water and bathrooms                            267,671      8%
+  Cooling and air                                 95,182      3%
+  Power and data                                 211,090      6%
+  Fences and gates                                90,981      3%
+  Pool and pond                                  174,421      5%
+  Garden and outside                             116,805      3%
 
 WHAT DRIVES IT: the fifteen largest lines
   item                                                                         qty unit          AUD  price
   Concrete piles 350, drilled and poured, without bars                      1174.0 m         283,521  assumed
   Reinforcing bar D500N, cut, bent and fixed                                  37.1 t         194,836  derived
-  Formwork to beams and slabs                                                900.4 m2        160,723  assumed
+  Formwork to beams and slabs                                                900.9 m2        160,805  assumed
   Standing seam roof, marine grade, with foil and blanket                    574.4 m2        156,819  derived
   Sliding and stacking glass doors, laminated low-e, cyclone rated            84.7 m2        151,272  assumed
   Floor tiles or stone on a screed bed                                       393.9 m2         99,263  derived
   Timber louvre shutters and screens                                          68.1 m2         71,457  assumed
   Bag rendered block faces                                                  1085.1 m2         68,360  assumed
-  Raked timber ceiling lining, hoop pine ply                                 266.1 m2         61,475  assumed
+  Raked timber ceiling lining, hoop pine ply                                 270.3 m2         62,429  assumed
   Paving on a bed, steps and ways                                            236.7 m2         59,643  derived
   Boulders placed by machine                                                 214.0 pcs        58,422  assumed
   Core filled block 190, laid                                                262.9 m2         52,452  read
-  Excavation and spoil taken away                                            407.9 m3         51,398  assumed
+  Excavation and spoil taken away                                            407.9 m3         51,397  assumed
   Engineered timber framing (LVL), fixed                                      10.3 m3         49,845  derived
   Window sashes, glazed, with frames, cyclone rated                           49.2 m2         49,125  assumed
 
@@ -62,12 +62,12 @@ NOT IN IT
   rise of prices between now and building; no discounting of later years (all in today's money)
 
 WHAT IF: the three dearest groups, and what each could be without (suggestions, not decisions; off the total with GST)
-  Structure, AUD 585,053 of building work
+  Structure, AUD 585,170 of building work
     Stainless bar only where salt water reaches: half of it becomes ordinary bar: about AUD 24,071 less. Lost: nothing seen; less margin against rust, the engineer decides.
-  Finishes, AUD 434,199 of building work
-    Flat painted ceilings in place of the raked timber lining: about AUD 57,887 less. Lost: the warm timber roof seen from the rooms: much of the low key character.
+  Finishes, AUD 435,207 of building work
+    Flat painted ceilings in place of the raked timber lining: about AUD 58,786 less. Lost: the warm timber roof seen from the rooms: much of the low key character.
     Painted board in place of timber boards up to the roof: about AUD 22,100 less. Lost: the timber on the high walls.
-  Ground, AUD 392,039 of building work
+  Ground, AUD 392,038 of building work
     Piles a fifth shorter, if a soil test finds good ground: about AUD 93,975 less. Lost: nothing; the same test may make them longer and dearer.
 
 PLANTS FOR THE NURSERY
@@ -77,20 +77,20 @@ PLANTS FOR THE NURSERY
      144  Flax lily (Dianella caerulea)                               140 mm pot
        1  Frangipani, not native (Plumeria obtusa)                    100 to 200 L
       35  Native ginger (Alpinia caerulea)                            200 mm pot
-      58  Creek mat rush (Lomandra hystrix)                           140 mm pot
+      59  Creek mat rush (Lomandra hystrix)                           140 mm pot
       15  Goat's foot (Ipomoea pes-caprae)                            140 mm pot
        1  Brown gardenia (Atractocarpus fitzalanii)                   45 L
       84  Bird's nest fern (Asplenium australasicum)                  200 mm pot
        6  Alexandra palm (Archontophoenix alexandrae)                 45 L
        1  Beach pandan (Pandanus tectorius)                           45 L
        3  Scaly tree fern (Cyathea cooperi)                           trunked, in a bag
-     693  Native violet (Viola hederacea)                             125 mm pot
-     111  Water chestnut (Eleocharis dulcis)                          small pond pot
+     692  Native violet (Viola hederacea)                             125 mm pot
+     126  Water chestnut (Eleocharis dulcis)                          small pond pot
       14  Blue water lily (Nymphaea immutabilis)                      potted tuber
-     134  Weevil lily (Molineria capitulata)                          200 mm pot
+     133  Weevil lily (Molineria capitulata)                          200 mm pot
 
 WHERE MONEY BUYS NOTHING ONE WOULD NOTICE (quality stays; these are not cheaper choices)
-  Sleeves: 823 holes are cast into beams and slabs, about AUD 30,245 of work, much of it pipes that cross beam after beam. Pipes gathered into fewer crossings give the same house, a stronger one and a faster build (request to the water and structure trades).
+  Sleeves: 841 holes are cast into beams and slabs, about AUD 30,907 of work, much of it pipes that cross beam after beam. Pipes gathered into fewer crossings give the same house, a stronger one and a faster build (request to the water and structure trades).
   Battery: 3 towers carry the essential circuits through a day. A further tower would add cost and nothing noticeable while a generator inlet exists.
   Boulders: 214 are counted, about AUD 58,422. Where one is hidden under planting or water it buys nothing; the ones that show are worth choosing one by one.
   Stainless bar is worth its price only in what meets salt water and splash (it stays). In members that stay dry and well covered, ordinary bar with the same cover would do the same; the engineer decides.

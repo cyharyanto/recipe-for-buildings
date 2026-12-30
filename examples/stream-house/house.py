@@ -188,8 +188,8 @@ def lounger():
 
 
 def table(l, w, h=0.75):
-    return define(
-        f"Table {l * 100:.0f} x {w * 100:.0f}",
+    return define(  # the height is part of the name: one name is one shape, and a low table and one to eat at may have the same top
+        f"Table {l * 100:.0f} x {w * 100:.0f}" + ("" if h == 0.75 else f" at {h * 100:.0f}"),
         [block("top", "Timber", -l / 2, l / 2, -w / 2, w / 2, h - 0.05, h), *legs(-l / 2 + 0.12, l / 2 - 0.12, -w / 2 + 0.1, w / 2 - 0.1, h - 0.05, 0.09)],
     )
 
@@ -451,19 +451,19 @@ def ground():
     back = box(0, P.STEPS_END, P.WIDE, P.EDGE).union(box(P.E2, 34.2, P.WIDE, P.STEPS_END + 0.1)).difference(wet)
     east = back.intersection(box(P.E2, 34.2, P.WIDE, P.STEPS_END))
     bed = P.bank_bed()
-    plate("Bank of the pond", GROUND, "Soil", east.difference(bed), P.POOLS[-1][2] - 0.6, 0.75)
+    around_the_skimmer("Bank of the pond", GROUND, "Soil", east.difference(bed), P.POOLS[-1][2] - 0.6, 0.75)
     # behind the rocks a low wall of concrete holds the soil, also in a cyclone's rain; pebbles behind it lead the water to weep holes above the lawn
-    x, y = P.E2 + P.BANK_WIDE, P.CHAMBER[3] + P.BANK_WIDE  # the two outer faces of the bed
-    wall = unary_union([box(x, 34.2, x + 0.10, y + 0.10), box(15.3, y, x + 0.10, y + 0.10)])
+    x, y = P.E2 + P.BANK_WIDE, P.CHAMBER[3] + P.BANK_WIDE  # the two outer faces of the bed; at the lawn it ends at 15.3
+    wall = unary_union([box(x, 34.2, x + 0.10, y + 0.10), box(15.2, y, x + 0.10, y + 0.10), box(15.2, P.CHAMBER[3], 15.3, y + 0.10)])
     spots = [(x + 0.05, 34.8 + 1.4 * k) for k in range(int((y - 34.8) / 1.4) + 1)] + [(15.9, y + 0.05)]
     weeps = unary_union([box(a - 0.14, b - 0.14, a + 0.14, b + 0.14) for a, b in spots]).intersection(wall)
     foot, top, hole = P.POOLS[-1][2] - 0.6, P.BANK_BED - 0.03, P.GARDEN + 0.02
     drain = bed.intersection(wall.buffer(0.06, join_style="mitre"))
-    plate("Wall that holds the bed at the dining place", GROUND, "Concrete", wall, foot, hole - foot)
-    plate("Wall that holds the bed at the dining place, between the weep holes", GROUND, "Concrete", wall.difference(weeps), hole, 0.05)
-    plate("Wall that holds the bed at the dining place, head", GROUND, "Concrete", wall, hole + 0.05, top - hole - 0.05)
-    plate("Drain of pebbles behind the wall of the bed", GROUND, "Pebbles", drain, foot, top - foot)
-    plate("Bed between the dining place and the pond", GROUND, "Soil", bed.difference(drain), foot, P.BANK_BED - foot)
+    around_the_skimmer("Wall that holds the bed at the dining place", GROUND, "Concrete", wall, foot, hole - foot)
+    around_the_skimmer("Wall that holds the bed at the dining place, between the weep holes", GROUND, "Concrete", wall.difference(weeps), hole, 0.05)
+    around_the_skimmer("Wall that holds the bed at the dining place, head", GROUND, "Concrete", wall, hole + 0.05, top - hole - 0.05)
+    around_the_skimmer("Drain of pebbles behind the wall of the bed", GROUND, "Pebbles", drain, foot, top - foot)
+    around_the_skimmer("Bed between the dining place and the pond", GROUND, "Soil", bed.difference(drain), foot, P.BANK_BED - foot)
     back = back.difference(east).difference(bed)
     strip = box(0, P.GLASS_Y + 0.1, P.STRIP, P.EDGE)  # soft leaves along the neighbour, outside the glass
     end = box(P.STRIP, 48.2, P.TURN_X, P.EDGE)  # and low ones at the end of the garden, below the line of sight to the sea
@@ -595,16 +595,17 @@ def floors():
     bx("Terrace", FLOORS, "Paving", P.W0 - P.STONE / 2, P.CHAMBER[0], P.BACK, P.STEPS[2], base(40), D - P.LIP)
     bx("Terrace of the parents", FLOORS, "Paving", 1.9, 6.985, P.STEPS[2], 41.12, base(40), D - P.LIP)
     deck_ = box(P.CHAMBER[0], P.BACK, P.E2, P.CHAMBER[3])
-    hatch_ = box(*POND_HATCH)
+    hatch_ = unary_union([box(*POND_HATCH), box(*machine_hatch())])  # the two lids carry the boards of the deck and lie flush in it
+    hatch_ = hatch_.union(unary_union([box(x - 0.082, y - 0.082, x + 0.082, y + 0.082) for x, y in P.SPINDLES]))  # and so do the small ones of the valves
     plate(
         "Tray under the boards of the terrace, over the chamber",
         FLOORS,
         "Dark metal",
-        deck_.difference(hatch_).difference(box(15.15, 40.55, 15.25, 40.65)),
+        deck_.difference(hatch_),
         D - 0.08,
         0.004,
     )
-    plate("Terrace over the chamber", FLOORS, "Timber", deck_.difference(hatch_).difference(box(15.15, 40.55, 15.25, 40.65)), D - 0.076, 0.076 - P.LIP)
+    plate("Terrace over the chamber", FLOORS, "Timber", deck_.difference(hatch_), D - 0.076, 0.076 - P.LIP)
     n = 5
     landing = P.WEST2 + 0.75  # one is through the door and has both feet down before the first step
     bx("Landing of the closed way", FLOORS, "Timber light", P.W1, P.W2, P.WEST2, landing, D, M)
@@ -1268,13 +1269,65 @@ def deep_rafters(name):
         return Polygon()
     design = importlib.import_module("structure.design")
     _faces, rafters, hips, *_ = design.roof_framing()
-    strips = [LineString([h["p"], h["q"]]).buffer(0.0245, cap_style=3) for h in hips if h["roof"] == name]  # its own hips and ridges, as structure/ lays them
+    r = P.ROOFS[name]  # its own hips and ridges, as structure/ lays them: they end a hand's breadth before the corner and before a wall
+    within = box(max(r.rect[0], r.clip[0]) + 0.1, max(r.rect[2], r.clip[2]) + 0.1, min(r.rect[1], r.clip[1]) - 0.1, min(r.rect[3], r.clip[3]) - 0.1)
+    strips = [LineString([h["p"], h["q"]]).buffer(0.0245, cap_style=3).intersection(within) for h in hips if h["roof"] == name]
     for r in rafters:
         wide, deep = design.RAFTER[r["size"]]
         if r["roof"] == name and deep > P.RAFTER_SEAT + 0.001:
             g = r["at"]
             strips.append(box(r["s0"], g - wide / 2, r["s1"], g + wide / 2) if r["way"] == "x" else box(g - wide / 2, r["s0"], g + wide / 2, r["s1"]))
     return unary_union(strips) if strips else Polygon()
+
+
+def hips_of(name):
+    """The lines of the hips and ridges of this roof, as structure/ lays them"""
+    if not importlib.util.find_spec("structure"):
+        return Polygon()
+    _faces, _rafters, hips, *_ = importlib.import_module("structure.design").roof_framing()
+    return unary_union([LineString([h["p"], h["q"]]) for h in hips if h["roof"] == name])
+
+
+def cover_strips(name, x0, x1, y0, y1, under):
+    """Where a wall runs up under a raked roof and ends a little below the ceiling of the room, one would see the raw boards above it: a painted strip stands on
+    the wall, flush with its face. A gap up to 30 mm is a shadow line"""
+    k = 0
+    for w in P.WALLS:
+        top_ = w.top if w.top is not None else top_of(w.floor)
+        a, b, edges = (max(w.a, x0), min(w.b, x1), (y0, y1)) if w.way == "x" else (max(w.a, y0), min(w.b, y1), (x0, x1))
+        if not 0 < under - w.floor < 3.2 or b - a < 0.1:
+            continue
+        thin = min(0.012, (w.t - 0.1) / 2)
+        for face, inside in ((w.lo, 0), (w.lo + w.t - thin, 1)):  # the room lies before the lower or behind the upper face
+            if abs(edges[1 - inside] - (face + inside * thin)) > 0.02:
+                continue
+            tops = [(a + (b - a) * i / 100, min(top_, P.seat(w, a + (b - a) * i / 100) or top_)) for i in range(101)]
+            low = [(s, z) for s, z in tops if 0.03 < under - z < 0.4]
+            if len(low) < 3:
+                continue
+            k += 1
+            at = (lambda s, z, face=face: (s, face, z)) if w.way == "x" else (lambda s, z, face=face: (face, s, z))
+            ring = [at(*q) for q in low] + [at(low[-1][0], under), at(low[0][0], under)]
+            prism("Home", f"Cover strip below the ceiling, {name} {k}", WALLS, "Wall", ring, (0, thin, 0) if w.way == "x" else (thin, 0, 0))
+
+
+def open_ends(name):
+    """Where a lower roof ends under a higher one, at the step of the terraces, beside its outer walls and with no wall there: between its lining and
+    its sheet one would look into it from the street side, and birds would move in. (from x, to x, from y, to y)"""
+    r, out = P.ROOFS[name], []
+    high = lambda x, y: r.eave + P.SLOPE * min(x - r.rect[0], r.rect[1] - x)
+    shut = standing(lambda x, y: high(x, y) - P.RAFTER_SEAT, 0.0)
+    steps = [q.walls[3] for q in P.ROOFS.values() if q.eave > r.eave]
+    for g in polys(unary_union([region.buffer(1e-6) for n, _k, region, _p in seen_roofs(P.ROOFS) if n == name])):
+        for (xa, ya), (xb, yb) in zip(g.exterior.coords, g.exterior.coords[1:]):
+            if abs(ya - yb) > 2e-3 or not any(abs(ya - y) < 0.12 for y in steps):
+                continue
+            for x0, x1 in ((r.rect[0] + 0.019, r.walls[0] - 0.1), (r.walls[1] + 0.1, r.rect[1] - 0.019)):  # to the left and to the right of the house
+                x0, x1 = max(x0, min(xa, xb)), min(x1, max(xa, xb))
+                if x1 - x0 > 0.05 and shut.intersection(LineString([(x0, ya + 0.01), (x1, ya + 0.01)])).length < 0.5 * (x1 - x0):
+                    out.append((x0, x1, ya))
+    inner = max((y for *_, y in out), default=0.0) + 0.019  # where the edge jumps, the boards still meet
+    return [(x0, x1, y, inner) for x0, x1, y in sorted(out)]
 
 
 def standing(plane, over):
@@ -1296,21 +1349,41 @@ def standing(plane, over):
 
 
 def roofs():
-    global BOARDS_AND_BEAMS
-    BOARDS_AND_BEAMS = unary_union(
-        [
-            box(a, line - 0.05, b, line + 0.05) if way == "x" else box(line - 0.05, a, line + 0.05, b)
-            for way, line, a, b, _floor, *_top in (*OPEN_BESIDE, *ABOVE_LOW_WALLS, *under_a_higher_roof())
-        ]
-        + [
-            box(x - 0.07, y - 0.07, x + 0.07, y + 0.07) for x, y in ((P.W2 + 0.21, 28.47), (P.UP + 0.95 - 0.07, 28.47), (P.W2 + 0.17, 28.47), (8.75, 28.47))
-        ]  # the posts of the landing
-        + [box(P.W2 + 0.03, 39.255, P.E0 - 0.03, 39.345), box(P.W2 + 0.07, 28.415, P.E0 - 0.055, 28.505)]  # the eave beams of the upper roof
-        + [
-            box(x - 0.045, y0_, x + 0.045, y1_) for x, y0_, y1_ in ((P.W2 + 0.1, 37.85, 39.4), (P.E0 - 0.1, 37.85, 39.4), (P.E0 - 0.1, 28.42, 29.66))
-        ]  # side beams, outrigger
-        + [box(4.43, P.KITCHEN, P.W2 - 0.055, P.KITCHEN + 0.15)]  # the small gable above the second kitchen
-    )
+    # what the raked linings are cut for, each with the heights that it fills: what stands in the storey below cuts no lining of the storey above
+    always, low = -math.inf, P.U + 2.0
+    seen_ = [(n, region.buffer(0.02), plane) for n, _k, region, plane in seen_roofs(P.ROOFS)]
+    boards = []  # (place, the roof up to which the boards there go), as close_the_roof() draws them
+    for way, line, a, b, _floor, *tops in (*OPEN_BESIDE, *ABOVE_LOW_WALLS, *under_a_higher_roof()):
+        for k in range(60):
+            s0, s1 = a + (b - a) * k / 60, a + (b - a) * (k + 1) / 60
+            place = box(s0, line - 0.05, s1, line + 0.05) if way == "x" else box(line - 0.05, s0, line + 0.05, s1)
+            for s in (s0, (s0 + s1) / 2, s1):
+                x, y = (s, line) if way == "x" else (line, s)
+                over = [(pa * x + pb * y + pc, n) for n, region, (pa, pb, pc) in seen_ if region.contains(Point(x, y))]
+                over = [h for h in over if not tops or h[0] > tops[0] + 0.05]
+                if over:
+                    boards.append((place, (min if tops else max)(over)[1]))
+    boards = {n: unary_union([q for q, m in boards if m == n]) for n in P.ROOFS}
+    fills = [
+        (box(x - 0.07, y - 0.07, x + 0.07, y + 0.07), always, 4.49)
+        for x, y in ((P.W2 + 0.21, 28.47), (P.UP + 0.95 - 0.07, 28.47), (P.W2 + 0.17, 28.47), (8.75, 28.47))
+    ]  # the posts of the landing
+    fills += [
+        (box(P.W2 + 0.03, 39.255, P.E0 - 0.03, 39.345), 4.45, 4.62),
+        (box(P.W2 + 0.07, 28.415, P.E0 - 0.055, 28.505), 4.40, 4.49),
+    ]  # the eave beams of the upper roof
+    fills += [
+        (box(x - 0.045, y0_, x + 0.045, y1_), z, z + 0.19)
+        for x, y0_, y1_, z in ((P.W2 + 0.1, 37.85, 39.4, 4.45), (P.E0 - 0.1, 37.85, 39.4, 4.45), (P.E0 - 0.1, 28.42, 29.66, 4.31))
+    ]  # side beams, outrigger
+    fills += [(box(4.43, P.KITCHEN, P.W2 - 0.055, P.KITCHEN + 0.15), always, low)]  # the small gable above the second kitchen
+    ends = {n: open_ends(n) for n in P.ROOFS}
+    for n, those in ends.items():
+        for m, (xa, xb, ya, yb) in enumerate(those, 1):  # a board closes the end of a lower roof under a higher one, from the lining to the sheet
+            r = P.ROOFS[n]
+            high = lambda x, r=r: r.eave + P.SLOPE * min(x - r.rect[0], r.rect[1] - x)
+            pts = [(x, ya, high(x) - P.RAFTER_SEAT - P.LINING) for x in (xa, xb)] + [(x, ya, high(x) + BATTEN) for x in (xb, xa)]
+            prism("Home", f"Fascia {n}, end under the higher roof {m}", FRAME, "Timber", pts, (0, yb - ya, 0))
     got = {}
     for n, k, region, (a, b, c) in seen_roofs(P.ROOFS):
         plane = lambda x, y, a=a, b=b, c=c: a * x + b * y + c
@@ -1322,7 +1395,13 @@ def roofs():
             lambda x, y, f=plane: f(x, y) + BATTEN,
             P.SHEET - BATTEN,
         )  # on its battens
-        lining = region.buffer(-0.024, join_style=2).difference(FLUE)  # it ends at the hips and ridges
+        lining = region.buffer(-0.024, join_style=2)  # it ends at the hips and ridges
+        x0, x1, y0, y1 = P.ROOFS[n].rect
+        near = unary_union([box(x - 0.2, y - 0.2, x + 0.2, y + 0.2) for x in (x0, x1) for y in (y0, y1)] + [hips_of(n).buffer(0.06)])
+        lining = lining.union(region.intersection(near).intersection(box(x0 + 0.024, y0 + 0.024, x1 - 0.024, y1 - 0.024)))  # up to the side of the hip
+        for xa, xb, ya, yb in ends[n]:
+            lining = lining.difference(box(xa, ya - 0.1, xb, yb))
+        lining = lining.difference(FLUE)
         whole = lining
         low = min((plane(*q) for g in polys(region) for q in g.exterior.coords), default=0.0)
         for x0, x1, y0, y1, under in FLAT.values():  # the raked lining ends where a flat ceiling of its own storey begins
@@ -1334,12 +1413,17 @@ def roofs():
         if lining is not whole:  # slivers left beside a flat ceiling hang from nothing
             lining = MultiPolygon([q for q in polys(lining) if q.area > 0.25])
         under_all = lambda x, y, f=plane: f(x, y) - P.RAFTER_SEAT - P.LINING
-        lining = lining.difference(standing(under_all, 0.001)).difference(BOARDS_AND_BEAMS)
+        lining = lining.difference(standing(under_all, 0.001))
+        lining = lining.difference(boards[n])
+        for fill, bottom, top in fills:
+            over = lining.intersection(fill)
+            if not over.is_empty and bottom < under_all(over.centroid.x, over.centroid.y) + P.LINING and top > under_all(over.centroid.x, over.centroid.y):
+                lining = lining.difference(fill)
         for _n, eave, x0, x1, y0, y1 in BEAMS:  # it ends at a beam that reaches up to it, and runs on over one that stays below
             if eave + 0.095 > max(under_all(x, y) for x in (x0, x1) for y in (y0, y1)):
                 lining = lining.difference(box(x0, y0, x1, y1))
         lining = lining.difference(deep_rafters(n))  # and at the beams that are deeper than the others
-        lining = MultiPolygon([q for q in polys(lining) if q.area > 0.05 and not q.buffer(-0.035).is_empty])  # no lining under 70 mm wide
+        lining = MultiPolygon([q for q in polys(lining) if q.area > 0.05 and not q.buffer(-0.018).is_empty])  # a strip of 36 mm still closes a slot
         plate(f"Ceiling {n}, side to the {SIDES[k]}", ROOF, "Ceiling", lining, under_all, P.LINING)
         got[n, k] = region, (a, b, c)
         # a fascia board closes every eave from the lining to the sheet: no bird, bat or driven rain gets in between
@@ -1415,9 +1499,11 @@ def roofs():
     )
     for name, (x0, x1, y0, y1, under) in FLAT.items():
         high = under + (0.026 if under == 1.40 else 0.045 if under > 4 else 0.08)  # upstairs the rafters come close above it
-        through_ = [box(10.52, 29.7, 10.85, 30.02)]  # the duct in the corner of the kitchen
-        through_ += [box(10.42, 29.72, 10.85, 31.09)]  # the pipes of the bath above, closed from below by their box of hoop pine
-        through_ += [box(7.515, 29.935, 7.685, 30.105), box(3.365, 26.925, 3.535, 27.095)]  # the ducts of the two hoods, over their chimneys
+        through_ = []
+        if under < P.U + 1:  # they rise from the kitchens and end below the floor of the upper storey or beside it: no ceiling up there is cut for them
+            through_ += [box(10.52, 29.7, 10.85, 30.02)]  # the duct in the corner of the kitchen
+            through_ += [box(10.42, 29.72, 10.85, 31.09)]  # the pipes of the bath above, closed from below by their box of hoop pine
+            through_ += [box(7.515, 29.935, 7.685, 30.105), box(3.365, 26.925, 3.535, 27.095)]  # the ducts of the two hoods, over their chimneys
         for w in P.WALLS:
             top = w.top if w.top is not None else top_of(w.floor)
             if w.floor < under and top > under + 0.002 and min(top, P.seat(w, (w.a + w.b) / 2) or top) > under + 0.002:
@@ -1432,6 +1518,7 @@ def roofs():
                 if 0.005 < x2 - x1 < 0.12 and min(y1, y3) > max(y0, y2):
                     plate_ = plate_.union(box(x1, max(y0, y2), x2, min(y1, y3)))
         plate(f"Flat ceiling, {name}", ROOF, "White", plate_.difference(unary_union(through_)), under, high - under)
+        cover_strips(name, x0, x1, y0, y1, under)
     return panel
 
 
@@ -1464,6 +1551,19 @@ def boulder(kind):
     return define(f"Boulder {kind + 1}", slices)
 
 
+def around_the_skimmer(name, tag, mat, shape, z0, thick):
+    """A plate that leaves the niche of the skimmer free: each cut is (outline, from, to)"""
+    cuts = [(box(*q), za, zb) for q, za, zb in P.SKIMMER_NICHE]
+    here = shape.intersection(unary_union([c for c, _, _ in cuts]))
+    if here.area < 1e-4:
+        return plate(name, tag, mat, shape, z0, thick)
+    plate(name, tag, mat, shape.difference(unary_union([c for c, _, _ in cuts])), z0, thick)
+    levels = sorted({z0, z0 + thick, *(z for _, za, zb in cuts for z in (za, zb) if z0 < z < z0 + thick)})
+    for k, (p, q) in enumerate(zip(levels, levels[1:]), 1):
+        taken = [c for c, za, zb in cuts if za < (p + q) / 2 < zb]
+        plate(f"{name}, at the skimmer {k}", tag, mat, here.difference(unary_union(taken)) if taken else here, p, q - p)
+
+
 def water():
     piers = piers_in_the_water()
     pools = [P.stream(*p[:2]) for p in P.POOLS]
@@ -1475,7 +1575,7 @@ def water():
         # the rim stands 50 mm above the water, save where it spills: over the fall, and over the grate of the overflow
         spills = box(P.centre(y1) - P.SPILL / 2, y1 - 0.3, P.centre(y1) + P.SPILL / 2, y1 + 0.3) if not last else box(15.0, 46.0, 16.2, 46.65)
         rim = outer.difference(every).difference(done).difference(piers)
-        plate(f"Rim of pool {k + 1}", WATER, "Pebbles", rim.difference(spills), level - deep - 0.12, deep + 0.17)
+        around_the_skimmer(f"Rim of pool {k + 1}", WATER, "Pebbles", rim.difference(spills), level - deep - 0.12, deep + 0.17)
         plate(f"Rim of pool {k + 1}, spill", WATER, "Pebbles", rim.intersection(spills), level - deep - 0.12, deep + 0.11)
         for n, (inset, down) in enumerate(floors):  # from the bank inwards: a shelf for plants, then deeper
             ring_ = shape.buffer(-inset) if inset else shape
@@ -1713,18 +1813,37 @@ def sign_for_resuscitation():
     )
 
 
+def pool_gate(name, k, line, g0, g1, wet):
+    """A gate of glass in the fence of the swimming pool, along x (k = 0) or y. It hangs from the pane at g0, closes by itself, opens away from the
+    water and latches by itself at g1. wet: +1 or -1, on which side of the line the water is. The latch is on that side: one reaches over the glass"""
+    z = P.GARDEN
+
+    def part(n, s0, s1, t0, t1, z0, z1, mat="Steel", tag=FENCES):
+        t0, t1 = sorted((line + t0 * wet, line + t1 * wet))
+        bx(n, tag, mat, *((s0, s1, t0, t1) if k == 0 else (t0, t1, s0, s1)), z0, z1)
+
+    part(f"Strip below the glass, gate{name[len('Gate to the water, pool') :]}", g0 + 0.022, g1 - 0.022, -0.06, 0.06, z - 0.04, z + 0.001, "Granite", GROUND)
+    part(name, g0 + 0.03, g1 - 0.03, -0.006, 0.006, z + 0.05, z + 1.20, "Glass")
+    for n, h in enumerate((0.25, 1.00), 1):
+        part(f"{name}, hinge {n}", g0 - 0.05, g0 + 0.09, -0.014, 0.014, z + h, z + h + 0.09)
+    part(f"{name}, closer", g0 - 0.03, g0 + 0.07, -0.026, -0.014, z + 0.27, z + 0.31)
+    part(f"{name}, latch", g1 - 0.10, g1 + 0.04, 0.006, 0.034, z + 0.95, z + 1.04)
+
+
 def pool_fence():
-    """Glass around the swimming pool alone: the home is what holds a small child, and the stream and the pond are open. Its one way through is a gate
-    that closes by itself and opens away from the water"""
+    """Glass around the swimming pool alone: the home is what holds a small child, and the stream and the pond are open. Two gates that close by
+    themselves and open away from the water: one from the home, and one where the path along the pond arrives, so that path and pool make one round"""
     Y, C = P.GLASS_Y, P.TURN_X
     g0, g1 = P.GATES["pool"]
+    e0, e1 = P.GATES["pool by the pond"]
     L, z = P.POOL_EDGE, P.GARDEN
     last = P.EDGE + 0.238
-    for name, k, line, lo, hi, tight in (  # 9 mm to the gate, on both sides: no small hand gets to the latch
+    for name, k, line, lo, hi, tight in (  # 9 mm to a gate, on both sides: no small hand gets to the latch
         ("pool, street, left", 0, Y, L, g0 + 0.021, "end"),
         ("pool, street, right", 0, Y, g1 - 0.021, C, "start"),
         ("pool, left", 1, L, Y + 0.035, last, None),
-        ("pool, right", 1, C, Y + 0.035, last, None),
+        ("pool, right", 1, C, Y + 0.035, e0 + 0.021, "end"),
+        ("pool, right, beyond the gate", 1, C, e1 - 0.021, last, "start"),
     ):
         glass_run(name, k, line, lo, hi, z, tight)
         bx(
@@ -1743,14 +1862,8 @@ def pool_fence():
             z - 0.04,
             z + 0.001,
         )
-    bx("Strip below the glass, gate", GROUND, "Granite", g0 + 0.022, g1 - 0.022, Y - 0.06, Y + 0.06, z - 0.04, z + 0.001)
-    bx("Gate to the water, pool", FENCES, "Glass", g0 + 0.03, g1 - 0.03, Y - 0.006, Y + 0.006, z + 0.05, z + 1.20)
-    for n, h in enumerate((0.25, 1.00), 1):  # it hangs from the next pane, closes by itself and opens away from the water
-        bx(f"Gate to the water, pool, hinge {n}", FENCES, "Steel", g0 - 0.05, g0 + 0.09, Y - 0.014, Y + 0.014, z + h, z + h + 0.09)
-    bx("Gate to the water, pool, closer", FENCES, "Steel", g0 - 0.03, g0 + 0.07, Y - 0.026, Y - 0.014, z + 0.27, z + 0.31)
-    bx(
-        "Gate to the water, pool, latch", FENCES, "Steel", g1 - 0.10, g1 + 0.04, Y + 0.006, Y + 0.034, z + 0.95, z + 1.04
-    )  # on the side of the water: one reaches over the glass
+    pool_gate("Gate to the water, pool", 0, Y, g0, g1, 1)
+    pool_gate("Gate to the water, pool by the pond", 1, C, e0, e1, -1)
     # on the glass beside the latch of the gate, facing the water: whoever stands at the gate or swims reads it, and it hides no view from the house
     put("Sign for resuscitation, beside the pool gate", sign_for_resuscitation(), g1 + 0.36, Y + 0.012, z + 0.72, "s", FENCES)
     gate("service", (0.19, Y), (L - 0.055, Y), lambda s: z)  # who gardens behind the glass gets there through this one
@@ -1759,7 +1872,7 @@ def pool_fence():
 def before_the_parents():
     """Two chairs and a small table behind their screens: coffee before anybody sees them"""
     z = P.D - P.LIP
-    put("Table before the parents", table(0.6, 0.6, 0.55), 3.3, 40.72, z, "n")
+    put("Table before the parents", table(0.6, 0.6), 3.3, 40.72, z, "n")  # two have their breakfast here, not only coffee
     for x, turn in ((2.62, "e"), (4.0, "w")):
         turned("Chair before the parents", chair(), x, 40.72, z, turn)
 
@@ -1847,6 +1960,12 @@ def ramp_rail():
         bx(f"Hand rail beside the ramps, post {k + 1}", FENCES, "Bronze green", x - 0.012, x + 0.012, y - 0.012, y + 0.012, P.gallery(y), P.gallery(y) + 0.855)
 
 
+def machine_hatch():
+    """The lid over the filters: (x, y, x, y)"""
+    x0, x1, y0, y1 = P.CHAMBER
+    return (x0 + 0.3, y1 - 1.2, x0 + 1.2, y1 - 0.4)
+
+
 def pond_room_ways():
     """One gets down into the room of the pond by a fixed ladder, through a locked cover that springs lift; a tray under the boards keeps rain out"""
     x0, x1, y0, y1 = P.CHAMBER
@@ -1856,14 +1975,20 @@ def pond_room_ways():
     )  # the walls follow the stream
     lx = min(x1 - 0.45, *(inside.intersection(LineString([(x0, y), (x1, y)])).bounds[2] - 0.17 for y in (y1 - 0.27, y1 - 0.22)))  # the ladder clears them
     a, b, c, d = POND_HATCH
-    bx("Cover of the pond room", PIPES, "Timber", a + 0.004, c - 0.004, b + 0.004, d - 0.004, top - 0.03, top)
+    lock = box(a + 0.05, (b + d) / 2 - 0.02, a + 0.11, (b + d) / 2 + 0.02)  # sunk, with the hinges, into the boards of the lid: nothing to stub a toe on
+    hinges = [box(c - 0.06, y, c, y + 0.03) for y in (b + 0.08, d - 0.11)]
+    cover = box(a + 0.004, b + 0.004, c - 0.004, d - 0.004)
+    plate("Cover of the pond room", PIPES, "Timber", cover.difference(unary_union([lock, *hinges])), top - 0.03, 0.03)
+
     bx("Cover of the pond room, frame", PIPES, "Steel", a, c, b, d, top - 0.042, top - 0.03)
-    bx("Cover of the pond room, lock", PIPES, "Steel", a + 0.05, a + 0.11, (b + d) / 2 - 0.02, (b + d) / 2 + 0.02, top, top + 0.003)
+    bx("Cover of the pond room, lock", PIPES, "Steel", *(lock.bounds[i] for i in (0, 2, 1, 3)), top - 0.012, top)
     for k, y in enumerate((b + 0.08, d - 0.11), 1):
-        bx(f"Cover of the pond room, hinge {k}", PIPES, "Steel", c - 0.06, c, y, y + 0.03, top, top + 0.004)
+        bx(f"Cover of the pond room, hinge {k}", PIPES, "Steel", c - 0.06, c, y, y + 0.03, top - 0.012, top)
         bx(f"Cover of the pond room, lifting spring {k}", PIPES, "Steel", c - 0.34, c - 0.04, y, y + 0.02, top - 0.062, top - 0.042)
-    bx("Air pipe of the pond room", PIPES, "Steel", 15.15, 15.25, 40.55, 40.65, top - 0.076, top + 0.30)
-    bx("Air pipe of the pond room, cap", PIPES, "Steel", 13.0 + 2.12, 15.28, 40.52, 40.68, top + 0.30, top + 0.32)
+    # it leaves the room through its wall towards the pond and rises in the planted bed, below the deck: nothing stands up out of the floor
+    bx("Air pipe of the pond room", PIPES, "Steel", 16.10, 16.60, 39.95, 40.05, -2.05, -1.95)
+    bx("Air pipe of the pond room, riser", PIPES, "Steel", 16.50, 16.60, 39.95, 40.05, -1.95, -1.40)
+    bx("Air pipe of the pond room, cap", PIPES, "Steel", 16.47, 16.63, 39.92, 40.08, -1.40, -1.38)
     for k, x in enumerate((lx - 0.235, lx + 0.135), 1):
         bx(f"Ladder of the pond room, side {k}", PIPES, "Steel", x, x + 0.03, y1 - 0.27, y1 - 0.22, low, top - 0.042)
     for k in range(int((top - 0.25 - low) / 0.28)):
@@ -2047,35 +2172,36 @@ def for_the_family():
     a, b = y0 + going * 6.7, y0 + going * n
     under = lambda y: floor + rise * ((y - y0) / going) - 0.36
     for side_, x in (("left", x0 + 0.02), ("right", x1 - 0.04)):
-        wall = [(x, a, floor), (x, b, floor), (x, b, under(b)), (x, a, under(a))]
+        wall = [(x, a - 0.02, floor), (x, b, floor), (x, b, under(b)), (x, a - 0.02, under(a - 0.02))]  # the front board is fixed between the two
         prism("Home", f"Store under the stair, side {side_}", WALLS, "Boards", wall, (0.02, 0, 0))
-    for k in range(2):
-        m = (x0 + x1) / 2
-        p, q = (x0 + 0.045, m - 0.002) if k == 0 else (m + 0.002, x1 - 0.045)
-        bx(f"Store under the stair, door {k + 1}", OPEN, "Boards", p, q, a - 0.02, a, floor + 0.01, under(a))
-        bx(
-            f"Store under the stair, hinge {k + 1}",
-            OPEN,
-            "Dark metal",
-            (x0 + 0.03 if k == 0 else x1 - 0.047),
-            (x0 + 0.047 if k == 0 else x1 - 0.03),
-            a - 0.02,
-            a + 0.004,
-            floor + 0.3,
-            floor + 0.38,
-        )
+    bx("Store under the stair, front", WALLS, "Boards", x0 + 0.04, x1 - 0.04, a - 0.02, a, floor, under(a))  # closed: here it is knee high
     m = (x0 + x1) / 2
-    bx(
-        "Store under the stair, lock a child cannot open", OPEN, "Bronze", m - 0.05, m - 0.02, a - 0.032, a - 0.02, under(a) - 0.12, under(a) - 0.08
-    )  # with a key
-    bx("Store under the stair, shelf", THINGS, "Boards", x0 + 0.04, x1 - 0.04, b - 0.40, b - 0.02, floor + 1.0, floor + 1.022)
+    for k in range(2):  # the doors are at the high end, behind the stair, where the store is as high as a door and nobody crawls under the flight
+        p, q = (x0 + 0.045, m - 0.002) if k == 0 else (m + 0.002, x1 - 0.045)
+        bx(f"Store under the stair, door {k + 1}", OPEN, "Boards", p, q, b, b + 0.02, floor + 0.01, under(b))
+        for n, z in enumerate((0.3, under(b) - floor - 0.3), 1):
+            bx(
+                f"Store under the stair, hinge {k + 1}.{n}",
+                OPEN,
+                "Dark metal",
+                (x0 + 0.03 if k == 0 else x1 - 0.047),
+                (x0 + 0.047 if k == 0 else x1 - 0.03),
+                b - 0.004,
+                b + 0.02,
+                floor + z,
+                floor + z + 0.08,
+            )
+    bx("Store under the stair, lock a child cannot open", OPEN, "Bronze", m - 0.05, m - 0.02, b + 0.02, b + 0.032, floor + 1.50, floor + 1.54)  # with a key
     # between the louvre of the helper and that of suite 1, side by side on the side way: without it talk at night is understood next door
     bx("Fin between the louvres of the helper and suite 1", WALLS, "Stone", P.W0 - 0.38, P.W0 - 0.10, P.F1 - 0.04, P.F1 + 0.04, P.A, 1.99)
     (x, y, wide), g = P.SHADE, P.GARDEN  # between the heads of the two loungers at the end of the pool: who lies there watches the water in the shade
     h = wide / 2
     canvas = [(x - h, y - h), (x + h, y - h), (x + h, y + h), (x - h, y + h)]
     bx("Umbrella at the pool, sleeve in the ground", GROUND, "Steel", x - 0.035, x + 0.035, y - 0.035, y + 0.035, g - 0.45, g + 0.06)
-    bx("Umbrella at the pool, pole", THINGS, "Timber", x - 0.022, x + 0.022, y - 0.022, y + 0.022, g + 0.06, g + 2.62)
+    # the pole comes apart in the middle before a storm, and each half lies in the store under the stair
+    bx("Umbrella at the pool, pole", THINGS, "Timber", x - 0.022, x + 0.022, y - 0.022, y + 0.022, g + 0.06, g + 1.32)
+    bx("Umbrella at the pool, pole joint", THINGS, "Bronze", x - 0.028, x + 0.028, y - 0.028, y + 0.028, g + 1.32, g + 1.40)
+    bx("Umbrella at the pool, pole, upper half", THINGS, "Timber", x - 0.022, x + 0.022, y - 0.022, y + 0.022, g + 1.40, g + 2.62)
     for k, ((ax, ay), (cx, cy)) in enumerate(zip(canvas, canvas[1:] + canvas[:1]), 1):  # four fields of canvas; it is carried in when a storm comes
         top, low = g + 2.60, g + 2.18
         prism("Home", f"Umbrella at the pool, canvas {k}", THINGS, "Linen", [(x, y, top), (ax, ay, low), (cx, cy, low)], (0, 0, 0.012))
@@ -2277,8 +2403,8 @@ def things():
     stand("Armchair", sofa(0.95, 0.85), "stream", 10.45, 11.75, A)
     stand("Shelves of the reception", CASE("Shelves", 1.2, 0.35, 2.1, wood), "sea", 14.79, 11.05, A)
     stand("Bench at the door", CASE("Bench", 1.4, 0.40, 0.45, "Timber"), "sea", 9.78, 7.4, A)
-    # at the far end of the platform: one rests looking along it to the bridge and the stream, and a stretcher still gets by
-    stand("Bench of the resting place", CASE("Bench", 0.75, 0.42, 0.45, "Timber"), "left", 10.95, 20.11, M)
+    # along the side of the way, at its end: one rests looking across to the other wall, and more than 1.0 m stays free past it
+    stand("Bench of the resting place", CASE("Bench", 0.75, 0.42, 0.45, "Timber"), "street", 20.11, 11.15, M)
     # where people sleep. In Australia a king is 1830 wide, a queen 1530, a king single 1070, and all are 2030 long
     stand("Bed of the parents", bed(1.83), "street", 35.07, 2.80, D)
     stand("Wardrobes of the parents", case(3.0), "sea", 34.93, 2.20, D)
@@ -2372,7 +2498,7 @@ def wing(use):
         stand("Wardrobe of suite 1", CASE("Case", 1.0, 0.555, 2.36, wood), "sea", 19.43, 4.37, M)
         # its back to the wall towards the entrance: the winders of the louvre to the left and of the high one towards the way stay free
         stand("Sofa bed of the apartment", sofa(2.0), "street", P.F1 + 0.185, 2.97, M)
-        table_with_chairs("Table of the apartment", 1.2, 0.7, 2.65, 16.70, M, "y", street=1, stream=2, chairs="Chair of the apartment")
+        table_with_chairs("Table of the apartment", 1.2, 0.7, 2.65, 16.80, M, "y", street=1, stream=2, chairs="Chair of the apartment")
         # suite 2 is furnished as in the adults' use. A bunk beside the double bed does not leave a stretcher its way, nor 1.5 m of wardrobe its place
     else:  # one works at home and receives visitors, who come in by the side way
         table_with_chairs("Desk of suite 1", 1.4, 0.65, w0 + 0.34, 15.9, M, "y", stream=1, chairs="Chair of suite 1")
@@ -2404,7 +2530,11 @@ def machines():
     clear = room.buffer(-0.15, join_style=2).intersection(
         box(x0, y0, x1, y1 - 0.21)
     )  # the front wall holds back earth and water: 150 of concrete behind the stone
-    plate("Room of the pond, walls", PIPES, "Concrete", room.difference(clear).difference(box(x0, y1 - 0.06, P.E2, y1)), low, P.D - 0.08 - low)
+    walls_ = room.difference(clear).difference(box(x0, y1 - 0.06, P.E2, y1))
+    slot = box(16.10, 39.95, 16.60, 40.05)  # where the air pipe leaves through the wall
+    plate("Room of the pond, walls", PIPES, "Concrete", walls_.difference(slot), low, P.D - 0.08 - low)
+    plate("Room of the pond, walls, below the air pipe", PIPES, "Concrete", walls_.intersection(slot), low, -2.05 - low)
+    plate("Room of the pond, walls, over the air pipe", PIPES, "Concrete", walls_.intersection(slot), -1.95, P.D - 0.08 + 1.95)
     dry = low + 0.45  # on a plinth, so that a leak does not drown it
     bx("Plinth in the room of the pond", PIPES, "Concrete", x0 + 0.88, x1 - 0.16, y0 + 0.16, y0 + 0.95, low, dry)
     bx(
@@ -2421,7 +2551,9 @@ def machines():
         lift = {"Drum filter": -0.25, "Lamp against algae": 0.62, "Air pump, on a battery": 0.90}.get(name, 0.0)
         bx(name, PIPES, mat, x0 + x, x0 + x + w, y0 + 0.20, y0 + 0.20 + d, dry + lift, dry + lift + h)
     bx("Front of the room of the pond", FENCES, "Stone", x0, P.E2, y1 - 0.06, y1, P.POOLS[-1][2] - 0.1, P.D - 0.08)
-    bx("Hatch to the room of the pond", FLOORS, "Dark metal", x0 + 0.3, x0 + 1.2, y1 - 1.2, y1 - 0.4, P.D - P.LIP - 0.004, P.D - P.LIP + 0.004)
+    a, b, c, d = machine_hatch()
+    bx("Hatch to the room of the pond, frame", FLOORS, "Steel", a, c, b, d, P.D - P.LIP - 0.042, P.D - P.LIP - 0.03)
+    bx("Hatch to the room of the pond", FLOORS, "Timber", a + 0.004, c - 0.004, b + 0.004, d - 0.004, P.D - P.LIP - 0.03, P.D - P.LIP)
     bx(
         "Machines of the swimming pool, in a box", PIPES, "Boards", *P.POOL_MACHINES, P.GARDEN - 0.05, P.GARDEN + 0.75
     )  # low, lined and vented, far from every bed

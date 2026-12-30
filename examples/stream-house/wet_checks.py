@@ -325,6 +325,11 @@ def eaves(model):
 def gutters(model):
     faults, lines = [], []
     gut = [s for s in model.all if s.tag == "20 Gutters" and s.name.startswith("Gutter ")]
+    rails = [s for s in model.named("Rail of") if "base plate" not in s.name]
+    for g in model.named("Gutter ", "Bracket of gutter", "Outlet of gutter"):  # where gutter and balustrade cut each other, water stands in timber
+        near = next((r for r in rails if np.all(g.lo - 0.01 < r.hi) and np.all(r.lo - 0.01 < g.hi)), None)
+        if near:
+            faults.append(f"gutters: '{g.name}' is nearer than 10 mm to '{near.name}'")
     outlets = {s.name.split()[-1]: s.mid for s in model.named("Outlet of gutter, leaf guard")}
     samples, total = [], 0.0  # (point, inflow L/s)
     for name, area, e, edges in eaves(model):
@@ -1330,7 +1335,82 @@ def frame(model):
     return faults, [f"{len(model.named('Sleeve '))} sleeves in slabs, beams, plates, joists and walls of stone; {len(faults)} take away what carries"]
 
 
+def plan(s):
+    """What a solid covers seen from above, as the box round it: the outline of a solid need not lie level"""
+    return box(*s.lo[:2], *s.hi[:2])
+
+
+def underfoot(model):
+    """What one walks over barefoot or in the dark: no water stop stands above the floor in the doorway of a wet room, yet one reaches that
+    floor across the whole opening; and no pipe or machine of the water stands up out of the deck over the room of the pond"""
+    faults = []
+    trays = model.named("Tray and membrane")
+    for tray in trays:
+        floor = max(q.hi[2] for q in model.named("Floor of the upper bath, tiles"))
+        around = plan(tray).buffer(0.08)
+        frames = [s for s in model.named("Door frame,") if around.intersects(plan(s)) and abs(s.lo[2] - floor) < 0.1 and not s.name.endswith("head")]
+        if len(frames) != 2:
+            faults.append(f"threshold: the wet room has {len(frames)} door posts where two are expected")
+            continue
+        way = int(np.argmax(np.abs((frames[1].lo + frames[1].hi) - (frames[0].lo + frames[0].hi))[:2]))
+        left, right = sorted(frames, key=lambda s: s.lo[way])
+        lo_, hi_ = np.minimum(left.lo, right.lo)[:2], np.maximum(left.hi, right.hi)[:2]
+        lo_[way], hi_[way] = left.hi[way] + 0.002, right.lo[way] - 0.002
+        door = box(*lo_, *hi_)
+        wet = [s for s in model.all if s.tag[:2] in ("20", "21", "22", "23", "24") and plan(s).intersects(door) and s.lo[2] < floor + 0.3]
+        for s in wet:
+            if s.hi[2] > floor + 0.002:
+                faults.append(f"threshold: '{s.name}' stands {1000 * (s.hi[2] - floor):.0f} mm above the floor in the doorway of the wet room")
+        ends = [(s.lo[way], s.hi[way]) for s in wet if s.name.startswith(("Water stop", "Upstand")) and s.hi[2] > floor - 0.003]
+        reached = lo_[way]
+        for a, b in sorted(ends):
+            if a <= reached + 0.005:
+                reached = max(reached, b)
+        if reached < hi_[way] - 0.005:
+            faults.append("threshold: no water stop reaches the floor across the doorway of the wet room")
+    for deck in model.named("Terrace over the chamber"):
+        inside = plan(deck).buffer(-0.01)
+        for s in model.all:
+            if s.tag[:2] in ("11", "20", "21", "22", "23", "24", "25", "26") and plan(s).intersects(inside):
+                if s.hi[2] > deck.hi[2] + 0.002 and s.lo[2] < deck.hi[2] + 0.5:
+                    faults.append(f"deck: '{s.name}' stands {1000 * (s.hi[2] - deck.hi[2]):.0f} mm up out of the floor over the pond room")
+    return faults, []
+
+
+ARM = 0.60  # m that one kneeling reaches down: an assumption about an adult's arm
+
+
+def skimmer_hidden(model):
+    """One sees water, stone and plants: of the skimmer only its mouth meets the water, under the stone of the bank, and its lid lies over dry
+    ground beside the deck"""
+    faults = []
+    water = model.named(f"Water of pool {len(P.POOLS)}")
+    level = max(q.hi[2] for q in water)
+    pool = unary_union([q.poly for q in water])  # the water and the deck are plates: their poly lies in plan
+    parts = model.named("Skimmer of the pond")
+    out = max((plan(s).intersection(pool).area for s in parts), default=0.0)
+    if out > 0.01:
+        faults.append(f"pond: the skimmer stands in open water, {out:.2f} m2 of it in plain sight")
+    if not any(s.lo[2] < level - 0.02 < s.hi[2] and plan(s).distance(pool) < 0.02 for s in parts):
+        faults.append("pond: no mouth of the skimmer meets the surface of the water")
+    lid = model.one("Skimmer of the pond, lid in the bed")
+    deck = model.named("Terrace over the chamber")
+    if lid is None or lid[0][2] < level + 0.2 or min(box(*lid[0][:2], *lid[1][:2]).distance(plan(d)) for d in deck) > 0.4:
+        faults.append("pond: the skimmer is not emptied from above, within reach of one kneeling on the deck")
+    grip = model.one("Skimmer of the pond, rod and grip of the basket")
+    basket = model.one("Skimmer of the pond, basket")
+    if grip is None or basket is None or grip[0][2] > basket[1][2] + 0.005:
+        faults.append("pond: the basket of the skimmer hangs on no rod by which it is lifted")
+    else:
+        reach = max(d.hi[2] for d in deck) - grip[1][2]
+        if reach > ARM:
+            faults.append(f"pond: the grip of the skimmer basket lies {reach:.2f} m below the deck, farther than an arm reaches ({ARM:.2f} m)")
+    return faults, []
+
+
 CHECKS = dict(
+    underfoot=underfoot,
+    skimmer=skimmer_hidden,
     outside=outside,
     gutters=gutters,
     storm=storm,
@@ -1458,7 +1538,18 @@ def planted(data):
         ("a bottom drain stands above the floor", "ponds", move("Bottom drain of the pond 1", (0, 0, 0.2))),
         ("the pond is 1.30 m deep again", "ponds", move("Bed of pool 7", (0, 0, -0.6))),
         ("the shelf along the bank of the pond is gone", "ponds", move("Shelf of pool 7, 1", (0, 0, -0.5))),
+        ("a gutter runs into the balustrade of the stair", "gutters", move("Gutter 8.2", (0.06, 0, 0))),
         ("the skimmer stands on dry land", "ponds", move("Skimmer of the pond", (-1.2, 0, 0))),
+        ("the grip of the skimmer basket lies out of reach", "skimmer", move("Skimmer of the pond, rod and grip", (0, 0, -0.3))),
+        ("the skimmer basket has no rod", "skimmer", without("Skimmer of the pond, rod and grip")),
+        ("the skimmer stands in the open water again", "skimmer", move("Skimmer of the pond", (0.45, 0, 0))),
+        ("the water stop stands up in the doorway again", "underfoot", move("Water stop in the doorway", (0, 0, 0.1))),
+        ("the doorway of the wet room has no water stop", "underfoot", without("Water stop in the doorway")),
+        (
+            "an air pipe stands up out of the deck",
+            "underfoot",
+            add("Air pipe planted", "25 Stream and pond", "Steel", (15.2, 40.6, P.D - 0.1), (15.2, 40.6, P.D + 0.3), 0.05),
+        ),
         ("the rim of the pond sinks", "ponds", move("Rim of pool 7", (0, 0, -0.2))),
         ("the pipes meet the ground beams near their faces", "frame", move("Ground beam", (0, 0, 0.15))),
         ("a downpipe goes down through a ground beam", "frame", poke("Ground beam")),

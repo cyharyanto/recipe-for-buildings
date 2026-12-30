@@ -41,7 +41,7 @@ They looked at pictures while it grew, and most of what is good in it began with
 ## What does not hold, or needs a decision
 
 - **The upper room shows from the side.** From the front the street sees nothing of it. Walking past, one sees a little more than half of it at an angle, unless a neighbour's house stands there.
-- **The pond is open.** The owner wants it so, and only the pool has glass and a gate. A small child who is outside needs somebody with them.
+- **The pond is open,** because its owner does not want many fences around the home. Only the pool has glass and gates. Queensland leaves ornamental ponds out of its pool laws, as long as nobody swims in them. A small child who is outside needs somebody with them.
 - **The pond gets warm.** On a still, humid day in January a rough model gives about 34 °C. A hatchery has to say which fish bear that, and how many.
 - **An apartment may count as a second dwelling.** The council has to say.
 - **The roof covers 49.8 % of the plot,** and 50 % is the limit that was assumed. The two cars stand in the open behind their gate, because a roof there would come too near to the street.
@@ -51,11 +51,10 @@ They looked at pictures while it grew, and most of what is good in it began with
 - **Nobody hears the call buttons of the grandparents** when the home is empty.
 - **Two switches in the apartment** need a shallow box, because a steel post stands close behind them.
 
-**Required where it stands, and not looked up yet:**
+**Required where it stands, and still open:**
 
-- The energy rating. A new home in Queensland needs seven stars and a score for the whole home. Walls, glass and roof may have to change for it.
-- Which walls of the bathrooms have to carry a rail later on.
-- The system against termites, with its notice, and whether the council names the place for bushfire.
+- The energy rating. A new home in Queensland needs seven stars, and 60 of 100 points for the whole home. Nobody has calculated either. Walls, glass and roof may have to change for it.
+- The system against termites, with its lasting notice in the meter box, and whether the council names the place for bushfire.
 - Whether the council follows a newer code for setbacks than the one that was measured against.
 
 ## What waits for the owner

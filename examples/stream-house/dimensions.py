@@ -276,28 +276,8 @@ def rails(m, b):
     fence_posts(m, b, ground, groups)
     water_gates(m, b, ground)
     child_catches(m, b)
-    # the latch of the glass gate: on the side of the water, 150 mm below the top or lower, and glass around it that no hand gets around
-    latch, gate = m.named("Gate to the water, pool, latch")[0], next(q for q in m.named("Gate to the water, pool") if q[0].endswith("pool"))
-    inside, deep = latch[2][1] >= gate[2][1] + (gate[3][1] - gate[2][1]) / 2 - EPS, gate[3][2] - latch[3][2]
-    b.rule(
-        "rails",
-        "latch of the pool gate: behind the glass, below its top",
-        f"{deep * 1000:.0f} mm",
-        inside and deep >= 0.150 - EPS,
-        "pool.latch",
-        "on the side of the water, at least 150 mm below the top",
-    )
-    glass = sorted((q[2][0], q[3][0]) for q in m.named("Glass fence to the pool, street") + [gate])
-    mid = (latch[2][0] + latch[3][0]) / 2
-    slits = [b0 - a1 for (_, a1), (b0, _) in zip(glass, glass[1:]) if a1 < mid + 0.45 and b0 > mid - 0.45]
-    b.rule(
-        "rails",
-        "widest slit within 450 mm of the latch of the pool gate",
-        f"{max(slits) * 1000:.0f} mm",
-        max(slits) <= 0.010 + EPS,
-        "pool.shield",
-        "10 mm at most",
-    )
+    for name, what, wet in GLASS_GATES:
+        glass_gate(m, b, name, what, wet)
     lines = []
     for n, _, lo, hi, _ in m.named("Glass fence to") + m.named("Glass at the end"):
         k = int(hi[1] - lo[1] > hi[0] - lo[0])
@@ -309,8 +289,8 @@ def rails(m, b):
         if n.startswith("Glass fence to the pool"):
             lines.append((lo, hi))
     for n, _, lo, hi, _ in m.named("Gate to the water, pool"):
-        if n.endswith("pool"):
-            b.sold("rails", n, hi[0] - lo[0], "pool_glass.gate")
+        if n in [name for name, _, _ in GLASS_GATES]:
+            b.sold("rails", n, max(hi[0] - lo[0], hi[1] - lo[1]), "pool_glass.gate")
             lines.append((lo, hi))
     # nothing to climb on within 900 mm outside the glass around the swimming pool
     x0, y0, x1 = P.POOL_EDGE, P.GLASS_Y, P.TURN_X
@@ -337,6 +317,41 @@ def rails(m, b):
     wall = m.named("Low wall at the end of the garden")[0]
     ledge = wall[3][1] - max(q[3][1] for q in end)
     b.rule("rails", "ledge outside the glass at the end of the garden", f"{ledge * 1000:.0f} mm", ledge <= 0.0105, "pool.fence", "at most 10 mm")
+
+
+# the gates of glass of the swimming pool: name, how it is called on the page, on which side of its line the water is
+GLASS_GATES = (("Gate to the water, pool", "the pool gate", 1), ("Gate to the water, pool by the pond", "the pool gate by the pond", -1))
+
+
+def glass_gate(m, b, name, what, wet):
+    """The latch of a glass gate: on the side of the water, 150 mm below the top or lower, and glass around it that no hand gets around"""
+    latch = m.named(f"{name}, latch")[0]
+    gate = next(q for q in m.named(name) if q[0] == name)
+    across = int(np.argmin(np.array(gate[3][:2]) - np.array(gate[2][:2])))  # the line of the gate runs along the other axis
+    k = 1 - across
+    side = wet * ((latch[2][across] + latch[3][across]) / 2 - (gate[2][across] + gate[3][across]) / 2)
+    deep = gate[3][2] - latch[3][2]
+    b.rule(
+        "rails",
+        f"latch of {what}: behind the glass, below its top",
+        f"{deep * 1000:.0f} mm",
+        side > 0 and deep >= 0.150 - EPS,
+        "pool.latch",
+        "on the side of the water, at least 150 mm below the top",
+    )
+    line = (gate[2][across] + gate[3][across]) / 2
+    panes_ = [q for q in m.named("Glass fence to the pool") if abs((q[2][across] + q[3][across]) / 2 - line) < 0.05]
+    glass = sorted((q[2][k], q[3][k]) for q in panes_ + [gate])
+    mid = (latch[2][k] + latch[3][k]) / 2
+    slits = [b0 - a1 for (_, a1), (b0, _) in zip(glass, glass[1:]) if a1 < mid + 0.45 and b0 > mid - 0.45]
+    b.rule(
+        "rails",
+        f"widest slit within 450 mm of the latch of {what}",
+        f"{max(slits, default=9) * 1000:.0f} mm",
+        max(slits, default=9) <= 0.010 + EPS,
+        "pool.shield",
+        "10 mm at most",
+    )
 
 
 def fence_posts(m, b, ground, groups):
@@ -382,8 +397,8 @@ def water_gates(m, b, ground):
         for what, least in (("hinge", 2), ("closer", 1), ("latch", 1)):
             got = sum(what in n[len(name) :] for n, _, _ in own)
             b.rule("gates", f"{name}: {what}", str(got), got >= least, "pool.latch", f"at least {least}")
-        if name.endswith("pool"):
-            continue  # its latch lies behind the glass, on the side of the water: asked below
+        if name in [n for n, _, _ in GLASS_GATES]:
+            continue  # its latch lies behind the glass, on the side of the water: asked in glass_gate()
         release = [(lo, hi) for n, lo, hi in own if n.endswith("latch, release")]
         if not release:
             b.rule("gates", f"{name}: where one opens the latch", "nowhere", False, "pool.latch", "1.50 above any floor near it")
@@ -752,6 +767,7 @@ def planted(data):
         ),
         "the latch of the pool gate sits on the side of the house": (moved("Gate to the water, pool, latch", (0, -0.05, 0)), "latch of the pool gate"),
         "a bench stands beside the pool fence": (placed("Seat on the balcony", (6.0, P.GLASS_Y - 0.75, P.GARDEN)), "things to climb on"),
+        "the pool gate by the pond has no closer": (without(lambda n: n == "Gate to the water, pool by the pond, closer"), "pool by the pond: closer"),
         "the glass at the end stands back on its wall": (moved("Glass at the end", (0, -0.1, 0)), "ledge outside"),
         "the showers get a tray of 40 mm": (moved("Shower", (0, 0, 0.04)), "lip of a shower"),
     }

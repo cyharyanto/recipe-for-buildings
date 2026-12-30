@@ -26,6 +26,7 @@ OPENED = (
     "Gate to the water",  # the one of the swimming pool
     "Gate at the foot of the stair",
     "Sliding screen",
+    "Shower door",
     "Door of the room for the machines",
 )
 CHILD = dict(opened=(), tall=0.55, plants=True)  # it crawls under rails and benches, goes through flower beds, and opens no door and no gate
@@ -449,6 +450,30 @@ def child(file, change=None):
     return found
 
 
+# where the path along the pond arrives at the swimming pool it goes on, and does not end at the glass: from, to, the longest way between them
+ROUNDS = {"the path along the pond ends at the glass of the pool: one has to turn back": ((14.2, 46.85), (12.0, 46.9), 4.0)}
+# a main way keeps a clear width past the furniture that stands in it: from, to, half that width
+MAIN_WAYS = {"less than 1.0 m is left free in the way across the court, past the resting place": ((10.0, 20.9), (15.0, 20.9), 0.50)}
+
+
+def narrowed_or_cut(file, change=None):
+    """A round that is open, and main ways that keep their width: the names of those that do not"""
+    Z, H, wet, *_ = columns(file, change=change)
+    room, out = room_for(Z, H, wet, (0.50, 0.25)), []
+    for what, (a, b, longest) in ROUNDS.items():
+        ok = room >= 0.25
+        i, j = nearest(ok, a), nearest(ok, b)
+        if i is None or j is None or not dijkstra(graph(Z, ok, STEP), indices=i)[j] <= longest:
+            out.append(what)
+    for what, (a, b, half) in MAIN_WAYS.items():
+        ok = room >= half
+        i, j = nearest(ok, a), nearest(ok, b)
+        _, label = connected_components(graph(Z, ok, STEP), directed=False)
+        if i is None or j is None or label[i] != label[j]:
+            out.append(what)
+    return out
+
+
 def nobody_turns_back(file, change=None):
     """No way ends in nothing: the far end of the bridge is reached from the street without the bridge, round by the pond"""
     without = ("Bridge,", *((change["without"],) if change and "without" in change else ()))
@@ -500,7 +525,7 @@ def verdict(file, change=None):
             lost += [n + how for n, at in PLACES.items() if (n in ABOVE) == up and ((k := nearest(ok, at)) is None or label[k] != start)]
         edges += list(drops(Z, H, room, wet, W, looks))
     lost += [f"{n}, to stand before it" for n in things_out_of_reach(file, maps)]
-    lost += nobody_turns_back(file, change)
+    lost += nobody_turns_back(file, change) + narrowed_or_cut(file, change)
     return lost, sorted(set(edges)), child(file, change)
 
 
@@ -514,13 +539,21 @@ PLANTED = {  # what somebody could get wrong, and which of the three answers has
     "the bed between the dining place and the pond is gone": (1, dict(without="Bed between the dining place")),
     "one pane of the glass fence is missing": (2, dict(without="Glass fence to the pool, street, right 2")),
     "the gate of the swimming pool stands open": (2, dict(without="Gate to the water, pool")),
+    "the gate where the path arrives is a fixed pane": (
+        0,
+        dict(add=("Pane", "Glass", "08 Fences and gates", (13.39, 13.41, 46.35, 47.40, P.GARDEN, P.GARDEN + 1.2))),
+    ),
+    "the bench of the resting place stands across the mouth of the way": (
+        0,
+        dict(add=("Bench", "Timber", "09 Things", (11.05, 11.45, 20.11, 20.86, P.M, P.M + 0.45))),
+    ),
 }
 DATA = NAMES = LOOKS = None
 if __name__ == "__main__":
     import concurrent.futures
 
     file = sys.argv[1]
-    if sys.argv[2:] == ["--planted"]:
+    if "--planted" in sys.argv:
         with concurrent.futures.ProcessPoolExecutor(8) as pool:
             whole, *broken = pool.map(verdict, [file] * (len(PLANTED) + 1), [None, *(c for _, c in PLANTED.values())])
         print("as designed:", whole)
@@ -550,7 +583,7 @@ if __name__ == "__main__":
         if g["width"] < 0.70 or (g["metres"] > 2.0 * g["straight"] + 4 and g["metres"] > 8):
             hard.append(f"{name}: {g['metres']:.0f} m for {g['straight']:.0f} m, {g['width']:.2f} m wide")
     print("\nNO WAY TO:", *(bad or ["nothing"]), sep="\n  ")
-    ends = nobody_turns_back(file)
+    ends = nobody_turns_back(file) + narrowed_or_cut(file)
     print("WAYS that end in nothing:", *(ends or ["none"]), sep="\n  ")
     print("DIFFICULT:", *(hard or ["nothing"]), sep="\n  ")
     far = things_out_of_reach(file, [(Z, H, wet, room) for (Z, H, wet, *_), (_, room) in zip(maps, DATA)])

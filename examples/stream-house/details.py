@@ -168,7 +168,7 @@ IN_LINE = {
     "to the sea": (
         P.TO_THE_SEA,
         0,
-        ["Stone in the court", "Floor of the upper room", "Gate to the water, pool", "Swimming pool, step"],
+        ["Stone in the court", "Floor of the upper room", "Gate to the water, pool, ", "Swimming pool, step"],
     ),
     "up": (P.UP, 0, ["Stair to the upper room, tread", "Post of the stair roof"]),
 }
@@ -660,6 +660,115 @@ def eaves_closed(model):
     return out
 
 
+def nobody_looks_into_a_roof(model):
+    """From below, whoever looks up under a roof sees a ceiling, a lining, a wall or a beam, and nowhere the sheet or its battens: that is a hole for
+    birds, bats and driven rain, or a ceiling that somebody cut for something in another storey. Every 20 mm the first surface above the eye is asked.
+    A slot under 40 mm is what a cover strip or a mesh closes"""
+    from scipy import ndimage
+
+    import read_model
+
+    step, out = 0.02, []
+    solids = [(q.name, *q.mesh.bounds, q.mesh.triangles) for q in read_model.from_data(model).solids if not re.search("[Cc]onduit|[Cc]able", q.name)]
+    for roof, r in P.ROOFS.items():
+        x0, x1, y0, y1 = max(r.rect[0], r.clip[0]), min(r.rect[1], r.clip[1]), max(r.rect[2], r.clip[2]), min(r.rect[3], r.clip[3])
+        low = [q for n, q in P.ROOFS.items() if n == roof or roof != "upper" != n]  # whoever stands upstairs looks up at the upper roof only
+        wide, deep = int((x1 - x0) / step), int((y1 - y0) / step)
+        first, into = np.full((wide, deep), np.inf), np.zeros((wide, deep), bool)
+        x, y = x0 + (np.arange(wide)[:, None] + 0.5) * step, y0 + (np.arange(deep)[None] + 0.5) * step
+        eyes = np.full((wide, deep), r.eave)
+        for q in low:  # below the lowest roof at this place, or the eye would stand in the roof of the terrace below
+            eyes = np.where((x > q.rect[0]) & (x < q.rect[1]) & (y > q.rect[2]) & (y < q.rect[3]), np.minimum(eyes, q.eave), eyes)
+        eyes = eyes - P.RAFTER_SEAT - P.LINING - 0.12
+        eye = eyes.min()
+        for name, lo, hi, triangles in solids:
+            if hi[2] < eye or lo[0] > x1 or hi[0] < x0 or lo[1] > y1 or hi[1] < y0:
+                continue
+            hole = name.startswith((f"Roof {roof},", "Batten "))
+            for t in triangles[triangles[:, :, 2].max(1) >= eye]:
+                a = (t[:, :2] - (x0, y0)) / step - 0.5
+                (i0, j0), (i1, j1) = np.maximum(np.ceil(a.min(0)).astype(int), 0), np.minimum(np.floor(a.max(0)).astype(int), (wide - 1, deep - 1))
+                area = (a[1, 0] - a[0, 0]) * (a[2, 1] - a[0, 1]) - (a[2, 0] - a[0, 0]) * (a[1, 1] - a[0, 1])
+                if i1 < i0 or j1 < j0 or abs(area) < 1e-9:
+                    continue
+                i, j = np.arange(i0, i1 + 1)[:, None], np.arange(j0, j1 + 1)[None]
+                w = [((a[p, 0] - i) * (a[q, 1] - j) - (a[q, 0] - i) * (a[p, 1] - j)) / area for p, q in ((1, 2), (2, 0))]
+                w.append(1 - w[0] - w[1])
+                z = sum(w[k] * t[k, 2] for k in range(3))
+                here = np.s_[i0 : i1 + 1, j0 : j1 + 1]
+                seen = (w[0] >= -1e-9) & (w[1] >= -1e-9) & (w[2] >= -1e-9) & (z > eyes[here]) & (z < first[here] - 1e-6)
+                first[here][seen], into[here][seen] = z[seen], hole
+        sheet = r.eave + P.SLOPE * np.minimum(np.minimum(x - r.rect[0], r.rect[1] - x), np.minimum(y - r.rect[2], r.rect[3] - y))
+        into &= first > sheet - P.RAFTER_SEAT + 0.01  # the battens of a lower roof under this one are seen from above
+        holes, _n = ndimage.label(ndimage.binary_opening(into, np.ones((2, 2))))
+        for k, (i, j) in enumerate(ndimage.find_objects(holes), 1):
+            size = (holes[i, j] == k).sum() * step**2
+            if size > 0.004:
+                where = f"x {x0 + i.start * step:.2f} to {x0 + i.stop * step:.2f}, y {y0 + j.start * step:.2f} to {y0 + j.stop * step:.2f}"
+                out.append(f"one looks from below into the roof {roof}: {size * 1e4:.0f} cm2 at {where}")
+    return out
+
+
+def linings_closed(model):
+    """Along every edge of every roof the lined eave is closed: the space between lining and sheet does not open to the outside, whatever stands on
+    the wall further in. Every 270 mm along the edge the building is cut, and the air above the lining must not come down beside it. A gap below 8 mm
+    is what a mesh or a flashing closes. Where two roofs lie over each other, at their step, this does not ask"""
+    import shapely
+
+    import held
+
+    solids = held.Solids(model)
+    lo, hi = np.array(solids.lo), np.array(solids.hi)
+    turned = {}
+
+    def cut(n, k, s):
+        if (n, k) not in turned:
+            turn = [[0, 1, 0, 0], [0, 0, 1, 0], [1, 0, 0, 0]] if k == 0 else [[0, 0, 1, 0], [1, 0, 0, 0], [0, 1, 0, 0]]
+            turned[n, k] = solids.manifold(n).transform(turn)
+        outer, holes = [], []
+        for ring in turned[n, k].slice(s).to_polygons():
+            x, y = ring[:, 0], ring[:, 1]
+            (outer if np.dot(x, np.roll(y, -1)) > np.dot(y, np.roll(x, -1)) else holes).append(shapely.Polygon(ring if k == 0 else ring[:, ::-1]))
+        return shapely.difference(shapely.union_all(outer), shapely.union_all(holes))
+
+    out = []
+    for roof, r in P.ROOFS.items():
+        x0, x1, y0, y1 = r.rect
+        for side, k, edge, inward, a, b in (("left", 1, x0, 1, y0, y1), ("right", 1, x1, -1, y0, y1), ("street", 0, y0, 1, x0, x1), ("sea", 0, y1, -1, x0, x1)):
+            found = []
+            for s in np.arange(a + 0.2, b - 0.15, 0.27):
+                p = edge + inward * 0.15
+                xy = (s, p) if k == 0 else (p, s)
+                if not (max(x0, r.clip[0]) <= xy[0] <= min(x1, r.clip[1]) and max(y0, r.clip[2]) <= xy[1] <= min(y1, r.clip[3])):
+                    continue  # this part of the roof is cut away
+                if sum(q.rect[0] <= xy[0] <= q.rect[1] and q.rect[2] <= xy[1] <= q.rect[3] for q in P.ROOFS.values()) > 1:
+                    continue
+                under = r.eave + P.SLOPE * min(xy[0] - x0, x1 - xy[0], xy[1] - y0, y1 - xy[1])
+                t0, t1 = sorted((edge - inward * 0.4, edge + inward * 0.6))
+                z0, z1 = under - 0.7, under + 0.3
+                near = np.flatnonzero((lo[:, k] <= s) & (hi[:, k] >= s) & (hi[:, 1 - k] > t0) & (lo[:, 1 - k] < t1) & (hi[:, 2] > z0) & (lo[:, 2] < z1))
+                cuts = {n: cut(n, k, float(s)) for n in near}
+                up = shapely.LineString([(p, z0), (p, under + 0.1)])
+                lining = shapely.union_all([c for n, c in cuts.items() if solids.names[n].startswith(f"Ceiling {roof},")]).intersection(up)
+                if lining.is_empty:
+                    continue  # an open eave: nothing boxes a space in
+                stuff = shapely.union_all(list(cuts.values())).buffer(0.004, join_style=2)
+                air = shapely.box(t0, z0, t1, z1).difference(stuff)
+                above = up.difference(stuff).intersection(shapely.box(t0, lining.bounds[3], t1, z1))
+                if above.is_empty:
+                    continue
+                gap = min(getattr(above, "geoms", [above]), key=lambda g: g.bounds[1])
+                here = next((g for g in getattr(air, "geoms", [air]) if g.covers(gap.interpolate(0.5, normalized=True))), None)
+                if here is None:
+                    continue
+                outside = edge - inward * 0.39
+                if here.intersects(shapely.union_all([shapely.LineString([(outside, z0), (outside, under - 0.25)]), shapely.LineString([(t0, z0), (t1, z0)])])):
+                    found.append(float(s))
+            if found:
+                out.append(f"roof {roof}, {side} edge: the lined eave is open at {len(found)} places, from {found[0]:.2f} to {found[-1]:.2f}")
+    return out
+
+
 def plumb(model):
     """Whatever stands upright stands plumb, whatever slope its rail follows: every bar, post, frame and leaf edge of walls, openings, fences and
     decks, within half a degree. What leans on purpose is told by its kind: a brace, a strap, a leg"""
@@ -684,11 +793,51 @@ def plumb(model):
     return out
 
 
+def boxes_of(model):
+    """Every plain part with its two far corners: (name, tag, lo, hi)"""
+    for p in model["parts"]:
+        q = np.array([np.add(a, v) for a in p["outline"] for v in ((0, 0, 0), p["vec"])], float)
+        yield p["name"], p["tag"], q.min(0), q.max(0)
+
+
+def flush_floors(model):
+    """Nothing of the pipes and pumps stands up out of the deck over the pond room, one of the best places to be: one walks there in the dark"""
+    every = list(boxes_of(model))
+    deck = [(lo, hi) for n, _, lo, hi in every if n.startswith("Terrace over the chamber")]
+    lo, hi = np.min([a for a, _ in deck], 0), np.max([b for _, b in deck], 0)
+    out = []
+    for n, tag, a, b in every:
+        mid = (a + b) / 2
+        inside = (lo[:2] < mid[:2]).all() and (mid[:2] < hi[:2]).all()
+        if inside and (tag[:2] == "25" or n.startswith(("Cover of the pond room", "Hatch to", "Air pipe"))) and b[2] > hi[2] + 0.005 and a[2] < hi[2] + 0.5:
+            out.append(f"{n} stands {1000 * (b[2] - hi[2]):.0f} mm up out of the deck over the pond room")
+    return out
+
+
+def gutters_clear(model):
+    """A gutter passes clear of every rail and balustrade: where they cut each other, water stands in the timber"""
+    every = list(boxes_of(model))
+    gutters = [(n, lo, hi) for n, _, lo, hi in every if n.startswith("Gutter ")]
+    rails = [(n, lo, hi) for n, _, lo, hi in every if n.startswith("Rail of")]
+    return [f"{g} is nearer than 10 mm to {r}" for g, a, b in gutters for r, c, e in rails if (a - 0.01 < e).all() and (c - 0.01 < b).all()]
+
+
 def used(model):
     solids, walls = all_solids(model), [(lo, hi) for lo, hi, _ in wall_pieces()]
     seen = eyes_and_surfaces(model)
     built = openings_used(solids) + doors_used(model, solids) + devices_free(model, solids, walls) + ceilings_whole(model, solids)
-    return built + plumb(model) + posts_under_rails(model) + eaves_closed(model) + roof_space_seen(model, seen) + pipes_seen(model, seen)
+    return (
+        built
+        + plumb(model)
+        + posts_under_rails(model)
+        + eaves_closed(model)
+        + linings_closed(model)
+        + nobody_looks_into_a_roof(model)
+        + roof_space_seen(model, seen)
+        + pipes_seen(model, seen)
+        + flush_floors(model)
+        + gutters_clear(model)
+    )
 
 
 def planted(model):
@@ -727,10 +876,27 @@ def planted(model):
         m["parts"] = [p for p in m["parts"] if not (p["name"].startswith(start) and holds in p["name"])]
         return m
 
+    def holed(start, wide, deep):
+        """The model with a hole of this size in the middle of its largest part of that name"""
+        m = copy.deepcopy(model)
+        p = max((p for p in m["parts"] if p["name"].startswith(start)), key=lambda p: Polygon([v[:2] for v in p["outline"]]).area)
+        ring = p["outline"]
+        x, y = Polygon([v[:2] for v in ring]).representative_point().coords[0]
+        n = np.linalg.svd(np.array(ring) - np.mean(ring, 0))[2][2]
+        on = lambda u, v: [u, v, ring[0][2] - ((u - ring[0][0]) * n[0] + (v - ring[0][1]) * n[1]) / n[2]]
+        p["holes"] = [*p["holes"], [on(x + a * wide / 2, y + b * deep / 2) for a, b in ((-1, -1), (-1, 1), (1, 1), (1, -1))]]
+        return m
+
     def changed(start, how):
         """The model with the first part whose name holds these words changed"""
         m = copy.deepcopy(model)
         k = next(k for k, p in enumerate(m["parts"]) if start in p["name"] and p["tag"][:2] in ("08", "13"))
+        m["parts"][k] = how(m["parts"][k])
+        return m
+
+    def changed_any(start, how):
+        m = copy.deepcopy(model)
+        k = next(k for k, p in enumerate(m["parts"]) if p["name"].startswith(start))
         m["parts"][k] = how(m["parts"][k])
         return m
 
@@ -796,6 +962,9 @@ def planted(model):
         ),
         "a post ends flush with the top of its rail": changed("Rail of the balcony, sea, post 2", lambda p: {**p, "vec": [0, 0, p["vec"][2] + 0.042]}),
         "the board behind a gutter is forgotten": without("Fascia suites behind the gutter", ""),
+        "the end of a lower roof under the higher one stays open": without("Fascia grandparents, end under the higher roof"),
+        "the ceiling of the bath upstairs is cut for pipes of the storey below, as it was": holed("Flat ceiling, Upper bath", 0.42, 1.38),
+        "the lining at the landing is cut for a beam that runs above it, as it was": holed("Ceiling upper, side to the street", 1.9, 0.09),
         "a water pipe stands bare in a room": {
             **model,
             "parts": model["parts"]
@@ -817,6 +986,8 @@ def planted(model):
         "a shutter is missing": moved("Shutter 32", -30.0, 0),
         "a shutter ends 300 mm too low, as many did": lower("Shutter 32", 0.30),
         "a louvre has lost its upper bank": moved("Shutter 60", -30.0, 0),
+        "a lid stands proud of the deck": changed_any("Hatch to the room of the pond", lambda p: {**p, "vec": [0, 0, p["vec"][2] + 0.04]}),
+        "the balustrade of the stair stands in the gutter": moved("Rail of the stair 7.3", -0.04, 0),
     }
     missed = 0
     for name, m in cases.items():
@@ -828,7 +999,7 @@ def planted(model):
 
 if __name__ == "__main__":
     bad = 0
-    if sys.argv[2:] == ["--planted"]:
+    if "--planted" in sys.argv:
         sys.exit(bool(planted(json.load(open(sys.argv[1], encoding="ascii")))))
     for file in sys.argv[1:]:
         things, found = look(json.load(open(file, encoding="ascii")))

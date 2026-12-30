@@ -230,14 +230,14 @@ def basis(home):
         strip="Highest sea level",
         soil_pressure="Allowable ground pressure",
         soil_class="Site class of the ground",
-        setbacks="Setbacks first taken",
+        setbacks="Setbacks of low parts",
         faces="Compass",
     )
     rows = []
     for key, v in plot.items():
         val = v["value"]
         if key == "size":
-            val = f"{val[0]:.0f} x {val[1]:.0f} m"
+            val = f"{val[0]:.0f} x {val[1]:.0f}"
         elif isinstance(val, dict):
             val = ", ".join(f"{a.replace('_', ' ')} {b}" for a, b in val.items())
         rows.append((names.get(key, key), f"{val} {v.get('unit', '')}"[:120], v["known"], v.get("superseded_by", "-")))
@@ -271,7 +271,11 @@ def basis(home):
         [
             "A survey with levels, boundaries and the official level of the highest sea, storm surge and tsunami. Levels on these sheets rest on an assumed fall of 3 m.",
             "A soil investigation: ground water, acid sulfate soil, hollows in limestone. Piles and footings are sized on an assumed ground.",
-            "Cairns may set other limits in its planning scheme than the state code quoted here.",
+            "Cairns may set other limits in its planning scheme than the state code quoted here, or have adopted the newer housing code of the state.",
+            "Energy: a new house needs 7 stars, and 60 of 100 for the whole home. Nobody has calculated either. Walls, glass and roof may have to change for it.",
+            "Termites: the details show collars and edges that stay in sight. The system by AS 3660.1 is still to be named, with its lasting notice in the meter box.",
+            "Bushfire: not asked yet. The maps of the council say whether the plot lies in such an area.",
+            "The pond is for fish and lilies. The pool laws leave such a pond out, as long as nobody swims in it. Small children need somebody with them there.",
             "A roof over the cars within 6 m of the street needs the council. The cars stand open here.",
             "The two suites can be closed off as rooms for relatives. Ask the council whether this counts as a second dwelling.",
             "Sewer level, and a lawful point of discharge for rain and overflow.",
@@ -318,6 +322,13 @@ def specification(home):
         ),
         ("Timber", "Spotted gum outside, oiled and left to grey; termite resistant class 1 for anything near soil.", A),
         ("Metal near the sea", "316 stainless or marine aluminium only; 40 MPa concrete with 45 mm cover or more; stainless bars near pool and pond.", A),
+        (
+            "Walls for a rail later",
+            "12 mm structural plywood behind the board, as a preview of the livable housing standard of 2025 draws it: beside the toilet from 0.60 to 1.50 m "
+            "above the floor and 0.60 m past the front of the pan; at the shower from 0.60 to 1.85 m, 0.90 m wide on each wall. In the bath of the helper, "
+            "on the level of the entrance (walls 3, 4, 5, 6), and in that of the grandparents. A wall of block carries a rail as it is.",
+            A,
+        ),
         ("Wet rooms", "Waterproof membrane to AS 3740, falls of 1 in 80 to the waste, showers without a step for parents and grandparents.", A),
         (
             "Pool",

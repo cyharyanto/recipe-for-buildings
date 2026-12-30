@@ -402,7 +402,7 @@
    {
     "joins": [
      "Floor\\ of\\ the\\ porch",
-     "Trail,\\ gravel\\ 17"
+     "Floor\\ of\\ the\\ dining\\ place,\\ at\\ the\\ water"
     ]
    }
   ]
@@ -418,7 +418,7 @@
   "true": [
    {
     "joins": [
-     "Trail,\\ gravel\\ 17",
+     "Floor\\ of\\ the\\ dining\\ place,\\ at\\ the\\ water",
      "Way\\ beside\\ the\\ home\\ 5"
     ]
    }
@@ -504,7 +504,7 @@
    {
     "joins": [
      "Bed\\ between\\ the\\ dining\\ place\\ and\\ the\\ pond",
-     "Trail,\\ gravel\\ 17"
+     "Bed\\ between\\ the\\ dining\\ place\\ and\\ the\\ pond"
     ]
    }
   ]
@@ -571,7 +571,7 @@
   "true": [
    {
     "joins": [
-     "SW\\ from\\ D11[.]\\d+",
+     "SW\\ from\\ D10[.]\\d+",
      "Way\\ beside\\ the\\ home\\ 3"
     ]
    }
@@ -606,7 +606,7 @@
    {
     "joins": [
      "DP\\ D10[.]\\d+",
-     "SW\\ line\\ of\\ court\\ pit\\ 2[.]\\d+"
+     "SW\\ from\\ D11[.]\\d+"
     ]
    }
   ]
@@ -774,7 +774,7 @@
   "true": [
    {
     "joins": [
-     "Condensate,\\ suite\\ 2\\ 4",
+     "Way\\ beside\\ the\\ home\\ 3",
      "Way\\ beside\\ the\\ home\\ 3"
     ]
    }
@@ -876,7 +876,7 @@
   "true": [
    {
     "joins": [
-     "Floor\\ of\\ the\\ parents",
+     "Floor\\ of\\ kitchen\\ and\\ living",
      "Trap\\ of\\ the\\ condensate\\ of\\ the\\ parents"
     ]
    }
@@ -962,7 +962,7 @@
    {
     "joins": [
      "Channel\\ drain\\ before\\ the\\ hall\\ door\\ of\\ the\\ grandparents,\\ body",
-     "SW\\ from\\ D11[.]\\d+"
+     "SW\\ from\\ D10[.]\\d+"
     ]
    }
   ]
@@ -2346,7 +2346,7 @@
   "true": [
    {
     "joins": [
-     "Way\\ beside\\ the\\ home\\ 5",
+     "Pumps\\ for\\ the\\ waste\\ water,\\ shaft",
      "Way\\ beside\\ the\\ home\\ 5"
     ]
    }
@@ -2415,7 +2415,7 @@
    {
     "joins": [
      "Way\\ beside\\ the\\ home\\ 1",
-     "Manifold\\ M1,\\ valve\\ C"
+     "Manifold\\ M1,\\ cabinet\\ \\(laundry\\ and\\ helper,\\ door\\ in\\ the\\ helper's\\ room\\)"
     ]
    }
   ]
@@ -2432,7 +2432,7 @@
    {
     "joins": [
      "Floor\\ of\\ the\\ front\\ terrace",
-     "Manifold\\ M2,\\ valve\\ C"
+     "Manifold\\ M2,\\ cabinet\\ \\(guests\\ and\\ grandparents,\\ door\\ to\\ the\\ way\\ across\\)"
     ]
    }
   ]
@@ -2568,7 +2568,7 @@
    {
     "joins": [
      "Way\\ beside\\ the\\ home\\ 3",
-     "Manifold\\ M3,\\ valve\\ RW"
+     "Manifold\\ M3,\\ cabinet\\ \\(suites,\\ door\\ from\\ the\\ closed\\ way\\)"
     ]
    }
   ]
@@ -2636,7 +2636,7 @@
    {
     "joins": [
      "Way\\ before\\ the\\ house",
-     "Manifold\\ M1,\\ valve\\ H"
+     "Manifold\\ M1,\\ cabinet\\ \\(laundry\\ and\\ helper,\\ door\\ in\\ the\\ helper's\\ room\\)"
     ]
    }
   ]
@@ -2652,8 +2652,8 @@
   "true": [
    {
     "joins": [
-     "Manifold\\ M1,\\ valve\\ H",
-     "Manifold\\ M2,\\ cabinet\\ \\(guests\\ and\\ grandparents,\\ door\\ to\\ the\\ way\\ across\\)"
+     "Manifold\\ M1,\\ cabinet\\ \\(laundry\\ and\\ helper,\\ door\\ in\\ the\\ helper's\\ room\\)",
+     "Manifold\\ M2,\\ valve\\ H"
     ]
    }
   ]
@@ -2724,7 +2724,7 @@
   "true": [
    {
     "joins": [
-     "Manifold\\ M2,\\ valve\\ H",
+     "Manifold\\ M2,\\ cabinet\\ \\(guests\\ and\\ grandparents,\\ door\\ to\\ the\\ way\\ across\\)",
      "Manifold\\ M2,\\ cabinet\\ \\(guests\\ and\\ grandparents,\\ door\\ to\\ the\\ way\\ across\\)"
     ]
    }
@@ -2775,7 +2775,7 @@
   "true": [
    {
     "joins": [
-     "Manifold\\ M4,\\ valve\\ H",
+     "Manifold\\ M4,\\ cabinet\\ \\(kitchens,\\ WC\\ and\\ parents,\\ door\\ from\\ the\\ WC\\)",
      "Manifold\\ M3,\\ cabinet\\ \\(suites,\\ door\\ from\\ the\\ closed\\ way\\)"
     ]
    }
@@ -2847,7 +2847,7 @@
   "true": [
    {
     "joins": [
-     "Manifold\\ M3,\\ valve\\ H",
+     "Manifold\\ M3,\\ cabinet\\ \\(suites,\\ door\\ from\\ the\\ closed\\ way\\)",
      "Manifold\\ M3,\\ cabinet\\ \\(suites,\\ door\\ from\\ the\\ closed\\ way\\)"
     ]
    }
@@ -2865,7 +2865,7 @@
   "true": [
    {
     "joins": [
-     "Manifold\\ M6,\\ valve\\ H",
+     "Manifold\\ M6,\\ cabinet\\ \\(dining\\ place\\ and\\ cooking\\ outside\\)",
      "Manifold\\ M6,\\ cabinet\\ \\(dining\\ place\\ and\\ cooking\\ outside\\)"
     ]
    }
@@ -2883,7 +2883,7 @@
   "true": [
    {
     "joins": [
-     "Manifold\\ M5,\\ cabinet\\ \\(upper\\ bath,\\ door\\ from\\ the\\ upper\\ hall\\)",
+     "Manifold\\ M5,\\ valve\\ H",
      "Manifold\\ M5,\\ cabinet\\ \\(upper\\ bath,\\ door\\ from\\ the\\ upper\\ hall\\)"
     ]
    }
@@ -2900,7 +2900,7 @@
   "true": [
    {
     "joins": [
-     "Manifold\\ M4,\\ valve\\ H",
+     "Manifold\\ M4,\\ cabinet\\ \\(kitchens,\\ WC\\ and\\ parents,\\ door\\ from\\ the\\ WC\\)",
      "Manifold\\ M6,\\ cabinet\\ \\(dining\\ place\\ and\\ cooking\\ outside\\)"
     ]
    }
@@ -2935,8 +2935,8 @@
   "true": [
    {
     "joins": [
-     "Manifold\\ M6,\\ cabinet\\ \\(dining\\ place\\ and\\ cooking\\ outside\\)",
-     "Manifold\\ M5,\\ cabinet\\ \\(upper\\ bath,\\ door\\ from\\ the\\ upper\\ hall\\)"
+     "Manifold\\ M6,\\ valve\\ H",
+     "Manifold\\ M5,\\ valve\\ H"
     ]
    }
   ]
@@ -2970,7 +2970,7 @@
   "true": [
    {
     "joins": [
-     "Manifold\\ M6,\\ valve\\ C",
+     "Manifold\\ M6,\\ cabinet\\ \\(dining\\ place\\ and\\ cooking\\ outside\\)",
      "Manifold\\ M5,\\ valve\\ C"
     ]
    }
@@ -2987,7 +2987,7 @@
   "true": [
    {
     "joins": [
-     "Manifold\\ M6,\\ valve\\ RW",
+     "Manifold\\ M6,\\ cabinet\\ \\(dining\\ place\\ and\\ cooking\\ outside\\)",
      "Manifold\\ M5,\\ cabinet\\ \\(upper\\ bath,\\ door\\ from\\ the\\ upper\\ hall\\)"
     ]
    }
@@ -3055,7 +3055,7 @@
   "true": [
    {
     "joins": [
-     "Manifold\\ M1,\\ valve\\ H",
+     "Manifold\\ M1,\\ cabinet\\ \\(laundry\\ and\\ helper,\\ door\\ in\\ the\\ helper's\\ room\\)",
      "Tiles\\ behind\\ the\\ shower\\ of\\ the\\ helper"
     ]
    }
@@ -3089,7 +3089,7 @@
   "true": [
    {
     "joins": [
-     "Manifold\\ M1,\\ valve\\ H",
+     "Manifold\\ M1,\\ cabinet\\ \\(laundry\\ and\\ helper,\\ door\\ in\\ the\\ helper's\\ room\\)",
      "Basin\\ of\\ the\\ helper"
     ]
    }
@@ -3139,7 +3139,7 @@
   "true": [
    {
     "joins": [
-     "Manifold\\ M1,\\ valve\\ H",
+     "Manifold\\ M1,\\ cabinet\\ \\(laundry\\ and\\ helper,\\ door\\ in\\ the\\ helper's\\ room\\)",
      "Laundry\\ row"
     ]
    }
@@ -3342,7 +3342,7 @@
    {
     "joins": [
      "Manifold\\ M2,\\ cabinet\\ \\(guests\\ and\\ grandparents,\\ door\\ to\\ the\\ way\\ across\\)",
-     "Wardrobe\\ of\\ the\\ grandparents"
+     "Toilet\\ of\\ the\\ grandparents"
     ]
    }
   ]
@@ -3375,7 +3375,7 @@
   "true": [
    {
     "joins": [
-     "Manifold\\ M3,\\ valve\\ H",
+     "Manifold\\ M3,\\ cabinet\\ \\(suites,\\ door\\ from\\ the\\ closed\\ way\\)",
      "Steel\\ bracing\\ panel,\\ wall\\ 28,\\ 1,\\ strap\\ 2"
     ]
    }
@@ -3409,7 +3409,7 @@
   "true": [
    {
     "joins": [
-     "Manifold\\ M3,\\ valve\\ H",
+     "Manifold\\ M3,\\ cabinet\\ \\(suites,\\ door\\ from\\ the\\ closed\\ way\\)",
      "Basin\\ 1"
     ]
    }
@@ -3460,7 +3460,7 @@
   "true": [
    {
     "joins": [
-     "Manifold\\ M3,\\ valve\\ H",
+     "Manifold\\ M3,\\ cabinet\\ \\(suites,\\ door\\ from\\ the\\ closed\\ way\\)",
      "Steel\\ bracing\\ panel,\\ wall\\ 27,\\ 1,\\ strap\\ 2"
     ]
    }
@@ -3494,7 +3494,7 @@
   "true": [
    {
     "joins": [
-     "Manifold\\ M3,\\ valve\\ H",
+     "Manifold\\ M3,\\ cabinet\\ \\(suites,\\ door\\ from\\ the\\ closed\\ way\\)",
      "Basin\\ 2"
     ]
    }
@@ -3545,7 +3545,7 @@
   "true": [
    {
     "joins": [
-     "Manifold\\ M4,\\ valve\\ H",
+     "Manifold\\ M4,\\ cabinet\\ \\(kitchens,\\ WC\\ and\\ parents,\\ door\\ from\\ the\\ WC\\)",
      "Tiles\\ behind\\ the\\ shower\\ of\\ the\\ parents"
     ]
    }
@@ -3579,7 +3579,7 @@
   "true": [
    {
     "joins": [
-     "Manifold\\ M4,\\ valve\\ H",
+     "Manifold\\ M4,\\ cabinet\\ \\(kitchens,\\ WC\\ and\\ parents,\\ door\\ from\\ the\\ WC\\)",
      "Basin\\ of\\ the\\ parents"
     ]
    }
@@ -3596,7 +3596,7 @@
   "true": [
    {
     "joins": [
-     "Manifold\\ M4,\\ cabinet\\ \\(kitchens,\\ WC\\ and\\ parents,\\ door\\ from\\ the\\ WC\\)",
+     "Manifold\\ M4,\\ valve\\ RW",
      "Toilet\\ of\\ the\\ parents"
     ]
    }
@@ -3613,7 +3613,7 @@
   "true": [
    {
     "joins": [
-     "Manifold\\ M4,\\ cabinet\\ \\(kitchens,\\ WC\\ and\\ parents,\\ door\\ from\\ the\\ WC\\)",
+     "Manifold\\ M4,\\ valve\\ RW",
      "Toilet\\ of\\ the\\ WC"
     ]
    }
@@ -3647,7 +3647,7 @@
   "true": [
    {
     "joins": [
-     "Manifold\\ M4,\\ valve\\ H",
+     "Manifold\\ M4,\\ cabinet\\ \\(kitchens,\\ WC\\ and\\ parents,\\ door\\ from\\ the\\ WC\\)",
      "Basin\\ of\\ the\\ WC"
     ]
    }
@@ -3681,7 +3681,7 @@
   "true": [
    {
     "joins": [
-     "Manifold\\ M4,\\ valve\\ H",
+     "Manifold\\ M4,\\ cabinet\\ \\(kitchens,\\ WC\\ and\\ parents,\\ door\\ from\\ the\\ WC\\)",
      "Second\\ kitchen\\ row"
     ]
    }
@@ -3732,7 +3732,7 @@
   "true": [
    {
     "joins": [
-     "Manifold\\ M4,\\ valve\\ H",
+     "Manifold\\ M4,\\ cabinet\\ \\(kitchens,\\ WC\\ and\\ parents,\\ door\\ from\\ the\\ WC\\)",
      "Kitchen\\ row"
     ]
    }
@@ -3783,7 +3783,7 @@
   "true": [
    {
     "joins": [
-     "Manifold\\ M6,\\ valve\\ C",
+     "Manifold\\ M6,\\ cabinet\\ \\(dining\\ place\\ and\\ cooking\\ outside\\)",
      "Cooking\\ place\\ outside"
     ]
    }
@@ -3800,7 +3800,7 @@
   "true": [
    {
     "joins": [
-     "Manifold\\ M6,\\ cabinet\\ \\(dining\\ place\\ and\\ cooking\\ outside\\)",
+     "Manifold\\ M6,\\ valve\\ H",
      "Cooking\\ place\\ outside"
     ]
    }
@@ -3817,7 +3817,7 @@
   "true": [
    {
     "joins": [
-     "Manifold\\ M6,\\ valve\\ C",
+     "Manifold\\ M6,\\ cabinet\\ \\(dining\\ place\\ and\\ cooking\\ outside\\)",
      "Boxed\\ pipes\\ of\\ hoop\\ pine\\ under\\ the\\ basin\\ at\\ the\\ dining\\ place"
     ]
    }
@@ -3851,7 +3851,7 @@
   "true": [
    {
     "joins": [
-     "Manifold\\ M6,\\ valve\\ RW",
+     "Manifold\\ M6,\\ cabinet\\ \\(dining\\ place\\ and\\ cooking\\ outside\\)",
      "Court\\ 2"
     ]
    }
@@ -3885,7 +3885,7 @@
   "true": [
    {
     "joins": [
-     "Manifold\\ M5,\\ cabinet\\ \\(upper\\ bath,\\ door\\ from\\ the\\ upper\\ hall\\)",
+     "Manifold\\ M5,\\ valve\\ H",
      "Tiles\\ behind\\ the\\ shower\\ of\\ the\\ upper\\ bath"
     ]
    }
@@ -3919,7 +3919,7 @@
   "true": [
    {
     "joins": [
-     "Manifold\\ M5,\\ cabinet\\ \\(upper\\ bath,\\ door\\ from\\ the\\ upper\\ hall\\)",
+     "Manifold\\ M5,\\ valve\\ H",
      "Tiles\\ behind\\ the\\ basin\\ of\\ the\\ upper\\ bath"
     ]
    }
@@ -4022,7 +4022,7 @@
    {
     "joins": [
      "Bottom\\ drain\\ of\\ the\\ pond\\ 1,\\ with\\ a\\ dome",
-     "Trail,\\ gravel\\ 17"
+     "Room\\ of\\ the\\ pond,\\ walls"
     ]
    }
   ]
@@ -4058,7 +4058,7 @@
    {
     "joins": [
      "Skimmer\\ of\\ the\\ pond,\\ with\\ a\\ basket",
-     "Room\\ of\\ the\\ pond,\\ walls"
+     "Drum\\ filter"
     ]
    }
   ]
@@ -4094,7 +4094,7 @@
    {
     "joins": [
      "Valve\\ before\\ the\\ pump\\ of\\ the\\ stream",
-     "Bed\\ between\\ the\\ dining\\ place\\ and\\ the\\ pond"
+     "Pump\\ of\\ the\\ stream"
     ]
    }
   ]
@@ -4112,7 +4112,7 @@
    {
     "joins": [
      "Valve\\ before\\ the\\ pump\\ of\\ the\\ pond",
-     "Trail,\\ gravel\\ 17"
+     "Bed\\ between\\ the\\ dining\\ place\\ and\\ the\\ pond"
     ]
    }
   ]
@@ -4130,7 +4130,7 @@
    {
     "joins": [
      "Check\\ valve\\ and\\ union\\ behind\\ the\\ pump\\ of\\ the\\ stream",
-     "Drain\\ of\\ pebbles\\ behind\\ the\\ wall\\ of\\ the\\ bed"
+     "Room\\ of\\ the\\ pond,\\ walls"
     ]
    }
   ]
@@ -4148,7 +4148,7 @@
    {
     "joins": [
      "Check\\ valve\\ and\\ union\\ behind\\ the\\ pump\\ of\\ the\\ pond",
-     "Drain\\ of\\ pebbles\\ behind\\ the\\ wall\\ of\\ the\\ bed"
+     "Bed\\ between\\ the\\ dining\\ place\\ and\\ the\\ pond"
     ]
    }
   ]
@@ -4254,7 +4254,7 @@
   "true": [
    {
     "joins": [
-     "Air\\ pump,\\ on\\ a\\ battery",
+     "Room\\ of\\ the\\ pond,\\ walls",
      "Air\\ diffuser\\ of\\ the\\ pond\\ 1"
     ]
    }
@@ -4324,7 +4324,7 @@
    {
     "joins": [
      "Cup\\ of\\ the\\ top\\-up,\\ falls\\ into\\ the\\ chamber\\ of\\ the\\ drum\\ filter",
-     "Room\\ of\\ the\\ pond,\\ walls"
+     "Trail,\\ gravel\\ 17"
     ]
    }
   ]
@@ -4390,7 +4390,7 @@
   "true": [
    {
     "joins": [
-     "Lawn\\ to\\ the\\ pond\\ 2"
+     "Trail,\\ gravel\\ 17"
     ]
    }
   ]
@@ -4440,7 +4440,7 @@
   "true": [
    {
     "joins": [
-     "Swimming\\ pool,\\ shell",
+     "Swimming\\ pool,\\ floor\\ of\\ the\\ shell",
      "Pump\\ of\\ the\\ pool,\\ variable\\ speed,\\ self\\-priming,\\ on\\ rubber\\ feet"
     ]
    }
@@ -4611,7 +4611,7 @@
    {
     "joins": [
      "Skimmer\\ of\\ the\\ pool\\ 1",
-     "Bed\\ along\\ the\\ neighbour\\ at\\ the\\ pool"
+     "Deck\\ of\\ the\\ swimming\\ pool"
     ]
    }
   ]
@@ -4662,7 +4662,7 @@
    {
     "joins": [
      "Bed\\ below\\ the\\ terrace,\\ left",
-     "Deck\\ of\\ the\\ swimming\\ pool"
+     "Bed\\ along\\ the\\ neighbour\\ at\\ the\\ pool"
     ]
    }
   ]
@@ -4678,7 +4678,7 @@
   "true": [
    {
     "joins": [
-     "Deck\\ of\\ the\\ swimming\\ pool",
+     "Bed\\ along\\ the\\ neighbour\\ at\\ the\\ pool",
      "Spreader\\ at\\ the\\ end\\ of\\ the\\ garden,\\ gravel"
     ]
    }
@@ -4712,7 +4712,7 @@
   "true": [
    {
     "joins": [
-     "Way\\ beside\\ the\\ home\\ 5",
+     "Footing\\ beam,\\ Garden\\ wall,\\ left\\ 1\\.10",
      "Irrigation\\ valve\\ of\\ the\\ beds,\\ with\\ its\\ timer,\\ in\\ a\\ box"
     ]
    }
@@ -4831,7 +4831,7 @@
   "true": [
    {
     "joins": [
-     "Manifold\\ M3,\\ valve\\ H",
+     "Manifold\\ M3,\\ cabinet\\ \\(suites,\\ door\\ from\\ the\\ closed\\ way\\)",
      "Small\\ kitchen\\ of\\ the\\ apartment"
     ]
    }
@@ -4886,7 +4886,7 @@
   "true": [
    {
     "joins": [
-     "Gutter\\ 11\\.1",
+     "Gutter\\ 11\\.2",
      "SW\\ from\\ D12[.]\\d+"
     ]
    }
@@ -4923,7 +4923,7 @@
   "true": [
    {
     "joins": [
-     "Outlet\\ of\\ gutter,\\ leaf\\ guard\\ D13",
+     "Gutter\\ 11\\.4",
      "Way\\ beside\\ the\\ home\\ 3"
     ]
    }
@@ -5145,7 +5145,7 @@
   "true": [
    {
     "joins": [
-     "Outlet\\ of\\ gutter,\\ leaf\\ guard\\ D08",
+     "Gutter\\ 12\\.3",
      "Bank\\ beside\\ pool\\ 5\\ 3"
     ]
    }
@@ -5182,7 +5182,7 @@
   "true": [
    {
     "joins": [
-     "Gutter\\ 12\\.1",
+     "Gutter\\ 12\\.2",
      "Bank\\ beside\\ fall\\ 5\\ 3"
     ]
    }
@@ -5219,7 +5219,7 @@
   "true": [
    {
     "joins": [
-     "Outlet\\ of\\ gutter,\\ leaf\\ guard\\ D18",
+     "Gutter\\ 22\\.3",
      "Bank\\ beside\\ pool\\ 6\\ 2"
     ]
    }
@@ -5256,8 +5256,8 @@
   "true": [
    {
     "joins": [
-     "Gutter\\ 22\\.1",
-     "Drain\\ of\\ pebbles\\ behind\\ the\\ wall\\ of\\ the\\ bed"
+     "Outlet\\ of\\ gutter,\\ leaf\\ guard\\ D19",
+     "Bed\\ between\\ the\\ dining\\ place\\ and\\ the\\ pond"
     ]
    }
   ],
@@ -5478,7 +5478,7 @@
   "true": [
    {
     "joins": [
-     "Gutter\\ 14\\.2",
+     "Gutter\\ 14\\.1",
      "SW\\ from\\ D10[.]\\d+"
     ]
    }
@@ -5553,7 +5553,7 @@
    {
     "joins": [
      "Outlet\\ of\\ gutter,\\ leaf\\ guard\\ D14",
-     "SW\\ from\\ D27[.]\\d+"
+     "SW\\ from\\ D14[.]\\d+"
     ]
    }
   ],
@@ -5589,7 +5589,7 @@
   "true": [
    {
     "joins": [
-     "Gutter\\ 8\\.2",
+     "Outlet\\ of\\ gutter,\\ leaf\\ guard\\ D15",
      "SW\\ from\\ D15[.]\\d+"
     ]
    }
@@ -5663,7 +5663,7 @@
   "true": [
    {
     "joins": [
-     "Gutter\\ 25\\.1",
+     "Gutter\\ 25\\.2",
      "Terrace"
     ]
    }
@@ -6935,6 +6935,21 @@
   ]
  },
  {
+  "thing": "Water stop in the doorway of the upper bath, level with the floor",
+  "for": [
+   "part:Tray and membrane of the upper bath, under its tiles"
+  ],
+  "why": "Keeps water in the wet room under the threshold: nothing to trip on or cut a bare foot.",
+  "here": "Across the doorway, its top just under the finished floor.",
+  "by": "consequence",
+  "true": [
+   {
+    "within": 0.05,
+    "of": "Tray and membrane of the upper bath, under its tiles"
+   }
+  ]
+ },
+ {
   "thing": "Flashing and cowl of vent (.+)",
   "for": [
    "wish:tropical"
@@ -7127,7 +7142,7 @@
   ]
  },
  {
-  "thing": "Room of the pond, (floor|walls)",
+  "thing": "Room of the pond, (floor|walls)(, below the air pipe|, over the air pipe)?",
   "for": [
    "wish:stream",
    "wish:quiet-quality"
@@ -7348,7 +7363,7 @@
   ]
  },
  {
-  "thing": "Air pipe of the pond room(, cap)?",
+  "thing": "Air pipe of the pond room(, cap|, riser)?",
   "for": [
    "part:Room of the pond, walls",
    "wish:quiet-quality"
@@ -7478,12 +7493,17 @@
  {
   "thing": "Skimmer of the pond, with a basket",
   "for": [
-   "wish:stream"
+   "wish:stream",
+   "wish:quiet-quality"
   ],
-  "why": "Takes leaves and pollen off the surface before they sink and rot; its mouth holds no hand.",
-  "here": "In the water's edge at the corner of the terrace, near the pond room.",
+  "why": "Takes leaves and pollen off the surface before they sink and rot, and is itself out of sight: one sees water, stone and plants.",
+  "here": "In the bank at the corner of the terrace: its mouth under the stone at the water line, its basket in a shaft in the bed beside the deck.",
   "by": "design",
   "instead": [
+   [
+    "a box standing in the water",
+    "it is seen from the path and from the table"
+   ],
    [
     "a net by hand",
     "daily, under trees"
@@ -7491,12 +7511,87 @@
   ],
   "who": "The fish.",
   "when": "Always.",
-  "how": "Basket lifts.",
+  "how": "Lid in the bed lifts, basket up by hand.",
   "what_if": {
-   "cleans": "Lifted kneeling on the bank.",
+   "cleans": "Lifted kneeling on the deck.",
    "nobody-home": "Basket fills with leaves, flow drops, no flood."
   },
-  "shape": "A basket with a narrow weir at the water line."
+  "shape": "A narrow mouth at the water line, a basket in a dry shaft behind the bank."
+ },
+ {
+  "thing": "Skimmer of the pond, lid in the bed",
+  "for": [
+   "part:Skimmer of the pond, with a basket"
+  ],
+  "why": "Lifts to take the basket out; keeps soil and feet out of the shaft.",
+  "here": "On the shaft in the planted bed, within reach of one kneeling on the deck.",
+  "by": "consequence",
+  "true": [
+   {
+    "within": 0.1,
+    "of": "Skimmer of the pond, with a basket"
+   }
+  ]
+ },
+ {
+  "thing": "Skimmer of the pond, floor of the shaft",
+  "for": [
+   "part:Skimmer of the pond, with a basket"
+  ],
+  "why": "Keeps the water in the shaft and the soil out of it.",
+  "here": "Under the shaft.",
+  "by": "consequence",
+  "true": [
+   {
+    "within": 0.3,
+    "of": "Skimmer of the pond, with a basket"
+   }
+  ]
+ },
+ {
+  "thing": "Skimmer of the pond, mouth under the bank stone",
+  "for": [
+   "part:Skimmer of the pond, with a basket"
+  ],
+  "why": "Takes the skin of the water, with its leaves, from the pond to the basket behind the bank.",
+  "here": "At the water line, under the stone of the bank.",
+  "by": "consequence",
+  "true": [
+   {
+    "within": 0.3,
+    "of": "Skimmer of the pond, with a basket"
+   }
+  ]
+ },
+ {
+  "thing": "Skimmer of the pond, basket",
+  "for": [
+   "part:Skimmer of the pond, with a basket"
+  ],
+  "why": "Holds the leaves back before the pipe to the filter; it is what one empties.",
+  "here": "In the shaft, below the mouth.",
+  "by": "consequence",
+  "true": [
+   {
+    "within": 0.3,
+    "of": "Skimmer of the pond, with a basket"
+   }
+  ]
+ },
+ {
+  "thing": "Skimmer of the pond, rod and grip of the basket",
+  "for": [
+   "part:Skimmer of the pond, with a basket"
+  ],
+  "why": "Its grip sits just under the lid, so the basket comes up without reaching down into the shaft further than an arm.",
+  "here": "In the middle of the shaft, under the lid, on the basket.",
+  "by": "consequence",
+  "true": [
+   {
+    "within": 0.3,
+    "of": "Skimmer of the pond, with a basket"
+   }
+  ]
  },
  {
   "thing": "Valve before the pump of the (stream|pond)",

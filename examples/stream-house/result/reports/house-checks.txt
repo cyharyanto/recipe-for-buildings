@@ -1,16 +1,16 @@
 Draft for review. Not for construction. No engineer has checked it.
 
-PASS everything is held, down to the ground: adults.json: 15689 solids asked, 105 things that people put down; 0 not held; family.json: 15764 solids asked, 104 things that people put down; 0 not held; work.json: 15728 solids asked, 109 things that people put down; 0 not held
+PASS everything is held, down to the ground: adults.json: 15823 solids asked, 106 things that people put down; 0 not held; family.json: 15923 solids asked, 110 things that people put down; 0 not held; work.json: 15855 solids asked, 109 things that people put down; 0 not held
 PASS there is ground under every step, and no hole: 0 holes in the ground of the plot
-PASS no two things share a place: 15689 solids, 0 pairs share a place without a reason; 15764 solids, 0 pairs share a place without a reason; 15728 solids, 0 pairs share a place without a reason
-PASS everything has a reason, and so has its place: work.json: 11575 things, 0 without a reason that holds
+PASS no two things share a place: 15823 solids, 0 pairs share a place without a reason; 15923 solids, 0 pairs share a place without a reason; 15855 solids, 0 pairs share a place without a reason
+PASS everything has a reason, and so has its place: work.json: 11680 things, 0 without a reason that holds
 PASS everything stands the right way round and can be used: adults.json: 90 things, 0 details to repair; family.json: 92 things, 0 details to repair; work.json: 95 things, 0 details to repair
 PASS every size is sold or allowed there, and fills its place:   structure: 42 measured, 0 do not fit;   structure: 42 measured, 0 do not fit;   structure: 42 measured, 0 do not fit
 PASS one walks everywhere, and no way ends in nothing: 69 ways walked, 1 hard; 0 faults; 69 ways walked, 0 hard; 0 faults; 69 ways walked, 1 hard; 0 faults
-PASS life works in it: 25 of 25 checks hold, 0 do not; 295 things measured, 0 of them fail, 29 accepted; 25 of 25 checks hold, 0 do not; 295 things measured, 0 of them fail, 29 accepted; 25 of 25 checks hold, 0 do not; 279 things measured, 0 of them fail, 26 accepted
-PASS water comes, goes, and goes round: 0 faults in 11 groups of checks; 0 faults in 11 groups of checks; 0 faults in 11 groups of checks
-PASS power, light, data and air: 35 of 35 checks hold, 0 do not; 367 points, 56 circuits; 35 of 35 checks hold, 0 do not; 370 points, 56 circuits; 35 of 35 checks hold, 0 do not; 368 points, 56 circuits
-PASS no plant helps a child over a fence, and green goes along the path: 1350 plants; 0 that a child could climb near a fence to the water; 0 in the way; 0 bare stretches along the path
+PASS life works in it: 31 of 31 checks hold, 0 do not; 327 things measured, 0 of them fail, 29 accepted; 31 of 31 checks hold, 0 do not; 328 things measured, 0 of them fail, 29 accepted; 31 of 31 checks hold, 0 do not; 312 things measured, 0 of them fail, 26 accepted
+PASS water comes, goes, and goes round: 0 faults in 13 groups of checks; 0 faults in 13 groups of checks; 0 faults in 13 groups of checks
+PASS power, light, data and air: 38 of 38 checks hold, 0 do not; 372 points, 56 circuits; 38 of 38 checks hold, 0 do not; 375 points, 56 circuits; 38 of 38 checks hold, 0 do not; 373 points, 56 circuits
+PASS no plant helps a child over a fence, and green goes along the path: 1364 plants; 0 that a child could climb near a fence to the water; 0 in the way; 0 bare stretches along the path
 PASS the structure stands as it was calculated: 18 checks of the structure, 0 with a finding
 PASS every part is counted and priced once: 0 faults in 7 groups of checks of quantities and costs
 

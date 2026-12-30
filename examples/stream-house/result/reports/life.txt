@@ -7,7 +7,7 @@ Above about 3 m a ladder is not enough for long work: roof anchor points and a h
 
 REPLACED OR RENEWED
   what                                                               every times    AUD 50 y  who; how it is reached
-  Boards painted or oiled again                                         6y     8     324,746  painter; ladder
+  Boards painted or oiled again                                         6y     8     326,101  painter; ladder
   Pool pump, filter cartridge, chlorinator cell                         6y     8      54,096  pool service; box beside the pool
   Limewash renewed outside and in                                       7y     7     178,646  painter; ladder, scaffold at the upper storey
   Network equipment replaced                                            7y     7      16,758  network installer; cupboard
@@ -16,7 +16,7 @@ REPLACED OR RENEWED
   Blinds replaced                                                       8y     6      38,333  maker; floor
   Cameras and intercom replaced                                         8y     6      53,235  security installer; ladder
   Gate closers and latches                                              8y     6       5,985  metal worker; ground
-  Glass gate hinges and latch                                           8y     6       3,528  glazier; ground
+  Glass gate hinges and latch                                           8y     6       7,056  glazier; ground
   Umbrella replaced                                                     8y     6      11,340  supplier; ground
   Pumps, filters and lamp of the pond replaced                          8y     6      87,696  pond service; room of the pond, hatch
   Timber floor sanded and oiled                                        10y     4       5,693  floor finisher; room
@@ -25,22 +25,22 @@ REPLACED OR RENEWED
   Filters and UV unit renewed                                          10y     4      19,950  plumber; cabinet
   Hot water heat pumps replaced                                        10y     4      40,320  plumber; ground
   Gate motor replaced                                                  10y     4      10,920  gate fitter; ground
-  Light strips replaced                                                10y     4      30,136  electrician; under rails and shelves
+  Light strips replaced                                                10y     4      30,057  electrician; under rails and shelves
   Smoke and heat alarms replaced (10 years is the law's life)          10y     4      13,566  electrician; ladder
   Washing lines replaced                                               10y     4       1,890  handyman; ground
   Child catches replaced                                               10y     4       6,048  handyman; floor
   Extinguishers and blankets renewed                                   10y     4       3,024  fire equipment service; floor
-  Mulch and drip lines of the beds renewed                             10y     4      15,300  gardener; ground and banks
+  Mulch and drip lines of the beds renewed                             10y     4      15,303  gardener; ground and banks
   Native ginger replaced where it failed                               10y     4         514  gardener; ground and banks
   Native cordyline replaced where it failed                            10y     4         691  gardener; ground and banks
   Bird's nest fern replaced where it failed                            10y     4       1,323  gardener; ground and banks
-  Weevil lily replaced where it failed                                 10y     4       1,970  gardener; ground and banks
-  Creek mat rush replaced where it failed                              10y     4         487  gardener; ground and banks
+  Weevil lily replaced where it failed                                 10y     4       1,955  gardener; ground and banks
+  Creek mat rush replaced where it failed                              10y     4         496  gardener; ground and banks
   Flax lily replaced where it failed                                   10y     4       1,210  gardener; ground and banks
   Cardwell cabbage replaced where it failed                            10y     4          17  gardener; ground and banks
   Goat's foot replaced where it failed                                 10y     4         126  gardener; ground and banks
-  Native violet replaced where it failed                               10y     4       5,821  gardener; ground and banks
-  Water chestnut replaced where it failed                              10y     4       1,166  gardener; ground and banks
+  Native violet replaced where it failed                               10y     4       5,813  gardener; ground and banks
+  Water chestnut replaced where it failed                              10y     4       1,323  gardener; ground and banks
   Blue water lily replaced where it failed                             10y     4         588  gardener; ground and banks
   Curtains replaced                                                    12y     4      28,851  maker; floor
   Appliances replaced                                                  12y     4     163,800  supplier; floor
@@ -61,19 +61,19 @@ REPLACED OR RENEWED
   Indoor cooling units replaced                                        15y     3      86,940  refrigeration mechanic; ladder
   Ceiling fans replaced                                                15y     3      27,342  electrician; ladder
   Rangehoods replaced                                                  15y     3      24,570  electrician; floor
-  Light fittings and drivers replaced                                  15y     3     105,084  electrician; ladder
+  Light fittings and drivers replaced                                  15y     3     108,864  electrician; ladder
   Bridge rail replaced                                                 15y     3      21,136  carpenter; over the pond
   Pool drained, mosaic regrouted and relaid in part                    15y     3      35,983  pool tiler; empty pool
   Gutters and guards replaced                                          20y     2      40,235  roofer; ladder or scaffold
   Timber boxes of downpipes replaced                                   20y     2      10,691  carpenter; ladder
-  Decking and landings replaced                                        20y     2      22,463  carpenter; ground
+  Decking and landings replaced                                        20y     2      21,917  carpenter; ground
   Paving relaid where it settles                                       20y     2      23,857  paver; ground
   Doors: hardware and seals                                            20y     2      18,742  carpenter; floor
   Glazing: seals and screens                                           20y     2      19,650  glazier; floor
   Car gate replaced                                                    20y     2      21,378  joiner; ground
   Basin mixers and vanities                                            20y     2      29,484  plumber, joiner; floor
   Valves, traps and taps replaced                                      20y     2      18,837  plumber; cabinets and lids
-  Grates and covers replaced                                           20y     2       6,982  plumber; ground
+  Grates and covers replaced                                           20y     2       7,481  plumber; ground
   Channel drain grates replaced                                        20y     2       6,503  plumber; ground
   Safety switches replaced                                             20y     2       5,586  electrician; boards
   Timber kerbs replaced                                                20y     2       3,060  carpenter; ground
@@ -81,8 +81,8 @@ REPLACED OR RENEWED
   Slat screens replaced                                                20y     2      13,628  carpenter; ground
   Coping rebedded                                                      20y     2       6,152  stonemason; ground
   Glass roof over the way: seals and panes                             25y     1       5,795  glazier; ladder
-  Downpipes and clips replaced                                         25y     1       9,189  plumber; ladder
-  Wet rooms stripped, waterproofed and tiled again                     25y     1      35,184  tiler and plumber; room
+  Downpipes and clips replaced                                         25y     1       9,192  plumber; ladder
+  Wet rooms stripped, waterproofed and tiled again                     25y     1      35,202  tiler and plumber; room
   Entrance gate replaced                                               25y     1       5,449  joiner; ground
   Kitchen and laundry rebuilt                                          25y     1      39,218  joiner; floor
   Cupboards: hinges and fronts                                         25y     1      10,746  joiner; floor
@@ -90,11 +90,11 @@ REPLACED OR RENEWED
   Roof cowls replaced                                                  25y     1       5,313  roofer; roof
   Sockets and switches replaced                                        25y     1      17,860  electrician; floor
   Steel shutters: coating and runners, replaced                        25y     1       2,795  joiner; floor; ladder upstairs
-  Joinery casings and fronts repaired                                  25y     1         408  joiner; floor
-  Fascia boards replaced                                               25y     1      14,521  carpenter; ladder or scaffold
+  Joinery casings and fronts repaired                                  25y     1         579  joiner; floor
+  Fascia boards replaced                                               25y     1      14,844  carpenter; ladder or scaffold
   Pond liner replaced (planting and pebbles lifted)                    25y     1      14,553  pond builder; drained pond
   Solar panels replaced                                                27y     1      17,186  solar installer; roof
-  Timber cladding boards replaced                                      30y     1      10,671  carpenter; scaffold
+  Timber cladding boards replaced                                      30y     1      10,678  carpenter; scaffold
   Shutters replaced                                                    30y     1      71,457  joiner; floor; ladder upstairs
   Switchboards: devices renewed                                        30y     1       5,880  electrician; floor
   Roof replaced (marine grade sheet 100 m from the sea)                40y     1     156,819  roofer; scaffold
@@ -116,8 +116,8 @@ EVERY YEAR
   Gate motor, closers, pool gate latch checked (the law for pool barriers)      2.0      18,000  handyman; ground
   Sliding doors, shutters and locks: tracks cleared, oiled                      2.0      30,000  handyman; floor and ladder
 
-Replaced and renewed 2,672,137; routine 1,013,500; electricity bought less sold 83,621; mains water 5,678.
-Keeping it for 50 years: AUD 3,774,936, about 75,499 a year, beside AUD 5,805,395 to build.
+Replaced and renewed 2,681,341; routine 1,013,500; electricity bought less sold 83,621; mains water 5,678.
+Keeping it for 50 years: AUD 3,784,139, about 75,683 a year, beside AUD 5,820,359 to build.
 Not in it: rates, insurance (large and uncertain for this coast), cyclone damage, changes the family asks for.
 
 CAN IT BE REACHED: what has to stand

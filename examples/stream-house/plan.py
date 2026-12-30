@@ -343,9 +343,9 @@ SWIM = (2.0, 10.8, 43.9, 47.4)  # the swimming pool. At its end by the pond ther
 SHADE = (12.25, 45.0, 2.5)  # the umbrella at the pool: its pole, and how wide it is
 LOUNGERS = (11.73, 12.78)  # their middles, one on each side of the pole; heads to the home, feet to the sea, and the water beside them
 SWIM_LEVEL, SWIM_DEEP = GARDEN - 0.08, 1.35
-# ---- the glass around the swimming pool and its one gate. The stream and the pond are open: the home is what holds a small child
+# ---- the glass around the swimming pool and its gates. The stream and the pond are open: the home is what holds a small child
 WATER_X, GLASS_Y, TURN_X = E2 - 0.08, 42.9, 13.4
-GATES = dict(pool=about(TO_THE_SEA, 0.95))
+GATES = {"pool": about(TO_THE_SEA, 0.95), "pool by the pond": (46.40, 47.35)}  # the second is where the path arrives: along y, at TURN_X
 FENCE_HIGH = 1.20
 # the stair to the upper room, straight up in the court beside the way: x, x, where it begins, treads, going
 STAIR = (*about(UP, 1.0), 24.48, 14, 0.28)
@@ -377,6 +377,7 @@ SPOTS = {
     "Sink of the cooking place outside": (12.70, 30.61),
     "Grill of the cooking place outside": (12.70, 31.36),  # at the outer end, away from the wall
 }
+SPINDLES = ((14.80, 40.45), (15.00, 40.70))  # x, y: the valves of the two bottom drains are turned from the deck, under a small lid each
 TANK_HATCH = (4.14, 4.76, 2.30, 2.92)  # x, x, y, y: between the two cars, so that one gets to the pump of the rain tank without moving them
 STEP_OUT, TO_PORCH = (
     0.95,
@@ -523,12 +524,14 @@ def trail_treads():
 
 
 # the skimmer of the pond, its middle: in the water's edge at the corner of the terrace
-SKIMMER = (17.08, 41.25)
+SKIMMER = (16.60, 41.25)  # in the bank: its lid is reached from the deck, and its mouth is at the edge of the water at x 17.0
+# what is left free for it: (x, y, x, y), from, to. Above the water the wall of the bed and the bank go on unbroken
+SKIMMER_NICHE = (((16.45, 41.08, 16.76, 41.42), -2.66, -1.75), ((16.76, 41.08, 17.00, 41.42), -2.66, -2.37))
 # where water has to get through and no stone may lie: the mouth of the spring, the screen before the refuge, the skimmer and the overflow
 NO_STONE = (
     box(18.2, 2.95, 18.6, 3.2),
     box(18.35, 6.5, 19.1, 6.7),
-    box(SKIMMER[0] - 0.2, SKIMMER[1] - 0.2, SKIMMER[0] + 0.2, SKIMMER[1] + 0.25),
+    box(16.45, 41.05, 17.28, 41.50),  # the skimmer: nothing lies on its lid or before its mouth
     box(14.95, 46.0, 16.3, 46.65),
 )
 

@@ -7,7 +7,7 @@ COOLING AND AIR
   Indoor cooling units, quiet                                                   12.0 pcs
   Refrigerant pipe pairs, insulated                                            137.3 m
   Condensate drains                                                             45.4 m
-  Exhaust ducts                                                                 27.4 m
+  Exhaust ducts                                                                 27.7 m
   Roof cowls and flashings                                                      22.0 pcs
   Quiet inline exhaust fans with sensor                                         10.0 pcs
   Rangehoods ducted out                                                          3.0 pcs
@@ -35,8 +35,8 @@ FENCES AND GATES
   Timber balustrades and hand rails                                             44.6 m
   Slatted timber screens, metres of slat                                       170.8 m
   Frameless pool glass 12 mm                                                    46.0 m
-  Stainless channel that holds the pool glass, with wedges and anchors          44.0 m
-  Glass pool gate with soft close hinges and latch                               1.0 pcs
+  Stainless channel that holds the pool glass, with wedges and anchors          43.1 m
+  Glass pool gate with soft close hinges and latch                               2.0 pcs
   Timber rails and posts of the bridge (boards and beams apart)                  2.6 m
   Stainless hand rail of the pool                                                1.0 pcs
 
@@ -44,17 +44,17 @@ FINISHES
   Bag rendered block faces                                                    1085.1 m2
   Limewash on render, two coats                                               1085.1 m2
   Timber lining boards up to the roof                                          105.8 m2
-  Raked timber ceiling lining, hoop pine ply                                   266.1 m2
-  Flat ceilings, moisture resisting board                                      285.5 m2
-  Ceiling and wall insulation                                                  929.0 m2
+  Raked timber ceiling lining, hoop pine ply                                   270.3 m2
+  Flat ceilings, moisture resisting board                                      286.1 m2
+  Ceiling and wall insulation                                                  929.7 m2
   Timber boxing around downpipes                                                39.2 m
   Floor tiles or stone on a screed bed                                         393.9 m2
-  Waterproofing under tiles of wet rooms                                       131.4 m2
+  Waterproofing under tiles of wet rooms                                       131.5 m2
   Upper floor: structural ply and spotted gum boards                            34.2 m2
-  Spotted gum decking, landings and stair treads                                31.5 m2
+  Spotted gum decking, landings and stair treads                                30.7 m2
   Timber steps inside                                                           10.0 pcs
-  Board lining on one face of a wall, on battens                                 5.6 m2
-  Paint and oil on boards                                                     1263.4 m2
+  Board lining on one face of a wall, on battens                                 6.0 m2
+  Paint and oil on boards                                                     1268.7 m2
 
 GARDEN AND OUTSIDE
   Ground shaped, topsoil 150 mm                                                194.3 m2
@@ -71,15 +71,15 @@ GARDEN AND OUTSIDE
   Native ginger (Alpinia caerulea)                                              35.0 pcs
   Native cordyline (Cordyline manners-suttoniae)                                47.0 pcs
   Bird's nest fern (Asplenium australasicum)                                    84.0 pcs
-  Weevil lily (Molineria capitulata)                                           134.0 pcs
-  Creek mat rush (Lomandra hystrix)                                             58.0 pcs
+  Weevil lily (Molineria capitulata)                                           133.0 pcs
+  Creek mat rush (Lomandra hystrix)                                             59.0 pcs
   Flax lily (Dianella caerulea)                                                144.0 pcs
   Cardwell cabbage (Scaevola taccada)                                            2.0 pcs
   Goat's foot (Ipomoea pes-caprae)                                              15.0 pcs
-  Native violet (Viola hederacea)                                              693.0 pcs
+  Native violet (Viola hederacea)                                              692.0 pcs
   Brown gardenia (Atractocarpus fitzalanii)                                      1.0 pcs
   Frangipani, not native (Plumeria obtusa)                                       1.0 pcs
-  Water chestnut (Eleocharis dulcis)                                           111.0 pcs
+  Water chestnut (Eleocharis dulcis)                                           126.0 pcs
   Blue water lily (Nymphaea immutabilis)                                        14.0 pcs
 
 GROUND
@@ -91,29 +91,29 @@ GROUND
 
 JOINERY
   Stone counter of the servery                                                   2.0 m2
-  Joinery casings, access doors and small cupboard fronts                        2.6 m2
+  Joinery casings, access doors and small cupboard fronts                        3.8 m2
   Extinguishers, fire blankets and safety signs                                  6.0 pcs
   Kitchen and laundry cabinets with benchtops                                   12.4 m
   Wardrobes, pantry and linen cupboards                                         17.2 m
-  Open shelves                                                                   7.0 m
+  Open shelves                                                                   6.1 m
   Timber benches made to measure                                                 5.0 pcs
   Appliances, allowance for each cabinet row (cooking, washing, cold)            6.0 pcs
   Washing lines                                                                  1.0 pcs
   Glazed hand made tiles behind hobs and sinks                                  34.2 m2
   Kitchen and laundry mixer taps                                                 4.0 pcs
-  Bedside tables made to measure                                                10.0 pcs
+  Bedside tables made to measure                                                11.0 pcs
 
 POOL AND POND
   Glass mosaic in the pool, on waterproofing                                    64.9 m2
   Honed granite coping                                                          26.0 m
   Pond liner with underlay over the shell                                       85.3 m2
   Rock edging of pools and falls                                                 6.6 m3
-  River pebbles and gravel                                                      43.4 m3
+  River pebbles and gravel                                                      43.5 m3
   Boulders placed by machine                                                   214.0 pcs
   Stones of the falls, set                                                       6.0 pcs
   Drum filter, biofilter, lamp, air pump, stream and pond pumps                  6.0 pcs
   Pool pump, filter, chlorinator and box                                         4.0 pcs
-  Pond, air and pool pipework                                                  194.2 m
+  Pond, air and pool pipework                                                  193.7 m
 
 POWER AND DATA
   Solar panels of 440 W with rails                                              33.0 pcs
@@ -121,12 +121,12 @@ POWER AND DATA
   Battery tower LFP 15 kWh                                                       3.0 pcs
   Switchboards with surge protection                                             4.0 pcs
   Breakers and safety switches                                                  56.0 pcs
-  Power cable, run length times circuits                                      2411.9 m
-  Conduit and pulling                                                         1122.0 m
-  Data cable Cat6A in conduit                                                  578.4 m
+  Power cable, run length times circuits                                      2430.4 m
+  Conduit and pulling                                                         1140.1 m
+  Data cable Cat6A in conduit                                                  575.5 m
   Solar DC cable in steel conduit                                               55.9 m
-  Light fittings, warm, with driver                                            139.0 pcs
-  Hidden light strips                                                           75.5 m
+  Light fittings, warm, with driver                                            144.0 pcs
+  Hidden light strips                                                           75.3 m
   Sockets, switches, isolators, outlets                                        126.0 pcs
   Car chargers 7 kW                                                              2.0 pcs
   Car gate motor                                                                 1.0 pcs
@@ -145,12 +145,12 @@ ROOF
 STRUCTURE
   Concrete 40 MPa in ground beams and footing beams                             73.8 m3
   Concrete 40 MPa in suspended slabs                                            81.9 m3
-  Concrete in retaining walls, bond beams and block lintels                      9.4 m3
+  Concrete in retaining walls, bond beams and block lintels                      9.5 m3
   Concrete 40 MPa: pool, pond shell, tank, pits, pads                           45.8 m3
   Grout in the cores of the block walls                                         49.5 m3
   Reinforcing bar D500N, cut, bent and fixed                                    37.1 t
   Reinforcing bar stainless 316, cut, bent and fixed                             2.3 t
-  Formwork to beams and slabs                                                  900.4 m2
+  Formwork to beams and slabs                                                  900.9 m2
   Vapour and salt barrier under slabs and beams, void former                   671.5 m2
 
 TIMBER AND STEEL
@@ -163,7 +163,7 @@ TIMBER AND STEEL
   Stainless post feet                                                           23.0 pcs
   Steel bracing panels in stud walls                                            11.0 pcs
   Granite piers of the bridge                                                    2.0 pcs
-  Fascia boards, hardwood, oiled                                               184.4 m
+  Fascia boards, hardwood, oiled                                               188.5 m
   Fixed steel ladder, galvanised and painted                                     1.6 m
 
 WALLS
@@ -171,19 +171,19 @@ WALLS
   Core filled block 140, garden boundary walls                                 213.6 m2
   Masonry of low walls, piers and kerbs                                         16.5 m3
   Stud walls, lined both sides                                                 231.1 m2
-  Light upper walls: framed, plywood braced, timber clad, lined                 69.1 m2
+  Light upper walls: framed, plywood braced, timber clad, lined                 69.2 m2
 
 WATER AND BATHROOMS
   Mirrors in timber backs                                                       11.0 pcs
-  Hooks, towel and grab rails, shower seat                                      27.0 pcs
+  Hooks, towel and grab rails, shower seat                                      39.0 pcs
   Toilet suites                                                                  9.0 pcs
   Basins on timber vanities, with mixer                                          9.0 pcs
   Showers: screen, mixer, rail, grate                                            7.0 pcs
   Waste, vent and rising pipes uPVC and PE                                     271.0 m
   Stormwater and drain pipes                                                   278.9 m
   Cold, hot and rain water pipes PEX, insulated where hot                      732.8 m
-  Sleeves through concrete and walls                                           823.0 pcs
-  Drainage pits, shafts and hatches with covers                                 14.0 pcs
+  Sleeves through concrete and walls                                           841.0 pcs
+  Drainage pits, shafts and hatches with covers                                 15.0 pcs
   Channel drains with grate                                                     34.4 m
   Valves, traps, taps and fittings of brass                                     69.0 pcs
   Manifold cabinets                                                              6.0 pcs
@@ -206,15 +206,15 @@ SECOND COUNT OF THE LARGE QUANTITIES
   pipe_storm           278.9     276.4    0.9%  polylines handed to the pipe and cable drawers
   pipe_waste           271.0     269.8    0.5%  polylines handed to the pipe and cable drawers
   pipe_water           732.8     735.2   -0.3%  polylines handed to the pipe and cable drawers
-  pipe_pond            194.2     198.3   -2.1%  polylines handed to the pipe and cable drawers
-  downpipe             109.4     106.5    2.7%  polylines handed to the pipe and cable drawers
-  conduit             1122.0    1122.0    0.0%  polylines handed to the pipe and cable drawers
-  cable               2411.9    2401.4    0.4%  polylines handed to the pipe and cable drawers
-  data_run             578.4     578.4    0.0%  polylines handed to the pipe and cable drawers
+  pipe_pond            193.7     197.7   -2.1%  polylines handed to the pipe and cable drawers
+  downpipe             109.4     106.6    2.7%  polylines handed to the pipe and cable drawers
+  conduit             1140.1    1140.1    0.0%  polylines handed to the pipe and cable drawers
+  cable               2430.4    2419.9    0.4%  polylines handed to the pipe and cable drawers
+  data_run             575.5     575.5    0.0%  polylines handed to the pipe and cable drawers
   refrigerant          137.3     137.3    0.0%  polylines handed to the pipe and cable drawers
   rebar                  7.2       7.3   -1.5%  slabs only: area x 2 layers x 2 ways of N12 at 200, without laps
   rebar                 13.6      13.7   -0.7%  piles and piers only: 6 N16 along each one of the model
 
 Piles are drawn with eight sides: their concrete is counted as the round hole that is drilled (11 % more than the drawn solid).
-15689 solids and 1015 placed components; 2493 of them lie inside another price or are the family's own.
+15823 solids and 1032 placed components; 2516 of them lie inside another price or are the family's own.
 => 0 parts not answered for; 0 second counts further apart than allowed

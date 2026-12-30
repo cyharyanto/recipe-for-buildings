@@ -1317,7 +1317,7 @@
    "wish:low-key-comfort"
   ],
   "why": "The second appliance on the long bench.",
-  "here": "Under the sill at the sea end of the bench.",
+  "here": "Under the sill at the sea end of the bench, past the end of the lit shelf, so a plug and its cord have room.",
   "by": "design",
   "instead": [
    [
@@ -1678,7 +1678,7 @@
    "wish:room-above"
   ],
   "why": "Computer, screen and lamp of the two places at the long desk.",
-  "here": "A box with a lid in the floor under the desk, which stands free beside the glass.",
+  "here": "A box shut flush in the floor under the desk, between the two places and at the far side of the top, where no foot and no chair leg comes.",
   "by": "design",
   "instead": [
    [
@@ -2009,7 +2009,7 @@
    "wish:room-above"
   ],
   "why": "The study or work room: two people on calls.",
-  "here": "A box in the floor under the long desk, two ports for both places.",
+  "here": "A box shut flush in the floor under the long desk beside the power box, two ports for both places.",
   "by": "design",
   "instead": [
    [
@@ -3937,9 +3937,9 @@
   "when": "In a fall or an illness, mostly at night.",
   "how": "Press or pull: the chimes in the parents' room and the kitchen sound and light.",
   "what_if": {
-   "old-age": "Reached from bed, seat and floor of the shower; works without a phone.",
+   "old-age": "Reached from the bed, the toilet seat and the floor beside it, and the floor of the shower; works without a phone.",
    "power-out": "On the battery with the network, 0.08 kW for all of it.",
-   "nobody-home": "Nobody hears a call in an empty house: that needs a monitored service, listed as open."
+   "nobody-home": "If nobody is there to hear, nothing more happens: the chimes sound and light and no message leaves the house. Who is told then, by a relay to the family's phones or a monitored service worn on the wrist, is the owner's choice and is open."
   },
   "shape": "A large push or a pull cord to near the floor: found by a hand that does not see well."
  },
@@ -3967,9 +3967,9 @@
   "when": "In a fall or an illness, mostly at night.",
   "how": "Press or pull: the chimes in the parents' room and the kitchen sound and light.",
   "what_if": {
-   "old-age": "Reached from bed, seat and floor of the shower; works without a phone.",
+   "old-age": "Reached from the bed, the toilet seat and the floor beside it, and the floor of the shower; works without a phone.",
    "power-out": "On the battery with the network, 0.08 kW for all of it.",
-   "nobody-home": "Nobody hears a call in an empty house: that needs a monitored service, listed as open."
+   "nobody-home": "If nobody is there to hear, nothing more happens: the chimes sound and light and no message leaves the house. Who is told then, by a relay to the family's phones or a monitored service worn on the wrist, is the owner's choice and is open."
   },
   "shape": "A large push or a pull cord to near the floor: found by a hand that does not see well."
  },
@@ -3978,17 +3978,17 @@
   "for": [
    "wish:generations"
   ],
-  "why": "Somebody who cannot get up from the seat calls.",
-  "here": "On the wall behind the seat, over the shoulder beside the paper.",
+  "why": "Somebody who cannot get up from the seat, or lies on the floor beside it, calls.",
+  "here": "A cord from the ceiling before the seat on the open side, past the fold-down rail, its ring 10 cm over the floor: no reach behind.",
   "by": "design",
   "instead": [
    [
-    "by the door",
-    "out of reach from the seat"
+    "a button on the wall behind",
+    "reached only over the shoulder, and not from the floor"
    ],
    [
-    "on the wall beside the seat",
-    "there is none within a metre: a sliding door and the shower"
+    "on a side wall",
+    "there is none within reach: a sliding door on one side, the shower on the other"
    ]
   ],
   "true": [
@@ -4001,9 +4001,9 @@
   "when": "In a fall or an illness, mostly at night.",
   "how": "Press or pull: the chimes in the parents' room and the kitchen sound and light.",
   "what_if": {
-   "old-age": "Reached from bed, seat and floor of the shower; works without a phone.",
+   "old-age": "Reached from the bed, the toilet seat and the floor beside it, and the floor of the shower; works without a phone.",
    "power-out": "On the battery with the network, 0.08 kW for all of it.",
-   "nobody-home": "Nobody hears a call in an empty house: that needs a monitored service, listed as open."
+   "nobody-home": "If nobody is there to hear, nothing more happens: the chimes sound and light and no message leaves the house. Who is told then, by a relay to the family's phones or a monitored service worn on the wrist, is the owner's choice and is open."
   },
   "shape": "A large push or a pull cord to near the floor: found by a hand that does not see well."
  },
@@ -4031,9 +4031,9 @@
   "when": "In a fall or an illness, mostly at night.",
   "how": "Press or pull: the chimes in the parents' room and the kitchen sound and light.",
   "what_if": {
-   "old-age": "Reached from bed, seat and floor of the shower; works without a phone.",
+   "old-age": "Reached from the bed, the toilet seat and the floor beside it, and the floor of the shower; works without a phone.",
    "power-out": "On the battery with the network, 0.08 kW for all of it.",
-   "nobody-home": "Nobody hears a call in an empty house: that needs a monitored service, listed as open."
+   "nobody-home": "If nobody is there to hear, nothing more happens: the chimes sound and light and no message leaves the house. Who is told then, by a relay to the family's phones or a monitored service worn on the wrist, is the owner's choice and is open."
   },
   "shape": "A large push or a pull cord to near the floor: found by a hand that does not see well."
  },
@@ -4429,7 +4429,7 @@
  {
   "thing": "Smoke\\ 001\\ \\[SM1\\]\\ Helper",
   "for": [
-   "wish:generations"
+   "wish:water-behind-gates"
   ],
   "why": "Wakes the helper when fire starts anywhere: all alarms sound together.",
   "here": "On the ceiling of the bedroom, clear of the fan's blades and the walls, as Queensland asks of every bedroom.",
@@ -4453,7 +4453,7 @@
  {
   "thing": "Smoke\\ 002\\ \\[SM1\\]\\ Guests",
   "for": [
-   "wish:generations"
+   "wish:water-behind-gates"
   ],
   "why": "Wakes guests when fire starts anywhere: all alarms sound together.",
   "here": "On the ceiling of the bedroom, clear of the fan's blades and the walls, as Queensland asks of every bedroom.",
@@ -4477,7 +4477,7 @@
  {
   "thing": "Smoke\\ 003\\ \\[SM1\\]\\ Grandparents",
   "for": [
-   "wish:generations"
+   "wish:water-behind-gates"
   ],
   "why": "Wakes the grandparents when fire starts anywhere: all alarms sound together.",
   "here": "On the ceiling of the bedroom, clear of the fan's blades and the walls, as Queensland asks of every bedroom.",
@@ -4501,7 +4501,7 @@
  {
   "thing": "Smoke\\ 004\\ \\[SM1\\]\\ Suite\\ 1",
   "for": [
-   "wish:generations"
+   "wish:water-behind-gates"
   ],
   "why": "Wakes who sleeps in suite 1 when fire starts anywhere: all alarms sound together.",
   "here": "On the ceiling of the bedroom, clear of the fan's blades and the walls, as Queensland asks of every bedroom.",
@@ -4525,7 +4525,7 @@
  {
   "thing": "Smoke\\ 005\\ \\[SM1\\]\\ Suite\\ 2",
   "for": [
-   "wish:generations"
+   "wish:water-behind-gates"
   ],
   "why": "Wakes who sleeps in suite 2 when fire starts anywhere: all alarms sound together.",
   "here": "On the ceiling of the bedroom, clear of the fan's blades and the walls, as Queensland asks of every bedroom.",
@@ -4549,7 +4549,7 @@
  {
   "thing": "Smoke\\ 006\\ \\[SM1\\]\\ Parents",
   "for": [
-   "wish:generations"
+   "wish:water-behind-gates"
   ],
   "why": "Wakes the parents when fire starts anywhere: all alarms sound together.",
   "here": "On the ceiling of the bedroom, clear of the fan's blades and the walls, as Queensland asks of every bedroom.",
@@ -4573,7 +4573,7 @@
  {
   "thing": "Smoke\\ 007\\ \\[SM1\\]\\ Upper\\ room",
   "for": [
-   "wish:generations"
+   "wish:water-behind-gates"
   ],
   "why": "Wakes who sleeps upstairs when fire starts anywhere: all alarms sound together.",
   "here": "On the ceiling of the bedroom, clear of the fan's blades and the walls, as Queensland asks of every bedroom.",
@@ -4597,7 +4597,7 @@
  {
   "thing": "Smoke\\ 008\\ \\[SM1\\]\\ Closed\\ way",
   "for": [
-   "wish:generations"
+   "wish:water-behind-gates"
   ],
   "why": "Smoke on the only way out of the suites.",
   "here": "On the way's ceiling near its street end.",
@@ -4621,7 +4621,7 @@
  {
   "thing": "Smoke\\ 009\\ \\[SM1\\]\\ Closed\\ way",
   "for": [
-   "wish:generations"
+   "wish:water-behind-gates"
   ],
   "why": "The same at the sea end of the way.",
   "here": "On the way's ceiling near the grandparents.",
@@ -4645,7 +4645,7 @@
  {
   "thing": "Smoke\\ 010\\ \\[SM1\\]\\ Way\\ of\\ the\\ parents",
   "for": [
-   "wish:generations"
+   "wish:water-behind-gates"
   ],
   "why": "Smoke between the parents and the rest.",
   "here": "In the parents' own way.",
@@ -4669,7 +4669,7 @@
  {
   "thing": "Smoke\\ 011\\ \\[SM1\\]\\ Entrance",
   "for": [
-   "wish:generations"
+   "wish:water-behind-gates"
   ],
   "why": "The way out by the front door.",
   "here": "In the entrance.",
@@ -4693,7 +4693,7 @@
  {
   "thing": "Smoke\\ 012\\ \\[SM1\\]\\ Reception",
   "for": [
-   "wish:generations"
+   "wish:water-behind-gates"
   ],
   "why": "The reception is the way between the helper's room and the rest.",
   "here": "On its ceiling.",
@@ -4717,7 +4717,7 @@
  {
   "thing": "Smoke\\ 013\\ \\[SM1\\]\\ Upper\\ hall",
   "for": [
-   "wish:generations"
+   "wish:water-behind-gates"
   ],
   "why": "The stair is the only way down from upstairs.",
   "here": "At the head of the stair.",
@@ -4741,7 +4741,7 @@
  {
   "thing": "Heat\\ 001\\ \\[SM1\\]\\ Kitchen",
   "for": [
-   "wish:generations"
+   "wish:water-behind-gates"
   ],
   "why": "A pan fire in the kitchen, without false alarms from toast.",
   "here": "On the kitchen ceiling away from the hob and the fan.",
@@ -4764,7 +4764,7 @@
  {
   "thing": "Heat\\ 002\\ \\[SM1\\]\\ Second\\ kitchen",
   "for": [
-   "wish:generations"
+   "wish:water-behind-gates"
   ],
   "why": "The same in the second kitchen.",
   "here": "On its ceiling.",
@@ -4787,7 +4787,7 @@
  {
   "thing": "Heat\\ 003\\ \\[SM1\\]\\ Laundry,\\ technical",
   "for": [
-   "wish:generations"
+   "wish:water-behind-gates"
   ],
   "why": "Dryer and charging fires in the laundry.",
   "here": "Over the machines' side.",
@@ -6227,7 +6227,7 @@
   "shape": "A 140 mm body that only shines down: the face at the door is seen, the sky and the neighbour are not."
  },
  {
-  "thing": "(?:Light\\ 008\\ \\[N01\\]\\ Helper|Light\\ 009\\ \\[N01\\]\\ Helper|Light\\ 010\\ \\[N01\\]\\ Helper's\\ bath|Light\\ 020\\ \\[N01\\]\\ Hall\\ of\\ the\\ guests|Light\\ 026\\ \\[N01\\]\\ Guests|Light\\ 034\\ \\[N01\\]\\ Grandparents|Light\\ 035\\ \\[N01\\]\\ Grandparents|Light\\ 037\\ \\[N01\\]\\ Hall\\ of\\ the\\ grandparents|Light\\ 038\\ \\[N01\\]\\ Hall\\ of\\ the\\ grandparents|Light\\ 042\\ \\[N01\\]\\ Grandparents'\\ bath|Light\\ 048\\ \\[N11\\]\\ Closed\\ way|Light\\ 049\\ \\[N11\\]\\ Closed\\ way|Light\\ 050\\ \\[N11\\]\\ Closed\\ way|Light\\ 051\\ \\[N11\\]\\ Closed\\ way|Light\\ 052\\ \\[N11\\]\\ Closed\\ way|Light\\ 053\\ \\[N11\\]\\ Closed\\ way|Light\\ 054\\ \\[N11\\]\\ Closed\\ way|Light\\ 065\\ \\[N11\\]\\ Bath\\ 1|Light\\ 068\\ \\[N11\\]\\ Bath\\ 2|Light\\ 073\\ \\[N21\\]\\ Parents|Light\\ 074\\ \\[N21\\]\\ Parents|Light\\ 075\\ \\[N21\\]\\ Parents|Light\\ 079\\ \\[N21\\]\\ Parents'\\ bath,\\ dressing|Light\\ 080\\ \\[N21\\]\\ Parents'\\ bath,\\ dressing|Light\\ 082\\ \\[N21\\]\\ Way\\ of\\ the\\ parents|Light\\ 083\\ \\[N21\\]\\ Way\\ of\\ the\\ parents|Light\\ 089\\ \\[N21\\]\\ WC|Light\\ 119\\ \\[N21\\]\\ Upper\\ hall|Light\\ 123\\ \\[N21\\]\\ Upper\\ bath|Light\\ 141\\ \\[N01\\]\\ Way\\ along\\ the\\ water|Light\\ 142\\ \\[N01\\]\\ Way\\ along\\ the\\ water|Light\\ 143\\ \\[N01\\]\\ Way\\ along\\ the\\ water)",
+  "thing": "(?:Light\\ 008\\ \\[N01\\]\\ Helper|Light\\ 009\\ \\[N01\\]\\ Helper|Light\\ 010\\ \\[N01\\]\\ Helper's\\ bath|Light\\ 020\\ \\[N01\\]\\ Hall\\ of\\ the\\ guests|Light\\ 026\\ \\[N01\\]\\ Guests|Light\\ 034\\ \\[N01\\]\\ Grandparents|Light\\ 035\\ \\[N01\\]\\ Grandparents|Light\\ 037\\ \\[N01\\]\\ Hall\\ of\\ the\\ grandparents|Light\\ 038\\ \\[N01\\]\\ Hall\\ of\\ the\\ grandparents|Light\\ 042\\ \\[N01\\]\\ Grandparents'\\ bath|Light\\ 048\\ \\[N11\\]\\ Closed\\ way|Light\\ 049\\ \\[N11\\]\\ Closed\\ way|Light\\ 050\\ \\[N11\\]\\ Closed\\ way|Light\\ 051\\ \\[N11\\]\\ Closed\\ way|Light\\ 052\\ \\[N11\\]\\ Closed\\ way|Light\\ 053\\ \\[N11\\]\\ Closed\\ way|Light\\ 054\\ \\[N11\\]\\ Closed\\ way|Light\\ 065\\ \\[N11\\]\\ Bath\\ 1|Light\\ 068\\ \\[N11\\]\\ Bath\\ 2|Light\\ 073\\ \\[N21\\]\\ Parents|Light\\ 074\\ \\[N21\\]\\ Parents|Light\\ 075\\ \\[N21\\]\\ Parents|Light\\ 079\\ \\[N21\\]\\ Parents'\\ bath,\\ dressing|Light\\ 080\\ \\[N21\\]\\ Parents'\\ bath,\\ dressing|Light\\ 082\\ \\[N21\\]\\ Way\\ of\\ the\\ parents|Light\\ 083\\ \\[N21\\]\\ Way\\ of\\ the\\ parents|Light\\ 089\\ \\[N21\\]\\ WC|Light\\ 119\\ \\[N21\\]\\ Upper\\ hall|Light\\ 123\\ \\[N21\\]\\ Upper\\ bath|Light\\ 141\\ \\[N01\\]\\ Way\\ along\\ the\\ water|Light\\ 142\\ \\[N01\\]\\ Way\\ along\\ the\\ water|Light\\ 143\\ \\[N01\\]\\ Way\\ along\\ the\\ water|Light\\ 184\\ \\[N11\\]\\ Suite\\ 1|Light\\ 185\\ \\[N11\\]\\ Suite\\ 1|Light\\ 186\\ \\[N11\\]\\ Suite\\ 1|Light\\ 187\\ \\[N11\\]\\ Suite\\ 2|Light\\ 188\\ \\[N11\\]\\ Suite\\ 2)",
   "for": [
    "wish:easy-to-walk"
   ],

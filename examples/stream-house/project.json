@@ -46,12 +46,12 @@
   },
   "setbacks": {
    "value": {
-    "street": 2.0,
-    "side": 1.2
+    "street": 6.0,
+    "side": 1.5
    },
    "unit": "m",
-   "known": "assumed; the local rules were not asked",
-   "superseded_by": "the building rules of the place"
+   "known": "read on pages of councils that quote the code of the state. Higher parts keep more: sheet R-01 measures them",
+   "superseded_by": "what the council has adopted: its own plan, or the newer housing code of the state"
   },
   "faces": {
    "value": "the sea to the east",

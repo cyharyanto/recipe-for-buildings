@@ -1747,7 +1747,31 @@
 "what_if": {
 "stands": "Reached standing; the low and the high ends need a bend or a step.",
 "cleans": "Emptied and wiped twice a year.",
-"works": "The laundry's own things are within a few steps.",
+"child-alone": "A lock a child cannot open is on the doors; it holds only when they are shut."
+},
+"shape": "Fitted to the space left there."
+},
+{
+"thing": "Store under the stair, front",
+"for": [
+"wish:like-the-picture-made-proper",
+"wish:quiet-quality"
+],
+"why": "Closes the low end of the store, knee high, towards the foot of the stair.",
+"here": "On the court end of the store.",
+"by": "design",
+"instead": [
+[
+"doors there",
+"one crawls under the flight to reach them"
+]
+],
+"who": "Gardener and family.",
+"when": "Before swimming and gardening.",
+"how": "Open the two doors; air passes under the stair.",
+"what_if": {
+"stands": "Reached standing; the low and the high ends need a bend or a step.",
+"cleans": "Emptied and wiped twice a year.",
 "child-alone": "A lock a child cannot open is on the doors; it holds only when they are shut."
 },
 "shape": "Fitted to the space left there."
@@ -1781,7 +1805,7 @@
 "when": "Cyclone nights; air daily.",
 "how": "Slide the steel leaves across from inside and bolt them.",
 "what_if": {
-"lies": "From a bed beside them one hears rain and water and feels air.",
+"lies": "With the louvres open, rain and water are heard and air is felt inside; closed, they keep the rain out.",
 "stands": "The winder is within a hand at about 1.05 m.",
 "cleans": "Blade by blade, salt and dust.",
 "storm": "Shutters closed, glass behind; no air then but the door's gaps."
@@ -1816,7 +1840,7 @@
 "when": "Day and night, the hot months most.",
 "how": "Turn the blades; slide the glass behind for rain and cooling; screen against insects.",
 "what_if": {
-"lies": "From a bed beside them one hears rain and water and feels air.",
+"lies": "With the louvres open, rain and water are heard and air is felt inside; closed, they keep the rain out.",
 "stands": "The winder is within a hand at about 1.05 m.",
 "cleans": "Blade by blade, salt and dust.",
 "storm": "No shutter here: the glass and blades take the wind and what it carries. Only the laundry is the safe room.",
@@ -1853,7 +1877,7 @@
 "when": "Day and night, the hot months most.",
 "how": "Turn the blades; slide the glass behind for rain and cooling; screen against insects.",
 "what_if": {
-"lies": "From a bed beside them one hears rain and water and feels air.",
+"lies": "With the louvres open, rain and water are heard and air is felt inside; closed, they keep the rain out.",
 "stands": "The winder is within a hand at about 1.05 m.",
 "cleans": "Blade by blade, salt and dust.",
 "storm": "No shutter here: the glass and blades take the wind and what it carries. Only the laundry is the safe room.",
@@ -1890,7 +1914,7 @@
 "when": "Day and night, the hot months most.",
 "how": "Turn the blades; slide the glass behind for rain and cooling; screen against insects.",
 "what_if": {
-"lies": "From a bed beside them one hears rain and water and feels air.",
+"lies": "With the louvres open, rain and water are heard and air is felt inside; closed, they keep the rain out.",
 "stands": "The winder is within a hand at about 1.05 m.",
 "cleans": "Blade by blade, salt and dust.",
 "storm": "No shutter here: the glass and blades take the wind and what it carries. Only the laundry is the safe room.",
@@ -1927,7 +1951,7 @@
 "when": "Day and night, the hot months most.",
 "how": "Turn the blades; slide the glass behind for rain and cooling; screen against insects.",
 "what_if": {
-"lies": "From a bed beside them one hears rain and water and feels air.",
+"lies": "With the louvres open, rain and water are heard and air is felt inside; closed, they keep the rain out.",
 "stands": "The winder is within a hand at about 1.05 m.",
 "cleans": "Blade by blade, salt and dust.",
 "storm": "No shutter here: the glass and blades take the wind and what it carries. Only the laundry is the safe room.",
@@ -1963,7 +1987,7 @@
 "when": "Day and night, the hot months most.",
 "how": "Turn the blades; slide the glass behind for rain and cooling; screen against insects.",
 "what_if": {
-"lies": "From a bed beside them one hears rain and water and feels air.",
+"lies": "With the louvres open, rain and water are heard and air is felt inside; closed, they keep the rain out.",
 "stands": "The winder is within a hand at about 1.05 m.",
 "cleans": "Blade by blade, salt and dust.",
 "storm": "No shutter here: the glass and blades take the wind and what it carries. Only the laundry is the safe room.",
@@ -1999,7 +2023,7 @@
 "when": "Night and afternoon heat.",
 "how": "Turn the blades with the winder; slide the glass for rain.",
 "what_if": {
-"lies": "From a bed beside them one hears rain and water and feels air.",
+"lies": "With the louvres open, rain and water are heard and air is felt inside; closed, they keep the rain out.",
 "stands": "The winder is within a hand at about 1.05 m.",
 "cleans": "Blade by blade, salt and dust.",
 "still-heat": "Without wind louvres give little: the fan and the cooling do it.",
@@ -2031,7 +2055,7 @@
 "when": "Night and afternoon heat.",
 "how": "Turn the blades with the winder; slide the glass for rain.",
 "what_if": {
-"lies": "From a bed beside them one hears rain and water and feels air.",
+"lies": "With the louvres open, rain and water are heard and air is felt inside; closed, they keep the rain out.",
 "stands": "The winder is within a hand at about 1.05 m.",
 "cleans": "Blade by blade, salt and dust.",
 "still-heat": "Without wind louvres give little: the fan and the cooling do it.",
@@ -2064,7 +2088,7 @@
 "when": "Day and night, the hot months most.",
 "how": "Turn the blades; slide the glass behind for rain and cooling; screen against insects.",
 "what_if": {
-"lies": "From a bed beside them one hears rain and water and feels air.",
+"lies": "With the louvres open, rain and water are heard and air is felt inside; closed, they keep the rain out.",
 "stands": "The winder is within a hand at about 1.05 m.",
 "cleans": "Blade by blade, salt and dust.",
 "storm": "No shutter here: the glass and blades take the wind and what it carries. Only the laundry is the safe room.",
@@ -2097,7 +2121,7 @@
 "when": "Day and night, the hot months most.",
 "how": "Turn the blades; slide the glass behind for rain and cooling; screen against insects.",
 "what_if": {
-"lies": "From a bed beside them one hears rain and water and feels air.",
+"lies": "With the louvres open, rain and water are heard and air is felt inside; closed, they keep the rain out.",
 "stands": "The winder is within a hand at about 1.05 m.",
 "cleans": "Blade by blade, salt and dust.",
 "storm": "No shutter here: the glass and blades take the wind and what it carries. Only the laundry is the safe room.",
@@ -2134,7 +2158,7 @@
 "when": "Day and night, the hot months most.",
 "how": "Turn the blades; slide the glass behind for rain and cooling; screen against insects.",
 "what_if": {
-"lies": "From a bed beside them one hears rain and water and feels air.",
+"lies": "With the louvres open, rain and water are heard and air is felt inside; closed, they keep the rain out.",
 "stands": "The winder is within a hand at about 1.05 m.",
 "cleans": "Blade by blade, salt and dust.",
 "storm": "No shutter here: the glass and blades take the wind and what it carries. Only the laundry is the safe room.",
@@ -2167,7 +2191,7 @@
 "when": "After every shower.",
 "how": "High louvre, turned by a winder.",
 "what_if": {
-"lies": "From a bed beside them one hears rain and water and feels air.",
+"lies": "With the louvres open, rain and water are heard and air is felt inside; closed, they keep the rain out.",
 "stands": "The winder is within a hand at about 1.05 m.",
 "cleans": "Blade by blade, salt and dust.",
 "salt": "The winder and hinges are what seize first; stainless, rinsed yearly."
@@ -2203,7 +2227,7 @@
 "when": "Day and night, the hot months most.",
 "how": "Turn the blades; slide the glass behind for rain and cooling; screen against insects.",
 "what_if": {
-"lies": "From a bed beside them one hears rain and water and feels air.",
+"lies": "With the louvres open, rain and water are heard and air is felt inside; closed, they keep the rain out.",
 "stands": "The winder is within a hand at about 1.05 m.",
 "cleans": "Blade by blade, salt and dust.",
 "storm": "No shutter here: the glass and blades take the wind and what it carries. Only the laundry is the safe room.",
@@ -2235,7 +2259,7 @@
 "when": "Day and night, the hot months most.",
 "how": "Turn the blades; slide the glass behind for rain and cooling; screen against insects.",
 "what_if": {
-"lies": "From a bed beside them one hears rain and water and feels air.",
+"lies": "With the louvres open, rain and water are heard and air is felt inside; closed, they keep the rain out.",
 "stands": "The winder is within a hand at about 1.05 m.",
 "cleans": "Blade by blade, salt and dust.",
 "storm": "No shutter here: the glass and blades take the wind and what it carries. Only the laundry is the safe room.",
@@ -2268,7 +2292,7 @@
 "when": "Day and night, the hot months most.",
 "how": "Turn the blades; slide the glass behind for rain and cooling; screen against insects.",
 "what_if": {
-"lies": "From a bed beside them one hears rain and water and feels air.",
+"lies": "With the louvres open, rain and water are heard and air is felt inside; closed, they keep the rain out.",
 "stands": "The winder is within a hand at about 1.05 m.",
 "cleans": "Blade by blade, salt and dust.",
 "storm": "No shutter here: the glass and blades take the wind and what it carries. Only the laundry is the safe room.",
@@ -2305,7 +2329,7 @@
 "when": "Day and night, the hot months most.",
 "how": "Turn the blades; slide the glass behind for rain and cooling; screen against insects.",
 "what_if": {
-"lies": "From a bed beside them one hears rain and water and feels air.",
+"lies": "With the louvres open, rain and water are heard and air is felt inside; closed, they keep the rain out.",
 "stands": "The winder is within a hand at about 1.05 m.",
 "cleans": "Blade by blade, salt and dust.",
 "storm": "No shutter here: the glass and blades take the wind and what it carries. Only the laundry is the safe room.",
@@ -2342,7 +2366,7 @@
 "when": "Day and night, the hot months most.",
 "how": "Turn the blades; slide the glass behind for rain and cooling; screen against insects.",
 "what_if": {
-"lies": "From a bed beside them one hears rain and water and feels air.",
+"lies": "With the louvres open, rain and water are heard and air is felt inside; closed, they keep the rain out.",
 "stands": "The winder is within a hand at about 1.05 m.",
 "cleans": "Blade by blade, salt and dust.",
 "storm": "No shutter here: the glass and blades take the wind and what it carries. Only the laundry is the safe room.",
@@ -2375,7 +2399,7 @@
 "when": "Day and night, the hot months most.",
 "how": "Turn the blades; slide the glass behind for rain and cooling; screen against insects.",
 "what_if": {
-"lies": "From a bed beside them one hears rain and water and feels air.",
+"lies": "With the louvres open, rain and water are heard and air is felt inside; closed, they keep the rain out.",
 "stands": "The winder is within a hand at about 1.05 m.",
 "cleans": "Blade by blade, salt and dust.",
 "storm": "No shutter here: the glass and blades take the wind and what it carries. Only the laundry is the safe room.",
@@ -2408,7 +2432,7 @@
 "when": "Day and night, the hot months most.",
 "how": "Turn the blades; slide the glass behind for rain and cooling; screen against insects.",
 "what_if": {
-"lies": "From a bed beside them one hears rain and water and feels air.",
+"lies": "With the louvres open, rain and water are heard and air is felt inside; closed, they keep the rain out.",
 "stands": "The winder is within a hand at about 1.05 m.",
 "cleans": "Blade by blade, salt and dust.",
 "storm": "No shutter here: the glass and blades take the wind and what it carries. Only the laundry is the safe room.",
@@ -2445,7 +2469,7 @@
 "when": "Day and night, the hot months most.",
 "how": "Turn the blades; slide the glass behind for rain and cooling; screen against insects.",
 "what_if": {
-"lies": "From a bed beside them one hears rain and water and feels air.",
+"lies": "With the louvres open, rain and water are heard and air is felt inside; closed, they keep the rain out.",
 "stands": "The winder is within a hand at about 1.05 m.",
 "cleans": "Blade by blade, salt and dust.",
 "storm": "No shutter here: the glass and blades take the wind and what it carries. Only the laundry is the safe room.",
@@ -2482,7 +2506,7 @@
 "when": "Day and night, the hot months most.",
 "how": "Turn the blades; slide the glass behind for rain and cooling; screen against insects.",
 "what_if": {
-"lies": "From a bed beside them one hears rain and water and feels air.",
+"lies": "With the louvres open, rain and water are heard and air is felt inside; closed, they keep the rain out.",
 "stands": "The winder is within a hand at about 1.05 m.",
 "cleans": "Blade by blade, salt and dust.",
 "storm": "No shutter here: the glass and blades take the wind and what it carries. Only the laundry is the safe room.",
@@ -2514,7 +2538,7 @@
 "when": "Day and night, the hot months most.",
 "how": "Turn the blades; slide the glass behind for rain and cooling; screen against insects.",
 "what_if": {
-"lies": "From a bed beside them one hears rain and water and feels air.",
+"lies": "With the louvres open, rain and water are heard and air is felt inside; closed, they keep the rain out.",
 "stands": "The winder is within a hand at about 1.05 m.",
 "cleans": "Blade by blade, salt and dust.",
 "storm": "No shutter here: the glass and blades take the wind and what it carries. Only the laundry is the safe room.",
@@ -2546,7 +2570,7 @@
 "when": "Day and night, the hot months most.",
 "how": "Turn the blades; slide the glass behind for rain and cooling; screen against insects.",
 "what_if": {
-"lies": "From a bed beside them one hears rain and water and feels air.",
+"lies": "With the louvres open, rain and water are heard and air is felt inside; closed, they keep the rain out.",
 "stands": "The winder is within a hand at about 1.05 m.",
 "cleans": "Blade by blade, salt and dust.",
 "storm": "No shutter here: the glass and blades take the wind and what it carries. Only the laundry is the safe room.",
@@ -2578,7 +2602,7 @@
 "when": "Day and night, the hot months most.",
 "how": "Turn the blades; slide the glass behind for rain and cooling; screen against insects.",
 "what_if": {
-"lies": "From a bed beside them one hears rain and water and feels air.",
+"lies": "With the louvres open, rain and water are heard and air is felt inside; closed, they keep the rain out.",
 "stands": "The winder is within a hand at about 1.05 m.",
 "cleans": "Blade by blade, salt and dust.",
 "storm": "No shutter here: the glass and blades take the wind and what it carries. Only the laundry is the safe room.",
@@ -2611,7 +2635,7 @@
 "when": "Day and night, the hot months most.",
 "how": "Turn the blades; slide the glass behind for rain and cooling; screen against insects.",
 "what_if": {
-"lies": "From a bed beside them one hears rain and water and feels air.",
+"lies": "With the louvres open, rain and water are heard and air is felt inside; closed, they keep the rain out.",
 "stands": "The winder is within a hand at about 1.05 m.",
 "cleans": "Blade by blade, salt and dust.",
 "storm": "No shutter here: the glass and blades take the wind and what it carries. Only the laundry is the safe room.",
@@ -2644,7 +2668,7 @@
 "when": "Day and night, the hot months most.",
 "how": "Turn the blades; slide the glass behind for rain and cooling; screen against insects.",
 "what_if": {
-"lies": "From a bed beside them one hears rain and water and feels air.",
+"lies": "With the louvres open, rain and water are heard and air is felt inside; closed, they keep the rain out.",
 "stands": "The winder is within a hand at about 1.05 m.",
 "cleans": "Blade by blade, salt and dust.",
 "storm": "No shutter here: the glass and blades take the wind and what it carries. Only the laundry is the safe room.",
@@ -2690,8 +2714,8 @@
 "when": "Before the storm arrives.",
 "how": "Slide along the track, drop the bolt.",
 "what_if": {
-"lies": "From a bed beside them one hears rain and water and feels air.",
-"stands": "The winder is within a hand at about 1.05 m.",
+"lies": "Shut in a cyclone, they stop what flies; whoever shelters behind them hears the rain.",
+"stands": "Worked by hand from inside: a grip and a bolt, no winder.",
 "cleans": "Blade by blade, salt and dust.",
 "storm": "Closed from inside in a minute or two; test them each November.",
 "salt": "Track and bolts are stainless and are greased yearly."
@@ -4217,13 +4241,17 @@
 "for": [
 "wish:quiet-quality"
 ],
-"why": "Closes the garden and pool store.",
-"here": "On the court end of the store.",
+"why": "Closes the garden and pool store. At the high end of the stair, so that one carries the loungers and the two halves of the umbrella pole in upright, and does not crawl under the lower flight.",
+"here": "On the high end of the store, behind the stair.",
 "by": "design",
 "instead": [
 [
+"at the foot of the stair",
+"one creeps on the knees under the stair beams to reach them"
+],
+[
 "open",
-"hoses lie in view of the court"
+"hoses lie in view"
 ]
 ],
 "who": "Gardener and family.",
@@ -4237,7 +4265,7 @@
 "shape": "Two doors the width of the space."
 },
 {
-"thing": "Store under the stair, hinge \\d+",
+"thing": "Store under the stair, hinge [\\d.]+",
 "for": [
 "part:Store under the stair, door \\d+"
 ],
@@ -4467,7 +4495,7 @@
 "shape": "Follows the land and the edges around it."
 },
 {
-"thing": "Bank of the pond( \\d+)?",
+"thing": "Bank of the pond( \\d+)?(, at the skimmer \\d+( \\d+)?)?",
 "for": [
 "wish:stream"
 ],
@@ -4951,7 +4979,33 @@
 "shape": "Square canvas of 2.5 m on one pole: as large as the two loungers under it."
 },
 {
-"thing": "Umbrella at the pool, (pole|canvas \\d+)",
+"thing": "Umbrella at the pool, pole joint",
+"for": [
+"part:Sun lounger at the pool",
+"wish:low-key-comfort",
+"wish:generations"
+],
+"why": "The pole comes apart here, so that each half of 1.3 m lies in the store under the stair before a storm.",
+"here": "At the middle of the pole, above a seated head.",
+"by": "consequence",
+"who": "Whoever lies there, and whoever watches the children in the water.",
+"when": "Sunny afternoons.",
+"how": "Lift it into its sleeve; take it in before wind.",
+"what_if": {
+"sits": "Shade over both loungers when the sun is high; the loungers move with the hour.",
+"cleans": "Hosed and dried before storing.",
+"storm": "It must come in and go to the stair store, or it flies.",
+"wrong-use": "Left up in a wind it breaks loose."
+},
+"shape": "Square canvas of 2.5 m on one pole: as large as the two loungers under it.",
+"true": [
+{
+"touches": "Umbrella at the pool, pole.*"
+}
+]
+},
+{
+"thing": "Umbrella at the pool, (pole|pole, upper half|canvas \\d+)",
 "for": [
 "part:Sun lounger at the pool",
 "wish:low-key-comfort",
@@ -5217,7 +5271,7 @@
 "shape": "Bends, pools and steps that follow the land, as a creek does; a straight channel would be a drain."
 },
 {
-"thing": "(Water|Rim|Shelf|Bed) of pool 7( \\d+|, \\d+)?",
+"thing": "(Water|Rim|Shelf|Bed) of pool 7( \\d+|, \\d+)?(, at the skimmer \\d+( \\d+)?)?",
 "for": [
 "wish:stream"
 ],
@@ -5664,7 +5718,7 @@
 "shape": "Straight lines at the required height, with no rail or rod to climb."
 },
 {
-"thing": "Glass fence to the pool, right \\d+",
+"thing": "Glass fence to the pool, right(, beyond the gate)? \\d+",
 "for": [
 "wish:quiet-fence",
 "wish:water-behind-gates"
@@ -5829,6 +5883,38 @@
 "shape": "Straight lines at the required height, with no rail or rod to climb."
 },
 {
+"thing": "Gate to the water, pool by the pond",
+"for": [
+"wish:water-behind-gates",
+"wish:quiet-fence"
+],
+"why": "The path along the pond arrives at the pool and goes on: path, loungers, pool and terrace make one round, and nobody turns back.",
+"here": "In the glass on the pond side, where the path arrives.",
+"by": "design",
+"instead": [
+[
+"no gate",
+"the path ends at the glass"
+],
+[
+"a gap",
+"a child walks into the pool"
+]
+],
+"who": "Parents of small children; the owner checks it yearly.",
+"when": "Every day of the year.",
+"how": "Panes in a channel; the gate closes and latches itself.",
+"what_if": {
+"stands": "One leans on it or looks over.",
+"cleans": "Washed or wiped; salt.",
+"child-alone": "The child stays out: the gate closes itself, latch out of reach.",
+"salt": "Salt film weekly; hinges rinsed or they stop closing, which is the danger.",
+"broken": "One pane is replaced alone.",
+"storm": "Toughened panes; debris can break one."
+},
+"shape": "Straight lines at the required height, with no rail or rod to climb."
+},
+{
 "thing": "Gate to the water, pool, (closer|hinge \\d+|latch)",
 "for": [
 "part:Gate to the water, pool"
@@ -5840,6 +5926,21 @@
 {
 "within": 0.05,
 "of": "(Gate to the water, pool|Glass fence.*)"
+}
+]
+},
+{
+"thing": "Gate to the water, pool by the pond, (closer|hinge \\d+|latch)",
+"for": [
+"part:Gate to the water, pool"
+],
+"why": "Close the gate by itself and hold it closed.",
+"here": "On its own leaf, latch on the water side.",
+"by": "consequence",
+"true": [
+{
+"within": 0.05,
+"of": "(Gate to the water, pool by the pond|Glass fence.*)"
 }
 ]
 },
@@ -6298,9 +6399,9 @@
 {
 "thing": "Meter box, (electricity|water)",
 "for": [
-"wish:generations"
+"wish:discreet"
 ],
-"why": "The meter where the supplier reads it without coming in.",
+"why": "The supplier reads the meter from the street, so nobody has to be let in past the discreet front.",
 "here": "In the street wall left of the car gate.",
 "by": "design",
 "instead": [
@@ -6648,11 +6749,11 @@
 ],
 "who": "Swimmers, parents, plumber.",
 "when": "Daily.",
-"how": "Leaf opens for service.",
+"how": "Boards on two posts; nothing opens, one walks round it.",
 "what_if": {
 "cleans": "Hosed or brushed when the rest is.",
 "walks": "Nothing of it stands in a way at head or shin height.",
-"broken": "The unit is reached through the leaf.",
+"broken": "A board is unscrewed and replaced.",
 "salt": "Timber and stainless hinges."
 },
 "shape": "Simple straight shape from stock sizes, only as big as its job needs."
@@ -7798,7 +7899,7 @@
 "for": [
 "wish:water-goes-round"
 ],
-"why": "The way down to the pump and filter.",
+"why": "The way down to the filters. It carries the boards of the deck and lies flush, so that nothing is tripped over or seen.",
 "here": "In the terrace over the chamber.",
 "by": "design",
 "instead": [
@@ -7817,6 +7918,45 @@
 "child-alone": "Locked; a child cannot lift it."
 },
 "shape": "Simple straight shape from stock sizes, only as big as its job needs."
+},
+{
+"thing": "Hatch to the room of the pond, frame",
+"for": [
+"wish:water-goes-round"
+],
+"why": "Carries the lid in the deck, so that it lies flush.",
+"here": "Under the lid.",
+"by": "consequence",
+"who": "Whoever looks after the pumps.",
+"when": "Monthly and when a pump stops.",
+"how": "Unlock, lift, climb down the ladder.",
+"what_if": {
+"cleans": "Hosed or brushed when the rest is.",
+"walks": "Nothing of it stands in a way at head or shin height.",
+"cloudburst": "Rain must not run into the chamber; the tray under the boards catches it.",
+"child-alone": "Locked; a child cannot lift it."
+},
+"shape": "Simple straight shape from stock sizes, only as big as its job needs.",
+"true": [
+{
+"touches": "Hatch to the room of the pond"
+}
+]
+},
+{
+"thing": "Towel at the basin of .*",
+"for": [
+"part:(Toilet.*)"
+],
+"why": "A towel within reach of wet hands.",
+"here": "Beside its basin.",
+"by": "consequence",
+"true": [
+{
+"within": 0.8,
+"of": "Basin.*"
+}
+]
 },
 {
 "thing": "Landing of the closed way",
@@ -9484,7 +9624,6 @@
 "what_if": {
 "stands": "Reached standing; the low and the high ends need a bend or a step.",
 "cleans": "Emptied and wiped twice a year.",
-"works": "The laundry's own things are within a few steps.",
 "life-changes": "It is movable: the room goes back to a bedroom or study."
 },
 "shape": "Fitted to the space left there."
@@ -9776,7 +9915,6 @@
 "what_if": {
 "stands": "Reached standing; the low and the high ends need a bend or a step.",
 "cleans": "Emptied and wiped twice a year.",
-"works": "The laundry's own things are within a few steps.",
 "life-changes": "It is movable: the room goes back to a bedroom or study."
 },
 "shape": "Fitted to the space left there."
@@ -10641,7 +10779,6 @@
 "what_if": {
 "stands": "Reached standing; the low and the high ends need a bend or a step.",
 "cleans": "Emptied and wiped twice a year.",
-"works": "The laundry's own things are within a few steps.",
 "full-house": "Twelve sit; for twenty a second table is borrowed, and there is no place drawn for it.",
 "storm": "Chairs and table go indoors; the top cannot be carried in through the doors (living check)."
 },
@@ -10704,34 +10841,8 @@
 "what_if": {
 "stands": "Reached standing; the low and the high ends need a bend or a step.",
 "cleans": "Emptied and wiped twice a year.",
-"works": "The laundry's own things are within a few steps.",
 "power-out": "Washing waits; the lines work without power.",
 "full-house": "15 m of line where 24 m is asked: a dryer makes up the rest."
-},
-"shape": "Fitted to the space left there."
-},
-{
-"thing": "Store\\ under\\ the\\ stair,\\ shelf",
-"for": [
-"wish:quiet-quality"
-],
-"why": "Pool things off the floor.",
-"here": "At the back of the stair store.",
-"by": "design",
-"instead": [
-[
-"floor",
-"everything in a heap"
-]
-],
-"who": "Family.",
-"when": "Pool season.",
-"how": "Put things back on it.",
-"what_if": {
-"stands": "Reached standing; the low and the high ends need a bend or a step.",
-"cleans": "Emptied and wiped twice a year.",
-"works": "The laundry's own things are within a few steps.",
-"cloudburst": "The shelf keeps things above water on the paving."
 },
 "shape": "Fitted to the space left there."
 },
@@ -10898,9 +11009,7 @@
 "when": "Every sunny hour.",
 "how": "Washed by rain, hosed yearly.",
 "what_if": {
-"lies": "A fan or unit over a bed: air must not blow cold on a face all night.",
-"cleans": "Filters and blades cleaned monthly.",
-"works": "Heard while one works near it.",
+"cleans": "Rain washes them; hosed yearly, and the glass looked over for cracks.",
 "storm": "Held by rails on the seams; tested ratings belong to the maker.",
 "power-out": "With the battery they keep the essentials; 67 of 72 hours as checked.",
 "salt": "Clamps corrode; look yearly."
@@ -10944,9 +11053,9 @@
 "when": "Hot, damp weeks.",
 "how": "Remote control; filters washed monthly.",
 "what_if": {
-"lies": "A fan or unit over a bed: air must not blow cold on a face all night.",
-"cleans": "Filters and blades cleaned monthly.",
-"works": "Heard while one works near it.",
+"lies": "Stands in the front garden, far from every bed: its hum does not reach a pillow.",
+"cleans": "The coil is rinsed at the yearly service; the filters that are washed sit in the indoor units.",
+"works": "Heard in the front garden while it runs; whoever services it kneels on the stone before it.",
 "power-out": "Cooling stops; fans and louvres remain.",
 "salt": "Outdoor coils corrode by the sea: coated coils, rinsed.",
 "broken": "One outdoor unit failing takes half the rooms."
@@ -11005,9 +11114,8 @@
 "when": "Hot, damp weeks.",
 "how": "Remote control; filters washed monthly.",
 "what_if": {
-"lies": "A fan or unit over a bed: air must not blow cold on a face all night.",
-"cleans": "Filters and blades cleaned monthly.",
-"works": "Heard while one works near it.",
+"cleans": "The filter comes out from under the front cover and is washed monthly, from a step.",
+"works": "Heard on its high speed; turned low for a talk or for desk work.",
 "power-out": "Cooling stops; fans and louvres remain.",
 "salt": "Outdoor coils corrode by the sea: coated coils, rinsed.",
 "broken": "One outdoor unit failing takes half the rooms."
@@ -11036,9 +11144,9 @@
 "when": "Hot, damp weeks.",
 "how": "Remote control; filters washed monthly.",
 "what_if": {
-"lies": "A fan or unit over a bed: air must not blow cold on a face all night.",
-"cleans": "Filters and blades cleaned monthly.",
-"works": "Heard while one works near it.",
+"lies": "Its louvre is set along the ceiling for the night, so that cold air does not fall on the pillow; off is one button on the remote.",
+"cleans": "The filter comes out from under the front cover and is washed monthly, from a step.",
+"works": "Heard on its high speed; turned low for a talk or for desk work.",
 "power-out": "Cooling stops; fans and louvres remain.",
 "salt": "Outdoor coils corrode by the sea: coated coils, rinsed.",
 "broken": "One outdoor unit failing takes half the rooms."
@@ -11067,9 +11175,9 @@
 "when": "Hot, damp weeks.",
 "how": "Remote control; filters washed monthly.",
 "what_if": {
-"lies": "A fan or unit over a bed: air must not blow cold on a face all night.",
-"cleans": "Filters and blades cleaned monthly.",
-"works": "Heard while one works near it.",
+"lies": "Its louvre is set along the ceiling for the night, so that cold air does not fall on the pillow; off is one button on the remote.",
+"cleans": "The filter comes out from under the front cover and is washed monthly, from a step.",
+"works": "Heard on its high speed; turned low for a talk or for desk work.",
 "power-out": "Cooling stops; fans and louvres remain.",
 "salt": "Outdoor coils corrode by the sea: coated coils, rinsed.",
 "broken": "One outdoor unit failing takes half the rooms."
@@ -11098,9 +11206,9 @@
 "when": "Hot, damp weeks.",
 "how": "Remote control; filters washed monthly.",
 "what_if": {
-"lies": "A fan or unit over a bed: air must not blow cold on a face all night.",
-"cleans": "Filters and blades cleaned monthly.",
-"works": "Heard while one works near it.",
+"lies": "Its louvre is set along the ceiling for the night, so that cold air does not fall on the pillow; off is one button on the remote.",
+"cleans": "The filter comes out from under the front cover and is washed monthly, from a step.",
+"works": "Heard on its high speed; turned low for a talk or for desk work.",
 "power-out": "Cooling stops; fans and louvres remain.",
 "salt": "Outdoor coils corrode by the sea: coated coils, rinsed.",
 "broken": "One outdoor unit failing takes half the rooms."
@@ -11129,9 +11237,9 @@
 "when": "Hot, damp weeks.",
 "how": "Remote control; filters washed monthly.",
 "what_if": {
-"lies": "A fan or unit over a bed: air must not blow cold on a face all night.",
-"cleans": "Filters and blades cleaned monthly.",
-"works": "Heard while one works near it.",
+"lies": "Its louvre is set along the ceiling for the night, so that cold air does not fall on the pillow; off is one button on the remote.",
+"cleans": "The filter comes out from under the front cover and is washed monthly, from a step.",
+"works": "Heard on its high speed; turned low for a talk or for desk work.",
 "power-out": "Cooling stops; fans and louvres remain.",
 "salt": "Outdoor coils corrode by the sea: coated coils, rinsed.",
 "broken": "One outdoor unit failing takes half the rooms."
@@ -11160,9 +11268,9 @@
 "when": "Hot, damp weeks.",
 "how": "Remote control; filters washed monthly.",
 "what_if": {
-"lies": "A fan or unit over a bed: air must not blow cold on a face all night.",
-"cleans": "Filters and blades cleaned monthly.",
-"works": "Heard while one works near it.",
+"lies": "Its louvre is set along the ceiling for the night, so that cold air does not fall on the pillow; off is one button on the remote.",
+"cleans": "The filter comes out from under the front cover and is washed monthly, from a step.",
+"works": "Heard on its high speed; turned low for a talk or for desk work.",
 "power-out": "Cooling stops; fans and louvres remain.",
 "salt": "Outdoor coils corrode by the sea: coated coils, rinsed.",
 "broken": "One outdoor unit failing takes half the rooms."
@@ -11191,9 +11299,9 @@
 "when": "Hot, damp weeks.",
 "how": "Remote control; filters washed monthly.",
 "what_if": {
-"lies": "A fan or unit over a bed: air must not blow cold on a face all night.",
-"cleans": "Filters and blades cleaned monthly.",
-"works": "Heard while one works near it.",
+"lies": "Its louvre is set along the ceiling for the night, so that cold air does not fall on the pillow; off is one button on the remote.",
+"cleans": "The filter comes out from under the front cover and is washed monthly, from a step.",
+"works": "Heard on its high speed; turned low for a talk or for desk work.",
 "power-out": "Cooling stops; fans and louvres remain.",
 "salt": "Outdoor coils corrode by the sea: coated coils, rinsed.",
 "broken": "One outdoor unit failing takes half the rooms."
@@ -11222,9 +11330,8 @@
 "when": "Hot, damp weeks.",
 "how": "Remote control; filters washed monthly.",
 "what_if": {
-"lies": "A fan or unit over a bed: air must not blow cold on a face all night.",
-"cleans": "Filters and blades cleaned monthly.",
-"works": "Heard while one works near it.",
+"cleans": "The filter comes out from under the front cover and is washed monthly, from a step.",
+"works": "Heard on its high speed; turned low for a talk or for desk work.",
 "power-out": "Cooling stops; fans and louvres remain.",
 "salt": "Outdoor coils corrode by the sea: coated coils, rinsed.",
 "broken": "One outdoor unit failing takes half the rooms."
@@ -11253,9 +11360,8 @@
 "when": "Hot, damp weeks.",
 "how": "Remote control; filters washed monthly.",
 "what_if": {
-"lies": "A fan or unit over a bed: air must not blow cold on a face all night.",
-"cleans": "Filters and blades cleaned monthly.",
-"works": "Heard while one works near it.",
+"cleans": "The filter comes out from under the front cover and is washed monthly, from a step.",
+"works": "Heard on its high speed; turned low for a talk or for desk work.",
 "power-out": "Cooling stops; fans and louvres remain.",
 "salt": "Outdoor coils corrode by the sea: coated coils, rinsed.",
 "broken": "One outdoor unit failing takes half the rooms."
@@ -11284,9 +11390,8 @@
 "when": "Hot, damp weeks.",
 "how": "Remote control; filters washed monthly.",
 "what_if": {
-"lies": "A fan or unit over a bed: air must not blow cold on a face all night.",
-"cleans": "Filters and blades cleaned monthly.",
-"works": "Heard while one works near it.",
+"cleans": "The filter comes out from under the front cover and is washed monthly, from a step.",
+"works": "Heard on its high speed; turned low for a talk or for desk work.",
 "power-out": "Cooling stops; fans and louvres remain.",
 "salt": "Outdoor coils corrode by the sea: coated coils, rinsed.",
 "broken": "One outdoor unit failing takes half the rooms."
@@ -11316,9 +11421,8 @@
 "when": "Hot months.",
 "how": "Switch or remote; dusted.",
 "what_if": {
-"lies": "A fan or unit over a bed: air must not blow cold on a face all night.",
-"cleans": "Filters and blades cleaned monthly.",
-"works": "Heard while one works near it.",
+"cleans": "Blades wiped from a step ladder, monthly in the dry season; it has no filter.",
+"works": "Loose paper lifts at high speed: turned down while one writes or serves.",
 "still-heat": "The main relief without cooling.",
 "power-out": "Runs only if its circuit is on the battery.",
 "wrong-use": "Hangs low where ceilings are 2.4 m or less."
@@ -11348,9 +11452,9 @@
 "when": "Hot months.",
 "how": "Switch or remote; dusted.",
 "what_if": {
-"lies": "A fan or unit over a bed: air must not blow cold on a face all night.",
-"cleans": "Filters and blades cleaned monthly.",
-"works": "Heard while one works near it.",
+"lies": "Turned to its lowest speed for the night, or off: a sleeper or somebody ill is not left in a draught.",
+"cleans": "Blades wiped from a step ladder, monthly in the dry season; it has no filter.",
+"works": "Loose paper lifts at high speed: turned down while one writes or serves.",
 "still-heat": "The main relief without cooling.",
 "power-out": "Runs only if its circuit is on the battery.",
 "wrong-use": "Hangs low where ceilings are 2.4 m or less."
@@ -11380,9 +11484,9 @@
 "when": "Hot months.",
 "how": "Switch or remote; dusted.",
 "what_if": {
-"lies": "A fan or unit over a bed: air must not blow cold on a face all night.",
-"cleans": "Filters and blades cleaned monthly.",
-"works": "Heard while one works near it.",
+"lies": "Turned to its lowest speed for the night, or off: a sleeper or somebody ill is not left in a draught.",
+"cleans": "Blades wiped from a step ladder, monthly in the dry season; it has no filter.",
+"works": "Loose paper lifts at high speed: turned down while one writes or serves.",
 "still-heat": "The main relief without cooling.",
 "power-out": "Runs only if its circuit is on the battery.",
 "wrong-use": "Hangs low where ceilings are 2.4 m or less."
@@ -11412,9 +11516,9 @@
 "when": "Hot months.",
 "how": "Switch or remote; dusted.",
 "what_if": {
-"lies": "A fan or unit over a bed: air must not blow cold on a face all night.",
-"cleans": "Filters and blades cleaned monthly.",
-"works": "Heard while one works near it.",
+"lies": "Turned to its lowest speed for the night, or off: a sleeper or somebody ill is not left in a draught.",
+"cleans": "Blades wiped from a step ladder, monthly in the dry season; it has no filter.",
+"works": "Loose paper lifts at high speed: turned down while one writes or serves.",
 "still-heat": "The main relief without cooling.",
 "power-out": "Runs only if its circuit is on the battery.",
 "wrong-use": "Hangs low where ceilings are 2.4 m or less."
@@ -11444,9 +11548,9 @@
 "when": "Hot months.",
 "how": "Switch or remote; dusted.",
 "what_if": {
-"lies": "A fan or unit over a bed: air must not blow cold on a face all night.",
-"cleans": "Filters and blades cleaned monthly.",
-"works": "Heard while one works near it.",
+"lies": "Turned to its lowest speed for the night, or off: a sleeper or somebody ill is not left in a draught.",
+"cleans": "Blades wiped from a step ladder, monthly in the dry season; it has no filter.",
+"works": "Loose paper lifts at high speed: turned down while one writes or serves.",
 "still-heat": "The main relief without cooling.",
 "power-out": "Runs only if its circuit is on the battery.",
 "wrong-use": "Hangs low where ceilings are 2.4 m or less."
@@ -11476,9 +11580,9 @@
 "when": "Hot months.",
 "how": "Switch or remote; dusted.",
 "what_if": {
-"lies": "A fan or unit over a bed: air must not blow cold on a face all night.",
-"cleans": "Filters and blades cleaned monthly.",
-"works": "Heard while one works near it.",
+"lies": "Turned to its lowest speed for the night, or off: a sleeper or somebody ill is not left in a draught.",
+"cleans": "Blades wiped from a step ladder, monthly in the dry season; it has no filter.",
+"works": "Loose paper lifts at high speed: turned down while one writes or serves.",
 "still-heat": "The main relief without cooling.",
 "power-out": "Runs only if its circuit is on the battery.",
 "wrong-use": "Hangs low where ceilings are 2.4 m or less."
@@ -11508,9 +11612,9 @@
 "when": "Hot months.",
 "how": "Switch or remote; dusted.",
 "what_if": {
-"lies": "A fan or unit over a bed: air must not blow cold on a face all night.",
-"cleans": "Filters and blades cleaned monthly.",
-"works": "Heard while one works near it.",
+"lies": "Turned to its lowest speed for the night, or off: a sleeper or somebody ill is not left in a draught.",
+"cleans": "Blades wiped from a step ladder, monthly in the dry season; it has no filter.",
+"works": "Loose paper lifts at high speed: turned down while one writes or serves.",
 "still-heat": "The main relief without cooling.",
 "power-out": "Runs only if its circuit is on the battery.",
 "wrong-use": "Hangs low where ceilings are 2.4 m or less."
@@ -11540,9 +11644,8 @@
 "when": "Hot months.",
 "how": "Switch or remote; dusted.",
 "what_if": {
-"lies": "A fan or unit over a bed: air must not blow cold on a face all night.",
-"cleans": "Filters and blades cleaned monthly.",
-"works": "Heard while one works near it.",
+"cleans": "Blades wiped from a step ladder, monthly in the dry season; it has no filter.",
+"works": "Loose paper lifts at high speed: turned down while one writes or serves.",
 "still-heat": "The main relief without cooling.",
 "power-out": "Runs only if its circuit is on the battery.",
 "wrong-use": "Hangs low where ceilings are 2.4 m or less."
@@ -11572,9 +11675,8 @@
 "when": "Hot months.",
 "how": "Switch or remote; dusted.",
 "what_if": {
-"lies": "A fan or unit over a bed: air must not blow cold on a face all night.",
-"cleans": "Filters and blades cleaned monthly.",
-"works": "Heard while one works near it.",
+"cleans": "Blades wiped from a step ladder, monthly in the dry season; it has no filter.",
+"works": "Loose paper lifts at high speed: turned down while one writes or serves.",
 "still-heat": "The main relief without cooling.",
 "power-out": "Runs only if its circuit is on the battery.",
 "wrong-use": "Hangs low where ceilings are 2.4 m or less."
@@ -11604,9 +11706,8 @@
 "when": "Hot months.",
 "how": "Switch or remote; dusted.",
 "what_if": {
-"lies": "A fan or unit over a bed: air must not blow cold on a face all night.",
-"cleans": "Filters and blades cleaned monthly.",
-"works": "Heard while one works near it.",
+"cleans": "Blades wiped from a step ladder, monthly in the dry season; it has no filter.",
+"works": "Loose paper lifts at high speed: turned down while one writes or serves.",
 "still-heat": "The main relief without cooling.",
 "power-out": "Runs only if its circuit is on the battery.",
 "wrong-use": "Hangs low where ceilings are 2.4 m or less."
@@ -11636,9 +11737,8 @@
 "when": "Hot months.",
 "how": "Switch or remote; dusted.",
 "what_if": {
-"lies": "A fan or unit over a bed: air must not blow cold on a face all night.",
-"cleans": "Filters and blades cleaned monthly.",
-"works": "Heard while one works near it.",
+"cleans": "Blades wiped from a step ladder, monthly in the dry season; it has no filter.",
+"works": "Loose paper lifts at high speed: turned down while one writes or serves.",
 "still-heat": "The main relief without cooling.",
 "power-out": "Runs only if its circuit is on the battery.",
 "wrong-use": "Hangs low where ceilings are 2.4 m or less."
@@ -11668,9 +11768,8 @@
 "when": "Hot months.",
 "how": "Switch or remote; dusted.",
 "what_if": {
-"lies": "A fan or unit over a bed: air must not blow cold on a face all night.",
-"cleans": "Filters and blades cleaned monthly.",
-"works": "Heard while one works near it.",
+"cleans": "Blades wiped from a step ladder, monthly in the dry season; it has no filter.",
+"works": "Loose paper lifts at high speed: turned down while one writes or serves.",
 "still-heat": "The main relief without cooling.",
 "power-out": "Runs only if its circuit is on the battery.",
 "wrong-use": "Hangs low where ceilings are 2.4 m or less."
@@ -11695,9 +11794,8 @@
 "when": "Grilling.",
 "how": "Draws by itself; wiped.",
 "what_if": {
-"lies": "A fan or unit over a bed: air must not blow cold on a face all night.",
-"cleans": "Filters and blades cleaned monthly.",
-"works": "Heard while one works near it.",
+"cleans": "Grease is wiped from the underside after grilling; it draws by itself, with nothing that turns.",
+"works": "Silent: the cook stands under it and hears the table.",
 "storm": "The cowl must be fixed against wind."
 },
 "shape": "A bought size; nothing is made specially."
@@ -11774,9 +11872,9 @@
 {
 "thing": "(Fire blanket|Extinguisher) of the kitchen",
 "for": [
-"wish:generations"
+"wish:water-behind-gates"
 ],
-"why": "A pan that burns is put out in the first minute.",
+"why": "A pan that burns is put out in the first minute, so that the house stays the safe place for a child that it is meant to be.",
 "here": "By the way out, not over the flames.",
 "by": "design",
 "instead": [
@@ -11799,9 +11897,8 @@
 "when": "The first minute of a fire.",
 "how": "Pull the tabs, or pull the pin and aim low.",
 "what_if": {
-"lies": "A fan or unit over a bed: air must not blow cold on a face all night.",
-"cleans": "Filters and blades cleaned monthly.",
-"works": "Heard while one works near it.",
+"cleans": "Wiped with the wall beside it; the gauge and seal of the extinguisher are looked at then.",
+"works": "In sight of whoever cooks, on the way out of the kitchen.",
 "fire": "One per kitchen, by the way out; checked yearly."
 },
 "shape": "A bought size; nothing is made specially."
@@ -11809,9 +11906,9 @@
 {
 "thing": "(Fire blanket|Extinguisher) of the second kitchen",
 "for": [
-"wish:generations"
+"wish:water-behind-gates"
 ],
-"why": "A pan that burns is put out in the first minute.",
+"why": "A pan that burns is put out in the first minute, so that the house stays the safe place for a child that it is meant to be.",
 "here": "By the way out, not over the flames.",
 "by": "design",
 "instead": [
@@ -11834,9 +11931,8 @@
 "when": "The first minute of a fire.",
 "how": "Pull the tabs, or pull the pin and aim low.",
 "what_if": {
-"lies": "A fan or unit over a bed: air must not blow cold on a face all night.",
-"cleans": "Filters and blades cleaned monthly.",
-"works": "Heard while one works near it.",
+"cleans": "Wiped with the wall beside it; the gauge and seal of the extinguisher are looked at then.",
+"works": "In sight of whoever cooks, on the way out of the kitchen.",
 "fire": "One per kitchen, by the way out; checked yearly."
 },
 "shape": "A bought size; nothing is made specially."
@@ -12182,7 +12278,88 @@
 "what_if": {
 "stands": "Within reach of who stands or sits there.",
 "cleans": "Limescale and mould wiped weekly.",
-"old-age": "Rails and a seat for the grandparents only; the others can be fitted later into block walls.",
+"old-age": "Rails and a seat for the grandparents only. A rail added later in a stud wall needs a stud or 12 mm plywood behind the board, which is not drawn yet; a block wall takes it anywhere.",
+"wrong-use": "Somebody hangs on a towel rail: it gives way."
+},
+"shape": "Sized to the shower."
+},
+{
+"thing": "Shower door of the parents, (hinge \\d+|handle)",
+"for": [
+"wish:generations",
+"wish:materials-that-one-would-build"
+],
+"why": "Hang the shower door and open it.",
+"here": "On the leaf itself.",
+"by": "consequence",
+"who": "Bathers, the old most.",
+"when": "Daily.",
+"how": "Used, wiped, curtain washed.",
+"what_if": {
+"stands": "Within reach of who stands or sits there.",
+"cleans": "Limescale and mould wiped weekly.",
+"old-age": "Rails and a seat for the grandparents only. A rail added later in a stud wall needs a stud or 12 mm plywood behind the board, which is not drawn yet; a block wall takes it anywhere.",
+"wrong-use": "Somebody hangs on a towel rail: it gives way."
+},
+"shape": "Sized to the shower.",
+"true": [
+{
+"touches": "Shower door of the parents.*"
+}
+]
+},
+{
+"thing": "Shower door of the parents",
+"for": [
+"wish:generations",
+"wish:materials-that-one-would-build"
+],
+"why": "The way into the shower; shut while it runs, so that the clothes across the room stay dry.",
+"here": "In the side towards the wardrobes; it opens outwards.",
+"by": "design",
+"instead": [
+[
+"an open side",
+"the wardrobes stand in the steam"
+]
+],
+"who": "Bathers, the old most.",
+"when": "Daily.",
+"how": "Used, wiped, curtain washed.",
+"what_if": {
+"stands": "Within reach of who stands or sits there.",
+"cleans": "Limescale and mould wiped weekly.",
+"old-age": "Rails and a seat for the grandparents only. A rail added later in a stud wall needs a stud or 12 mm plywood behind the board, which is not drawn yet; a block wall takes it anywhere.",
+"wrong-use": "Somebody hangs on a towel rail: it gives way."
+},
+"shape": "Sized to the shower."
+},
+{
+"thing": "Shower glass of the parents, side (channel|pane)",
+"for": [
+"wish:generations",
+"wish:materials-that-one-would-build"
+],
+"why": "Keeps the spray and much of the steam of the shower from the wardrobes across the room.",
+"here": "Between the shower and the side of the wardrobes.",
+"by": "design",
+"instead": [
+[
+"a curtain",
+"it sticks and moulds"
+],
+[
+"nothing",
+"linen and leather mildew"
+]
+],
+"who": "Bathers, the old most.",
+"when": "Daily.",
+"how": "Used, wiped, curtain washed.",
+"what_if": {
+"stands": "Within reach of who stands or sits there.",
+"cleans": "Limescale and mould wiped weekly.",
+"old-age": "Rails and a seat for the grandparents only. A rail added later in a stud wall needs a stud or 12 mm plywood behind the board, which is not drawn yet; a block wall takes it anywhere.",
 "wrong-use": "Somebody hangs on a towel rail: it gives way."
 },
 "shape": "Sized to the shower."
@@ -12212,7 +12389,7 @@
 "what_if": {
 "stands": "Within reach of who stands or sits there.",
 "cleans": "Limescale and mould wiped weekly.",
-"old-age": "Rails and a seat for the grandparents only; the others can be fitted later into block walls.",
+"old-age": "Rails and a seat for the grandparents only. A rail added later in a stud wall needs a stud or 12 mm plywood behind the board, which is not drawn yet; a block wall takes it anywhere.",
 "wrong-use": "Somebody hangs on a towel rail: it gives way."
 },
 "shape": "Sized to the shower."
@@ -12242,7 +12419,7 @@
 "what_if": {
 "stands": "Within reach of who stands or sits there.",
 "cleans": "Limescale and mould wiped weekly.",
-"old-age": "Rails and a seat for the grandparents only; the others can be fitted later into block walls.",
+"old-age": "Rails and a seat for the grandparents only. A rail added later in a stud wall needs a stud or 12 mm plywood behind the board, which is not drawn yet; a block wall takes it anywhere.",
 "wrong-use": "Somebody hangs on a towel rail: it gives way."
 },
 "shape": "Sized to the shower."
@@ -12272,7 +12449,7 @@
 "what_if": {
 "stands": "Within reach of who stands or sits there.",
 "cleans": "Limescale and mould wiped weekly.",
-"old-age": "Rails and a seat for the grandparents only; the others can be fitted later into block walls.",
+"old-age": "Rails and a seat for the grandparents only. A rail added later in a stud wall needs a stud or 12 mm plywood behind the board, which is not drawn yet; a block wall takes it anywhere.",
 "wrong-use": "Somebody hangs on a towel rail: it gives way."
 },
 "shape": "Sized to the shower."
@@ -12302,7 +12479,7 @@
 "what_if": {
 "stands": "Within reach of who stands or sits there.",
 "cleans": "Limescale and mould wiped weekly.",
-"old-age": "Rails and a seat for the grandparents only; the others can be fitted later into block walls.",
+"old-age": "Rails and a seat for the grandparents only. A rail added later in a stud wall needs a stud or 12 mm plywood behind the board, which is not drawn yet; a block wall takes it anywhere.",
 "wrong-use": "Somebody hangs on a towel rail: it gives way."
 },
 "shape": "Sized to the shower."
@@ -12328,7 +12505,7 @@
 "what_if": {
 "stands": "Within reach of who stands or sits there.",
 "cleans": "Limescale and mould wiped weekly.",
-"old-age": "Rails and a seat for the grandparents only; the others can be fitted later into block walls.",
+"old-age": "Rails and a seat for the grandparents only. A rail added later in a stud wall needs a stud or 12 mm plywood behind the board, which is not drawn yet; a block wall takes it anywhere.",
 "wrong-use": "Somebody hangs on a towel rail: it gives way."
 },
 "shape": "Sized to the shower."
@@ -12338,12 +12515,12 @@
 "for": [
 "part:(Toilet.*)"
 ],
-"why": "Paper within reach of who sits.",
-"here": "Beside its pan.",
+"why": "Paper at the side or before who sits, reached without turning round.",
+"here": "Beside its pan: on a wall, on the side of the vanity, or at the end of an arm from the wall behind.",
 "by": "consequence",
 "true": [
 {
-"within": 0.6,
+"within": 0.75,
 "of": "Toilet.*"
 }
 ]
@@ -12384,13 +12561,13 @@
 "walks": "Flat to the wall or out of the way: nothing to hit in passing.",
 "stands": "Reached or seen standing; hooks also low for children.",
 "cleans": "Dusted or wiped.",
-"old-age": "Rails and a seat for the grandparents only; the others can be fitted later into block walls.",
+"old-age": "Rails and a seat for the grandparents only. A rail added later in a stud wall needs a stud or 12 mm plywood behind the board, which is not drawn yet; a block wall takes it anywhere.",
 "wrong-use": "Somebody hangs on a towel rail: it gives way."
 },
 "shape": "Common size for its place."
 },
 {
-"thing": "Hooks, (bath \\d|bath of the (guests|grandparents|helper)|upper bath)",
+"thing": "Hooks, (bath \\d|bath of the (guests|grandparents|helper)|upper bath|robes of the parents)",
 "for": [
 "wish:generations"
 ],
@@ -12410,7 +12587,7 @@
 "walks": "Flat to the wall or out of the way: nothing to hit in passing.",
 "stands": "Reached or seen standing; hooks also low for children.",
 "cleans": "Dusted or wiped.",
-"old-age": "Rails and a seat for the grandparents only; the others can be fitted later into block walls.",
+"old-age": "Rails and a seat for the grandparents only. A rail added later in a stud wall needs a stud or 12 mm plywood behind the board, which is not drawn yet; a block wall takes it anywhere.",
 "wrong-use": "Somebody hangs on a towel rail: it gives way."
 },
 "shape": "Common size for its place."
@@ -12476,7 +12653,7 @@
 "what_if": {
 "stands": "Within reach of who stands or sits there.",
 "cleans": "Limescale and mould wiped weekly.",
-"old-age": "Rails and a seat for the grandparents only; the others can be fitted later into block walls.",
+"old-age": "Rails and a seat for the grandparents only. A rail added later in a stud wall needs a stud or 12 mm plywood behind the board, which is not drawn yet; a block wall takes it anywhere.",
 "wrong-use": "Somebody hangs on a towel rail: it gives way."
 },
 "shape": "Sized to the shower."
@@ -12501,7 +12678,7 @@
 "what_if": {
 "stands": "Within reach of who stands or sits there.",
 "cleans": "Limescale and mould wiped weekly.",
-"old-age": "Rails and a seat for the grandparents only; the others can be fitted later into block walls.",
+"old-age": "Rails and a seat for the grandparents only. A rail added later in a stud wall needs a stud or 12 mm plywood behind the board, which is not drawn yet; a block wall takes it anywhere.",
 "wrong-use": "Somebody hangs on a towel rail: it gives way."
 },
 "shape": "Sized to the shower."
@@ -12551,7 +12728,6 @@
 "what_if": {
 "stands": "Reached standing; the low and the high ends need a bend or a step.",
 "cleans": "Emptied and wiped twice a year.",
-"works": "The laundry's own things are within a few steps.",
 "full-house": "Too few hooks and seats for twenty."
 },
 "shape": "Fitted to the space left there."
@@ -12682,7 +12858,6 @@
 "what_if": {
 "stands": "Reached standing; the low and the high ends need a bend or a step.",
 "cleans": "Emptied and wiped twice a year.",
-"works": "The laundry's own things are within a few steps.",
 "broken": "Boxes are changed from a step.",
 "still-heat": "Closed cupboard gets warm: needs slots."
 },
@@ -12822,6 +12997,45 @@
 {
 "within": 0.3,
 "of": "(Roof .*|Wall .*|Gutter.*)"
+}
+]
+},
+{
+"thing": "Fascia (suites|grandparents|second_kitchen), end under the higher roof \\d+",
+"for": [
+"part:Roof .*"
+],
+"why": "Closes the end of a lower roof where it runs in under the higher one: from the street side one looked between its lining and its sheet, and birds would have moved in.",
+"here": "At the step of the terraces, beside the outer walls. Between the walls the wall itself closes the roof.",
+"by": "consequence",
+"instead": [
+[
+"leave it to the wall",
+"the eave reaches past the wall, and its end stays open"
+]
+],
+"true": [
+{
+"within": 0.05,
+"of": "Roof (suites|grandparents|second_kitchen), .*"
+}
+]
+},
+{
+"thing": "Cover strip below the ceiling, .*",
+"for": [
+"part:Flat ceiling, .*"
+],
+"why": "Hides the raw boards above a wall that ends below the ceiling, because the roof comes low there.",
+"here": "On top of that wall, flush with its face in the room.",
+"by": "consequence",
+"true": [
+{
+"within": 0.06,
+"of": "Flat ceiling, .*"
+},
+{
+"touches": "Wall .*"
 }
 ]
 },
@@ -13148,7 +13362,7 @@
 }
 },
 {
-"thing": "Bed between the dining place and the pond",
+"thing": "Bed between the dining place and the pond( \\d+)?(, at the skimmer \\d+( \\d+)?)?",
 "for": [
 "wish:stream",
 "wish:water-behind-gates",
@@ -13181,7 +13395,7 @@
 }
 },
 {
-"thing": "Wall that holds the bed at the dining place(, between the weep holes( \\d+)?|, head)?",
+"thing": "Wall that holds the bed at the dining place(, between the weep holes|, head)?( \\d+)?(, at the skimmer \\d+( \\d+)?)?",
 "for": [
 "wish:stream",
 "wish:dining-half-outside"
@@ -13201,7 +13415,7 @@
 ]
 },
 {
-"thing": "Drain of pebbles behind the wall of the bed",
+"thing": "Drain of pebbles behind the wall of the bed( \\d+)?(, at the skimmer \\d+( \\d+)?)?",
 "for": [
 "part:Wall that holds the bed at the dining place.*"
 ],

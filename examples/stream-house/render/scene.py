@@ -375,7 +375,8 @@ for part, tag, material, me in read(SRC):
     o = bpy.data.objects.new(part, me)
     o["built"] = True  # and not grown: a name is no proof, Blender shortens it
     me.materials.clear()
-    if PHOTO and material == "Timber" and tag[:2] in ("02", "04", "05", "07", "08"):
+    in_the_deck = part.startswith(("Cover of the pond room", "Lid over the spindle"))  # what lies flush in its boards has weathered with them
+    if PHOTO and material == "Timber" and (in_the_deck or tag[:2] in ("02", "04", "05", "07", "08")):
         material = "Timber outside"  # sun and rain have been at it for some years
     if PHOTO and material == "Wall" and tag[:2] == "08":  # the garden walls in the tone of the house: beside a path a white wall blinds
         material = "Wall outside"

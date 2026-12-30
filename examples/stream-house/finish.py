@@ -126,6 +126,31 @@ def bedside(w=0.45):
     )
 
 
+def towel_ring():
+    """A short rail with a towel on it, beside a basin: within reach of wet hands"""
+    return define(
+        "Towel ring with a towel",
+        [
+            block("plate", METAL, 0.075, 0.105, 0.056, 0.064, 0.29, 0.33),
+            block("arm", METAL, 0.083, 0.097, 0.018, 0.056, 0.303, 0.317),
+            block("bar", METAL, 0.0, 0.18, 0.018, 0.032, 0.305, 0.317),
+            block("towel", "Linen", 0.015, 0.165, 0.005, 0.045, 0.0, 0.305),
+        ],
+    )
+
+
+def paper_on_an_arm():
+    """Where no wall or side of a cupboard stands beside the pan: an arm brings the roll from the wall behind to where the hand is"""
+    return define(
+        "Paper holder on an arm",
+        [
+            block("foot", "Bronze", 0.076, 0.106, 0.443, 0.450, 0.035, 0.080),
+            block("arm", "Bronze", 0.085, 0.097, 0.050, 0.443, 0.050, 0.062),
+            block("roll", "Paper", 0.0, 0.11, 0.0, 0.11, 0.0, 0.11),
+        ],
+    )
+
+
 def stool():
     legs = [
         solids.solid(
@@ -401,25 +426,78 @@ def baths(use):
             M + 0.03,
             M + 2.05,
         )
-    # paper by each pan, within reach of who sits there: on the wall, or on the side of the vanity
-    for name, back, wall, start, floor in (
-        ("the parents", "street", 31.655, 4.16, D),
-        ("the grandparents", "sea", 24.145, 12.76, M),
-        ("the guests", "sea", 19.945, 12.50, M),
-        ("bath 1", "stream", P.BATHS - 0.055, 20.82, M),
-        ("bath 2", "sea", 21.25, 4.12, M),  # on the side of the vanity: no wall stands beside this pan
-        ("the helper", "stream", P.W2 - 0.055, 12.66, A),
-        ("the WC", "stream", 4.12, 31.12, D),  # likewise
+    # paper by each pan, at the side or before whoever sits, reached without turning: on a wall, on the side of the vanity, or on an arm
+    holder = define(
+        "Paper holder",
+        [
+            block("arm", "Bronze", 0, 0.14, 0.05, 0.062, 0.05, 0.062),
+            block("foot", "Bronze", 0, 0.012, 0.062, 0.085, 0.04, 0.07),
+            block("roll", "Paper", 0.02, 0.13, 0.0, 0.11, 0.0, 0.11),
+        ],
+    )
+    for name, comp, back, wall, start, floor in (
+        ("the parents", holder, "stream", 4.36, 31.95, D),  # on the side of the vanity
+        ("the guests", paper_on_an_arm(), "sea", 19.945, 12.52, M),  # the shower and the door leave no wall beside this pan
+        ("bath 1", holder, "street", 20.26, 3.28, M),  # on the side of the vanity
+        ("bath 2", holder, "sea", 21.25, 4.12, M),  # likewise: no wall stands beside this pan
+        ("the helper", holder, "sea", 13.345, 6.02, A),
+        ("the WC", holder, "stream", 4.12, 31.12, D),  # on the side of the vanity
+        ("the WC at the dining place", holder, "sea", 30.145, 11.62, D),
+        ("the upper bath", holder, "sea", 31.445, 10.10, U),
     ):
-        holder = define(
-            "Paper holder",
+        stand(f"Paper holder of {name}", comp, back, wall, start, floor + 0.65, LAYER)
+    # the grandparents: a rail that folds down at the open side of the pan, to stand up by, with the paper under its end
+    put(
+        "Rail to hold, toilet of the grandparents",
+        define(
+            "Fold-down rail at a toilet",
             [
-                block("arm", "Bronze", 0, 0.14, 0.05, 0.062, 0.05, 0.062),
-                block("foot", "Bronze", 0, 0.012, 0.062, 0.085, 0.04, 0.07),
-                block("roll", "Paper", 0.02, 0.13, 0.0, 0.11, 0.0, 0.11),
+                block("plate", "Steel", -0.06, 0.06, -0.015, 0.0, 0.02, 0.20),
+                block("tube", "Steel", -0.035, 0.035, -0.745, -0.015, 0.11, 0.15),
+                block("drop", "Steel", -0.02, 0.02, -0.745, -0.705, 0.05, 0.11),
             ],
-        )
-        stand(f"Paper holder of {name}", holder, back, wall, start, floor + 0.65, LAYER)
+        ),
+        12.90,
+        24.145,
+        M + 0.60,
+        "n",
+        LAYER,
+    )
+    put(
+        "Paper holder of the grandparents",
+        define(
+            "Paper holder under a rail",
+            [
+                block("stirrup", "Bronze", -0.006, 0.006, -0.006, 0.006, 0.105, 0.11),
+                block("roll", "Paper", -0.055, 0.055, -0.055, 0.055, 0.0, 0.105),
+            ],
+        ),
+        12.90,
+        23.495,
+        M + 0.60,
+        "n",
+        LAYER,
+    )
+    # at every basin a towel is within reach of wet hands, also where the hooks of the bath hang across the room
+    for name, back, wall, start, floor in (
+        ("the parents", "street", 31.655, 4.14, D),
+        ("the WC", "sea", 31.545, 4.78, D),
+        ("the WC at the dining place", "street", 28.70, 12.64, D),
+        ("the upper bath", "street", 29.70, 9.86, U + 0.02),  # on the lining above the tiles of the basin, beside those of the shower
+        ("the grandparents", "street", 21.755, 12.30, M),
+        ("bath 1", "street", 19.555, 3.28, M),
+        ("bath 2", "sea", 21.945, 3.86, M),
+        ("the helper", "left", 4.905, 11.60, A),
+    ):
+        stand(f"Towel at the basin of {name}", towel_ring(), back, wall, start, floor + 0.90, LAYER)
+    # the shower of the parents is shut off from the side of their wardrobes: a fixed pane and a door that opens out
+    y = 32.87
+    bx("Shower glass of the parents, side channel", LAYER, "Steel", 2.11, 2.55, y - 0.010, y + 0.010, D, D + 0.020)
+    bx("Shower glass of the parents, side pane", LAYER, "Glass", 2.11, 2.55, y - 0.005, y + 0.005, D + 0.020, D + 2.02)
+    bx("Shower door of the parents", LAYER, "Glass", 2.557, 3.318, y - 0.005, y + 0.005, D + 0.020, D + 2.02)
+    for n, z in enumerate((0.25, 1.70), 1):  # it hangs from the pane beside the pan
+        bx(f"Shower door of the parents, hinge {n}", LAYER, "Steel", 3.318, 3.325, y - 0.014, y + 0.014, D + z, D + z + 0.08)
+    bx("Shower door of the parents, handle", LAYER, "Steel", 2.62, 2.64, y + 0.005, y + 0.05, D + 0.90, D + 1.20)
     for name, back, wall, start, floor in (
         ("the parents", "left", P.W0 + 0.10, 32.15, D),
         ("the grandparents", "left", P.E0 + 0.10, 23.82, M),
@@ -550,14 +628,13 @@ def build(use="adults"):
     on_the_tiles("left")
     put_in("Rail to hold, shower of the grandparents", grab(0.6), "left", P.E0 + 0.10, 23.20, M + 0.80)
     on_the_tiles("left")
-    put_in("Rail to hold, toilet of the grandparents", grab(0.6), "sea", 24.11, 13.05, M + 0.80)
     for name, w, back, wall, start, z in (
-        ("bath of the guests", 0.45, "stream", P.BATH - 0.055, 18.36, M),
+        ("bath of the guests", 0.45, "stream", P.BATH - 0.055, 18.31, M),  # clear of the open door, towels and all
         ("bath of the grandparents", 0.45, "stream", P.BATH - 0.055, 23.30, M),
         ("bath 1", 0.60, "left", P.W0 + 0.10, 19.62, M),
-        ("bath 2", 0.60, "stream", P.W1 - 0.055, 20.85, M),
+        ("bath 2", 0.60, "stream", P.W1 - 0.055, 20.42, M),  # clear of the open door
         ("bath of the helper", 0.45, "sea", 13.345, 5.05, A),
-        ("upper bath", 0.60, "sea", 31.445, 9.45, U),
+        ("upper bath", 0.60, "sea", 31.445, 9.76, U),  # clear of the door when it stands open, towels and all
         ("entrance, hats and bags", 0.90, "sea", P.F1 - 0.055, 12.42, A),
     ):
         put_in(f"Hooks, {name}", hooks(w), back, wall, start, z + 1.55)
@@ -591,7 +668,8 @@ def build(use="adults"):
         ],
     )
     put("Stand for umbrellas", stand_, 12.20, 8.10, A - 0.007, "n", "09 Things")
-    put_in("Towel rail of the parents", towel_rail(), "left", P.W0 + 0.10, 33.00, D + 0.95)  # in their bath, not in their way
+    put_in("Towel rail of the parents", towel_rail(0.9), "left", P.W0 + 0.10, 33.38, D + 0.95)  # two towels side by side, in their bath, not in their way
+    put_in("Hooks, robes of the parents", hooks(0.36), "left", P.W0 + 0.10, 32.93, D + 1.70)
     baths(use)
     fire()
     # places for what a family owns
@@ -623,12 +701,18 @@ def build(use="adults"):
     ):
         put_in(f"Bedside table of {name}", bedside(0.33 if name == "the guests, left" else 0.45), back, wall, start, z)
     for name, back, wall, start, when in (
-        ("suite 2, left", "sea", P.WEST2 - 0.11, 2.35, use != "family"),
-        ("suite 2, right", "sea", P.WEST2 - 0.11, 4.52, use != "family"),
-        ("suite 1, right", "street", P.F1 + 0.185, 4.88, use == "adults"),  # on the other side stands the desk
+        ("suite 2, left", "sea", P.WEST2 - 0.11, 2.35, True),
+        ("suite 2, right", "sea", P.WEST2 - 0.11, 4.52, True),
+        ("suite 1, left", "street", P.F1 + 0.185, 2.66, use == "adults"),
+        ("suite 1, right", "street", P.F1 + 0.185, 4.88, use == "adults"),  # where one works, the desk and the table for talks stand here
     ):
         if when:
             put_in(f"Bedside table of {name}", bedside(), back, wall, start, M)
+    if use == "family":  # beside each arm of the sofa that opens into a bed: somewhere for glasses, water and a telephone
+        for side_, start in (("left", 2.60), ("right", 5.01)):
+            put_in(f"Bedside table of the sofa bed, {side_}", bedside(0.33), "street", P.F1 + 0.185, start, M)
+        for side_, start in (("left", 32.62), ("right", 34.66)):  # the bed of the upper room, for those who stay
+            put_in(f"Bedside table of the upper room, {side_}", bedside(0.33), "left", 6.70, start, U)
     # underfoot, before the sofa only: an edge elsewhere trips a walking frame
     put("Rug of the living room", rug(2.4, 1.9), 7.72, 34.75, D, "n", LAYER)
     # on the walls; what the family brings, its photographs among it, is in the pictures only

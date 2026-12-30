@@ -76,11 +76,13 @@ def connects(thing, pipe):
 
 
 def buried(s, i, j, tag):
-    """A lamp or a plate that ends within what covers the wall: nobody could reach it. The cable to it does lie in the wall"""
-    if tag not in ("31", "32") or not s.piece[i].startswith("Lining boards") or re.search("Conduit|Cable", s.piece[j]):
+    """A lamp or a plate that ends within a wall or within what covers it: nobody could reach it. The cable to it does lie in the wall"""
+    if tag not in ("31", "32") or not s.piece[i].startswith(("Lining boards", "Wall ")) or re.search("Conduit|Cable", s.piece[j]):
         return False
     lo, hi = extent(s, i)
     way = int(np.argmin(hi - lo))
+    if s.piece[i].startswith("Wall "):  # a wall is drawn as its whole body: what comes out of neither side is lost in it
+        return bool(s.lo[j][way] > lo[way] + 0.002 and s.hi[j][way] < hi[way] - 0.002)
     return bool(s.lo[j][way] < hi[way] - 0.002 and s.hi[j][way] > lo[way] + 0.002)
 
 
@@ -259,7 +261,7 @@ PLANTED = (  # what somebody moves by mistake, and by how much; or onto the near
     ("a wardrobe higher than its ceiling", "Wardrobe of the guests", (0, 0, 0.35)),
     ("a boulder rolled onto the skimmer", "Skimmer of the pond", "Stone "),
     ("a lamp let into a timber", "Light 001", (0, 0, 0.06)),
-    ("a socket behind the boards of its wall", "Socket 056", (0, -0.012, 0)),
+    ("a socket behind the boards of its wall", "Socket 056", (-0.03, 0, 0)),
 )
 
 

@@ -29,9 +29,14 @@ from home_checks import ASKED, AT_ONCE, USES  # noqa: E402
 from pipeline import Build, Step  # noqa: E402
 
 PAGE = "what-was-checked.txt"
-GATE = ("calculation", "bars", "house checks", "details as drawn")
+GATE = ("the same on every computer", "calculation", "bars", "house checks", "details as drawn")
 PLANTING = [ask for ask in ASKED if ask.plants]
-BY_HAND = ("second solver", "planted faults in the calculation", *(f"planted faults: {ask.what}" for ask in PLANTING))
+BY_HAND = (
+    "second solver",
+    "planted faults: the same on every computer",
+    "planted faults in the calculation",
+    *(f"planted faults: {ask.what}" for ask in PLANTING),
+)
 
 
 class Home(Build):
@@ -47,6 +52,7 @@ class Home(Build):
         self.run(
             Step.of("calculation", "-m", "structure.calc", self.out, proves=True),
             Step.of("bars", "-m", "structure.bars", self.out, proves=True),
+            Step.of("the same on every computer", "same_everywhere.py", self.model, proves=True),
         )
 
     def gate(self):
@@ -102,7 +108,10 @@ class Home(Build):
 
     def trial(self):
         self.make()
-        steps = [Step.of("planted faults in the calculation", "-m", "structure.calc", self.out, "--planted", proves=True)]
+        steps = [
+            Step.of("planted faults: the same on every computer", "same_everywhere.py", self.model, "--planted", proves=True),
+            Step.of("planted faults in the calculation", "-m", "structure.calc", self.out, "--planted", proves=True),
+        ]
         for ask in PLANTING:
             command = next(iter(ask.runs(self.out).values()))
             command = [c for c in command if not c.endswith("routes.json")]  # what a run writes besides is not needed twice

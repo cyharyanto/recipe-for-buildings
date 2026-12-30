@@ -379,8 +379,12 @@ DOWNPIPES = [
 
 
 def set_back(roof, a, b, n):
-    """The eaves beside the stair hang so near to it that a gutter outside the edge would cross its rail: it hangs under the edge instead"""
-    return 0.06 if roof in ("suites", "second_kitchen") and abs(a[0] - 7.22) < 0.02 and abs(b[0] - 7.22) < 0.02 else 0.0
+    """The eaves beside the stair hang so near to it that a gutter outside the edge would cross its rail: it hangs under the edge instead,
+    as far in as keeps its outer face 12 mm clear of the balustrade"""
+    if not (roof in ("suites", "second_kitchen") and abs(a[0] - 7.22) < 0.05 and abs(b[0] - 7.22) < 0.05):
+        return 0.0
+    rail = min(float(extent(p)[0][0]) for p in solids.parts if p["name"].startswith("Rail of the stair") and "base plate" not in p["name"])
+    return max(0.0, round(float(a[0]) + GUT_W - (rail - 0.012), 3))
 
 
 def small_roofs(feet):
@@ -508,11 +512,17 @@ def boxed(name, pts, half):
         solids.prism("Home", f"Box of hoop pine around downpipe {name}, {k}", GUTTERS, "Timber", square, tuple(float(c) for c in n * 2 * half))
 
 
+SOFFIT_CLEAR = 7.252  # x of a downpipe beside the stair: its wall clears the edge of the lining under those roofs
+
+
 def down(feet, name, z_foot, then=()):
     """The downpipe itself, from the gutter to its foot and on to where it ends: then = further points"""
     fx, fy, px, py, top, drop, elbow = feet[name]
     over = {"D05": (6.50, 14.795), "D06": (10.93, 14.795)}.get(name)  # first straight over the court wall, then along it
-    neck = [(px, py, top), (px, py, drop), *([(*over, elbow + 0.005)] if over else [])]
+    if 7.15 < px < SOFFIT_CLEAR:  # from a gutter hung under the edge of the stair's roofs: a short offset below it takes the pipe past the lining
+        neck = [(px, py, top), (SOFFIT_CLEAR, py, top - 0.055), (SOFFIT_CLEAR, py, drop)]
+    else:
+        neck = [(px, py, top), (px, py, drop), *([(*over, elbow + 0.005)] if over else [])]
     run("DP", name, [*neck, (fx, fy, elbow), (fx, fy, z_foot)], "dp")
     for z in np.arange(elbow - 0.3, z_foot + 0.3, -1.2):
         at(f"Clip of downpipe {name} {z:.1f}", GUTTERS, "Grate", fx, fy, float(z), 0.115, 0.115, 0.025)
@@ -522,7 +532,7 @@ def down(feet, name, z_foot, then=()):
     if name in ("D03", "D04", "D21", "D22", "D27", "D28", *seen_from_rooms):
         boxed(
             name,
-            [*([neck[2]] if over else [(px, py, top - 0.004), neck[1]]), (fx, fy, elbow), (fx, fy, max(z_foot, GROUND_AT(fx, fy)))],
+            [*([neck[2]] if over else [(neck[-2][0], py, neck[-2][2] - 0.004), neck[-1]]), (fx, fy, elbow), (fx, fy, max(z_foot, GROUND_AT(fx, fy)))],
             0.07 if name == "D22" else 0.058,
         )
 
@@ -873,6 +883,11 @@ def roof_over(x, y, roofs):
 second_vent = []  # where the vent of the second kitchen leaves the ground
 
 
+def overlaps_in_plan(ends, x0, x1, y0, y1):
+    lo_, hi_ = ends
+    return lo_[0] < x1 and hi_[0] > x0 and lo_[1] < y1 and hi_[1] > y0
+
+
 def grates(fx):
     """A line of grate over each shower waste, a grate in the floor of the laundry, and under the upper bath the tray that makes it a wet room"""
     for name, x0, x1, y0, y1, z in BATH_GRATES:
@@ -896,6 +911,16 @@ def grates(fx):
     ):
         way = 0 if b - a > d - c else 1
         pieces = [((a, b) if way == 0 else (c, d))]
+        # in a doorway the stop ends level with the finished floor, under the threshold: one passes barefoot, and the water still stays in
+        # (level termination at doorways as AS 3740 asks it for wet areas, from memory)
+        frames = [
+            extent(q) for q in solids.parts if q["name"].startswith("Door frame, ") and overlaps_in_plan(extent(q), a, b, c, d) and extent(q)[0][2] < z + 0.10
+        ]
+        door = (min(float(lo_[way]) for lo_, _ in frames), max(float(hi_[way]) for _, hi_ in frames)) if frames else None
+        if door:
+            pieces = [r for s0, s1 in pieces for r in ((s0, min(s1, door[0])), (max(s0, door[1]), s1)) if r[1] - r[0] > 0.03]
+            at_ = (*door, c, d) if way == 0 else (a, b, *door)
+            bx("Water stop in the doorway of the upper bath, level with the floor", WASTE, "Dark metal", *at_, z - 0.012, z - 0.001)
         for q in solids.parts:
             if q["tag"][:2] not in ("04", "13"):
                 continue
@@ -1565,20 +1590,41 @@ def pond(g):
             0.18,
             0.2,
         )
-    for k in (1, 2):  # a spindle up to a small lid in the paving
-        x, y = 14.6 + 0.2 * k, 40.2 + 0.25 * k
+    for k, (x, y) in enumerate(P.SPINDLES, 1):  # a spindle up to a small lid in the deck
         top_ = P.D - P.LIP
         z_ = float(np.interp(x, [14.0 + 0.2 * k, 16.35], [floor + 0.18, low - P.DEEP_POND - 0.34])) + 0.09
         bx(f"Spindle of the valve of bottom drain {k}, turned from above", STREAM, "Brass", x - 0.015, x + 0.015, y - 0.015, y + 0.015, z_, top_ - 0.03)
-        bx(f"Lid over the spindle of bottom drain {k}", STREAM, "Dark metal", x - 0.08, x + 0.08, y - 0.08, y + 0.08, top_ - 0.03, top_ + 0.004)
+        bx(f"Lid over the spindle of bottom drain {k}", STREAM, "Timber", x - 0.08, x + 0.08, y - 0.08, y + 0.08, top_ - 0.03, top_)
     sx, sy = P.SKIMMER
-    at("Skimmer of the pond, with a basket", STREAM, "Grate", sx, sy, low - 0.10, 0.30, 0.30, 0.24)
+    # in the bank and not in the water: a mouth under the stone of the bank takes the surface water, the basket stands behind it in a shaft in
+    # the planted bed, and whoever empties it kneels on the deck and lifts the lid
+    edge, lid_ = 17.002, P.BANK_BED  # the water's edge; the top of the soil of the bed
+    x0, x1, y0, y1, zb, top = sx - 0.13, sx + 0.155, sy - 0.14, sy + 0.14, low - 0.26, lid_ - 0.03
+    ring_ = lambda t, z: [(x0 + t, y0 + t, z), (x1 - t, y0 + t, z), (x1 - t, y1 - t, z), (x0 + t, y1 - t, z)]
+    solids.prism(
+        "Home",
+        "Skimmer of the pond, with a basket",
+        STREAM,
+        "Dark metal",
+        ring_(0.0, zb + 0.008),
+        (0.0, 0.0, top - zb - 0.008),
+        [ring_(0.008, zb + 0.008)],
+    )
+    bx("Skimmer of the pond, floor of the shaft", STREAM, "Dark metal", x0, x1, y0, y1, zb, zb + 0.008)
+    bx("Skimmer of the pond, mouth under the bank stone", STREAM, "Dark metal", x1, edge, y0, y1, low - 0.06, low + 0.028)
+    # the basket hangs below the mouth; its rod ends in a grip just under the lid, so that nobody reaches farther down than an arm
+    bx("Skimmer of the pond, basket", STREAM, "Grate", x0 + 0.03, x1 - 0.03, sy - 0.09, sy + 0.09, zb + 0.008, low - 0.07)
+    grip = top - 0.055
+    tee = [(sx - 0.006, low - 0.07), (sx + 0.006, low - 0.07), (sx + 0.006, grip), (sx + 0.06, grip)]
+    tee += [(sx + 0.06, grip + 0.014), (sx - 0.06, grip + 0.014), (sx - 0.06, grip), (sx - 0.006, grip)]
+    solids.prism("Home", "Skimmer of the pond, rod and grip of the basket", STREAM, "Stainless", [(x, sy - 0.006, z) for x, z in tee], (0.0, 0.012, 0.0))
+    bx("Skimmer of the pond, lid in the bed", STREAM, "Stone channel", sx - 0.14, sx + 0.155, sy - 0.15, sy + 0.15, lid_ - 0.03, lid_ + 0.004)
     zd = float(part["Drum filter"][0][2]) + 0.14
     zb = float(part["Biofilter"][0][2]) + 0.14
     run(
         "ST",
         "skimmer to the drum filter",
-        [(sx - 0.06, sy, low - 0.16), (16.3, 41.2, low - 0.30), (drums[0], drums[1] + 0.2, low - 0.30), (drums[0], drums[1], zd)],
+        [(sx - 0.13, sy, low - 0.20), (16.3, 41.2, low - 0.30), (drums[0], drums[1] + 0.2, low - 0.30), (drums[0], drums[1], zd)],
         "pond",
     )
     # drum filter, moving bed, two pumps that stand dry
@@ -1909,6 +1955,9 @@ def beds(g):
 
 
 # ====================================================================== sleeves
+TOUCH, ON = 0.002, 1e-6  # m: a pipe this near a member gets a sleeve; a place this near a face lies on it
+
+
 def sleeves():
     """A sleeve one size up wherever a pipe passes a slab, a beam, the shell of a pool, a plate, a joist or a wall of stone: it takes the
     movement, and it tells the builder to leave the opening before the concrete is poured"""
@@ -1937,16 +1986,24 @@ def sleeves():
             nrm = nrm / (np.linalg.norm(nrm) or 1)
             drop = int(np.argmax(np.abs(nrm)))
             keep = [k for k in range(3) if k != drop]
-            poly = Polygon(o[:, keep], [np.array(h, float)[:, keep] for h in p["holes"]]).buffer(0.002)
-            members.append((lo, hi, o[0], v, nrm, keep, poly, n))
+            poly = Polygon(o[:, keep], [np.array(h, float)[:, keep] for h in p["holes"]])
+            members.append((lo, hi, o[0], v, nrm, keep, {slack: poly.buffer(slack) for slack in (TOUCH, ON)}, n))
 
-    def inside(m, q):
-        lo, hi, o0, v, nrm, keep, poly, _ = m
+    def inside(m, q, slack):
+        """Whether the point lies in the member, or no farther from it than the slack"""
+        lo, hi, o0, v, nrm, keep, polys_, _ = m
         d = float(v @ nrm)
         if abs(d) < 1e-9:
             return False
         t = float((q - o0) @ nrm) / d
-        return -0.002 <= t <= 1.002 and poly.contains(Point(*(q - v * t)[keep]))
+        return -slack / abs(d) <= t <= 1 + slack / abs(d) and polys_[slack].contains(Point(*(q - v * t)[keep]))
+
+    def face(out, in_, here):
+        """Between a place outside and one inside, the face itself, found by halving"""
+        for _ in range(40):
+            mid = (out + in_) / 2
+            out, in_ = (out, mid) if here(mid) else (mid, in_)
+        return in_
 
     n = 0
     pipes = [p for p in solids.parts if p["name"].split()[0] in SYSTEMS and p["tag"].startswith("2")]
@@ -1957,17 +2014,32 @@ def sleeves():
         L = float(np.linalg.norm(v))
         for m in members:
             lo, hi = m[0], m[1]
-            if np.any(np.maximum(a, a + v) < lo) or np.any(np.minimum(a, a + v) > hi):
+            if np.any(np.maximum(a, a + v) < lo - TOUCH - ON) or np.any(np.minimum(a, a + v) > hi + TOUCH + ON):
                 continue
-            if m[7].startswith(("Top plate", "Floor joist")) and 2 * r > 0.066:
+            if m[7].startswith(("Top plate", "Floor joist")) and round(2 * r, 6) > 0.066:
                 continue
-            ts = [t for t in np.linspace(0, 1, max(2, int(L / 0.01) + 1)) if inside(m, a + v * t)]
-            if not ts or (ts[-1] - ts[0]) * L > 0.75:
+            # the steps only find the crossing: their number comes from a rounded length, so that the last digit of a length cannot move them.
+            # Each end is then narrowed to the face; only a pipe that merely touches is measured with the slack that makes it count
+            steps = np.linspace(0, 1, max(2, int(round(L / 0.01, 6)) + 1))
+            for slack in (ON, TOUCH):
+
+                def here(t):
+                    return inside(m, a + v * t, slack)
+
+                got = [k for k, t in enumerate(steps) if here(t)]
+                if got:
+                    break
+            if not got:
+                continue
+            first, last = got[0], got[-1]
+            t0 = face(steps[first - 1], steps[first], here) if first else 0.0
+            t1 = face(steps[last + 1], steps[last], here) if last + 1 < len(steps) else 1.0
+            if round(float(t1 - t0) * L, 6) > 0.75:
                 continue  # it runs inside the wall or the beam: no sleeve helps, the check says so
             d = v / L
             out_ = 0.0 if abs(d[2]) > 0.9 else 0.03  # an upright one ends flush: nothing stands proud of a floor
-            start, end = a + v * ts[0] - d * out_, a + v * ts[-1] + d * out_
-            if np.linalg.norm(end - start) < 0.012:
+            start, end = a + v * t0 - d * out_, a + v * t1 + d * out_
+            if round(float(np.linalg.norm(end - start)), 6) < 0.012:
                 continue  # it only touches the face
             n += 1
             solids.prism(

@@ -205,7 +205,10 @@ ASSUMED AND OPEN
   - survey: natural ground is taken as falling 0.06 per metre; levels are made up.
   - every code value is from memory; AS/NZS 1170, 2870, 2159 (piles), 3600, 3700, 4100, 1720, 4600 have to be read by the engineer.
   - trusses, windows, glass, fence spigots, solar clamps: supplier's design to the forces given here.
-  - NOT CALCULATED: diaphragms of roofs and floors; connections bolt by bolt; fire; fatigue; vibration beyond the joist; construction stages;
-  -   local debris impact on openings (screens or rated glass are asked); tsunami and storm tide (the floor levels are not yet set by the council).
+?> the forces in the plane of roofs and floors, and the connections bolt by bolt
+?> fire, fatigue, the states while it is being built, and vibration beyond the joists
+?> debris in a storm that hits an opening: screens or rated glass are asked of the supplier
+?> tsunami and storm tide: the council has not set the level of the floors yet
+?> trusses, windows, glass and solar clamps in detail: the design of their suppliers, to the forces given here
 
 => 0 findings: over capacity in the design case, at 10 % more wind, on ground half as strong or in a flood; or drift without its reserve

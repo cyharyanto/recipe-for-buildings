@@ -122,7 +122,9 @@ class House:
         """Which bodies stop a look: not the materials in `clear`, not the bodies whose names begin as in `hide`"""
         return np.r_[False, np.array([m not in clear and not (hide and n.startswith(hide)) for n, m, _ in s.looks])]
 
-    def map(s, upper=False, opened=("Front door", "Gate leaf", "Gate for cars", "Gate to the water", "Sliding screen", "Door of the room"), tall=1.90):
+    def map(
+        s, upper=False, opened=("Front door", "Gate leaf", "Gate for cars", "Gate to the water", "Sliding screen", "Door of the room", "Shower door"), tall=1.90
+    ):
         """Ground and headroom of walk.py: Z, H, wet, W"""
         key = ("map", upper, opened, tall)
         if key not in s.cache:
@@ -485,9 +487,11 @@ def beside(h, say):
             say(name, text, max(sides[0][0], sides[1][0]) >= 1.0 and foot[0] >= 0.9 and min(sides[0][0], sides[1][0]) >= 0.6, "1.00 one side, 0.90 foot")
         elif double:
             say(name, text, min(sides[0][0], sides[1][0]) >= 0.6, "0.60 both sides")
+    # a rail that folds up is put up, with the paper under it, while somebody moves across; a rail that does not fold stays in the way
+    folded = tuple(n for t in h.things if t["comp"].startswith("Fold-down rail") for n in (t["name"], "Paper holder of the grandparents"))
     for t in of_kind(h, "Toilet of the grandparents"):
         axis = int(np.argmax(np.abs(t["M"][:2, 0])))
-        sides = [clear_from(h, (t["lo"], t["hi"]), axis, s, t["lo"][2] + 0.1, t["lo"][2] + 0.9, hide) for s in (-1, 1)]
+        sides = [clear_from(h, (t["lo"], t["hi"]), axis, s, t["lo"][2] + 0.1, t["lo"][2] + 0.9, hide + folded) for s in (-1, 1)]
         say(
             "toilet of the grandparents, room to move across from a wheelchair",
             f"{sides[0][0]:.2f} m ({sides[0][1]}) and {sides[1][0]:.2f} m ({sides[1][1]})",
@@ -627,6 +631,217 @@ def _(h):
     return h.add("Planted tall cupboard", 13.6, 14.82, 11.8, 14.6, P.A, P.A + 2.2)
 
 
+# ---------------------------------------------------------------- within reach, and put away
+def boxes(h, pattern):
+    """The parts whose name matches, as {what the first group of the pattern holds: part}. A part of a thing is named: the thing, a space, the part"""
+    return {m[1]: p for p in h.parts if (m := re.fullmatch(pattern, p["name"]))}
+
+
+def centre(p):
+    return (p["lo"] + p["hi"]) / 2
+
+
+@check(
+    "paper",
+    "At every toilet the paper is at the side or before whoever sits, and the old have something beside them to stand up by",
+    "the roll 0.08 to 0.75 m before the back of the seat, at most 0.70 m beside its middle, 0.40 to 1.00 m above the floor",
+    "one reaches it without turning round; a stiff back cannot turn",
+    "own, after memory of AS 1428.1 (paper beside and before the pan)",
+)
+def paper(h, say):
+    rolls = boxes(h, r"(Paper holder.*) roll")
+    cisterns = boxes(h, r"(Toilet.*) cistern")
+    rails = [p for p in h.parts if p["name"].startswith("Rail to hold, toilet")]
+    for name, seat in sorted(boxes(h, r"(Toilet.*) seat").items()):
+        tank = cisterns[name]
+        axis = int(np.argmax(np.abs(centre(seat) - centre(tank))[:2]))
+        other, sign = 1 - axis, 1 if centre(seat)[axis] > centre(tank)[axis] else -1
+        back = seat["lo" if sign > 0 else "hi"][axis]
+        floor = tank["lo"][2]
+        where = lambda p: (sign * (centre(p)[axis] - back), abs(centre(p)[other] - centre(seat)[other]), p["lo"][2] - floor)
+        good = [1 for r in rolls.values() for a, s, z in [where(r)] if 0.08 <= a <= 0.75 and s <= 0.70 and 0.40 <= z <= 1.00]
+        best = min(rolls.values(), key=lambda r: np.linalg.norm(centre(r) - centre(seat)), default=None)
+        a, s, z = where(best) if best else (9, 9, 9)
+        say(f"paper at {name}", f"the nearest roll {a:.2f} m before, {s:.2f} m beside, {z:.2f} m up", bool(good), "before or beside")
+        if "grandparents" in name:
+            beside = [
+                1
+                for p in rails
+                for q in [sign * ((p["hi"] if sign > 0 else p["lo"])[axis] - back)]
+                if q >= 0.2 and 0.2 <= where(p)[1] <= 0.55 and 0.55 <= where(p)[2] <= 0.85
+            ]
+            say(
+                f"a rail to stand up by at {name}", "at the side" if beside else "none reaches forward beside the pan", bool(beside), "beside, reaching forward"
+            )
+
+
+@fault("paper", "the paper of the guests is hung on the wall behind the pan again")
+def _(h):
+    return h.without("Paper holder of the guests").add("Paper holder of the guests roll", 12.52, 12.63, 19.79, 19.90, P.M + 0.65, P.M + 0.76, "Paper")
+
+
+@fault("paper", "the fold-down rail of the grandparents is left out")
+def _(h):
+    return h.without("Rail to hold, toilet of the grandparents")
+
+
+@check(
+    "towel",
+    "At every basin a towel is within reach of wet hands",
+    "a towel, a rail or hooks in the same room, at most 1.20 m from the middle of the bowl",
+    "who has to cross the room drips on its floor, or dries the hands on the trousers",
+    "own",
+)
+def towel(h, say):
+    hang = [p for p in h.parts if re.match(r"(Towel|Hooks)", p["name"]) and re.search(r" (towel|bar \d+|board)$", p["name"]) and "robes" not in p["name"]]
+    for p in h.parts:
+        if not re.fullmatch(r"Basin.* bowl", p["name"]):
+            continue
+        c = centre(p)
+        room = room_of(c[0], c[1], p["lo"][2])
+        near = [float(np.linalg.norm(np.clip(c, q["lo"], q["hi"])[:2] - c[:2])) for q in hang if room_of(*centre(q)[:2], q["lo"][2]) == room]
+        d = min(near, default=9.0)
+        say(f"towel at {p['name'].removesuffix(' bowl')}", "none in the room" if d > 8 else f"{d:.2f} m away", d <= 1.20, "at most 1.20 m")
+
+
+@fault("towel", "the towel is taken from beside the basin of the dining place")
+def _(h):
+    return h.without("Towel at the basin of the WC at the dining place")
+
+
+@check(
+    "bedside",
+    "Every sleeper has somewhere to put things down",
+    "a bedside table or table within 0.35 m of the bed, on both sides of a bed for two",
+    "glasses, water, a telephone, medicine; without a place they go on the floor",
+    "own",
+)
+def bedside(h, say):
+    tables = [t for t in h.things if "able" in t["comp"] and t["lo"][2] + 0.3 <= t["hi"][2] <= t["lo"][2] + 0.95]
+    for t in h.things:
+        if not t["comp"].startswith(("Bed ", "Sofa bed", "Bunk")) or t["comp"].startswith("Bedside"):
+            continue
+        ex = t["M"][:2, 0]
+        axis = int(np.argmax(np.abs(ex)))  # across the bed
+        sides = set()
+        for o in tables:
+            gap = np.maximum(0, np.maximum(t["lo"][:2] - o["hi"][:2], o["lo"][:2] - t["hi"][:2]))
+            if np.linalg.norm(gap) <= 0.35 and abs(o["lo"][2] - t["lo"][2]) < 0.2:
+                sides.add(bool((o["lo"][axis] + o["hi"][axis]) > (t["lo"][axis] + t["hi"][axis])))
+        need = 2 if t["b"][0] - t["a"][0] >= 1.3 else 1
+        say(t["name"], f"a place on {len(sides)} side{'s' if len(sides) != 1 else ''}", len(sides) >= need, f"{need}")
+
+
+@fault("bedside", "the right bedside table of the guests is carried away")
+def _(h):
+    return h.without("Bedside table of the guests, right")
+
+
+@check(
+    "eat",
+    "Who has a chair at a table can eat or work at it",
+    "the top of the table at a dining chair 0.70 to 0.78 m above the floor",
+    "a top below the seat leaves nowhere to eat, to write or to feed a child",
+    "common furniture sizes (table 0.72 to 0.76 m, seat 0.45 to 0.47 m), memory",
+)
+def eat(h, say):
+    tables = [t for t in h.things if t["comp"].startswith(("Table ", "Desk")) or t["name"].startswith(("Table", "Desk"))]
+    seen = {}
+    for c in h.things:
+        if c["comp"] != "Dining chair":
+            continue
+        gap = lambda o: float(np.linalg.norm(np.maximum(0, np.maximum(c["lo"][:2] - o["hi"][:2], o["lo"][:2] - c["hi"][:2]))))
+        near = [o for o in tables if abs(o["lo"][2] - c["lo"][2]) < 0.25 and gap(o) <= 0.30]
+        if near:
+            o = min(near, key=gap)
+            seen[o["name"]] = o["hi"][2] - c["lo"][2]
+    for name, high in sorted(seen.items()):
+        say(name, f"its top {high:.2f} m above the floor", 0.70 <= high <= 0.78, "0.70 to 0.78 m")
+
+
+@fault("eat", "the guests' low table is set before the chair at the desk of the upper room, or the table before the chairs is a low one")
+def _(h):
+    c = next(t for t in h.things if t["comp"] == "Dining chair")
+    out = h.copy()
+    for k, t in enumerate(out.things):
+        if (t["comp"].startswith("Table ") or t["name"].startswith(("Table", "Desk"))) and np.linalg.norm(
+            np.maximum(0, np.maximum(c["lo"][:2] - t["hi"][:2], t["lo"][:2] - c["hi"][:2]))
+        ) <= 0.30:
+            hi = t["hi"].copy()
+            hi[2] = t["lo"][2] + 0.38
+            out.things[k] = {**t, "hi": hi}
+    return out
+
+
+@check(
+    "stow",
+    "What is stowed under the stair is carried in upright and fits",
+    "a door at least 1.50 m high with 0.80 m before it where one walks upright; inside, the length of a lounger (2.0 m)",
+    "a store that one reaches on the knees is not used, and the umbrella and the loungers are out when the storm comes",
+    "own",
+)
+def stow(h, say):
+    doors_ = [p for p in h.parts if p["name"].startswith("Store under the stair, door")]
+    lo, hi = np.min([p["lo"] for p in doors_], 0), np.max([p["hi"] for p in doors_], 0)
+    sides = [p for p in h.parts if p["name"].startswith("Store under the stair, side")]
+    deep = max(p["hi"][1] for p in sides) - min(p["lo"][1] for p in sides)
+    high = hi[2] - lo[2]
+    say("door of the store under the stair", f"{high:.2f} m high", high >= 1.50, "at least 1.50 m")
+    Z, H, wet, _ = h.map()
+    sign = 1 if lo[1] > min(p["lo"][1] for p in sides) + deep / 2 else -1
+    face = hi[1] if sign > 0 else lo[1]
+    a, b = sorted((face + sign * 0.05, face + sign * 0.80))
+    with np.errstate(invalid="ignore"):
+        here = mask(lo[0] + 0.15, hi[0] - 0.15, a, b)
+        free = float(np.mean((H - Z >= 1.85)[here] & ~wet[here]))
+    say("before that door", f"{free:.0%} of the floor has room to stand upright", free >= 0.9, "0.80 m before it")
+    say("inside", f"{deep:.2f} m deep", deep >= 2.0, "at least 2.0 m")
+
+
+@fault("stow", "a beam is set low before the doors of the store")
+def _(h):
+    return h.add("Planted beam", 7.3, 8.3, 28.45, 29.2, 0.4, 0.6)
+
+
+@check(
+    "steam",
+    "Clothes are not kept in the spray of a shower",
+    "glass or wall stands on every straight line from the shower to the front of a wardrobe in the same room",
+    "linen and leather mildew in a humid climate, whatever the fan does",
+    "own",
+)
+def steam(h, say):
+    block_ = [p for p in h.parts if p["name"].startswith(("Shower glass", "Shower door", "Wall "))]
+    lo, hi = np.array([p["lo"] for p in block_]), np.array([p["hi"] for p in block_])
+    for name, mixer in sorted(boxes(h, r"(Shower set.*) mixer").items()):
+        c = centre(mixer)
+        room = room_of(c[0], c[1], c[2] - 0.5)
+        stores = [t for t in h.things if t["name"].startswith("Wardrobe") and room_of(*middle(t)[:2], t["lo"][2]) == room]
+        if not stores:
+            continue
+        floor = P.ROOMS[room][4]
+        src = [np.array((c[0] + i, c[1] + j, floor + 1.5)) for i in (-0.4, 0.0, 0.3) for j in (0.25, 0.55, 0.85)]
+        lines = leaks = 0
+        for t in stores:
+            y = t["lo"][1] if c[1] < t["lo"][1] else t["hi"][1]
+            for x in np.linspace(t["lo"][0] + 0.05, t["hi"][0] - 0.05, 9):
+                for z in (floor + 0.3, floor + 1.1, floor + 1.8):
+                    for a in src:
+                        d = np.array((x, y, z)) - a
+                        d[d == 0] = 1e-9
+                        t0, t1 = (lo - a) / d, (hi - a) / d
+                        lines += 1
+                        leaks += not np.any(
+                            (np.minimum(t0, t1).max(1) <= np.maximum(t0, t1).min(1)) & (np.maximum(t0, t1).min(1) >= 0) & (np.minimum(t0, t1).max(1) <= 1)
+                        )
+        say(f"{name} and the wardrobes of {room}", f"{leaks / lines:.0%} of the lines are open", leaks / lines <= 0.03, "shut off")
+
+
+@fault("steam", "the door of the parents' shower is left out")
+def _(h):
+    return h.without("Shower door of the parents")
+
+
 # ---------------------------------------------------------------- doors, cupboards, chairs
 def front_of(t):
     ex, ey = t["M"][:2, 0], t["M"][:2, 1]
@@ -692,6 +907,12 @@ def doors(h, say):
         )
         say(f"door of {name}", "there" if has else f"no leaf at x {x:.2f}, y {y:.2f}", has, "a door in the model")
     things = [t for t in h.things if t["tag"].startswith("09") and not t["name"].startswith(LOOSE)]
+    pegs = {}  # hooks hold towels: 50 mm more than their wood, on every side
+    for p in h.parts:
+        if m := re.fullmatch(r"(Hooks.*?) (board|peg \d+)", p["name"]):
+            o = pegs.setdefault(m[1], dict(name=m[1], lo=p["lo"] - 0.05, hi=p["hi"] + 0.05))
+            o["lo"], o["hi"] = np.minimum(o["lo"], p["lo"] - 0.05), np.maximum(o["hi"], p["hi"] + 0.05)
+    things += pegs.values()
     for t in leaves:
         hinge, ex = t["M"][:2, 3], t["M"][:2, 0]
         w = t["b"][0] - t["a"][0]
@@ -716,6 +937,11 @@ def doors(h, say):
         if hit:
             say(f"swing of {t['name']} at x {hinge[0]:.2f}, y {hinge[1]:.2f}", f"strikes {', '.join(sorted(hit))}", False, "free")
     say("swings looked at", f"{len(leaves)} leaves", True, "")
+
+
+@fault("doors", "the hooks of the upper bath hang where its door goes")
+def _(h):
+    return h.without("Hooks, upper bath").add("Hooks, upper bath board", 9.45, 10.05, 31.35, 31.45, P.U + 1.55, P.U + 1.64)
 
 
 @fault("doors", "the door of bath 1 is left out")
@@ -1608,7 +1834,7 @@ def covered(h, Z):
 
 def driest(h, a, b):
     """The way with the least rain, as a body of 0.6 m: (metres, metres under the open sky, where those are)"""
-    Z, H, wet, _ = h.map(opened=("Front door", "Gate leaf", "Gate for cars", "Gate to the water", "Sliding screen", "Door of the room"))
+    Z, H, wet, _ = h.map(opened=("Front door", "Gate leaf", "Gate for cars", "Gate to the water", "Sliding screen", "Door of the room", "Shower door"))
     if "dry" not in h.cache:
         h.cache["dry"] = walk.room_for(Z, H, wet, (0.30,)), ndimage.binary_erosion(covered(h, Z), iterations=4).ravel()  # the whole body is under it
     room, roof = h.cache["dry"]

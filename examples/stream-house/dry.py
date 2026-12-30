@@ -295,6 +295,14 @@ def point_plate(what, outlets, w=0.116, ports=0, about=""):
     return define(what, body, about=about)
 
 
+def floor_box(what):
+    """An outlet in the floor as it is seen: shut, its lid carrying the boards of the floor inside a rim that stands 3 mm"""
+    return define(
+        f"Floor box, shut flush, with {what} under its lid",
+        [block("rim", "Bronze", -0.07, 0.07, -0.07, 0.07, 0.0, 0.002), block("lid", "Timber light", -0.058, 0.058, -0.058, 0.058, 0.002, 0.003)],
+    )
+
+
 def jacks(what, n):
     body = [block("body", "Plate", -0.038, 0.038, 0, 0.012, -0.038, 0.038)]
     body += [
@@ -379,13 +387,14 @@ def light(code, circuit, room, o, zone, normal=(0, 0, 1), length=None, turn=None
     name = f"Light {pid} [{circuit}] {room}"
     if slope is not None:  # along y, rising or falling with the rail
         place("Dry", name, LIGHT, comp, frame_to(o, (0, 1, slope), (-1, 0, 0)))
-    elif turn is not None:  # a strip that runs along y, its ledge toward the wall
-        ex, ey = ((0, 1, 0), (-turn, 0, 0))
+    elif turn is not None:  # a strip that runs along y; turn says on which side of it the room is
+        # a ledge stands off its wall into the room from o, the face it is fixed on: the source lies at the wall, the lip at the outer edge
+        ex, ey = ((0, -turn, 0), (turn, 0, 0)) if code == "COVE" else ((0, 1, 0), (-turn, 0, 0))
         place("Dry", name, LIGHT, comp, frame_to(o, ex, ey))
         if code == "COVE":
             normal, feed = (
                 (turn, 0, 0),
-                (o[0] - (0.12 + P.LINED if circuit == "L24" else 0.06) * turn, o[1], o[2]),
+                (o[0] - (P.LINED + 0.03 if circuit == "L24" else 0.035) * turn, o[1], o[2]),
             )  # from inside the wall, clear of the flat ceiling
     else:
         put(LIGHT, name, comp, o, normal)
@@ -507,7 +516,7 @@ def helper():
     r = "Helper"
     on_wall(PLATES, "Switch", SWITCH(2), "L01", r, "s", 2.82, 1.0, "A")
     on_wall(PLATES, "Socket", SOCKET_USB(), "P01", r, "n", 3.60, 0.70, "A", 100)
-    on_wall(PLATES, "Socket", SOCKET(), "P01", r, "s", 4.20, 0.60, "A", 500)
+    on_wall(PLATES, "Socket", SOCKET(), "P01", r, "s", 4.15, 0.60, "A", 500)  # clear of the access door to the manifold
     wall_light("RD", "L01", r, "n", 3.50, 1.15, "A")
     on_wall(PLATES, "Switch", SWITCH(2), "L01", r, "n", 3.80, 0.95, "A")
     for x, y in ((2.8, 11.7), (4.3, 14.2)):
@@ -529,8 +538,8 @@ def reception():
     on_wall(PLATES, "Switch", SWITCH(3), "L01", r, "s", 12.0, 1.0, "A")
     for x, y in ((7.5, 11.0), (11.2, 13.8)):
         ceil_light("DL", "L01", r, x, y, "A")
-    for y, long in ((10.70, 1.3), (13.65, 2.2)):  # by day the ceiling is the lamp; the ledge ends before the cooling unit
-        light("COVE", "L01", r, (6.70, y, A + 2.30), "A", length=long, turn=1)
+    for y, long in ((10.70, 1.3), (13.57, 2.1)):  # by day the ceiling is the lamp; the ledge ends before the cooling unit
+        light("COVE", "L01", r, (face(r, "w", y)[0][0], y, A + 2.30), "A", length=long, turn=1)
     (cx, cy), nrm = face(r, "s", 9.3)
     light("COVE", "L01", r, (cx, cy, A + 2.62), "A", nrm, 4.6)
     r = "Entrance"
@@ -623,13 +632,21 @@ def grandparents():
     on_wall(PLATES, "Switch", SWITCH(1), "L02", r, "e", 22.78, 1.0, "E")
     point(LIGHT, "Sensor", SENSOR(), "N01", r, (P.BATH + 0.055, 23.95, M + 0.45), (1, 0, 0), "E")
     light("WALL", "L02", r, (P.BATH + 0.055, 24.05, M + 2.0), "E", (1, 0, 0))
-    for y in (22.0, 23.9):
-        light("NIGHT", "N01", r, (P.E1 - 0.055, y, M + 0.30), "E", (-1, 0, 0))
+    for y in (22.0, 24.05):
+        wall_light("NIGHT", "N01", r, "e", y, 0.30, "E")
     r = "Grandparents' bath"
     point(PLATES, "Switch", SWITCH(3), "L02", r, (P.BATH + 0.055, 21.87, M + 1.0), (1, 0, 0), "E")
     point(PLATES, "Socket", SINGLE("bidet seat, IP44"), "P04", r, (P.BATH - 0.055, 23.98, M + 0.45), (-1, 0, 0), "E", 800)
-    # behind the seat on the side of the paper, over the right shoulder of who sits
-    on_wall(NET, "Call", plate("Call button, large, lit ring", w=0.09, h=0.09, extra=(0.0,), mat="Red mark"), "IT1", r, "n", 13.00, 0.85, "E", 1)
+    # help is called by a cord that hangs before the sitter on the open side, past the rail that folds down: the hand finds it without turning, and
+    # its end is within reach of somebody who lies on the floor there. A button on the wall behind would be neither
+    under = ceiling(r, 23.45)
+    low = under - (M + 0.10)
+    pull = define(
+        "Call pull cord from the ceiling before the toilet seat, its ring low enough to reach from the floor",
+        [block("body", "Alarm", -0.04, 0.04, -0.04, 0.04, -0.03, 0.0), block("cord", "Red mark", -0.003, 0.003, -0.003, 0.003, -low, -0.03)]
+        + [block("ring", "Red mark", -0.025, 0.025, -0.004, 0.004, -low, -low + 0.05)],
+    )
+    point(NET, "Call", pull, "IT1", r, (13.05, 23.45, under), (0, 0, 1), "E", 1)
     cord_ = define(
         "Call pull cord at the wall of the shower, reaches to 0.30 m above the floor",
         [block("body", "Alarm", -0.03, 0.03, 0.01, 0.04, -0.03, 0.03), block("cord", "Red mark", -0.003, 0.003, 0.022, 0.028, -0.90, -0.03)],  # on the tiles
@@ -766,7 +783,7 @@ def kitchen():
     for s in (6.92, sink[0] - 0.64):  # between hob and sink, half a metre from the water, clear of the fly screen's winder
         on_wall(PLATES, "Socket", SOCKET(), "P23", r, "s", s, 1.15 if s < 8.3 else 1.00, "K", 1500)  # under the sill of the long window
     on_wall(PLATES, "Socket", SOCKET(), "P23", r, "e", 30.20, 1.15, "K", 800)
-    on_wall(PLATES, "Socket", SOCKET(), "P23", r, "s", 10.30, 1.02, "K", 800)  # under the sill
+    on_wall(PLATES, "Socket", SOCKET(), "P23", r, "s", 10.41, 1.02, "K", 800)  # under the sill, past the end of the lit shelf
     on_wall(PLATES, "Isolator", ISOLATOR("cooktop"), "CK1", r, "s", hob[0] + 0.68, 1.35, "K", 7400)
     on_wall(PLATES, "Socket", SINGLE("dishwasher, in the cupboard of the sink"), "DW1", r, "s", sink[0] + 0.20, 0.45, "K", 2200)
     on_wall(PLATES, "Socket", SINGLE("rangehood, over the hood"), "EX3", r, "s", hob[0], 2.25, "K", 200)
@@ -785,7 +802,7 @@ def kitchen():
     for a, b in ((mid - 0.75, sink[0] - 0.07), (sink[0] + 0.07, mid + 0.75)):  # one on each side of the tap
         light("STRIP", "L22", r, ((a + b) / 2, 29.709, D + 1.04), "K", (0, 1, 0), round(b - a, 2), feed=((a + b) / 2, 29.70, D + 1.04))
     light("COVE", "L22", r, (8.6, 29.70, D + 2.43), "K", (0, 1, 0), 3.8)  # by day: the ceiling is the lamp
-    light("COVE", "L22", r, (6.72, 32.0, D + 2.42), "K", length=3.4, turn=1)
+    light("COVE", "L22", r, (face(r, "w", 31.9)[0][0], 31.9, D + 2.42), "K", length=3.3, turn=1)  # ends before the cooling unit
 
 
 def living():
@@ -800,7 +817,7 @@ def living():
     on_wall(PLATES, "Switch", SWITCH(3), "L22", r, "n", 10.72, 1.0, "K")  # beside the glass door, past where its curtain hangs
     for x, y in ((10.3, 34.2), (7.3, 36.3), (10.3, 38.8)):
         ceil_light("DLK", "L22", r, x, y, "K")
-    light("COVE", "L22", r, (6.75, 35.6, D + 2.42), "K", length=2.0, turn=1)
+    light("COVE", "L22", r, (face(r, "w", 35.6)[0][0], 35.6, D + 2.42), "K", length=2.0, turn=1)
 
 
 def dining():
@@ -846,25 +863,25 @@ def upper(use):
     beside, lit = ((32.80, 34.85), (32.80, 34.83)) if use == "family" else ((33.15, 35.65), (33.05, 35.75))
     # one by the head of the sofa bed; the desk has its own in the floor. The family's second one: see second_sleeper
     on_wall(PLATES, "Socket", SOCKET(), "P27", r, "w", beside[0], 0.60, "U", 100)
-    # the long desk stands free beside the sea glass: its power and data come up through the floor under it, so no lead crosses the way of a chair
-    point(
-        PLATES, "Socket", point_plate("Floor box with a lid: double socket 10A, switched, safety shutters", 2), "P27", r, (9.55, 35.55, U), (0, 0, 1), "K", 400
-    )
-    point(NET, "Data", jacks("Floor box with a lid: data outlet Cat6A, 2 ports", 2), "IT1", r, (9.55, 36.45, U), (0, 0, 1), "K")  # both from under the floor
+    # the long desk stands free beside the sea glass: its power and data come up through the floor under it, so no lead crosses the way of a chair.
+    # Both outlets lie between the two places and at the far side of the top, where no foot and no chair leg comes
+    point(PLATES, "Socket", floor_box("double socket 10A, switched, safety shutters"), "P27", r, (9.43, 35.85, U), (0, 0, 1), "K", 400)
+    point(NET, "Data", floor_box("data outlet Cat6A, 2 ports"), "IT1", r, (9.43, 36.15, U), (0, 0, 1), "K")  # both from under the floor
     for s in lit:
         wall_light("RD", "L24", r, "w", s, 1.15, "U")
     on_wall(PLATES, "Switch", SWITCH(3), "L24", r, "w", 31.70, 1.0, "U")
     on_wall(PLATES, "Switch", SWITCH(2), "L24", r, "n", 10.35, 1.0, "U")
     for x, y in ((7.4, 37.0), (10.2, 32.4)):
         ceil_light("DL", "L24", r, x, y, "U")
-    for x, y, long, side in ((6.78, 33.05, 2.0, 1), (6.78, 36.45, 2.0, 1), (10.79, 34.7, 3.6, -1)):  # by day the ceiling is the lamp; clear of the cooling unit
+    for y, long, side in ((33.05, 2.0, 1), (36.45, 2.0, 1), (34.7, 3.6, -1)):  # by day the ceiling is the lamp; clear of the cooling unit
+        x = face(r, "w" if side > 0 else "e", y)[0][0]
         light("COVE", "L24", r, (x + side * P.LINED, y, U + 2.56), "U", length=long, turn=side)  # its ledge is fixed on the lining
     r = "Upper hall"
     on_wall(PLATES, "Switch", SWITCH(1), "L24", r, "e", 30.30, 1.0, "U")
     on_wall(PLATES, "Socket", SOCKET(), "P27", r, "w", 30.5, 0.60, "U", 1200)
     ceil_light("DL", "L24", r, 7.6, 30.5, "U")
     wall_light("NIGHT", "N21", r, "w", 30.0, 0.30, "U")
-    wall_light("NIGHT", "N21", "Upper room", "w", 32.75, 0.30, "U")
+    wall_light("NIGHT", "N21", "Upper room", "w", 32.50, 0.30, "U")  # clear of the bedside table where a bed stands here
     r = "Upper bath"
     # beside the basin on the side wall, above the light switch: 1.2 m from the grate of the shower, which no place of the wall behind the
     # basin is, on the latch side of the door and beside the lamp of the mirror, not under it
@@ -1021,9 +1038,9 @@ def outside():
             x1 - x0 - 0.24,
         )
     # both stand on the steel post between two glass doors; their cable rises in the strip of wall beside it, never inside it
-    point(PLATES, "Switch", SWITCH(1), "L24", "Stair to the upper room", (P.W2 + 0.04, 24.575, P.COURT + P.PAVED + 1.10), (1, 0, 0), "ST")
+    point(PLATES, "Switch", SWITCH(1), "L24", "Stair to the upper room", (P.W2 + 0.055, 24.575, P.COURT + P.PAVED + 1.10), (1, 0, 0), "ST")
     POINTS[-1].update(at=(6.645, 24.615, P.COURT + P.PAVED + 1.10), normal=(0, 0, 1))
-    point(LIGHT, "Sensor", SENSOR(), "N21", "Stair to the upper room", (P.W2 + 0.04, 24.575, P.COURT + P.PAVED + 1.45), (1, 0, 0), "ST")
+    point(LIGHT, "Sensor", SENSOR(), "N21", "Stair to the upper room", (P.W2 + 0.055, 24.575, P.COURT + P.PAVED + 1.45), (1, 0, 0), "ST")
     POINTS[-1].update(at=(6.645, 24.615, P.COURT + P.PAVED + 1.45), normal=(0, 0, 1))
     light(
         "RAIL",
@@ -1151,7 +1168,8 @@ def fan_points():
                 "Dry", f"Downrod of the fan, {what}", POWER, "Dark metal", x - 0.012, x + 0.012, y - 0.012, y + 0.012, top, over - (0.02 if raked else 0.05)
             )
         if raked:  # a sloped canopy that lies on the lining
-            ring = [(x + i, y + j, roof_z(x + i, y + j) - 0.202) for i, j in ((-0.05, -0.05), (0.05, -0.05), (0.05, 0.05), (-0.05, 0.05))]
+            falls = [(roof_z(x + i, y + j) - roof_z(x - i, y - j)) / 0.02 for i, j in ((0.01, 0), (0, 0.01))]  # of the slope that it hangs from
+            ring = [(x + i, y + j, over + i * falls[0] + j * falls[1]) for i, j in ((-0.05, -0.05), (0.05, -0.05), (0.05, 0.05), (-0.05, 0.05))]
             solids.prism("Dry", f"Canopy of the fan, {what}", POWER, "Dark metal", ring, (0, 0, -0.04))
         point(POWER, "Fan", comp, FANS.get(what, "FN1"), room, (x, y, over - (0.02 if raked else 0.0)), (0, 0, 1), zone, 35)
         if raked:  # the fan hangs from a rafter and its cable comes down beside that rafter, under the canopy
@@ -1567,7 +1585,12 @@ def cables():
     """One conduit for each stretch, with the list of what runs in it. Power and data never share one."""
     for data in (False, True):
         edges = graph()
-        boxes = openings()
+        boxes = openings() + [  # nor down through the steel post of a bracing panel that stands in the wall
+            ([min(c) for c in zip(*q)], [max(c) for c in zip(*q)])
+            for p in solids.parts
+            if re.match(r"Steel bracing panel.*post", p["name"])
+            for q in [[[v[i] + p["vec"][i] * t for i in range(3)] for v in p["outline"] for t in (0, 1)]]
+        ]
         want = []
         for p in POINTS:
             if not p["cable"]:
@@ -2264,6 +2287,16 @@ def as_furnished(use):
         on_wall(NET, "Data", DATA(2), "IT1", "Suite 1", "s", 2.45, 1.00 if use == "work" else 0.30, "S")
 
 
+def suite_nights():
+    """A low amber lamp with its sensor on the way from each suite's bed to its bath and its door, however the suite is furnished.
+    Drawn after all others, so that no other point changes its number"""
+    # suite 1: beside the bed, and on both walls between its doors and the wardrobe; no lamp in a door or behind an open leaf.
+    # Suite 2: before its door, and beside the bed
+    for r, places in (("Suite 1", (("e", 16.00), ("w", 18.55), ("e", 18.65))), ("Suite 2", (("e", 22.35), ("e", 24.90)))):
+        for side, s in places:
+            wall_light("NIGHT", "N11", r, side, s, 0.30, "S")
+
+
 def build(use="adults"):
     POINTS.clear()
     seen.cache_clear()
@@ -2296,6 +2329,7 @@ def build(use="adults"):
     network()
     trail_seat_light()
     as_furnished(use)
+    suite_nights()
     extra_units()
     found = units()
     exhaust()

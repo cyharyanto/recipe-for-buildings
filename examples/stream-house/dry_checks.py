@@ -276,6 +276,11 @@ NIGHT_WAYS = {
     "parents to their bath": (P.D, [(5.4, 36.8), (5.9, 36.0), (6.0, 35.3), (6.0, 34.5), (5.3, 33.6), (4.3, 33.0)]),
     "upper room to its bath": (P.U, [(8.2, 33.0), (7.9, 31.7), (7.9, 30.6), (8.6, 30.9), (9.6, 30.7)]),
     "helper to her bath": (P.A, [(3.5, 14.0), (4.3, 13.0), (4.6, 12.5), (5.3, 12.4)]),
+    # from beside the bed, or where it stands in another way of living, to the bath and to the door
+    "suite 1 to its bath": (P.M, [(5.05, 16.6), (4.4, 17.6), (3.4, 18.4), (2.75, 19.3)]),
+    "suite 1 to its door": (P.M, [(5.05, 16.6), (5.0, 17.4), (5.2, 17.8)]),
+    "suite 2 to its bath": (P.M, [(4.9, 25.3), (4.9, 23.9), (4.9, 22.9), (4.86, 22.3)]),
+    "suite 2 to its door": (P.M, [(4.9, 25.3), (4.9, 23.9), (5.2, 23.05)]),
 }
 
 
@@ -328,7 +333,7 @@ def check_reach(m):
             start = [n for n in g if math.dist(n, o) < 0.06]
             if not start and p["comp"].split()[1:2] in (["RAIL"], ["COVE"], ["STRIP"]):  # a long fitting is fed anywhere along it
                 start = [n for n in g if all(lo[i] - 0.13 <= n[i] <= hi[i] + 0.13 for i in range(3))]
-            if not start and p["kind"] in ("Light", "Fan", "Smoke", "Heat", "Exhaust", "Point"):
+            if not start and p["kind"] in ("Light", "Fan", "Smoke", "Heat", "Exhaust", "Point", "Call"):
                 # a fitting under a ceiling is wired through its cut hole: the conduit ends on the far side of that ceiling
                 start = [n for n in g if math.dist(n[:2], o[:2]) < 0.06 and 0 < n[2] - o[2] <= 0.13]
             if not start:
@@ -532,6 +537,8 @@ def check_shape(m):
     for p in m.points:
         if p["kind"] != "Socket":
             continue
+        if "shut flush" in p["comp"]:
+            continue  # its outlets are under the lid: check_floor_outlets asks about it
         o, ex, ez = ([p["M"][j][c] for j in range(3)] for c in (3, 0, 2))
         for k in range(1, 3 if "ouble" in p["comp"] else 2):
             got = {}
@@ -1006,6 +1013,84 @@ def check_cooking_air(m):
     ]
 
 
+def check_floor_outlets(m):
+    """An outlet in the floor lies flush and shut, and not where the feet of who sits there go or a chair stands"""
+    out = []
+    chairs = m.things(r"^(Chair [\w ]+?(?: \d+)?) seat$")
+    tables = m.things(r"^([\w ]+?) top$")
+    for p in m.points:
+        if "Floor box" not in p["comp"]:
+            continue
+        o = [p["M"][j][3] for j in range(3)]
+        mine = [q for q in m.parts if q.get("inst") == p["key"]]
+        proud = max(c[2] for q in mine for c in corners(q)) - o[2]
+        if proud > 0.004:
+            out.append(f"{p['name']}: stands {proud * 1000:.0f} mm out of the floor")
+        for n, seat in chairs.items():
+            if abs(seat[0][2] - o[2] - 0.45) > 0.25:
+                continue
+            mid = [(seat[0][i] + seat[1][i]) / 2 for i in range(2)]
+            # towards the table this chair is drawn up to; the feet go 0.6 m beyond the front of the seat
+            near = min(tables.values(), key=lambda t: math.dist(mid, [(t[0][i] + t[1][i]) / 2 for i in range(2)]), default=None)
+            if not near:
+                continue
+            gap = [(near[0][i] + near[1][i]) / 2 - mid[i] for i in range(2)]
+            i = max(range(2), key=lambda k: abs(gap[k]) - (near[1][k] - near[0][k]) / 2)
+            front = seat[1][i] if gap[i] > 0 else seat[0][i]
+            ahead = (o[i] - front) * (1 if gap[i] > 0 else -1)
+            if -0.45 < ahead < 0.6 and seat[0][1 - i] - 0.05 < o[1 - i] < seat[1][1 - i] + 0.05:
+                out.append(f"{p['name']}: where the feet of {n} go")
+    return out
+
+
+def check_plug_room(m):
+    """Every plate is whole, and a plug goes in with its cord: no lamp, shelf or joinery comes into the plate or the room below and before it"""
+    out = []
+    near = [q for q in m.parts if q["tag"][:2] in ("09", "11", "40") or q["name"].startswith("Light ")]
+    for p in m.points:
+        if p["kind"] != "Socket" or re.search("in the cupboard|in the tall|over the hood|over the window|Floor box|fixed appliance", p["comp"]):
+            continue
+        M = p["M"]
+        o, ex, ey = ([M[j][c] for j in range(3)] for c in (3, 0, 1))
+        half = 0.058
+        pts = [[o[i] + ex[i] * a + ey[i] * b for i in range(2)] for a in (-half - 0.01, half + 0.01) for b in (0.002, 0.04)]
+        lo = [min(q[0] for q in pts), min(q[1] for q in pts), o[2] - 0.07]
+        hi = [max(q[0] for q in pts), max(q[1] for q in pts), o[2] + 0.038]
+        hit = next(
+            (
+                q["name"]
+                for q in near
+                if q.get("inst") != p["key"] and all(q["_box"][0][i] < hi[i] - 0.002 and q["_box"][1][i] > lo[i] + 0.002 for i in range(3))
+            ),
+            None,
+        )
+        if hit:
+            out.append(f"{p['name']}: no room for plate and plug, {hit}")
+    return out
+
+
+def check_call_at_toilet(m):
+    """Where help can be called in the grandparents' bath: from the seat, without reaching behind, and by somebody who lies on the floor there"""
+    seat = m.things(r"^(Toilet of the grandparents) seat$")
+    cistern = m.things(r"^(Toilet of the grandparents) cistern$")
+    if not seat or not cistern:
+        return ["no toilet of the grandparents found, so nothing was measured"]
+    s, c = next(iter(seat.values())), next(iter(cistern.values()))
+    mid = [(s[0][i] + s[1][i]) / 2 for i in range(2)]
+    ahead = [mid[i] - (c[0][i] + c[1][i]) / 2 for i in range(2)]
+    length = math.hypot(*ahead)
+    for p in m.points:
+        if p["kind"] != "Call":
+            continue
+        o = [p["M"][j][3] for j in range(3)]
+        mine = [q for q in m.parts if q.get("inst") == p["key"]]
+        lowest = min(c_[2] for q in mine for c_ in corners(q)) - P.M
+        forward = sum((o[i] - mid[i]) * ahead[i] / length for i in range(2))
+        if math.dist(o[:2], mid) <= 0.75 and forward >= 0 and lowest <= 0.30:
+            return []
+    return ["Grandparents' bath: no call within reach of who sits, beside or before them, that also reaches down to who lies there"]
+
+
 def check_crossing(m):
     """No conduit, pipe or duct runs through a window, a glass door, a shutter or the leaf of a door"""
     out = []
@@ -1330,6 +1415,9 @@ CHECKS = [
     ("conduits reach from board or rack to every point", check_reach),
     ("every plate and fitting has a wall or ceiling to hold it", check_backed),
     ("no socket or switch is covered", check_free),
+    ("every plate is whole and takes a plug with its cord", check_plug_room),
+    ("a floor outlet lies flush, shut, and clear of feet", check_floor_outlets),
+    ("help is called from the toilet seat and from the floor", check_call_at_toilet),
     ("no switch behind a door", check_behind_door),
     ("heights of switches and sockets", check_height),
     ("no socket near shower, bowl or pool", check_wet),
@@ -1486,7 +1574,18 @@ def beside_basin(data):
     )
 
 
+def box_back(d):
+    """The floor box stands 30 mm out of the floor, before the chair"""
+    move(d, r"^Socket \d+ \[P27\] Upper room$", (0.05, -0.5, 0.0))
+    for q in d["parts"]:
+        if re.search(r"Socket \d+ \[P27\] Upper room lid$", q["name"]):
+            q["vec"] = [0, 0, 0.035]
+
+
 FAULTS = {  # what is broken on purpose, one for each check
+    "every plate is whole and takes a plug with its cord": lambda d: move(d, r"^Socket 043 \[P23\] Kitchen$", (-0.11, 0, 0)),
+    "a floor outlet lies flush, shut, and clear of feet": box_back,
+    "help is called from the toilet seat and from the floor": lambda d: move(d, r"^Call 003 \[IT1\]", (-0.05, 0.69, -1.45)),
     "switches beside their doors all alike": lambda d: shift_door_switch(d),
     "nothing electrical is seen that need not be": lambda d: add_box_run(d, (9.0, 12.0, 1.6), (0, 2.0, 0)),
     "the lamps over the table hang well": lambda d: move(d, r"^Light \d+ \[L23\] Dining", (0, 0, 0.5)),
@@ -1614,6 +1713,7 @@ MORE_FAULTS = [  # a second and a third way to break what one check holds
     ("every power point has the country's shape", lambda d: on_slots(d, upside_down)),
     ("no socket near shower, bowl or pool", behind_the_tap),
     ("no socket near shower, bowl or pool", beside_basin),
+    ("night lights from bed to bath", lambda d: drop(d, r"^Light \d+ \[N11\] Suite 1", every=True)),
 ]
 
 

@@ -1,22 +1,24 @@
 Draft for review. Not for construction. No engineer has checked it.
 
-Design e50f30605af5
+Design 6794077fe6dd
 
-NOT FINISHED. The building does not match the intent yet, so go on: generations, discreet, low-key-comfort, stream, pool-to-the-sea, dining-half-outside, tropical, like-the-picture-made-proper, fits-several-places, quiet-quality, quiet-fence, materials-that-one-would-build, pictures-with-a-human-touch, inspected-and-handed-over, walls-lighter-than-floors, somebody-is-here, every-thing-has-a-reason, plot, coastal-strip, water-unseen-from-the-table, service, court-and-suites, stream-wing, living-kitchen-table, parents, above, water-and-garden, planted faults: no two things share a place
+NOT FINISHED. The building does not match the intent yet, so go on: generations, discreet, low-key-comfort, stream, pool-to-the-sea, dining-half-outside, tropical, like-the-picture-made-proper, fits-several-places, quiet-quality, quiet-fence, materials-that-one-would-build, pictures-with-a-human-touch, inspected-and-handed-over, walls-lighter-than-floors, somebody-is-here, every-thing-has-a-reason, opens-with-pictures, plot, coastal-strip, water-unseen-from-the-table, arrival, service, court-and-suites, stream-wing, living-kitchen-table, parents, above, water-and-garden
 ASK THE PERSON whether they would feel at home in it: nobody has written down what they said to a draft of taste
 
 The gate, without which no file is made:
+  the same on every computer: holds, built 2 times with a hair on every sum: 0 kinds of parts come out differently
   calculation: holds, 0 findings: over capacity in the design case, at 10 % more wind, on ground half as strong or in a flood; or drift without its reserve
   bars: holds, 14234 bars in 346 marks, 39.7 t; 0 without a place
   house checks: holds, 13 checks
   details as drawn: holds, 12 details, 0 problems
 
 Run by hand:
-  second solver: holds, the two methods agree
-  planted faults in the calculation: holds, noticed columns of the upper frames 125 wide in their plane
-  planted faults: everything is held, down to the ground: holds, noticed a shelf is held only where it touches the wall
-  planted faults: there is ground under every step, and no hole: holds, noticed   the way beside the home ends too early
-  planted faults: no two things share a place: fails, 1 findings, the first: 15689 solids, 0 pairs share a place without a reason
+  second solver: never looked at
+  planted faults: the same on every computer: never looked at
+  planted faults in the calculation: never looked at
+  planted faults: everything is held, down to the ground: never looked at
+  planted faults: there is ground under every step, and no hole: never looked at
+  planted faults: no two things share a place: never looked at
   planted faults: everything has a reason, and so has its place: never looked at
   planted faults: everything stands the right way round and can be used: never looked at
   planted faults: every size is sold or allowed there, and fills its place: never looked at
@@ -33,7 +35,6 @@ About the plot, not measured by anybody:
   strip = {'sea': -5.5, 'beach_from_boundary': 85.0} m; the highest sea level lies this far below the street [OUR OWN GUESS] made up: the strip falls gently to a beach, as the second picture shows it. Holds until: a survey of the strip, and the official height of the highest sea level, of storm waves and of a tsunami at this place
   soil_pressure = 50.0 kPa [OUR OWN GUESS] assumed, the safe side of this recipe for untested ground. Holds until: a soil investigation. In limestone it also has to look for hollows
   soil_class = unknown [OUR OWN GUESS] assumed soft until somebody has tested the ground. Holds until: a soil investigation
-  setbacks = {'street': 2.0, 'side': 1.2} m [OUR OWN GUESS] assumed; the local rules were not asked. Holds until: the building rules of the place
   faces = the sea to the east [looked up] typical: the coast at Cairns looks to the east. The left side then looks north, to the sun. Holds until: a compass on the plot
 
 Not calculated by anybody:
@@ -44,20 +45,20 @@ Not calculated by anybody:
   trusses, windows, glass and solar clamps in detail: the design of their suppliers, to the forces given here
 
 Inspectors, room by room:
-  arrival: inspector: holds, holds: Entrance, reception, street, gates, porch and spring looked at; nothing that has to be repaired
-  service: inspector: fails, fails: The paper in the helper's bath hangs behind whoever sits. Wishes: washing lines that come down, one low view for the helper
-  court-and-suites: inspector: fails, fails: BLOCKER: the table of the apartment is 0.38 m high, under chairs of 0.47 m, and a chair stands where the sofa bed opens. No night light in either suite, one bedside table short, the paper of bath 1 behind whoever sits
-  stream-wing: inspector: fails, fails: In the grandparents' bath paper, grab rail and call button are behind whoever sits, and the paper of the guests is too. The bench of the resting place leaves 0.74 m of a way of 1.50 m
-  living-kitchen-table: inspector: fails, fails: The toilet at the dining place has no paper holder and no towel. A double outlet and the lit shelf under the kitchen window share a place. The long table, the open sides and the sea from the sofa are what I would pay for
-  parents: inspector: fails, fails: All clothes hang in the room of an open shower, with one towel rail for two and no hook for a robe. The bed with its foot to the sea and the slatted screens are good
-  above: inspector: fails, fails: BLOCKER: the edge of the membrane stands 100 mm high across the door of the bath. No paper holder there, hooks where the door opens, and two floor boxes that stand on edge where feet go. The room and the view from the balcony hold up
-  water-and-garden: inspector: fails, fails: A hatch, a lid and an air pipe of 0.33 m stand in the deck over the pond, in the middle of the best view. The skimmer stands in open water. The path ends at the glass of the pool without a gate. The two loungers give the umbrella a purpose
+  arrival: inspector: saw an earlier version, and said holds: Entrance, reception, street, gates, porch and spring looked at; nothing that has to be repaired
+  service: inspector: saw an earlier version, and said fails: The paper in the helper's bath hangs behind whoever sits. Wishes: washing lines that come down, one low view for the helper
+  court-and-suites: inspector: saw an earlier version, and said fails: BLOCKER: the table of the apartment is 0.38 m high, under chairs of 0.47 m, and a chair stands where the sofa bed opens. No night light in either suite, one bedside table short, the paper of bath 1 behind whoever sits
+  stream-wing: inspector: saw an earlier version, and said fails: In the grandparents' bath paper, grab rail and call button are behind whoever sits, and the paper of the guests is too. The bench of the resting place leaves 0.74 m of a way of 1.50 m
+  living-kitchen-table: inspector: saw an earlier version, and said fails: The toilet at the dining place has no paper holder and no towel. A double outlet and the lit shelf under the kitchen window share a place. The long table, the open sides and the sea from the sofa are what I would pay for
+  parents: inspector: saw an earlier version, and said fails: All clothes hang in the room of an open shower, with one towel rail for two and no hook for a robe. The bed with its foot to the sea and the slatted screens are good
+  above: inspector: saw an earlier version, and said fails: BLOCKER: the edge of the membrane stands 100 mm high across the door of the bath. No paper holder there, hooks where the door opens, and two floor boxes that stand on edge where feet go. The room and the view from the balcony hold up
+  water-and-garden: inspector: saw an earlier version, and said fails: A hatch, a lid and an air pipe of 0.33 m stand in the deck over the pond, in the middle of the best view. The skimmer stands in open water. The path ends at the glass of the pool without a gate. The two loungers give the umbrella a purpose
 
 What the owner wants and decided:
 
 Now: A first design that was calculated, drawn by every trade and checked by programs, to be looked at by people. It is not finished, and its page says what is left
 In the end: A complete first design that an engineer can go on from, for one family over several generations
-Design: e50f30605af5
+Design: 6794077fe6dd
 
 OPEN   wish     generations: It is the property of a wealthy family with several generations. Later: do not take the rooms of the children for children's rooms forever. They can be young adults who choose to stay or to come and go. The rooms can also serve visits, or a larger extended family.
            inspector: never looked at
@@ -105,7 +106,7 @@ OPEN   wish     pictures-with-a-human-touch: Make it photorealistic, with a huma
 holds  wish     nothing-floats: Make sure that nothing floats by accident, such as a sofa. Make sure that the check covers all objects.
            house checks: holds, 13 checks
 OPEN   wish     inspected-and-handed-over: Send building inspectors into every single room, and a representative of a buyer as if they came to the handover.
-           inspector: fails, fails: Required here and never looked up: the energy rating, walls that carry a rail later, the system against termites, bushfire. A gutter still touches the balustrade of the stair. Of 47 old blockers 45 are gone
+           inspector: saw an earlier version, and said fails: Required here and never looked up: the energy rating, walls that carry a rail later, the system against termites, bushfire. A gutter still touches the balustrade of the stair. Of 47 old blockers 45 are gone
 OPEN   wish     walls-lighter-than-floors: The colour of floor and wall is too similar in the upper room. The wall should be more pastel, lighter. Shown three tones in the same room: the pale eucalypt green looks great.
            inspector: never looked at
 holds  wish     upright-stays-upright: In a fence that follows a slope, the vertical bars remain vertical and are not tilted.
@@ -115,9 +116,9 @@ OPEN   wish     somebody-is-here: Always ask the questions: why this shape? What
            inspector: never looked at
 OPEN   wish     every-thing-has-a-reason: Every single object must have a reason why it is there. When the inspector asks 'Why is it here? Why is it not there instead?', there has to be an answer. Later: the whole 5W+1H, and above all 'what if', helps to find better solutions.
            house checks: holds, 13 checks
-           inspector: fails, fails: 43 things asked. Several answers are untrue in the model or name what nobody can do: whatever goes to the store under the stair before a storm has to be carried in creeping, one answer about air over a bed stands for panels and extinguishers too, and shutters are said to have a winder that they lack
-holds  wish     opens-with-pictures: Put the good pictures on the first pages of the PDF, and on the cover the one that represents the house best and wins a buyer.
-           inspector: holds, holds: The cover makes me turn the page, it is this home, and it does not show off. Wishes: a line of sea in it, and the pool not cut off by the edge
+           inspector: saw an earlier version, and said fails: 43 things asked. Several answers are untrue in the model or name what nobody can do: whatever goes to the store under the stair before a storm has to be carried in creeping, one answer about air over a bed stands for panels and extinguishers too, and shutters are said to have a winder that they lack
+OPEN   wish     opens-with-pictures: Put the good pictures on the first pages of the PDF, and on the cover the one that represents the house best and wins a buyer.
+           inspector: saw an earlier version, and said holds: The cover makes me turn the page, it is this home, and it does not show off. Wishes: a line of sea in it, and the pool not cut off by the edge
 OPEN   decided  plot: A block of about a quarter acre, roughly 20 x 50 m. The front faces a quiet street in a neighbourhood, the back faces the sea.
            nobody: NOBODY LOOKS AFTER THIS
 OPEN   decided  coastal-strip: The strip of 100 m from the highest sea level lies outside the property. The boundary is already at that distance.
@@ -127,7 +128,7 @@ OPEN   decided  water-unseen-from-the-table: There is no need to see the water w
 holds  decided  a-place-to-lie-at-the-pool: Why does the large umbrella stand there, when nobody can sit or lie under it? Give it a purpose.
            house checks: holds, 13 checks
 
-11 of 31 lines hold on this design.
+10 of 31 lines hold on this design.
 added by the designer, and no more than an example until the owner answers: Three low terraces, each under its own roof: arriving, sleeping, and living at the water. Above the lowest one an upper room.
 added by the designer, and no more than an example until the owner answers: Two gentle ramps beside the stream are the main way through the home, with a resting place, a bridge and a way across the court. There is no step from the car to any bed on the ground floor or to the table.
 added by the designer, and no more than an example until the owner answers: Parents at the pool, grandparents at the court and the stream, two suites along the court, one room for guests, one for a helper.

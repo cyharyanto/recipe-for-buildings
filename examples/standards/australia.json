@@ -7,7 +7,9 @@
     "AS/NZS 3112": {"about": "shape of plugs and socket outlets", "seen": "only a page that quotes it; the standard not read"},
     "QDC MP 1.2": {"about": "siting of detached houses on lots of 450 m2 and more", "seen": "only summaries that councils publish; the state's own copy could not be opened", "superseded_by": "the Queensland Housing Code, in force since 1 September 2026 where a council has adopted it, everywhere from 1 September 2029"},
     "NCC 2022 Housing Provisions": {"about": "how a house is built, class 1", "seen": "only pages that quote it; the server asked for a pause", "superseded_by": "NCC 2025, in Queensland from 1 May 2027"},
-    "QDC MP 3.4 with AS 1926.1": {"about": "barriers around swimming pools", "seen": "only the pages of the building commission that explain it"},
+    "QDC MP 3.4 with AS 1926.1": {"about": "barriers around swimming pools", "seen": "only the pages of the building commission that explain it. They leave out ponds that are there for ornament, unless somebody swims in them"},
+    "QDC MP 4.1": {"about": "energy: stars for the shell, and a score for the whole home", "seen": "only the pages of the state that explain it"},
+    "AS 3660.1": {"about": "keeping termites out of new buildings", "seen": "only a page of the building commission; the standard not read"},
     "ABCB Livable Housing Design": {"about": "a home that people can use at any age; asked in Queensland since October 2023", "seen": "only a checklist of another state that quotes it"}
   },
   "values": {
@@ -69,7 +71,10 @@
     "livable.landing": {"value": 1.2, "unit": "m each way before the front door", "document": "ABCB Livable Housing Design", "clause": "part 2", "known": "quoted", "where": "https://www.wa.gov.au/system/files/2026-09/dhw_lhd_compliance_self_assessment_checklists.pdf"},
     "livable.wc_width": {"value": 0.9, "unit": "m between walls", "document": "ABCB Livable Housing Design", "clause": "part 4", "known": "quoted", "where": "https://www.wa.gov.au/system/files/2026-09/dhw_lhd_compliance_self_assessment_checklists.pdf"},
     "livable.wc_front": {"value": 1.2, "unit": "m free before the pan", "document": "ABCB Livable Housing Design", "clause": "part 4", "known": "quoted", "where": "https://www.wa.gov.au/system/files/2026-09/dhw_lhd_compliance_self_assessment_checklists.pdf"},
-    "livable.shower_lip": {"value": 0.005, "unit": "m", "document": "ABCB Livable Housing Design", "clause": "part 5", "known": "quoted", "where": "https://www.wa.gov.au/system/files/2026-09/dhw_lhd_compliance_self_assessment_checklists.pdf"}
+    "livable.shower_lip": {"value": 0.005, "unit": "m", "document": "ABCB Livable Housing Design", "clause": "part 5", "known": "quoted", "where": "https://www.wa.gov.au/system/files/2026-09/dhw_lhd_compliance_self_assessment_checklists.pdf"},
+    "livable.backing": {"value": 0.012, "unit": "m of structural plywood in the wall, for a rail later", "document": "ABCB Livable Housing Design", "clause": "part 6: beside the toilet, or behind it where no wall is beside it; at the shower and a bath that is built in, there 25 mm noggings serve too. Walls of masonry or concrete need none", "known": "quoted", "where": "https://www.wa.gov.au/system/files/2026-09/dhw_lhd_compliance_self_assessment_checklists.pdf"},
+    "energy.stars": {"value": 7, "unit": "stars of 10 for the shell of a new house", "document": "QDC MP 4.1", "clause": "since 1 May 2024; a covered outdoor living area with a fan can count for one of them", "known": "quoted", "where": "https://www.business.qld.gov.au/industries/building-property-development/building-construction/laws-codes-standards/sustainable-housing/energy-equivalence/house-energy-standards"},
+    "energy.whole_home": {"value": 60, "unit": "of 100, for the whole home with its machines and solar panels", "document": "QDC MP 4.1", "clause": "since 1 May 2024", "known": "quoted", "where": "https://www.business.qld.gov.au/industries/building-property-development/building-construction/laws-codes-standards/sustainable-housing/energy-equivalence/whole-of-home"}
   },
   "sold": {
     "door.leaf_height": {"sizes": [2.04, 2.34], "shop": "Hume, Corinthian at Bunnings", "where": "https://www.dahlsens.com.au/wp-content/uploads/2026/01/hume-doors-catalgoue.pdf", "known": "read"},
