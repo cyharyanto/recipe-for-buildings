@@ -6,7 +6,7 @@
 rooms.json belongs to the building:
   {"tags": {"hide": [...], "walls": [...], "not_in_plan": [...],      the first two characters of tags
             "parts": [...],              words with which this building names the pieces of a thing
-            "cut": h, "reach": h},       the plan is cut this far above the floor; what begins higher than reach is left out
+            "cut": h, "reach": h},       the plan is cut this far over the floor; what begins higher than reach is left out
    "rooms": {"NAME": {"what": "...", "box": [x0, x1, y0, y1], "floor": z, "views": [[eye, target], ...]}}}
 
 The pack holds facts and pictures, and nothing about what the maker thinks of them. Keep it so: an inspector who is told what was

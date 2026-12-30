@@ -7,7 +7,8 @@ A row of passes says nothing by itself, because a check that looks at a name or 
 
 FAULTS.py belongs to the building, because only its agent knows what must hold there. It holds
 FAULTS = [("what is wrong, in words", change, "name of the check that should notice"), ...]
-and each change(parts) alters the list of solids in place. It returns how many solids it touched; 0 stops the run, because
+A fourth word may name an excuse of that check, beside which the fault is planted: the excuse has to leave it alone. The end of the report
+names the excuses, of every check, beside which nobody has planted anything that was noticed. Each change(parts) alters the list of solids in place. It returns how many solids it touched; 0 stops the run, because
 a fault that was never planted proves nothing.
 """
 
@@ -46,12 +47,15 @@ class Trial:
 
 
 def _failed(package, asked, data):
-    """In a process of its own: which of the checks that were asked fail on this model."""
+    """In a process of its own: which of the checks that were asked fail on this model, and {(check, excuse)} that they used."""
     read, checks = checking.load(package)
-    return tuple(r.check.name for r in checking.run(read(data), [c for c in checks if c.name in asked]) if not r.passed)
+    results = checking.run(read(data), [c for c in checks if c.name in asked])
+    return tuple(r.check.name for r in results if not r.passed), {(r.check.name, why) for r in results for why, _, _ in r.excuses}
 
 
 def try_faults(data, package, faults, workers=None):
+    """(the trials, every check there is, {(check, excuse)} of every check on the sound building)"""
+    faults = [fault[:3] for fault in faults]
     known = {c.name for c in checking.load(package)[1]}
     if unknown := {expected for _, _, expected in faults} - known:
         raise SystemExit(f"FAULTS names no such check: {', '.join(sorted(unknown))}")
@@ -61,11 +65,14 @@ def try_faults(data, package, faults, workers=None):
         if not change(broken["parts"]):
             raise SystemExit(f"This fault touched nothing: {what}")
         cases.append((what, expected, broken))
-    proving = tuple(sorted({expected for _, _, expected in faults}))  # each has to pass on the sound building, or its failing means nothing
+    proving = tuple(sorted(known))  # the sound building is asked everything, also for its excuses
     asked = [(expected,) if expected else proving for _, expected, _ in cases]
     with concurrent.futures.ProcessPoolExecutor(workers or max(1, (os.cpu_count() or 2) // 2)) as pool:
         failed = pool.map(_failed, [str(package)] * len(cases), asked, [d for _, _, d in cases])
-        return [Trial(what, expected, f) for (what, expected, _), f in zip(cases, failed)], known
+        answers = list(failed)
+    has_to_pass = {expected for _, _, expected in faults}  # on the sound building, or its failing means nothing
+    trials = [Trial(what, expected, f if expected else tuple(n for n in f if n in has_to_pass)) for (what, expected, _), (f, _) in zip(cases, answers)]
+    return trials, known, answers[0][1]
 
 
 def load_faults(file):
@@ -83,11 +90,20 @@ def main():
     ap.add_argument("--design", default="")
     a = ap.parse_args()
     data = json.loads(pathlib.Path(a.model).read_text(encoding="utf-8"))
-    trials, known = try_faults(data, a.checks, load_faults(a.faults))
+    faults = load_faults(a.faults)
+    trials, known, excuses = try_faults(data, a.checks, faults)
     print("\n".join(map(str, trials)))
     proven = {t.expected for t in trials if t.good and t.expected}
     covered = f"{len(proven)} of {len(known)} checks have noticed a planted fault"
     print(f"\n{covered}. Not tried yet:\n" + "\n".join(f"  {name}" for name in sorted(known - proven)))
+    named = {(fault[2], fault[3]) for fault in faults if len(fault) > 3}
+    if stranger := named - excuses:
+        raise SystemExit(f"FAULTS names an excuse that its check did not use: {', '.join(sorted(why for _, why in stranger))}")
+    noticed = {t.what for t in trials if t.good}
+    beside = {(fault[2], fault[3]) for fault in faults if len(fault) > 3 and fault[0] in noticed}
+    if excuses:
+        print(f"\n{len(beside)} of {len(excuses)} excuses have a planted fault beside them. Nobody has tried how far these reach:")
+        print("\n".join(f"  {name}: {why}" for name, why in sorted(excuses - beside)))
     missed = [t.what for t in trials if not t.good]
     if a.evidence:
         Looks(a.evidence).record(WHO, a.design, covered, {"": missed})

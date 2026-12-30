@@ -170,6 +170,8 @@ uv venv && uv pip install -r skills/design-buildings/scripts/requirements.txt
 
 The second one runs the same way, from `examples/skylight-house/build.py`.
 
+While you change a building, `check --quick` asks again only what your change can touch, and says why it asks. Files for others always come from a full check. `rehearse` walks the whole way once on a first draft, tells what does not run yet, and leaves nothing behind.
+
 ## How good is it?
 
 Two buildings have been designed with it. No engineer has checked either of them yet, and neither is finished. The pages of [the twin house](examples/twin-house/README.md) and [the skylight house](examples/skylight-house/README.md) list what is close to its limit, what does not hold and what is open.

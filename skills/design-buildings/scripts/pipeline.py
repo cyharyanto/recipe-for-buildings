@@ -6,6 +6,7 @@ beside a page that says what was checked and what was not.
 """
 
 import concurrent.futures
+import contextlib
 import dataclasses
 import os
 import pathlib
@@ -13,12 +14,16 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 
 import intent
+import kept
 import plot
 from actions import OPEN
+from checking import COULD_NOT_LOOK
 from evidence import Looks, Verdicts
 
+BROKE = "Traceback (most recent call last)"  # what Python says when a program breaks down
 SUMMARY = "=> "  # a step may say in one line, wherever it stands, what it found
 NOTE = "Draft for review. Not for construction. No engineer has checked it."
 DRAFT = "A first draft, for taste. It is NOT FINISHED: nothing in it was tested, and nobody should price it or build from it."
@@ -34,25 +39,97 @@ class Step:
     def of(cls, name, *command, proves=False):
         return cls(name, tuple(map(str, command)), proves)
 
+    @property
+    def looks(self):
+        """Whether it looks at the design, and may find something. Any other step makes something, and fails only when it cannot."""
+        return self.proves or "--evidence" in self.command
+
+
+def _file(name):
+    return re.sub(r"\W+", "-", name)
+
 
 def summary(said):
     lines = said.splitlines() or [""]
     return next((line[len(SUMMARY) :] for line in lines if line.startswith(SUMMARY)), lines[-1])
 
 
+def rehearse(make, *ways):
+    """Walks the whole way once, on a first draft, so that what would break at the end breaks now. make(folder) gives the build, and each way is
+    one of its commands. It goes on after every failure, and tells apart a check that ran and found something from whatever did not run: a
+    finding is what a check says, and a step that makes something has to have made it. All of it happens in a folder of its own that is gone
+    afterwards, so no file and no look is left behind. A step that was asked once in the rehearsal is not asked again."""
+    found, broke = [], []
+    with tempfile.TemporaryDirectory() as aside:
+        build = make(pathlib.Path(aside))
+        build.keep, keep = True, build._keep
+
+        def run(*steps):
+            with contextlib.suppress(SystemExit):
+                Build.run(build, *steps)
+
+        def told(step, good, said):
+            keep(step, good, said)
+            if not good:
+                ran = step.looks and build.spoke[step.name] and BROKE not in said and COULD_NOT_LOOK not in said
+                reason = (
+                    summary(said)
+                    if ran
+                    else next(
+                        (line.strip() for line in said.splitlines() if COULD_NOT_LOOK in line),
+                        said.splitlines()[-1] if said else "it was stopped and said nothing",
+                    )
+                )
+                (found if ran else broke).append(f"{step.name}: {reason}")
+
+        def hand_over(make_files, *after):
+            for steps in (make_files, *after):
+                run(*steps(pathlib.Path(aside)))
+
+        build.run, build._keep, build.hand_over = run, told, hand_over
+        for way in ways:
+            try:
+                way(build)
+            except (Exception, SystemExit) as error:
+                broke.append(f"{way.__name__}: {type(error).__name__}: {error}")
+    print("\nThe whole way, rehearsed. Nothing of it was kept, and nothing here says that the design is good.")
+    for title, lines in (("Does not run yet", broke), ("Ran, and found something", found)):
+        lines = list(dict.fromkeys(lines))
+        print(f"{title}: {len(lines)}", *(f"  {line}" for line in lines), sep="\n")
+    if broke:
+        raise SystemExit("THE WAY IS NOT OPEN YET")
+
+
 class Build:
-    def __init__(self, building, out, paths):
+    """keep=True is for the time while a design still changes: a step is asked again only when something that it reads has changed, and kept.py
+    watches what that is. Files for others need a build that has asked everything."""
+
+    def __init__(self, building, out, paths, keep=False):
         self.building, self.out = pathlib.Path(building), pathlib.Path(out)
         self.out.mkdir(parents=True, exist_ok=True)
         self.reports, self.evidence = self.out / "reports", self.out / "evidence"
         self.looks, self.verdicts = Looks(self.evidence), Verdicts(self.building)
+        self.keep, self.kept = keep, []  # the steps whose last answer still holds
+        self.spoke = {}  # {step: whether it ended as a check does that found something: by itself, and saying what it saw}
         self.environment = dict(os.environ, PYTHONPATH=os.pathsep.join(map(str, paths)), OMP_NUM_THREADS="1")
         self.open = []  # what the steps said that nobody has answered
         self.design = ""  # the fingerprint, once the design is there
 
     def _one(self, step):
-        r = subprocess.run([sys.executable, *step.command], cwd=self.building, env=self.environment, capture_output=True, text=True)
-        return step, r.returncode == 0, (r.stdout + r.stderr).strip()
+        record = self.out / "kept" / (_file(step.name) + ".json")
+        if self.keep:
+            said, why = kept.last_answer(record, step.command, self.environment)
+            if said is not None:
+                self.kept.append(step.name)
+                return step, True, said
+            print(f"asks again: {step.name}, because {why}")
+        command = [sys.executable, kept.__file__, record, *step.command]
+        r = subprocess.run(command, cwd=self.building, env=self.environment, capture_output=True, text=True)
+        self.spoke[step.name] = r.returncode == 1 and bool(r.stdout.strip())
+        said = (r.stdout + r.stderr).strip()
+        if r.returncode == 0:
+            kept.keep(record, step.command, said)
+        return step, r.returncode == 0, said
 
     def run(self, *steps):
         """Steps that do not need each other, side by side. Any failure stops the build, after all have told what they found."""
@@ -66,15 +143,17 @@ class Build:
     def _keep(self, step, good, said):
         lines = said.splitlines() or [""]
         self.reports.mkdir(parents=True, exist_ok=True)
-        (self.reports / (re.sub(r"\W+", "-", step.name) + ".txt")).write_text(f"{NOTE}\n\n{said}\n", encoding="utf-8")
+        (self.reports / (_file(step.name) + ".txt")).write_text(f"{NOTE}\n\n{said}\n", encoding="utf-8")
         self.open += [line[len(OPEN) :] for line in lines if line.startswith(OPEN)]
         if step.proves:
             self.looks.record(step.name, self.design, summary(said), {"": [] if good else [summary(said)]})
-        print(f"== {step.name}: {'ok' if good else 'FAILED'}")
+        print(f"== {step.name}: {'FAILED' if not good else 'ok, as before: nothing that it reads has changed' if step.name in self.kept else 'ok'}")
         print("\n".join(lines[-4:] if good else lines[-60:]))
 
     def hand_over(self, make, *after):
         """make(folder) returns the steps that write files for others into that folder; after(folder) those that test them there."""
+        if self.keep:
+            raise SystemExit("Files for others come from a design that was asked everything. Build them without keeping earlier answers.")
         aside = self.out / "not-ready"
         shutil.rmtree(aside, ignore_errors=True)
         aside.mkdir(parents=True)
@@ -91,6 +170,8 @@ class Build:
         first = intent.heading(told, self.looks, self.verdicts, self.design)
         text = [NOTE, "", f"Design {self.design}", "", *first, "", "The gate, without which no file is made:"]
         text += [f"  {self.looks.standing(name, self.design)}" for name in required]
+        if self.kept:
+            text += ["", "Not asked again, because nothing that they read has changed since they passed:"] + [f"  {name}" for name in self.kept]
         text += ["", "Run by hand:"] + [f"  {self.looks.standing(name, self.design)}" for name in by_hand]
         if over:
             text += ["", "Bolder than the safe side, without data:"] + [f"  {line}" for line in over]

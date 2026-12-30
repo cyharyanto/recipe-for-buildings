@@ -57,7 +57,7 @@ FAULTS = [
     ("a wall crosses into the earthquake gap", move("Side wall", dx=-0.05), "all that moves in an earthquake keeps the gap to both lines"),
     ("a switch hangs in the air", move("S2 switch", dy=0.60), "every device sits on a wall or ceiling"),
     ("the outdoor unit in the yard has come off its wall", move("AC outdoor unit 5", dy=0.30), "nothing floats, today"),
-    ("a pipe runs through a column", move("Kondensat AC2 #4", dy=1.05), "no two solids share space, today"),
+    ("a pipe runs through a column", move("Kondensat AC2 #4", dy=1.05), "no two solids share space, today", "chased in"),
     ("a pillar has been taken out", remove("Column C3"), "the pillars stay"),
     ("a wall closes the bay between the halves", move("Border wall, back bay", dy=-3.0), "the bay between the halves is open today"),
     ("the ceiling hangs lower in one half", move("Ground floor ceiling", dz=-0.15), "the ground floor has one flat ceiling that hides every beam"),

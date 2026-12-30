@@ -12,7 +12,7 @@ The LINE "taste" with the WHO "owner" keeps what the person said to a draft: whe
   people    who will live or work there, and who else has to manage in it
   wishes    each with an id. said: what the person said, retold. understood: how it was understood. why: what stands behind it.
             measured: what a program has to find; the code for it is among the building's checks, and names this id.
-            programs: which looks have to pass, when the house checks alone are not enough, such as the concrete rules
+            programs: which looks have to pass, when the house checks alone are not enough, such as the calculation
             inspector, engineer: questions that no program can answer
   decided   what the person decided, with ids like wishes. It is held against the result in the same way
   proposed  what the designer added and nobody asked for. It is no more than an example until the person answers. Silence is not a yes
