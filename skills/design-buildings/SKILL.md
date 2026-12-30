@@ -27,16 +27,25 @@ This recipe holds **outcomes**, and **guidance** on how to reach them. What one 
 7. **What cannot be traced to the person is no more than an example.** Whatever you add yourself is shown as yours, and is free to go. *Why:* your own answers pile up into a list, and then the design is judged by that list, and no longer by what the person wants.
 8. **Everybody can tell what was measured, what was looked up and what was guessed,** and what supersedes it. Without data the design stays on the safe side, rather overbuilt. *Why:* the next person has to see which number was invented.
 
-## When to stop
+## When it is finished
 
-- **Go on until the building matches the intent.** Until then there is no reason to stop, and a fault that was written down is still there. A first quick draft is fine on the way. It is not finished, and you tell the person so. *Why:* a better building raises the baseline, and a list of what is wrong with it does not.
-- **Stop and escalate when it cannot be built as asked,** for example because requirements conflict. Say which ones, and what shows that they cannot hold together. *Why:* only the person can change what they want, and a design that is not good enough yet is no conflict.
+**A building is finished when all four hold, on this very version:**
+
+1. **Everything in it is justified,** and so are its place and its shape. Whoever points at something hears whom it serves, why it is here, and why not there. The reason ends at a wish of the person, at the standard, or at what physics dictates.
+2. **It fulfils the person's intent.**
+3. **It meets the standard and code in force** where it stands.
+4. **No reviewer has an open objection left.** A reviewer is somebody who did not make it. An objection ends when whoever raised it has looked again and finds it repaired or shown to be wrong, or when the person decides it: their word settles it. Only whether the standard is met is no matter of wishes: when the code stands against what the person wants, it cannot be built as asked. Reviewers do not vote and do not give orders, and agreement among them never outweighs what the person wants.
+
+*Why:* whoever makes something is satisfied with it too early, and words that nothing holds are forgotten. So the build says whether it is finished, and not the maker. Finished means ready for the engineer, and never approved for building.
+
+- **Go on until then.** Before that there is no reason to stop, and a fault that was written down is still there. A first quick draft is fine on the way. It is not finished, and you tell the person so. *Why:* a better building raises the baseline, and a list of what is wrong with it does not.
+- **Stop and escalate when it cannot be built as asked,** for example because requirements conflict with each other or with the code. Say which ones, and what shows that they cannot hold together. *Why:* only the person can change what they want, and a design that is not good enough yet is no conflict.
 
 ## Who does what
 
 - **The person** sees and decides.
 - **You** do all the repeated checking, so that their eye is free for what no program sees.
-- **Reviewers** look with fresh eyes.
+- **Reviewers** look with fresh eyes, and hold the gate: without them nothing is finished.
 - **The engineer** checks, corrects and signs.
 
 ## Guidance
@@ -50,6 +59,7 @@ This recipe holds **outcomes**, and **guidance** on how to reach them. What one 
 - **Test what people will really do there,** with things as large as they really are.
 - **Take a remark as one case of a kind.** `references/the-eye.md` has questions of an experienced eye.
 - **Send a reviewer into each room,** who looks at it from the human perspective, as a strict building inspector. Validate what they say against the intent before you follow it.
+- **Have others look without waiting to be asked,** and early enough that their answer can still change something: those who know the trades before the layout hardens, somebody in each room once people could live in it, and somebody who looks as if they were taking the building over. A round begins when you are satisfied with the version yourself, and the design stays as it is while they look.
 
 ## The tools
 
@@ -61,11 +71,11 @@ This recipe holds **outcomes**, and **guidance** on how to reach them. What one 
 | `scripts/solids.py` | walls, slabs and components as solids, in metres |
 | `scripts/sketchup.py` | writes a SketchUp file with SketchUp's own library, and has it reopen the file |
 | `scripts/read_model.py` | reads a saved file with a program that shares nothing with the writer |
-| `scripts/intent.py` | each wish and decision, who looks after it, and how it stands on this design; whether the building matches the intent, or cannot be built as asked; the brief for an inspector; what somebody said |
+| `scripts/intent.py` | each wish and decision, who looks after it, and how it stands on this design; whether the building is finished, or cannot be built as asked; the brief for an inspector; what somebody said |
 | `scripts/actions.py` | who answers for everything that acts on each part: bending, shear, pull, twisting, sagging, cracks. An empty field is a fault |
 | `scripts/sizes.py` | which sizes leave the standard, and why |
 | `scripts/checking.py` | runs the checks that a building brings, and keeps what they found for each wish |
-| `scripts/pipeline.py` | runs the steps of a build, holds the gate, and writes what was checked on this design and what was not |
+| `scripts/pipeline.py` | runs the steps of a build, holds the gate, keeps the files of what is not finished or has changed since in folders that say so, and writes what was checked on this design and what was not |
 | `scripts/try_checks.py` | breaks the building on purpose, and tells which checks notice |
 | `scripts/room_packs.py` | plan, pictures and measured list of each room, for the inspectors |
 | `scripts/bar_clash.py` | finds reinforcing bars that share space |

@@ -2,11 +2,14 @@
 
 A Step is a program with a name. What it says is kept whole under reports/, because the numbers in it are what an engineer wants to read,
 and whether it succeeded is kept as evidence about this very design. Files for others are made in a folder aside, and come out together,
-beside a page that says what was checked and what was not.
+beside a page that says what was checked and what was not. Where such a file lies tells how it stands, and every run of steps on a design puts that right, also one that fails: beside
+the page when its design is finished, which intent.py explains, in not-finished/ when it is not, and in earlier/ when the design has changed since.
+A draft is free, and nobody can take it for more.
 """
 
 import concurrent.futures
 import dataclasses
+import json
 import os
 import pathlib
 import re
@@ -21,6 +24,7 @@ from evidence import Looks, Verdicts
 
 SUMMARY = "=> "  # a step may say in one line, wherever it stands, what it found
 NOTE = "Draft for review. Not for construction. No engineer has checked it."
+PAGE = "what-was-checked.txt"
 DRAFT = "A first draft, for taste. It is NOT FINISHED: nothing in it was tested, and nobody should price it or build from it."
 
 
@@ -45,6 +49,7 @@ class Build:
         self.building, self.out = pathlib.Path(building), pathlib.Path(out)
         self.out.mkdir(parents=True, exist_ok=True)
         self.reports, self.evidence = self.out / "reports", self.out / "evidence"
+        self.drafts, self.earlier, self.made = self.out / "not-finished", self.out / "earlier", self.out / "files.json"  # which design each file shows
         self.looks, self.verdicts = Looks(self.evidence), Verdicts(self.building)
         self.environment = dict(os.environ, PYTHONPATH=os.pathsep.join(map(str, paths)), OMP_NUM_THREADS="1")
         self.open = []  # what the steps said that nobody has answered
@@ -56,10 +61,12 @@ class Build:
 
     def run(self, *steps):
         """Steps that do not need each other, side by side. Any failure stops the build, after all have told what they found."""
+        self.put_in_place()
         with concurrent.futures.ThreadPoolExecutor() as pool:
             results = list(pool.map(self._one, steps))
         for step, good, said in results:
             self._keep(step, good, said)
+        self.put_in_place()  # a program may just have found a fault
         if not all(good for _, good, _ in results):
             raise SystemExit("BUILD STOPPED")
 
@@ -80,9 +87,36 @@ class Build:
         aside.mkdir(parents=True)
         for steps in (make, *after):
             self.run(*steps(aside))
+        made = self._made()
         for file in aside.iterdir():
+            (self.drafts / file.name).unlink(missing_ok=True)  # the new one takes its place
             file.replace(self.out / file.name)
+            made[file.name] = self.design
         aside.rmdir()
+        self.made.write_text(json.dumps(made, indent=1) + "\n", encoding="utf-8")
+        if self.put_in_place():
+            print(f"{intent.UNFINISHED}: the files are drafts, and lie in {self.drafts}")
+
+    def _made(self):
+        return json.loads(self.made.read_text(encoding="utf-8")) if self.made.exists() else {}
+
+    def put_in_place(self):
+        """Every file that was handed over goes where it belongs now. True when some of this design are drafts."""
+        made = self._made() if self.design else {}
+        if not made:
+            return False
+        done = not intent.unfinished(intent.Intent.read(self.building), self.looks, self.verdicts, self.design)
+        for name, design in made.items():
+            to = self.earlier if design != self.design else self.out if done else self.drafts
+            here = next((folder / name for folder in (self.out, self.drafts, self.earlier) if (folder / name).exists()), None)
+            if here and here.parent != to:
+                to.mkdir(exist_ok=True)
+                here.replace(to / name)
+        drafts = not done and self.design in made.values()
+        (self.drafts / PAGE).unlink(missing_ok=True)
+        if drafts and (self.out / PAGE).exists():
+            shutil.copy(self.out / PAGE, self.drafts / PAGE)
+        return drafts
 
     def write_status(self, required, by_hand, rooms):
         """What was checked on this design, what was seen on an earlier one, and what never. It goes out with every file."""
@@ -105,4 +139,5 @@ class Build:
         for gap in intent.unserved(told, self.looks):
             print(f"NOBODY CHECKS THIS: {gap}")
         print(*first, sep="\n")
-        (self.out / "what-was-checked.txt").write_text("\n".join(text) + "\n", encoding="utf-8")
+        (self.out / PAGE).write_text("\n".join(text) + "\n", encoding="utf-8")
+        self.put_in_place()

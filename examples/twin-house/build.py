@@ -14,7 +14,7 @@
 
 What others will work with - drawings, quantities, SketchUp files - is made only from a design that has just passed the gate: the frame rules,
 the bars and the house checks. When one fails, no such file appears, so that nobody can take a design that cannot be built for a finished one.
-Beside each comes what-was-checked.txt. It also says what stands outside the gate, and whether that was done for this design.
+As long as the house is not finished, they lie in the folder not-finished. Beside each comes what-was-checked.txt. It also says what stands outside the gate, and whether that was done for this design.
 
 Add --out FOLDER to choose where the files go; without it, to out/ beside this file.
 """
@@ -108,8 +108,10 @@ class TwinHouse(Build):
         self.make_design()
         self.run(Step.of("room packs", SKILL / "room_packs.py", self.model, "rooms.json", self.out / "rooms"))
         for room in intent.rooms_of(HERE):
-            (self.out / "rooms" / room / "brief.txt").write_text(intent.write_brief(intent.Intent.read(HERE), room) + "\n", encoding="utf-8")
-        print(f"Write down what an inspector says with: intent.py verdict {HERE} {self.design} LINE inspector holds|fails|unsure WHY")
+            (self.out / "rooms" / room / "brief.txt").write_text(intent.write_brief(intent.Intent.read(HERE), room, self.verdicts) + "\n", encoding="utf-8")
+        print(
+            f"Write down what an inspector says with: intent.py verdict {HERE} {self.design} LINE inspector holds|fails|unsure WHY. A line that several look at: 'inspector, ROOM'"
+        )
 
 
 COMMANDS = "sketch check intent trial solver assumptions drawings quantities sketchup rooms".split()

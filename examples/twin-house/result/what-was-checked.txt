@@ -2,7 +2,7 @@ Draft for review. Not for construction. No engineer has checked it.
 
 Design 17284fe04c13
 
-NOT FINISHED. The building does not match the intent yet, so go on: one-home-two-later, most-living-space, safe-in-an-earthquake, rain-runs-away, doors-and-rooms, nobody-trips-on-the-stair, nobody-gets-hurt, open-and-no-pillar-in-sight, no-seam-to-see, services-of-today, good-nights, tight-car-doors, front, reception, kitchen, bedroom-1, tv-room, bathroom-1, stair, upper-hall, bedroom-2, bathroom-2, bedroom-3, bedroom-4, yard
+NOT FINISHED, so go on: one-home-two-later, most-living-space, safe-in-an-earthquake, rain-runs-away, doors-and-rooms, nobody-trips-on-the-stair, nobody-gets-hurt, open-and-no-pillar-in-sight, no-seam-to-see, services-of-today, good-nights, tight-car-doors, justified, standard, front, reception, kitchen, bedroom-1, tv-room, bathroom-1, stair, upper-hall, bedroom-2, bathroom-2, bedroom-3, bedroom-4, yard, advice of the engineer
 ASK THE PERSON whether they would feel at home in it: nobody has written down what they said to a draft of taste
 
 The gate, without which no file is made:
@@ -119,8 +119,12 @@ holds  decided  standard-sizes: standard sizes and what shops sell come first, a
            house checks: holds, 53 checks
 OPEN   decided  tight-car-doors: tight car doors are accepted, and the entrance stays
            inspector: never looked at
+OPEN   always   justified: Everything in it is justified, and so are its place and its shape
+           inspector: never looked at
+OPEN   always   standard: It meets the standard and code in force where it stands
+           inspector: never looked at
 
-12 of 25 lines hold on this design.
+12 of 27 lines hold on this design.
 advice, settled: contributor: Widen the doors of the ground bathroom and the upper back bedroom, for people who move with difficulty. Collides with: standard-sizes. Tried: At the back bedroom a wall stands in the wider opening, and 799 mm are left. At the bathroom it fits, with a leaf that is mostly made to order. Settled by the owner: The standard doors stay. The bedroom door beside the bathroom cannot grow, so nobody would gain from a wide bathroom door alone.
 advice, open: engineer: The tie beams need bars at their sides, because they are pulled. Tried: The pull was calculated and the bars carry it at 69 %. The standard asks for side bars in beams deeper than 900 mm, and these have 500.
 added by the designer, and no more than an example until the owner answers: the left front room is a sitting or work room without a door until the split
