@@ -60,6 +60,13 @@ class Home(Build):
     def status(self):
         self.write_status(GATE, BY_HAND, intent.rooms_of(HERE))
 
+    def _one(self, step):
+        """A trial that ends well without one fault that was noticed has tried nothing"""
+        step, good, said = super()._one(step)
+        if good and "--planted" in step.command and "noticed" not in said:
+            return step, False, said + "\n=> no fault was planted, so nothing was tried"
+        return step, good, said
+
     def sketch(self):
         self.run(Step.of("home as solids, adults", "house.py", self.model, "adults"))
         self.run(Step.of("sketch for Blender", SKILL / "to_blender.py", self.model, self.out / "sketch-not-checked.glb"))

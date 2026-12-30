@@ -1,8 +1,8 @@
 Draft for review. Not for construction. No engineer has checked it.
 
-Design 51dd7c043974
+Design e50f30605af5
 
-NOT FINISHED. The building does not match the intent yet, so go on: generations, discreet, low-key-comfort, stream, pool-to-the-sea, dining-half-outside, tropical, like-the-picture-made-proper, fits-several-places, quiet-quality, quiet-fence, materials-that-one-would-build, pictures-with-a-human-touch, inspected-and-handed-over, walls-lighter-than-floors, somebody-is-here, every-thing-has-a-reason, plot, coastal-strip, water-unseen-from-the-table, service, court-and-suites, stream-wing, living-kitchen-table, parents, above, water-and-garden, planted faults: everything is held, down to the ground
+NOT FINISHED. The building does not match the intent yet, so go on: generations, discreet, low-key-comfort, stream, pool-to-the-sea, dining-half-outside, tropical, like-the-picture-made-proper, fits-several-places, quiet-quality, quiet-fence, materials-that-one-would-build, pictures-with-a-human-touch, inspected-and-handed-over, walls-lighter-than-floors, somebody-is-here, every-thing-has-a-reason, plot, coastal-strip, water-unseen-from-the-table, service, court-and-suites, stream-wing, living-kitchen-table, parents, above, water-and-garden, planted faults: no two things share a place
 ASK THE PERSON whether they would feel at home in it: nobody has written down what they said to a draft of taste
 
 The gate, without which no file is made:
@@ -14,9 +14,9 @@ The gate, without which no file is made:
 Run by hand:
   second solver: holds, the two methods agree
   planted faults in the calculation: holds, noticed columns of the upper frames 125 wide in their plane
-  planted faults: everything is held, down to the ground: fails, 1 findings, the first: AttributeError: 'NoneType' object has no attribute 'split'
-  planted faults: there is ground under every step, and no hole: never looked at
-  planted faults: no two things share a place: never looked at
+  planted faults: everything is held, down to the ground: holds, noticed a shelf is held only where it touches the wall
+  planted faults: there is ground under every step, and no hole: holds, noticed   the way beside the home ends too early
+  planted faults: no two things share a place: fails, 1 findings, the first: 15689 solids, 0 pairs share a place without a reason
   planted faults: everything has a reason, and so has its place: never looked at
   planted faults: everything stands the right way round and can be used: never looked at
   planted faults: every size is sold or allowed there, and fills its place: never looked at
@@ -57,7 +57,7 @@ What the owner wants and decided:
 
 Now: A first design that was calculated, drawn by every trade and checked by programs, to be looked at by people. It is not finished, and its page says what is left
 In the end: A complete first design that an engineer can go on from, for one family over several generations
-Design: 51dd7c043974
+Design: e50f30605af5
 
 OPEN   wish     generations: It is the property of a wealthy family with several generations. Later: do not take the rooms of the children for children's rooms forever. They can be young adults who choose to stay or to come and go. The rooms can also serve visits, or a larger extended family.
            inspector: never looked at

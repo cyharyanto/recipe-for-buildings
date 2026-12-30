@@ -16,9 +16,10 @@ VERDICTS = ("holds", "fails", "unsure")
 
 
 def _settled(value):
-    """The same value for every computer: another processor may round the last digit differently."""
+    """The same value for every computer: another processor may round the last digit differently. Rounded once, a size that ends in a 5 at the
+    seventh place would still go up here and down there, so what the processors disagree about is taken off first."""
     if isinstance(value, (int, float)) and not isinstance(value, bool):
-        return round(float(value), 6) + 0.0
+        return round(round(float(value), 9), 6) + 0.0
     if isinstance(value, dict):
         return {str(k): _settled(v) for k, v in sorted(value.items(), key=lambda kv: str(kv[0]))}
     if isinstance(value, (list, tuple)):

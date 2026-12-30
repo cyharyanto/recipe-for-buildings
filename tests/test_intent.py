@@ -128,6 +128,15 @@ def test_a_design_is_known_by_its_content():
         assert fingerprint(a) == fingerprint(b) != fingerprint(c)
 
 
+def test_a_design_has_the_same_name_on_every_computer():
+    """Another processor may end the same sum a hair above or below. That shows where a size lies halfway between two rounded ones"""
+    with tempfile.TemporaryDirectory() as d:
+        here, there = (pathlib.Path(d) / n for n in ("here", "there"))
+        here.write_text('{"x": 1.3214375000000016}')
+        there.write_text('{"x": 1.3214374999999984}')
+        assert fingerprint(here) == fingerprint(there)
+
+
 WIDER = {"who": "reviewer", "said": "Take two pillars out.", "against": ["pillars"], "tested": "1 mm of the gap is left."}
 
 
