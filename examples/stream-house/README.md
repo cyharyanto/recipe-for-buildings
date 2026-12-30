@@ -1,0 +1,76 @@
+# The stream house
+
+One home for a family of several generations, on a quarter acre of 20 x 50 m between a quiet street and the sea. It is drawn for the coast of northern Queensland, and meant to be moved to other tropical coasts.
+
+![The home in the morning, seen over its pond](result/pictures/cover.jpg)
+
+**This is an example of a large home, with every trade drawn.** Beside it stand [the twin house](../twin-house/README.md), steered step by step, and [the skylight house](../skylight-house/README.md), steered little, both for small plots in Indonesia. Nothing in any of them is a rule for another building.
+
+**Draft for review. Not for construction. No engineer or certifier has checked it, nobody has surveyed the land or tested the soil, and most prices are assumed.** The texts of the Australian standards were not read: every value says how it is known.
+
+## What its owner wanted
+
+A home that stays discreet towards the street and has low key comfort inside, for people who prefer quality and do not show it. A pool that looks to the sea, a long table half outside, and a stream with fish that follows the land along the whole home. Rooms that can be cooled. Rooms that change with the family. A small path beside the water, and safety that comes from the home itself and not from fences around everything.
+
+They looked at pictures while it grew, and most of what is good in it began with a short remark: chairs that stood the wrong way round, a pool wall of rock, a path that ended in nothing, a pond that was too deep, an outlet that nobody could tell from a switch, an umbrella with nothing under it. What they said, and what became of it, is in [brief.json](brief.json).
+
+## What it is
+
+- **Three low terraces that step down with the land:** arriving, sleeping, living. Two gentle ramps join them, so that nobody needs a step from the car to a bed or to the table.
+- **The stream** springs beside the gate, runs along the way through the home in seven pools and ends in a pond with lilies. Its water is pumped back up. No koi: Queensland forbids them.
+- **The court** in the middle gives shade, air and a view to the rooms around it.
+- **Living, kitchen and the long table** lie at the lowest terrace, open to each other and to the sea. A second kitchen takes the strong cooking.
+- **Above** is one room for work, study or a guest, with a balcony.
+- **Three ways to live in it:** as a home, with two suites closed off as an apartment for relatives, or with an office that visitors reach by the side. All three are furnished, drawn and checked.
+- **Rain, sun and storm:** rain water for toilets, washing and garden, panels and a battery for three days without the grid, and a roof that is held down to the piles, link by link.
+
+## The files
+
+`python3 build.py check` calculates the home and asks everything that is asked of it, in about twenty minutes. `build.py trial` plants faults and tells which checks notice, `build.py more` runs a second solver, and `build.py files` makes the models, the drawings and the workbook, and only when the gate holds. The drawings need `pypdf` as well, see `requirements.txt`.
+
+| File in `result/` | What it holds |
+|---|---|
+| `drawings.pdf` | a walk through the home in pictures, then every trade: plans, sections, details 1:5, garden, ways, what was measured, structure with all bars, water, power, cooling and costs |
+| `pictures/` | some of the pictures, made with Blender from the same model |
+| `quantities.xlsx` | every part counted once, prices with their source, fifty years of upkeep |
+| `stream-house.json` | the solids as data, for programs |
+| `stream-house.skp` | the same for SketchUp 2017 and newer, made of named components on layers. `to_blender.py` turns it into a file for Blender |
+| `what-was-checked.txt` | what was looked at on this very design, by whom, and what nobody looked at |
+| `reports/` | what each program said |
+
+## What does not hold, or needs a decision
+
+- **The upper room shows from the side.** From the front the street sees nothing of it. Walking past, one sees a little more than half of it at an angle, unless a neighbour's house stands there.
+- **The pond is open.** The owner wants it so, and only the pool has glass and a gate. A small child who is outside needs somebody with them.
+- **The pond gets warm.** On a still, humid day in January a rough model gives about 34 °C. A hatchery has to say which fish bear that, and how many.
+- **An apartment may count as a second dwelling.** The council has to say.
+- **The roof covers 49.8 % of the plot,** and 50 % is the limit that was assumed. The two cars stand in the open behind their gate, because a roof there would come too near to the street.
+- **On soft ground the piles are at 95 %** of what they hold, with half of the assumed strength of the soil.
+- **Daylight in the kitchen** is half of what a handbook asks for such a room. The lamps are enough.
+- **The room for a cyclone** is too small for nine people who want to lie down.
+- **Nobody hears the call buttons of the grandparents** when the home is empty.
+- **Two switches in the apartment** need a shallow box, because a steel post stands close behind them.
+
+**Required where it stands, and not looked up yet:**
+
+- The energy rating. A new home in Queensland needs seven stars and a score for the whole home. Walls, glass and roof may have to change for it.
+- Which walls of the bathrooms have to carry a rail later on.
+- The system against termites, with its notice, and whether the council names the place for bushfire.
+- Whether the council follows a newer code for setbacks than the one that was measured against.
+
+## What waits for the owner
+
+The lines under `proposed` in [brief.json](brief.json) are choices of the designer. Nobody has agreed to them.
+
+## What has to be true before anybody builds
+
+- The land is surveyed, the soil is tested, and the calculation is run again with both.
+- An engineer has judged piles, frames, bracing and the way of the wind into the ground, and a certifier the rules for pools, energy, fire and access.
+- The standards were read in their own text. Wherever this design says "quoted" or "assumed", nobody has.
+- Prices come from offers. The range that is given is wide.
+
+## How it was looked at
+
+Programs ask thirteen groups of questions of the finished model, most of them for all three ways to live, and most of these programs were tried with planted faults on earlier versions. Before that, critics, inspectors for every room and somebody who looked as if they were buying it went through an earlier version and named 306 findings. The design has changed much since then. Of the 47 findings that nobody could have accepted, 45 are gone, one is left in part, and one was no finding. **Who has looked at this version, and who has not, stands in [what-was-checked.txt](result/what-was-checked.txt).**
+
+What this house taught about the recipe is in [friction.md](friction.md).

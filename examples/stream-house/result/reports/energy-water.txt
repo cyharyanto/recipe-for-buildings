@@ -1,0 +1,45 @@
+THE STREAM HOUSE: ENERGY AND WATER OF A YEAR
+A first calculation, not approved for building.
+
+33 panels of 440 W = 14.5 kWp, 1500 kWh a kWp a year (assumed).
+Uses of a day (climate.py): fridges and freezer 3.5; cooking and dishes, all electric 6.0; laundry with heat pump dryer 2.5; hot water, two heat pumps (8 people, 400 l) 5.5; lights (from the scene plan) 2.6; stream pumps 2 x 0.25 kW, air, filter, UV, around the clock 11.9; pool pump, variable speed, and chlorinator 5.0; network, cameras, alarms, standby 2.4; fans, exhaust, small things 3.0; cooling on a summer day 21.1; cars 14.0.
+
+month      sun   house   cars  bought    sold  kWh
+Jan       1702    1968    434     871     170
+Feb       1470    1778    392     847     147
+Mar       1757    1870    434     723     176
+Apr       1665    1683    420     605     166
+May       1665    1576    434     512     166
+Jun       1647    1430    420     368     165
+Jul       1850    1445    434     214     185
+Aug       2072    1478    434     191     351
+Sep       2184    1525    420     195     433
+Oct       2312    1740    434     217     356
+Nov       2059    1810    420     377     206
+Dec       1905    1968    434     688     191
+year     22288   20273   5110    5808    2712
+
+With the cars the house takes 25383 kWh a year against 22288 from the roof: a shortfall of 3095 kWh.
+Bought and sold are monthly balances with 10% of the use passing through the grid anyway (assumed); an hour by hour model is not made.
+Battery: 3 towers, 54 kWh usable; what it carries without the grid is in energy.txt of the dry trade.
+
+WATER FROM THE ROOF
+Into the tank: the porch roof 27 m2 and 33% of the front roof 125 m2 = 68 m2 in plan. Tank 8.9 m3.
+Demand: toilets and washing for 8 people, 35 m of drip line May to November. Pool and pond are filled from the mains.
+month  rain mm   in m3  need m3 from tank from mains  left
+Jan      388.7    22.6      8.2       8.2        0.0   8.9
+Feb      475.5    27.6      7.4       7.4        0.0   8.9
+Mar      367.4    21.3      8.2       8.2        0.0   8.9
+Apr      178.1    10.3      7.9       7.9        0.0   8.9
+May       81.0     4.7      9.8       9.8        0.0   3.8
+Jun       42.6     2.5      9.5       6.3        3.3   0.0
+Jul       35.5     2.1      9.8       2.1        7.8   0.0
+Aug       26.6     1.5      9.8       1.5        8.3   0.0
+Sep       28.4     1.6      9.5       1.6        7.9   0.0
+Oct       63.4     3.7      9.8       3.7        6.1   0.0
+Nov       85.1     4.9      9.5       4.9        4.6   0.0
+Dec      185.9    10.8      8.2       8.2        0.0   2.6
+
+A year: need 108 m3, from the mains 38 m3 (35%).
+Monthly balance with mean rain (en.wikipedia.org/wiki/Cairns, 1991-2020): a dry year is drier, and within a month the tank runs out sooner.
+With every downpipe of the front roof led to the tank the mains would give 14 m3 a year instead (request to the water trade).

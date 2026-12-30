@@ -15,7 +15,8 @@ ORDINARY = set(  # words in the names of an example's things that say something 
     "the and one two three with over under left back open data space hand family living table frame structure room unit light turn set stop range fixed "
     "high low solid below night outlet front length profile cover store corner future access floor wall column beam slab roof screen "
     "base before beside call case down drawn end for four from gate half house inspection its itself led lines mesh number opens out outside right "
-    "small stand starts steps ten that top units ways when who".split()
+    "small stand starts steps ten that top units ways when who all along behind between can closed come comes every faces hidden hold large level load "
+    "looks ones only own paper picture place pull reaches run second side sign stands step sub technical through way".split()
 )
 
 

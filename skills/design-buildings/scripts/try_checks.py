@@ -51,6 +51,11 @@ def _failed(package, asked, data):
     return tuple(r.check.name for r in checking.run(read(data), [c for c in checks if c.name in asked]) if not r.passed)
 
 
+def allowed():
+    """How many processors this program may use. Whoever starts it may have given it fewer than the computer has, so that others can go on working"""
+    return len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else os.cpu_count() or 2
+
+
 def try_faults(data, package, faults, workers=None):
     known = {c.name for c in checking.load(package)[1]}
     if unknown := {expected for _, _, expected in faults} - known:
@@ -63,7 +68,7 @@ def try_faults(data, package, faults, workers=None):
         cases.append((what, expected, broken))
     proving = tuple(sorted({expected for _, _, expected in faults}))  # each has to pass on the sound building, or its failing means nothing
     asked = [(expected,) if expected else proving for _, expected, _ in cases]
-    with concurrent.futures.ProcessPoolExecutor(workers or max(1, (os.cpu_count() or 2) // 2)) as pool:
+    with concurrent.futures.ProcessPoolExecutor(workers or max(1, allowed() // 2)) as pool:
         failed = pool.map(_failed, [str(package)] * len(cases), asked, [d for _, _, d in cases])
         return [Trial(what, expected, f) for (what, expected, _), f in zip(cases, failed)], known
 

@@ -79,7 +79,7 @@ flowchart TD
 - **Somebody with an old house or a shop,** who wants to add a floor, split it or change its use.
 - **An engineer or architect,** who would like clients to arrive with better questions, and to spend less time on clashes.
 
-## See both buildings
+## See the buildings
 
 **The first was steered step by step, and the recipe grew out of it. The second had little steering, and leaned on the recipe.** Side by side they show what a person's eye brings, and how far the recipe carries without it.
 
@@ -113,6 +113,17 @@ Everything is public:
 
 How they came about is there too. For the first: [the conversation, round by round](examples/twin-house/iterations.md), with its detours and mistakes, and [what each remark of its owner was for](examples/twin-house/steering.md). For the second: [what helped and what did not](examples/skylight-house/friction.md) while it was designed.
 
+### A large home, with every trade drawn
+
+![A home with an open dining place under a low roof, seen over a pond with water lilies in the morning](docs/images/stream-house.jpg)
+
+[The stream house](examples/stream-house/README.md) asks whether the recipe carries further than a small plot: a quarter acre between a street and the sea, a family of several generations, three terraces, a pool, a stream with fish, storms, and the rules and shop sizes of another country. Its owner looked on, and a short remark was often worth more than a round of checks: a path that led nowhere, a pond that was too deep, an umbrella with nobody under it.
+
+- **[One PDF](examples/stream-house/result/drawings.pdf):** a walk through the home in pictures, then plans, sections, joints, garden, structure with every bar, water, power, cooling and costs, all drawn from one model.
+- **Three ways to live in it,** each furnished, drawn and checked: a home, an apartment for relatives, an office.
+- **[What helped and what did not](examples/stream-house/friction.md),** such as two trades that were each right and wrong together.
+- **Finished?** No. [What is left](examples/stream-house/result/what-was-checked.txt).
+
 ## What is a rule here, and what is not
 
 | | What it is | Where it lives |
@@ -123,7 +134,7 @@ How they came about is there too. For the first: [the conversation, round by rou
 
 ## Standards
 
-**The numbers of a country are data with a source, apart from the method.** [Indonesia](examples/standards/indonesia.json) is the first, and both examples use it.
+**The numbers of a country are data with a source, apart from the method.** [Indonesia](examples/standards/indonesia.json) is the first, for the two small houses. [Australia](examples/standards/australia.json) followed with the stream house, mostly quoted from public pages and not read in the standards themselves.
 
 **Other countries, regions and languages are meant to follow,** and the [roadmap](ROADMAP.md#more-countries-regions-and-languages) says what that takes beyond a standard: climate, local rules, units, what is sold there, and how people live.
 
@@ -172,14 +183,14 @@ The second one runs the same way, from `examples/skylight-house/build.py`.
 
 ## How good is it?
 
-Two buildings have been designed with it. No engineer has checked either of them yet, and neither is finished. The pages of [the twin house](examples/twin-house/README.md) and [the skylight house](examples/skylight-house/README.md) list what is close to its limit, what does not hold and what is open.
+Three buildings have been designed with it. No engineer has checked any of them yet, and none is finished. The pages of [the twin house](examples/twin-house/README.md) and [the skylight house](examples/skylight-house/README.md) list what is close to its limit, what does not hold and what is open.
 
 ## For technical users
 
 | Folder | What it is |
 |---|---|
 | `skills/design-buildings/` | outcomes, guidance and tools, as an [Agent Skill](https://agentskills.io) |
-| `examples/` | everything specific: two buildings with their data, calculation, checks, drawings and results, and the numbers of their country |
+| `examples/` | everything specific: three buildings with their data, calculation, checks, drawings and results, and the numbers of their countries |
 | `agents/`, `prompts/`, `judges/`, `SYSTEM.md` | the default agent, the room inspector, starting points, rubrics and the rules for every run, as a [recipe](https://github.com/introspection-org/recipes/blob/main/docs/recipe-format.md) |
 | `scripts/check.sh` | every check that works without SketchUp. CI runs those that a change can affect |
 

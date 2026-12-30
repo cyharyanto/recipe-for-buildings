@@ -1,0 +1,33 @@
+Draft for review. Not for construction. No engineer has checked it.
+
+=> 12 details, 0 problems
+planted in wet_ground: the bottom plate hangs 25 mm over the slab
+  board at 0, -60 floats: 10 mm from anything that is carried
+  bottom plate floats: 25 mm from anything that is carried
+  board at 100, -60 floats: 10 mm from anything that is carried
+planted in threshold: the membrane rises to a lip before its outlet
+  membrane to the terrace drain: rises on its way to the outlet, at 338, -131
+planted in wet_upper: the floor tiles stand 12 mm off their bed
+  floor tiles floats: 4 mm from anything that is carried
+  floor tiles has a void under it at u = 216
+  tiles: no layer is drawn where the water is said to run, at 418, -6
+planted in balcony: the overflow spout is set above the door sill
+  spout floats: 108 mm from anything that is carried
+  number 5 points at nothing that is drawn
+  the spout lies above the door sill: it would not warn before water stands at the door
+planted in eave: the rafter hangs 30 mm over its plate
+  truss bottom chord floats: 30 mm from anything that is carried
+  truss top chord floats: 27 mm from anything that is carried
+  timber at -420, -79 floats: 125 mm from anything that is carried
+planted in coping: the movement joint moved 120 mm onto the coping
+  number 6 points at nothing that is drawn
+  the movement joint is not over the gap between deck slab and shell: the paving will crack
+planted in stream: the bank soil lies lower than the water
+  gravel at -330, 0 floats: 37 mm from anything that is carried
+  the soil of the bank is not above the water: the garden drains into the pond
+planted in base: the membrane is turned down over the band that shall be seen
+  the band that shall be seen is covered: a termite gallery could pass unseen
+planted in base: the pipe goes through the ground beam
+  the pipe meets the ground beam
+planted in apron: the wall wrap is tucked behind the upstand of the apron
+  the wall wrap does not lap down outside the upstand of the apron

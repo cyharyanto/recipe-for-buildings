@@ -1,0 +1,268 @@
+{
+ "aim": {
+  "now": "A first design that was calculated, drawn by every trade and checked by programs, to be looked at by people. It is not finished, and its page says what is left",
+  "in_the_end": "A complete first design that an engineer can go on from, for one family over several generations"
+ },
+ "people": [
+  "A wealthy family of several generations. Who exactly has not been said",
+  "Guests, who arrive from a quiet street and should not see how large the home is",
+  "Whoever keeps the pool, the fish and the garden"
+ ],
+ "wishes": [
+  {
+   "id": "generations",
+   "said": "It is the property of a wealthy family with several generations. Later: do not take the rooms of the children for children's rooms forever. They can be young adults who choose to stay or to come and go. The rooms can also serve visits, or a larger extended family.",
+   "understood": "Old and young live here together, each with a door to close. Nobody needs a stair for daily life. Two rooms are suites for adults, with baths and a way in of their own, and together they become a small apartment.",
+   "why": "Several generations share one home for a long time, and they grow old in it",
+   "inspector": [
+    "You are eighty, and your grandchildren live here too. Spend a day. Where do you go, and where can you be alone?"
+   ]
+  },
+  {
+   "id": "discreet",
+   "said": "Discreet from the entrance.",
+   "understood": "From the quiet street one sees a wall, a gate, low roofs and trees. The cars, the pool and the size of the home stay unseen.",
+   "why": "The family does not want to show what it has",
+   "measured": "the line of sight from the far side of the street over the wall and the front roof",
+   "inspector": [
+    "You walk past in the street. What do you know about the people who live here?"
+   ]
+  },
+  {
+   "id": "low-key-comfort",
+   "said": "Low key comfort.",
+   "understood": "Comfort comes from shade, air, water and good places to sit, and from materials that age well. Nothing shows off.",
+   "why": "Comfort is for those who live here, and not for those who look",
+   "inspector": [
+    "Where would you sit down first? Does anything here want to impress you?"
+   ]
+  },
+  {
+   "id": "can-be-cooled",
+   "said": "A large part of the house should still be able to be air conditioned, considering the tropics.",
+   "understood": "All bedrooms, reception, kitchen and living can be closed with glass and cooled, and one can walk between most of them without leaving the cool. Behind every shutter is a pane. The dining place and the way beside the stream stay open.",
+   "why": "Moving air alone is not enough in the hottest and dampest weeks, and salt and mosquitoes stay outside as well",
+   "measured": "the share of the rooms that can be closed and cooled, and what cooling takes beside what the roof gives"
+  },
+  {
+   "id": "sustainable",
+   "said": "They care about sustainability.",
+   "understood": "Rooms are one room deep and open on two sides, so that air passes. Rain is kept and used. The sun moves the water of the stream.",
+   "why": "The family cares about it",
+   "measured": "what the stream and the pool take, beside what the roof gives"
+  },
+  {
+   "id": "stream",
+   "said": "The owner really wants a fish pond like a stream, that follows the contour of the land in steps and runs along the home. Later: it springs beside the entrance gate at the highest point, runs down in falls beside the terraced house, and ends in a koi pond beside the swimming pool and the dining pavilion that is half outside. In Queensland it can have native species, better still fish that one can eat. Later, in front of its pictures: the pond starts to feel too deep, and there can be some plants on the side of the trail.",
+   "understood": "One water in steps with fish in it, seen from the way through the home. Spring at the gate, large pond at the low end, with the swimming pool and the table beside it. What swims in it is allowed where the home stands: near Cairns sleepy cod or spangled perch for the table, which bear warm shallow water better than sooty grunter, and rainbowfish against mosquitoes; a hatchery there confirms the choice, and no koi, which are illegal in Queensland. Elsewhere it may be koi. The water is no deeper than fish and lilies need, 0.70 m where it is widest and about half a metre beside path and table, with a floor that goes down gently and is seen. Green grows on both sides of the trail.",
+   "why": "It is the one thing the owner really wants",
+   "measured": "levels of the pools against the land, depth: enough for fish and no more, the water in motion, what happens when the pump stops, and how far one walks along the trail without a plant beside",
+   "inspector": [
+    "Walk from the gate to the dining table. Is the stream with you all the way?"
+   ]
+  },
+  {
+   "id": "water-goes-round",
+   "said": "A hidden system could return the filtered water of the pond uphill, so that the stream keeps running independently of the swimming pool.",
+   "understood": "Pump and filter are out of sight, and somebody can still reach them. The stream and the swimming pool share no water, no pipe and no pump.",
+   "why": "Fish do not live in the water of a swimming pool, and the stream should run when the pool is empty",
+   "measured": "no pipe joins the two; the pump, the pipe and the filter against the water that the falls need"
+  },
+  {
+   "id": "pool-to-the-sea",
+   "said": "It may have a swimming pool that faces the sea.",
+   "understood": "From the water one looks to the sea.",
+   "why": "The sea is behind the plot"
+  },
+  {
+   "id": "dining-half-outside",
+   "said": "It may have a dining place that is half outside.",
+   "understood": "A roof, no walls towards the garden, the water and the sea. The picture has twelve chairs.",
+   "why": "In the tropics the best room has a roof and no walls"
+  },
+  {
+   "id": "tropical",
+   "said": "It must be in a tropical setting.",
+   "understood": "Wide eaves, shade, moving air, much rain, salt in the wind, plants that grow by themselves.",
+   "why": "The place is by a warm sea"
+  },
+  {
+   "id": "like-the-picture-made-proper",
+   "said": "Here is a picture of what I have in mind, but made proper. A second picture is more representative, but its stream is reversed, because the back of the house is lower. A third one is perhaps a bit too extreme. It has the vibe, but not more.",
+   "understood": "The third picture gives the feeling: a terraced house that steps down with the water, low hipped roofs in grey, pale stone and timber, a small roof over the gate. Its slope is steeper than meant. The second gives the arrangement: a court with a tree, the pool across the back, then lawn, hedge and fence, and green coast down to a beach. What the pictures leave out or get wrong is worked out, such as the cars and the ways without steps.",
+   "why": "The picture is painted. Nobody can build from it"
+  },
+  {
+   "id": "easy-to-walk",
+   "said": "Do a walk test. All points of interest have to be walkable with as little difficulty as possible. Steps are all right.",
+   "understood": "A body as large as a person walks through the finished model, from the street to every place that somebody uses, and between places that belong together. It meets no dead end, no squeeze and no open edge, and makes no long detour.",
+   "why": "A plan can look right, and somebody still cannot get to the bed",
+   "measured": "the ways through the solids of the model: length against the straight line, steps, narrowest width, open edges"
+  },
+  {
+   "id": "water-behind-gates",
+   "said": "For the safety of children it is fine when the main home is enclosed, with gates to the pool and pond area. Later, in front of the bridge that ended at the hedge: a dead end is weird, a small trail can run beside the pond. The safe area for children is basically the house, and around it there need not be many fences.",
+   "understood": "The home itself is what holds a small child: its outer doors and low windows close so that a child of three does not open them, and so does the gate to the street. The swimming pool keeps its glass and its gate, as the law asks. Stream and pond are open, with shallow planted edges, and whoever is small and outside has somebody with them. The bridge leads to a trail along the water.",
+   "why": "A small child gets out of sight in a moment, and a garden full of fences is no garden",
+   "measured": "a small child looks for the water in the model, from inside the home with its doors closed; the swimming pool is asked from everywhere; no way ends in nothing"
+  },
+  {
+   "id": "room-above",
+   "said": "Prepare for a second floor in some of the area, for a convertible study or working room.",
+   "understood": "A room above kitchen and living place, with its own stair from the court, a bath and a balcony to the sea. It can be a study, a place to work with visitors, or a room to sleep in. The shell is built with the home; inside it can wait.",
+   "why": "Work happens at home, and what a family needs changes",
+   "measured": "it stays hidden from the street, and one reaches it without passing through a bedroom or the living place"
+  },
+  {
+   "id": "fits-several-places",
+   "said": "Make it closer to northern Queensland, like Cairns. The same design can be for Indonesia, Darwin, Bali or Malaysia. The primary aim is to show what the recipe can do.",
+   "understood": "One plan, drawn for Cairns first. What a place decides stands in one file for each place: wind, earthquake, fish, fences, how one builds there.",
+   "why": "What is right in one place is not in another"
+  },
+  {
+   "id": "sizes-that-exist",
+   "said": "Check all the dimensions. They have to make sense under the Australian and New Zealand rules, or be for sale, for example in a builders' market.",
+   "understood": "Every size in the model is measured against a rule with its source, or against a size that a shop sells.",
+   "why": "A home of odd sizes costs more, and nobody can replace a part of it",
+   "measured": "dimensions.py, on the finished model"
+  },
+  {
+   "id": "quiet-quality",
+   "said": "Low key: the subtle Australian way that is not flashy, but grounded and down to earth, with its quality in the nuances. The buyer may have a lot of cash and prefers quality over everything else.",
+   "understood": "Money goes into what one touches, hears and has to repair least. Nothing shines, nothing is there to be admired, and nothing is careless.",
+   "why": "It is how this family wants to live, and what somebody who buys the home would love it for",
+   "inspector": [
+    "Which thing here is only for show?",
+    "Touch ten things in the order in which you meet them. Which one feels cheap or careless?"
+   ]
+  },
+  {
+   "id": "quiet-fence",
+   "said": "The posts of the fence around the pool are too visible. Make it more subtle.",
+   "understood": "Clear glass without posts or rail on low feet. The latch sits behind the glass, and no hand gets around it.",
+   "why": "One wants to see the water and the sea, and not the fence",
+   "measured": "dimensions.py: glass sizes of the shops, slits beside the latch, height and distance to climb on",
+   "inspector": [
+    "Stand on the terrace. What do you see first, the sea or a fence?"
+   ]
+  },
+  {
+   "id": "materials-that-one-would-build",
+   "said": "The wall of the pool is made of rock? Really?",
+   "understood": "The pool has a shell of concrete with mosaic inside and a honed coping. Every part of the home has a material that a builder would use there.",
+   "why": "A wrong material shows that nobody thought about how it is built",
+   "inspector": [
+    "Read the list of what every part is made of. What would nobody build like that?"
+   ]
+  },
+  {
+   "id": "pictures-with-a-human-touch",
+   "said": "Make it photorealistic, with a human artistic touch. Go as deep as possible, so that somebody who wants to buy it really loves it for its details.",
+   "understood": "Pictures that a photographer would take: a place in use, honest light, plants that grow there. They show the model as it is. What a family brings along, such as books, towels, food, pots and toys, exists only in the pictures and is said to be so.",
+   "why": "One has to feel how it would be to live there before one decides",
+   "inspector": [
+    "Does anything in the picture look placed there for the picture?",
+    "What in the picture is not in the drawings?"
+   ]
+  },
+  {
+   "id": "nothing-floats",
+   "said": "Make sure that nothing floats by accident, such as a sofa. Make sure that the check covers all objects.",
+   "understood": "Every solid of the model, and every thing that only a picture brings along, is held down to the ground by what it touches. What is only put down stands on its own feet.",
+   "why": "One thing that hangs in the air, and nobody believes the rest",
+   "measured": "held.py asks every solid; the picture program asks what only it brings along"
+  },
+  {
+   "id": "inspected-and-handed-over",
+   "said": "Send building inspectors into every single room, and a representative of a buyer as if they came to the handover.",
+   "understood": "Somebody who has not drawn it looks at each room by itself, and somebody who has to sign for it walks through all of it. What they find is repaired or answered, one by one.",
+   "why": "Whoever draws a home no longer sees it",
+   "inspector": [
+    "Would you sign for this home today? What has to happen first?"
+   ]
+  },
+  {
+   "id": "walls-lighter-than-floors",
+   "said": "The colour of floor and wall is too similar in the upper room. The wall should be more pastel, lighter. Shown three tones in the same room: the pale eucalypt green looks great.",
+   "understood": "Walls inside are clearly lighter than the floor they stand on, in quiet pastel tones. Upstairs the boards inside are painted in a pale eucalypt green; the greying timber stays outside.",
+   "why": "One wants to feel where the room ends, and light should come back from the walls",
+   "inspector": [
+    "Stand in each room: do floor and wall run into each other?"
+   ]
+  },
+  {
+   "id": "upright-stays-upright",
+   "said": "In a fence that follows a slope, the vertical bars remain vertical and are not tilted.",
+   "understood": "Whatever is meant upright is plumb, also along ramps, steps and the trail. Pictures are taken with a level camera, so that they show it.",
+   "why": "A leaning bar looks like a mistake, and usually is one",
+   "measured": "every thin upright part of the model against the plumb line"
+  },
+  {
+   "id": "somebody-is-here",
+   "said": "Always ask the questions: why this shape? What if a person sits here, works here, walks here? And so on.",
+   "understood": "Every place is tried by somebody in it: sitting, working, walking, lying, standing, cleaning. What they see, reach, hear and bump into decides over shape and place, before how it looks from outside.",
+   "why": "A home is used from the inside, one body at a time",
+   "measured": "pictures from the eyes of whoever sits, lies or stands at each place; why.py asks each chosen thing for its shape and for whoever uses it",
+   "inspector": [
+    "Sit down on this seat, in your mind, for an hour. What do you see, what is in reach, what bothers you?"
+   ]
+  },
+  {
+   "id": "every-thing-has-a-reason",
+   "said": "Every single object must have a reason why it is there. When the inspector asks 'Why is it here? Why is it not there instead?', there has to be an answer. Later: the whole 5W+1H, and above all 'what if', helps to find better solutions.",
+   "understood": "Nothing stands in this home, in its walls or in its pictures because somebody happened to draw it. Each thing serves somebody, its place follows from that, and where there was a choice another place was weighed. What nobody would miss is taken away. Whatever somebody chose also says for whom, when and how, and what happens if things go wrong.",
+   "why": "What has no reason costs money, wants to be looked after, and makes one doubt the rest",
+   "measured": "why.py asks every thing for its reason, follows the reason to a wish of this page, and measures what it says about the place",
+   "inspector": [
+    "Point at any thing you like and ask why it is here, and not there instead. Does the answer convince you? Would you miss the thing if it were gone?"
+   ]
+  },
+  {
+   "id": "opens-with-pictures",
+   "said": "Put the good pictures on the first pages of the PDF, and on the cover the one that represents the house best and wins a buyer.",
+   "understood": "The drawings open with a cover and a walk from the street to the sea, all from the model that is drawn. The cover shows pond, stream, long table, upper room and pool in one view. The tone stays low key: large pictures, few words.",
+   "why": "Whoever may live there has to feel the home before they read a plan.",
+   "inspector": [
+    "Open the PDF as somebody who might buy this home. Does the cover make you want to turn the page, and is it still this home, without showing off?"
+   ]
+  }
+ ],
+ "decided": [
+  {
+   "id": "plot",
+   "said": "A block of about a quarter acre, roughly 20 x 50 m. The front faces a quiet street in a neighbourhood, the back faces the sea.",
+   "understood": "20 x 50 m, the short sides to the street and to the sea",
+   "why": "It is what the family has"
+  },
+  {
+   "id": "coastal-strip",
+   "said": "The strip of 100 m from the highest sea level lies outside the property. The boundary is already at that distance.",
+   "understood": "All of the plot can be used. Between the back boundary and the sea lie 100 m that belong to somebody else and may be open to everybody.",
+   "why": "The rule for the coast is kept by the plot itself"
+  },
+  {
+   "id": "water-unseen-from-the-table",
+   "said": "There is no need to see the water while sitting at the dining table.",
+   "understood": "The pond stays at its level, 1.10 m below the floor of the dining place. One sees it from the edge of the terrace, from the trail and from the swimming pool. To raise it would have put a stone edge as high as a knee beside the trail.",
+   "why": "The trail beside the water stays natural"
+  },
+  {
+   "id": "a-place-to-lie-at-the-pool",
+   "said": "Why does the large umbrella stand there, when nobody can sit or lie under it? Give it a purpose.",
+   "understood": "Two loungers lie in the shade of the umbrella, and one passes between them and the water. The pool is a metre shorter for it.",
+   "why": "A thing whose reason nobody can use has no reason.",
+   "measured": "Loungers under the canvas, 0.5 m and more to the water, the pool as long as is left."
+  }
+ ],
+ "proposed": [
+  "Three low terraces, each under its own roof: arriving, sleeping, and living at the water. Above the lowest one an upper room.",
+  "Two gentle ramps beside the stream are the main way through the home, with a resting place, a bridge and a way across the court. There is no step from the car to any bed on the ground floor or to the table.",
+  "Parents at the pool, grandparents at the court and the stream, two suites along the court, one room for guests, one for a helper.",
+  "One suite has its own door to the side way. Two doors in the way along the court make both suites into one apartment. Water and drain for its small kitchen lie ready.",
+  "Used as an apartment, suite 2 has no bunk bed: children sleep on the sofa bed next door. Asked, and not answered.",
+  "A second kitchen for strong cooking, with a door to the side way.",
+  "Two cars stand in the open, behind a gate that looks like the wall.",
+  "The garden ends in a low retaining wall with glass on it. Nobody walks in from the coast, and one looks out.",
+  "The machines of stream and pond stand in a room below the terrace, those of the pool in a box at the garden wall."
+ ]
+}

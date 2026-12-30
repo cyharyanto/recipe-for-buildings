@@ -1,0 +1,61 @@
+{
+ "about": "What the place decides about the same plan. Nothing here replaces the standard of the place. `known` says how each line is known.",
+ "Cairns, northern Queensland": {
+  "what rules the structure": {
+   "value": "wind of tropical cyclones, region C",
+   "known": "read in a text of the Queensland Government: the coast of the north lies in region C"
+  },
+  "design_wind": {
+   "value": 69.0,
+   "unit": "m/s, gust",
+   "known": "from memory of AS/NZS 1170.2 for a house, not read. An engineer takes it from the standard"
+  },
+  "earthquake": {
+   "value": "low, a hazard factor of 0.06 to 0.08",
+   "known": "read in tables that quote AS 1170.4"
+  },
+  "fish": {
+   "value": "sleepy cod or spangled perch to eat (a hatchery confirms which); eastern rainbowfish and empire gudgeon against mosquitoes; barramundi only alone. No koi: every carp is illegal",
+   "known": "read on qld.gov.au and business.qld.gov.au. The list is for private dams; Fisheries Queensland confirms it for a garden pond"
+  },
+  "water_fence": {
+   "value": "1.2 m high, nothing to climb within 0.9 m, no door of the home opens into the pool area",
+   "known": "read on qbcc.qld.gov.au"
+  },
+  "sun": {
+   "value": 4.2,
+   "unit": "kWh a day for each kW of panels",
+   "known": "read: Clean Energy Council, as quoted by two sources"
+  }
+ },
+ "Darwin": {
+  "what rules the structure": {
+   "value": "wind of tropical cyclones, region C within 50 km of the coast",
+   "known": "read on dli.nt.gov.au"
+  },
+  "fish": {
+   "value": "unknown",
+   "known": "not looked up"
+  }
+ },
+ "Bali and other parts of Indonesia": {
+  "what rules the structure": {
+   "value": "earthquake, SDS 0.8 g",
+   "known": "assumed, as for the other houses here; the official value belongs to the plot"
+  },
+  "fish": {
+   "value": "koi are kept widely",
+   "known": "common knowledge, no rule was read"
+  }
+ },
+ "Malaysia": {
+  "what rules the structure": {
+   "value": "neither strong wind nor strong earthquakes in most parts; Sabah has earthquakes",
+   "known": "common knowledge, no standard was read"
+  },
+  "fish": {
+   "value": "unknown",
+   "known": "not looked up"
+  }
+ }
+}

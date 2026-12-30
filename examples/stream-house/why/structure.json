@@ -1,0 +1,1409 @@
+[
+ {
+  "thing": "Concrete pile (\\d+)",
+  "for": [
+   "part:Ground beam \\d+"
+  ],
+  "why": "It takes the weight of the home down past the soft top soil and holds it down in a cyclone. Without it the beam above would sag or lift.",
+  "here": "Under a ground beam, no more than 3.4 m from the next, more where a column, a wall end or a braced panel presses. At most 0.47 used in the assumed ground, 0.95 if the ground is half as good: that reserve is against soil nobody has drilled.",
+  "by": "design",
+  "instead": [
+   [
+    "a raft slab on the ground",
+    "on unknown sandy soil by the sea it settles and cracks, and a cyclone's lift has only its own weight against it"
+   ],
+   [
+    "fewer, longer piles",
+    "the ground beams would span further than 3.4 m and grow deeper, and one bad pile would matter more"
+   ]
+  ],
+  "true": [
+   {
+    "touches": "Ground beam \\d+"
+   }
+  ],
+  "who": "Everybody in the home; a pile driller and the engineer who logs each hole.",
+  "when": "Every day under its weight, and hardest in a cyclone.",
+  "how": "Bored or augered and cast in place with six bars into the beam; nothing to look after, logged while drilled.",
+  "what_if": {
+   "storm": "Lift by the wind uses 0.14 of what the worst pile holds in the assumed ground.",
+   "broken": "Any one pile can fail and no beam or pile is over its strength: 159 cases tried, the worst beam at 0.93.",
+   "salt": "75 mm of concrete round the bars. No calculation of thirty years of chloride has been made."
+  },
+  "shape": "Round, 350: the auger's shape, no corners to form, room for six bars with 75 cover."
+ },
+ {
+  "thing": "Ground beam (\\d+)",
+  "for": [
+   "part:Suspended slab, .*"
+  ],
+  "why": "Walls, slab and posts stand on it, and it hands their weight to the piles. Without it the wall above would stand on air.",
+  "here": "Under every heavy wall and slab edge, following the walls, so that no load has to cross the slab to find a pile.",
+  "by": "consequence",
+  "true": [
+   {
+    "touches": "Concrete pile \\d+|Ground beam .*|Pile of .*|Short pile.*|Suspended slab.*|Footing beam.*"
+   }
+  ]
+ },
+ {
+  "thing": "Suspended slab, (.*)",
+  "for": [
+   "wish:easy-to-walk",
+   "wish:tropical"
+  ],
+  "why": "The floor one walks on: flat, dry, without a step where there should be none, and above the water of a storm.",
+  "here": "At the level of its terrace, resting on ground beams, not on fill: fill settles and lifts the tiles.",
+  "by": "design",
+  "instead": [
+   [
+    "a slab on the ground",
+    "on unknown soil it settles beside the piled walls and leaves steps and cracks"
+   ],
+   [
+    "a timber floor",
+    "near the ground by the sea it rots and termites reach it"
+   ]
+  ],
+  "true": [
+   {
+    "touches": "Ground beam \\d+"
+   }
+  ],
+  "who": "Whoever walks on it, old people first.",
+  "when": "Every step; in a flood and when the ground settles.",
+  "how": "Poured on the ground beams over a vapour barrier; falls and tiles lie in the bed above.",
+  "what_if": {
+   "animals": "Termites find no timber against soil; collars at every pipe.",
+   "salt": "N40 concrete, 50 mm cover, is what the rules ask at 100 m from the sea; look for rust stains and cracks every few years.",
+   "full-house": "Its bars take twenty people: bending 0.4 used."
+  },
+  "shape": "Flat and 200 thick: one depth for a terrace, bars in both faces, stiff enough between beams 3.3 m apart."
+ },
+ {
+  "thing": "Upstand under the wall along the court",
+  "for": [
+   "part:Steel post in the wall along the court .*",
+   "wish:tropical"
+  ],
+  "why": "Keeps the foot of the timber wall and its steel posts out of the water on the court side.",
+  "here": "Along the foot of that wall, where the court paving meets it.",
+  "by": "consequence",
+  "true": [
+   {
+    "touches": "Ground beam \\d+|Suspended slab.*"
+   }
+  ]
+ },
+ {
+  "thing": "Plinth of the stair",
+  "for": [
+   "wish:room-above",
+   "wish:easy-to-walk"
+  ],
+  "why": "The first step of the stair stands on it, clear of wet ground.",
+  "here": "At the foot of the stair to the upper room.",
+  "by": "consequence",
+  "true": [
+   {
+    "within": 0.3,
+    "of": "(Stair|Gate at the foot of the stair|Step|Tread).*"
+   }
+  ]
+ },
+ {
+  "thing": "Bored pier of a boundary wall (\\d+)",
+  "for": [
+   "part:Footing beam, (Wall to the street|Garden wall).*"
+  ],
+  "why": "Holds the boundary wall upright in a cyclone; without it the wind lays the wall over.",
+  "here": "Under its footing beam at 2.4 m, wholly inside the plot.",
+  "by": "design",
+  "instead": [
+   [
+    "a continuous strip footing",
+    "needs a trench along the boundary, digs under the neighbour's side and resists overturning only by weight"
+   ]
+  ],
+  "true": [
+   {
+    "touches": "Footing beam.*"
+   }
+  ],
+  "who": "The family behind the wall and whoever walks past it.",
+  "when": "In a cyclone.",
+  "how": "Drilled and cast; nothing to look after.",
+  "what_if": {
+   "storm": "The wall on its piers is at 0.6 to 0.8 used in the design wind."
+  },
+  "shape": "Round, 450: drilled, and stiff against the push of the wall above."
+ },
+ {
+  "thing": "Footing beam, (Wall to the street|Garden wall, left|Garden wall, right) (.*)",
+  "for": [
+   "part:\\1.*",
+   "wish:discreet"
+  ],
+  "why": "The boundary wall stands on it and it ties the piers together.",
+  "here": "Under that wall, its top below the ground so that planting grows over it.",
+  "by": "consequence",
+  "true": [
+   {
+    "touches": "Bored pier of a boundary wall \\d+|Footing beam.*"
+   }
+  ]
+ },
+ {
+  "thing": "Footing beam, cross beam of the gate (\\d+)",
+  "for": [
+   "part:Footing beam, gate pier .*"
+  ],
+  "why": "Ties the two gate piers under the path so that neither can lean.",
+  "here": "Under the path between the gate piers.",
+  "by": "consequence",
+  "true": [
+   {
+    "touches": "Footing beam.*"
+   }
+  ]
+ },
+ {
+  "thing": "Footing beam, gate pier (left|right)",
+  "for": [
+   "wish:discreet",
+   "wish:water-behind-gates"
+  ],
+  "why": "The gate pier stands on it.",
+  "here": "Under its pier beside the gate.",
+  "by": "consequence",
+  "true": [
+   {
+    "touches": "Short pile, gate pier .*|Footing beam, cross beam.*"
+   }
+  ]
+ },
+ {
+  "thing": "Short pile, gate pier (left|right) (\\d+)",
+  "for": [
+   "part:Footing beam, gate pier \\1"
+  ],
+  "why": "Two under each gate pier keep the pier and its roof from tipping.",
+  "here": "Under the footing of that pier.",
+  "by": "consequence",
+  "true": [
+   {
+    "touches": "Footing beam, gate pier .*"
+   }
+  ]
+ },
+ {
+  "thing": "Footing beam, glass fence, (left|pond side|terrace side)(, lip on the .*)?",
+  "for": [
+   "wish:water-behind-gates",
+   "wish:quiet-fence"
+  ],
+  "why": "Holds the pool glass without posts: the glass stands in it and it takes a person leaning and the storm.",
+  "here": "In the ground under the line of the glass, between home and water. The two lips are the edges of the rebate that takes the channel.",
+  "by": "consequence",
+  "true": [
+   {
+    "within": 0.3,
+    "of": "(Short pile, glass fence|Channel of the glass|Footing beam, glass fence).*"
+   }
+  ]
+ },
+ {
+  "thing": "Short pile, glass fence, (left|pond side|terrace side) (\\d+)",
+  "for": [
+   "part:Footing beam, glass fence, \\1"
+  ],
+  "why": "Keeps the glass footing from twisting and sinking.",
+  "here": "Under it, at 2.4 m.",
+  "by": "consequence",
+  "true": [
+   {
+    "touches": "Footing beam, glass fence, .*"
+   }
+  ]
+ },
+ {
+  "thing": "Footing beam, seat wall and foot of the steps",
+  "for": [
+   "wish:low-key-comfort",
+   "wish:easy-to-walk"
+  ],
+  "why": "The seat wall and the lowest step stand on it, so that they do not tilt apart.",
+  "here": "Under the line of the seat wall.",
+  "by": "consequence",
+  "true": [
+   {
+    "touches": "Short pile, seat wall.*"
+   }
+  ]
+ },
+ {
+  "thing": "Short pile, seat wall and foot of the steps (\\d+)",
+  "for": [
+   "part:Footing beam, seat wall and foot of the steps"
+  ],
+  "why": "Carries that footing.",
+  "here": "Under it at 2.4 m.",
+  "by": "consequence",
+  "true": [
+   {
+    "touches": "Footing beam, seat wall and foot of the steps"
+   }
+  ]
+ },
+ {
+  "thing": "Footing beam, wall at the end of the garden",
+  "for": [
+   "wish:pool-to-the-sea",
+   "wish:tropical"
+  ],
+  "why": "The retaining wall at the sea end stands on it.",
+  "here": "At the low edge of the garden.",
+  "by": "consequence",
+  "true": [
+   {
+    "touches": "Short pile, wall at the end of the garden.*"
+   }
+  ]
+ },
+ {
+  "thing": "Short pile, wall at the end of the garden (\\d+)",
+  "for": [
+   "part:Footing beam, wall at the end of the garden"
+  ],
+  "why": "Holds the retaining wall against the soil it keeps back.",
+  "here": "Under it at 1.8 m, where the earth pushes hardest.",
+  "by": "consequence",
+  "true": [
+   {
+    "touches": "Footing beam, wall at the end of the garden"
+   }
+  ]
+ },
+ {
+  "thing": "Capping beam of the end wall(, head \\d+|, outer edge)?",
+  "for": [
+   "wish:pool-to-the-sea",
+   "wish:water-behind-gates"
+  ],
+  "why": "Finishes the end wall and takes the glass channel, so that nothing stands between the eye and the sea.",
+  "here": "On the head of the end wall, at the sea edge of the garden.",
+  "by": "consequence",
+  "true": [
+   {
+    "within": 0.3,
+    "of": "(Capping beam|Anchor of the end glass|Glass|.*end of the garden).*"
+   }
+  ]
+ },
+ {
+  "thing": "Anchor of the end glass channel (\\d+)",
+  "for": [
+   "part:Capping beam of the end wall.*"
+  ],
+  "why": "Bolts the glass channel to the side of the capping beam; without them the glass falls outwards.",
+  "here": "Spaced along the channel, into the concrete behind it.",
+  "by": "consequence",
+  "true": [
+   {
+    "touches": "Capping beam of the end wall.*"
+   }
+  ]
+ },
+ {
+  "thing": "Concrete flight of the garden steps",
+  "for": [
+   "wish:easy-to-walk"
+  ],
+  "why": "The steps to the garden themselves.",
+  "here": "Where the terrace meets the garden.",
+  "by": "design",
+  "instead": [
+   [
+    "steps laid on fill",
+    "they sink away from the terrace and leave a trip"
+   ]
+  ],
+  "true": [
+   {
+    "within": 0.4,
+    "of": "(Stub under|Suspended slab|Footing beam).*"
+   }
+  ],
+  "who": "Whoever goes down to the garden.",
+  "when": "Every visit, and at night.",
+  "how": "Cast on its own stub so it cannot sink apart from the slab.",
+  "what_if": {
+   "old-age": "The steps are not the only way: the ways without steps lead round.",
+   "night": "Every riser is alike; the light at the steps is the electrician's."
+  },
+  "shape": "A plain flight with the risers of the other steps, so that feet keep their rhythm."
+ },
+ {
+  "thing": "Stub under the foot of the garden steps",
+  "for": [
+   "part:Concrete flight of the garden steps"
+  ],
+  "why": "Holds the foot of the flight so that it cannot sink.",
+  "here": "Under its lowest step.",
+  "by": "consequence",
+  "true": [
+   {
+    "touches": "Concrete flight of the garden steps"
+   }
+  ]
+ },
+ {
+  "thing": "Concrete shell of pool (\\d+)",
+  "for": [
+   "wish:stream"
+  ],
+  "why": "Holds the water of the stream and ponds where they meet the structure.",
+  "here": "Where the pool lies against the home's footings.",
+  "by": "design",
+  "instead": [
+   [
+    "a liner on soil",
+    "roots and settling open it, and the water finds the footings"
+   ]
+  ],
+  "who": "Fish and whoever keeps them.",
+  "when": "All year.",
+  "how": "Cast with the structure's bars, lined by the water trade.",
+  "what_if": {
+   "broken": "A leak means draining that pool; the shell is concrete so that it can be re-lined."
+  },
+  "shape": "The shape of the water it holds, as thick as two layers of bars need."
+ },
+ {
+  "thing": "Base under the pond room (\\d+)",
+  "for": [
+   "part:Pile of the pond room \\d+"
+  ],
+  "why": "The floor slab of the machine room carries its pumps and tanks.",
+  "here": "Under the pond room.",
+  "by": "consequence",
+  "true": [
+   {
+    "touches": "Pile of the pond room \\d+"
+   }
+  ]
+ },
+ {
+  "thing": "Pile of the pond room (\\d+)",
+  "for": [
+   "wish:water-goes-round"
+  ],
+  "why": "Keeps the machine room from floating up when ground water stands high and from settling.",
+  "here": "At its corners.",
+  "by": "consequence",
+  "true": [
+   {
+    "touches": "Base under the pond room \\d+|Room of the pond.*"
+   }
+  ]
+ },
+ {
+  "thing": "Pile of the swimming pool (\\d+)",
+  "for": [
+   "wish:pool-to-the-sea"
+  ],
+  "why": "An emptied pool in wet ground floats; these hold it down and keep it level.",
+  "here": "Under the pool shell.",
+  "by": "consequence",
+  "true": [
+   {
+    "within": 0.3,
+    "of": "Swimming pool.*"
+   }
+  ]
+ },
+ {
+  "thing": "Tension pile of the rain tank (\\d+)",
+  "for": [
+   "wish:sustainable"
+  ],
+  "why": "An empty tank in wet ground floats and breaks its pipes; these hold it down.",
+  "here": "Under the tank below the car court.",
+  "by": "consequence",
+  "true": [
+   {
+    "within": 0.3,
+    "of": "Rainwater tank.*"
+   }
+  ]
+ },
+ {
+  "thing": "Pile of the porch post (\\d+)",
+  "for": [
+   "part:Post of the porch \\d+",
+   "wish:tropical"
+  ],
+  "why": "Holds the porch post down when a cyclone lifts the porch roof.",
+  "here": "Straight under its post.",
+  "by": "consequence",
+  "true": [
+   {
+    "within": 0.3,
+    "of": "Post of the porch \\d+"
+   }
+  ]
+ },
+ {
+  "thing": "Pad of the (landing|stair roof) post (.*)",
+  "for": [
+   "part:Post of the (landing|stair roof).*",
+   "wish:room-above"
+  ],
+  "why": "The post stands on it, clear of wet soil.",
+  "here": "Straight under its post.",
+  "by": "consequence",
+  "true": [
+   {
+    "within": 0.3,
+    "of": "Post of the (landing|stair roof).*"
+   }
+  ]
+ },
+ {
+  "thing": "Pier under the stream (\\d+)",
+  "for": [
+   "wish:stream"
+  ],
+  "why": "The stream is heavy with water and stone; these keep it from sinking and cracking. Under the pond they are 4 m and barred into the shell, so that an emptied pond does not float.",
+  "here": "Under the stream shell at 2.4 m.",
+  "by": "consequence",
+  "true": [
+   {
+    "within": 0.5,
+    "of": "(Rim of pool|Shelf of pool|Bed of pool).*"
+   }
+  ]
+ },
+ {
+  "thing": "Ground beam of the car gate(, between the pockets \\d+|, house side|, street side)?",
+  "for": [
+   "wish:discreet"
+  ],
+  "why": "The sliding gate runs on it over its whole length; the two pockets take the light guide.",
+  "here": "Under the track of the gate, inside the boundary.",
+  "by": "consequence",
+  "true": [
+   {
+    "within": 0.3,
+    "of": "(Ground beam of the car gate|Guide post|.*car gate|Car gate).*"
+   }
+  ]
+ },
+ {
+  "thing": "Guide post of the car gate (\\d+)",
+  "for": [
+   "wish:discreet"
+  ],
+  "why": "Holds the sliding gate upright at both ends; a shut gate takes 12 kNm at each foot in a storm, more than a slim post can.",
+  "here": "Behind the boundary wall at the two ends of the opening, unseen from the street.",
+  "by": "design",
+  "instead": [
+   [
+    "one post at one end",
+    "the free end of a shut gate would swing in a storm"
+   ],
+   [
+    "a swing gate",
+    "it needs room to swing where the cars stand"
+   ]
+  ],
+  "true": [
+   {
+    "touches": "Ground beam of the car gate.*"
+   }
+  ],
+  "who": "Whoever comes home by car.",
+  "when": "Every arrival; in a storm with the gate shut.",
+  "how": "Galvanised stainless posts set in the gate beam, rollers on them.",
+  "what_if": {
+   "storm": "Shut, each post foot is at 0.6 used.",
+   "power-out": "A sliding gate can be pushed by hand once its motor is released."
+  },
+  "shape": "Square hollow 125: the rollers sit flat on it and it is stiff both ways."
+ },
+ {
+  "thing": "Bond beam, wall (\\d+), (\\d+)",
+  "for": [
+   "part:Wall \\1",
+   "wish:tropical"
+  ],
+  "why": "Ties the head of the block wall together and takes the straps of the roof.",
+  "here": "On top of that wall.",
+  "by": "consequence",
+  "true": [
+   {
+    "touches": "Wall \\1"
+   }
+  ]
+ },
+ {
+  "thing": "Top plate, wall (\\d+), (\\d+)",
+  "for": [
+   "part:Wall \\1",
+   "wish:tropical"
+  ],
+  "why": "The rafters sit on it and the wall studs are tied by it.",
+  "here": "On the head of that wall.",
+  "by": "consequence",
+  "true": [
+   {
+    "within": 0.1,
+    "of": "Wall \\1"
+   }
+  ]
+ },
+ {
+  "thing": "Lintel, wall (\\d+), opening (\\d+)",
+  "for": [
+   "part:Wall \\1",
+   "wish:tropical"
+  ],
+  "why": "Carries the wall and roof over the opening; without it the head of the window cracks and jams.",
+  "here": "Directly over that opening, bearing on the wall at both sides.",
+  "by": "consequence",
+  "true": [
+   {
+    "within": 0.1,
+    "of": "Wall \\1"
+   }
+  ]
+ },
+ {
+  "thing": "Tie-down rod, wall (\\d+), at (.*)",
+  "for": [
+   "part:Wall \\1",
+   "wish:tropical"
+  ],
+  "why": "Holds the roof down to the floor when a cyclone pulls at it. A strap on the plate alone would take the plate with it.",
+  "here": "Inside that stud wall, at both sides of each opening and no more than 1.8 m apart.",
+  "by": "consequence",
+  "true": [
+   {
+    "within": 0.1,
+    "of": "Wall \\1"
+   }
+  ]
+ },
+ {
+  "thing": "Steel bracing panel, wall (\\d+), (\\d+), (post|strap|holding-down rod) (\\d+)",
+  "for": [
+   "part:Wall \\1",
+   "wish:tropical"
+  ],
+  "why": "Keeps the home from leaning sideways in a cyclone. Without the panels the walls with much glass could not stand the push.",
+  "here": "Hidden inside that wall, where the calculation finds too little solid block for the wind from that side; the rest of the walls brace by themselves.",
+  "by": "design",
+  "instead": [
+   [
+    "plywood on the whole wall",
+    "not enough length between the openings to take the force"
+   ],
+   [
+    "braces at the glass walls instead",
+    "one would look at a diagonal through the view"
+   ]
+  ],
+  "true": [
+   {
+    "within": 0.15,
+    "of": "Wall \\1"
+   }
+  ],
+  "who": "Everybody inside in a cyclone; the carpenter who must not cut them.",
+  "when": "In a cyclone.",
+  "how": "Strap braces in a steel-post panel inside the wall, anchored by M20 rods into the ground beam.",
+  "what_if": {
+   "storm": "With the wind 10 per cent over design no panel is over.",
+   "life-changes": "A wall with a panel, or a block wall, may be opened only with an engineer: it carries roof and wind. The panels are marked on the wall sheet."
+  },
+  "shape": "A narrow frame with flat straps crossing: it takes pull only and fits inside a 90 wall."
+ },
+ {
+  "thing": "Steel channel over the glass along the court",
+  "for": [
+   "part:Wall (32|30|31|33)",
+   "wish:tropical"
+  ],
+  "why": "One stiff line carries the roof over the long glass, so the openings need no heavy separate beams.",
+  "here": "Over the glass doors to the court, hidden in the wall head.",
+  "by": "design",
+  "instead": [
+   [
+    "a timber lintel over each door",
+    "deeper, each sags on its own and the doors bind"
+   ]
+  ],
+  "true": [
+   {
+    "within": 0.2,
+    "of": "(Wall \\d+|Steel post.*)"
+   }
+  ],
+  "who": "Whoever looks out to the court.",
+  "when": "In a cyclone and every time a door is slid.",
+  "how": "A galvanised channel in the wall head, fixed to the steel posts.",
+  "what_if": {
+   "salt": "It is closed in and away from rain; galvanising at cuts is repaired before lining."
+  },
+  "shape": "A U on its back: it lies in the wall head and takes the timbers from above."
+ },
+ {
+  "thing": "Steel post beside the glass to the court (.*)",
+  "for": [
+   "part:Wall 11",
+   "wish:tropical"
+  ],
+  "why": "Both ends of the wide glass between reception and court: they hold the wall head and roof where the glass leaves no wall to brace or bear.",
+  "here": "In the wall at the two jambs of that glass.",
+  "by": "consequence",
+  "true": [
+   {
+    "within": 0.1,
+    "of": "(Wall 11|Top plate, wall 11.*)"
+   }
+  ]
+ },
+ {
+  "thing": "Steel post in the wall along the court (.*)",
+  "for": [
+   "part:Steel channel over the glass along the court",
+   "wish:tropical"
+  ],
+  "why": "Carries the channel and the roof beside the court without a thick pier.",
+  "here": "Inside the wall, at the ends of the long openings.",
+  "by": "consequence",
+  "true": [
+   {
+    "within": 0.2,
+    "of": "(Steel channel over the glass along the court|Upstand.*)"
+   }
+  ]
+ },
+ {
+  "thing": "Steel frame to the street, (beam above|beam below|column (\\d+))",
+  "for": [
+   "wish:room-above",
+   "wish:tropical"
+  ],
+  "why": "Stiffens the upper room sideways while its long sides stay open to view and air.",
+  "here": "Across the street end of the upper room, where the wide glass leaves no wall to brace with.",
+  "by": "design",
+  "instead": [
+   [
+    "plywood walls",
+    "they would close the view the room is there for"
+   ],
+   [
+    "diagonal braces",
+    "a brace across the window"
+   ]
+  ],
+  "true": [
+   {
+    "touches": "Steel frame to the street, .*|Steel stool.*|Lintel.*|Bond beam.*|Wall.*"
+   }
+  ],
+  "who": "Whoever works or sleeps upstairs.",
+  "when": "In strong wind.",
+  "how": "Welded frames bolted on site, their columns in the wall ends.",
+  "what_if": {
+   "storm": "They sway a few millimetres more than the glass likes in the design storm: heads and jambs give that room."
+  },
+  "shape": "A closed rectangle with welded corners: stiff without any diagonal in the view."
+ },
+ {
+  "thing": "Steel frame to the sea, (beam above|beam below|column (\\d+))",
+  "for": [
+   "wish:room-above",
+   "wish:tropical"
+  ],
+  "why": "Stiffens the upper room sideways while its long sides stay open to view and air.",
+  "here": "Across the sea end of the upper room, where the wide glass leaves no wall to brace with.",
+  "by": "design",
+  "instead": [
+   [
+    "plywood walls",
+    "they would close the view the room is there for"
+   ],
+   [
+    "diagonal braces",
+    "a brace across the window"
+   ]
+  ],
+  "true": [
+   {
+    "touches": "Steel frame to the sea, .*|Steel stool.*|Lintel.*|Bond beam.*|Wall.*"
+   }
+  ],
+  "who": "Whoever works or sleeps upstairs.",
+  "when": "In strong wind.",
+  "how": "Welded frames bolted on site, their columns in the wall ends.",
+  "what_if": {
+   "storm": "They sway a few millimetres more than the glass likes in the design storm: heads and jambs give that room."
+  },
+  "shape": "A closed rectangle with welded corners: stiff without any diagonal in the view."
+ },
+ {
+  "thing": "Steel stool of the balcony post (\\d+)",
+  "for": [
+   "part:Post of the balcony .*",
+   "wish:room-above"
+  ],
+  "why": "Lifts the balcony post onto the block wall and holds it down.",
+  "here": "Under its post on the wall below.",
+  "by": "consequence",
+  "true": [
+   {
+    "within": 0.15,
+    "of": "Post of the balcony .*"
+   }
+  ]
+ },
+ {
+  "thing": "Steel core of the dining place post (.*)",
+  "for": [
+   "part:Post \\d+",
+   "wish:tropical"
+  ],
+  "why": "The slender timber post can then hold the roof down in a storm.",
+  "here": "Inside its post.",
+  "by": "consequence",
+  "true": [
+   {
+    "within": 0.1,
+    "of": "Post \\d+"
+   }
+  ]
+ },
+ {
+  "thing": "Floor joist of the upper room (\\d+)",
+  "for": [
+   "wish:room-above"
+  ],
+  "why": "The floor of the upper room rests on them; fewer and it bounces.",
+  "here": "Across the short way of the room at 450, so that they span least.",
+  "by": "design",
+  "instead": [
+   [
+    "a concrete floor",
+    "heavy on the walls below and slow to build above finished rooms"
+   ]
+  ],
+  "true": [
+   {
+    "within": 0.5,
+    "of": "(Floor joist|Steel frame|Wall|Bond beam|Trimmer|Top plate|Lintel).*"
+   }
+  ],
+  "who": "Whoever is upstairs and whoever sits below.",
+  "when": "Every step.",
+  "how": "LVL at 450 on the walls and frame beams, boards screwed on.",
+  "what_if": {
+   "full-house": "The bounce and sag shares are 0.6 at most under the design crowd.",
+   "animals": "Well above the ground; termite barriers below."
+  },
+  "shape": "Deep and narrow, 240 x 45: stiffness comes from depth."
+ },
+ {
+  "thing": "Trimmer of the floor beside the shower waste",
+  "for": [
+   "wish:room-above"
+  ],
+  "why": "Carries the joist that is cut for the shower drain.",
+  "here": "Beside the waste, where the pipe has to pass.",
+  "by": "consequence",
+  "true": [
+   {
+    "touches": "Floor joist of the upper room \\d+"
+   }
+  ]
+ },
+ {
+  "thing": "Side beam of the balcony, (left|stream side)",
+  "for": [
+   "wish:room-above",
+   "wish:tropical"
+  ],
+  "why": "Carries the roof over the balcony from the wall to the balcony post.",
+  "here": "From the upper wall to the head of the post at each side, flush in the roof so that nothing hangs below.",
+  "by": "design",
+  "instead": [
+   [
+    "a beam under the rafters",
+    "it cuts the view from the balcony and catches the eye"
+   ],
+   [
+    "a longer cantilevered rafter",
+    "0.9 m more reach in a cyclone"
+   ]
+  ],
+  "true": [
+   {
+    "touches": "(Post of the balcony \\d+|Eave beam.*|Rafter \\d+.*|Strap of .*)"
+   }
+  ],
+  "who": "Whoever stands on the balcony.",
+  "when": "In a cyclone.",
+  "how": "Flush LVL from wall to post, members hung on its faces.",
+  "what_if": {
+   "salt": "Under the roof and lined, stainless fixings; checked when the eaves are painted."
+  },
+  "shape": "As deep as the rafters, so that nothing hangs below the ceiling line one sees from below."
+ },
+ {
+  "thing": "Outrigger at the landing",
+  "for": [
+   "wish:room-above",
+   "part:Eave beam at the landing"
+  ],
+  "why": "Carries the roof over the stair landing from the steel frame.",
+  "here": "Beside the landing, bolted to the street frame.",
+  "by": "design",
+  "instead": [
+   [
+    "a post down to the landing",
+    "a post in the way of the stair"
+   ]
+  ],
+  "true": [
+   {
+    "touches": "(Steel frame to the street, column \\d+|Eave beam at the landing|Rafter \\d+.*|Truss.*|Strap.*|Hip.*)"
+   }
+  ],
+  "who": "Whoever uses the stair.",
+  "when": "In a cyclone.",
+  "how": "Bolted to the street frame's column.",
+  "what_if": {
+   "salt": "Sheltered under the roof; stainless bolt."
+  },
+  "shape": "A straight 90 wide timber as the other beams under the eaves."
+ },
+ {
+  "thing": "Eave beam (to the sea|at the landing)",
+  "for": [
+   "wish:room-above",
+   "wish:tropical"
+  ],
+  "why": "Carries the eaves where no wall stands under them; the roof would sag there.",
+  "here": "At the line of the posts, flush in the depth of the rafters so that the ceiling line stays clean.",
+  "by": "design",
+  "instead": [
+   [
+    "a deeper beam below the rafters",
+    "it lowers the view out of the upper room and the eave looks heavy"
+   ]
+  ],
+  "true": [
+   {
+    "touches": "(Side beam.*|Outrigger.*|Saddle.*|Rafter.*|Truss.*)"
+   }
+  ],
+  "who": "Whoever sits under the eave.",
+  "when": "In a cyclone and under a worker on the roof.",
+  "how": "Flush LVL hung on welded saddles, rafters hung on its faces.",
+  "what_if": {
+   "storm": "The saddles are at 0.8 used; a tail past it is held by strap and rod.",
+   "broken": "A hanger can be replaced from below after the lining board is taken off."
+  },
+  "shape": "As deep as the rafters and 90 wide, so that the eave looks light from the garden."
+ },
+ {
+  "thing": "Saddle of the eave beam (to the sea|at the landing), end (\\d)(a|b|, seat)",
+  "for": [
+   "part:Eave beam \\1"
+  ],
+  "why": "Hangs the beam's end on the side beam: two cheeks and a seat, welded and bolted through.",
+  "here": "At that end of the beam.",
+  "by": "consequence",
+  "true": [
+   {
+    "touches": "Eave beam \\1"
+   }
+  ]
+ },
+ {
+  "thing": "Beam over the gap of the way",
+  "for": [
+   "wish:easy-to-walk",
+   "wish:tropical"
+  ],
+  "why": "Carries the rafters where the wall stops to let the way through.",
+  "here": "Over the gap.",
+  "by": "consequence",
+  "true": [
+   {
+    "within": 0.3,
+    "of": "(Rafter|Wall|Strap).*"
+   }
+  ]
+ },
+ {
+  "thing": "Gate roof (king post|rafter|tie) (.*)",
+  "for": [
+   "wish:discreet"
+  ],
+  "why": "The small roof that keeps whoever waits at the gate dry.",
+  "here": "Over the gate between the two piers.",
+  "by": "design",
+  "instead": [
+   [
+    "no roof",
+    "one stands in the rain looking for the key"
+   ],
+   [
+    "a flat slab",
+    "it reads as a portal and shows off"
+   ]
+  ],
+  "true": [
+   {
+    "within": 0.3,
+    "of": "(Gate roof|Ledger of the gate roof).*"
+   }
+  ],
+  "who": "Guests and whoever waits at the gate.",
+  "when": "In rain.",
+  "how": "Small timber trusses on a ledger bolted to the two piers.",
+  "what_if": {
+   "storm": "Each truss is strapped to its pier; the anchors are in the concrete core."
+  },
+  "shape": "A small pitched roof like the roofs of the home, so that rain runs off and it does not read as a portal."
+ },
+ {
+  "thing": "Gate roof strap (\\d+), (left|right)",
+  "for": [
+   "part:Ledger of the gate roof, \\2"
+  ],
+  "why": "Holds that truss of the gate roof down.",
+  "here": "At its foot on the pier.",
+  "by": "consequence",
+  "true": [
+   {
+    "within": 0.1,
+    "of": "Gate roof.*|Ledger of the gate roof.*"
+   }
+  ]
+ },
+ {
+  "thing": "Ledger of the gate roof, (left|right)",
+  "for": [
+   "part:Gate roof rafter .*"
+  ],
+  "why": "The gate trusses sit on it.",
+  "here": "On the head of the pier.",
+  "by": "consequence",
+  "true": [
+   {
+    "touches": "Gate roof.*|Anchor of the gate roof.*"
+   }
+  ]
+ },
+ {
+  "thing": "Anchor of the gate roof, (left|right) (\\d+)",
+  "for": [
+   "part:Ledger of the gate roof, \\1"
+  ],
+  "why": "Bolts the ledger to the concrete core of the pier.",
+  "here": "Along the ledger.",
+  "by": "consequence",
+  "true": [
+   {
+    "touches": "Ledger of the gate roof, \\1"
+   }
+  ]
+ },
+ {
+  "thing": "Granite pier of the bridge (\\d+)",
+  "for": [
+   "wish:easy-to-walk",
+   "wish:stream"
+  ],
+  "why": "Carries the bridge; rough stone that may stand in water for ever.",
+  "here": "At one end of the bridge, outside the stream bed.",
+  "by": "design",
+  "instead": [
+   [
+    "a timber post in the water",
+    "it rots at the water line"
+   ],
+   [
+    "a single span without piers",
+    "deeper beams, a higher bridge and a step"
+   ]
+  ],
+  "true": [
+   {
+    "within": 0.3,
+    "of": "Bridge.*"
+   }
+  ],
+  "who": "Whoever crosses the water.",
+  "when": "Every crossing.",
+  "how": "Rough stone on a footing outside the bed.",
+  "what_if": {
+   "cloudburst": "Stone stands in running water without harm.",
+   "full-house": "Twenty people of 80 kg on one span: the bridge beams are at about 0.3 in bending."
+  },
+  "shape": "A short thick block, rough: it looks like a stone of the stream bed and cannot be knocked over."
+ },
+ {
+  "thing": "Bracket of the shutter beam (\\d+)",
+  "for": [
+   "part:Beam over the shutters of the parents",
+   "wish:tropical"
+  ],
+  "why": "A rafter holds the beam sideways against the storm on the shutters.",
+  "here": "At each rafter above the beam.",
+  "by": "consequence",
+  "true": [
+   {
+    "within": 0.02,
+    "of": "(Rafter|Truss top chord) \\d+.*"
+   }
+  ]
+ },
+ {
+  "thing": "Base of the shutter post (\\d), (base plate|cheek a|cheek b)",
+  "for": [
+   "part:Post of the beam over the shutters \\1",
+   "wish:tropical"
+  ],
+  "why": "Keeps the foot of the post from kicking out when the storm leans on the shutters, and off the wet paving.",
+  "here": "At the foot of that post, bolted into the slab.",
+  "by": "consequence",
+  "true": [
+   {
+    "within": 0.02,
+    "of": "(Post of the beam over the shutters \\1|Base of the shutter post \\1.*)"
+   }
+  ]
+ },
+ {
+  "thing": "Head of the shutter post (\\d), strap (a|b)",
+  "for": [
+   "part:Post of the beam over the shutters \\1",
+   "wish:tropical"
+  ],
+  "why": "Ties post to beam past the shutter track.",
+  "here": "At the head of that post, one strap each side.",
+  "by": "consequence",
+  "true": [
+   {
+    "touches": "Post of the beam over the shutters \\1"
+   }
+  ]
+ },
+ {
+  "thing": "Tail tie of (rafter|truss top chord|hip) (\\d+), (strap over the beam|rod through the beam|angle \\d)",
+  "for": [
+   "part:(Eave beam|Side beam|Outrigger).*",
+   "wish:tropical"
+  ],
+  "why": "The end of the roof member beyond the flush beam would fold up in a cyclone: strap above and rod below hold it to the part behind, as one piece.",
+  "here": "Where that member meets the beam.",
+  "by": "consequence",
+  "true": [
+   {
+    "within": 0.15,
+    "of": "(Eave beam.*|Side beam.*|Outrigger.*)"
+   }
+  ]
+ },
+ {
+  "thing": "Truss top chord (\\d+)(, past the wall \\d+)?",
+  "for": [
+   "wish:tropical",
+   "wish:discreet"
+  ],
+  "why": "The slope of the roof where a flat ceiling hides the timber.",
+  "here": "At 600, over rooms with flat ceilings: the space above carries pipes and insulation.",
+  "by": "design",
+  "instead": [
+   [
+    "exposed rafters there too",
+    "no place to hide the cooling ducts and cables"
+   ],
+   [
+    "steel roof frames",
+    "rust by the sea, and the heat crosses them"
+   ]
+  ],
+  "true": [
+   {
+    "within": 0.35,
+    "of": "(Truss .*|Strap .*|Hanger .*|Top plate.*|Bond beam.*|Ledger.*|Hip.*|Wall.*|Batten.*)"
+   }
+  ],
+  "who": "The people in the rooms below; the truss maker.",
+  "when": "Every day; in a cyclone.",
+  "how": "Trusses at 600 made off site, strapped at each bearing.",
+  "what_if": {
+   "storm": "Each truss is strapped down; straps are counted before the ceiling closes.",
+   "animals": "Above a closed ceiling: the roof space has screened vents."
+  },
+  "shape": "Small 90 deep timber: the truss does the work by its triangle, not by depth."
+ },
+ {
+  "thing": "Truss bottom chord (\\d+)",
+  "for": [
+   "part:Truss top chord \\1"
+  ],
+  "why": "Holds the feet of the truss together and carries the ceiling.",
+  "here": "Level, just above the flat ceiling.",
+  "by": "consequence",
+  "true": [
+   {
+    "within": 0.3,
+    "of": "(Truss|Rafter|Wall|Top plate|Bond beam).*"
+   }
+  ]
+ },
+ {
+  "thing": "Truss strut (\\d+)\\.(\\d+)",
+  "for": [
+   "part:Truss top chord \\1"
+  ],
+  "why": "Keeps the long chord from sagging between its ends.",
+  "here": "Where the chord spans furthest.",
+  "by": "consequence",
+  "true": [
+   {
+    "touches": "Truss bottom chord \\1"
+   }
+  ]
+ },
+ {
+  "thing": "Truss post of truss top chord (\\d+), (\\d+)",
+  "for": [
+   "part:Truss top chord \\1"
+  ],
+  "why": "Brings the chord down to a wall far below it.",
+  "here": "Over that wall.",
+  "by": "consequence",
+  "true": [
+   {
+    "within": 0.05,
+    "of": "Truss top chord \\1"
+   }
+  ]
+ },
+ {
+  "thing": "Rafter (\\d+)(, past the wall \\d+)?",
+  "for": [
+   "wish:tropical",
+   "wish:low-key-comfort"
+  ],
+  "why": "Carries roof and battens; where one sees it, it is the ceiling.",
+  "here": "At 600, in rooms and verandahs whose ceiling follows the roof, for height and air.",
+  "by": "design",
+  "instead": [
+   [
+    "a flat ceiling below trusses",
+    "lower rooms, hotter, and the roof form is lost inside"
+   ],
+   [
+    "rafters at 900 or more",
+    "deeper timber and thicker lining boards"
+   ]
+  ],
+  "true": [
+   {
+    "within": 0.3,
+    "of": "(Strap|Hanger|Batten|Top plate|Bond beam|Hip|Ledger|Wall|Beam|Eave|Side|Outrigger|Lintel).*"
+   }
+  ],
+  "who": "Whoever looks up in the rooms and verandahs.",
+  "when": "Every day.",
+  "how": "LVL at 600, strapped to plate or beam, boards seen from below.",
+  "what_if": {
+   "storm": "Bending and lift are under 0.35 used; the straps at 0.42.",
+   "animals": "Seen from below, so termite trails and possums are noticed."
+  },
+  "shape": "190 or 240 deep by 45: planed timber that one sees, at a rhythm of 600."
+ },
+ {
+  "thing": "Hip or ridge (\\d+)(, past the wall \\d+)?",
+  "for": [
+   "wish:tropical"
+  ],
+  "why": "Where two slopes meet, the shorter rafters hang from it.",
+  "here": "On the line where those slopes meet.",
+  "by": "consequence",
+  "true": [
+   {
+    "within": 0.3,
+    "of": "(Rafter|Hanger|Truss|Strap|Hip|Tail tie).*"
+   }
+  ]
+ },
+ {
+  "thing": "Ledger (\\d+)",
+  "for": [
+   "wish:room-above",
+   "wish:tropical"
+  ],
+  "why": "The roof that leans on the upper room rests on it; there is no wall head there.",
+  "here": "Bolted to the wall of the upper room, stepping with the roof.",
+  "by": "consequence",
+  "true": [
+   {
+    "within": 0.3,
+    "of": "(Rafter|Strap|Truss|Wall).*"
+   }
+  ]
+ },
+ {
+  "thing": "Batten (\\d+)",
+  "for": [
+   "wish:tropical"
+  ],
+  "why": "The roof sheets are screwed to it; without it a cyclone takes the sheet.",
+  "here": "Across the rafters at 900, at 600 along edges, ridges and corners where the wind pulls hardest.",
+  "by": "consequence",
+  "true": [
+   {
+    "within": 0.02,
+    "of": "(Rafter|Truss top chord|Hip or ridge).*"
+   }
+  ]
+ },
+ {
+  "thing": "Strap of rafter (\\d+), (\\d+)",
+  "for": [
+   "part:Rafter \\1(, past the wall \\d+)?"
+  ],
+  "why": "Holds that end down when the wind lifts the roof.",
+  "here": "At its bearing.",
+  "by": "consequence",
+  "true": [
+   {
+    "touches": "Rafter \\1(, past the wall \\d+)?"
+   }
+  ]
+ },
+ {
+  "thing": "Hanger of rafter (\\d+), (\\d+)",
+  "for": [
+   "part:Rafter \\1(, past the wall \\d+)?"
+  ],
+  "why": "Holds the short rafter where it meets the hip or ridge, with nothing below it.",
+  "here": "At that joint.",
+  "by": "consequence",
+  "true": [
+   {
+    "touches": "Rafter \\1(, past the wall \\d+)?"
+   }
+  ]
+ },
+ {
+  "thing": "Hanger of rafter (\\d+), at the wall (.*)",
+  "for": [
+   "part:Rafter \\1(, past the wall \\d+)?"
+  ],
+  "why": "Holds the cut end where a wall rises through the roof.",
+  "here": "On the face of that wall.",
+  "by": "consequence",
+  "true": [
+   {
+    "touches": "Rafter \\1(, past the wall \\d+)?"
+   }
+  ]
+ },
+ {
+  "thing": "Strap of truss top chord (\\d+), (\\d+)",
+  "for": [
+   "part:Truss top chord \\1(, past the wall \\d+)?"
+  ],
+  "why": "Holds that end down when the wind lifts the roof.",
+  "here": "At its bearing.",
+  "by": "consequence",
+  "true": [
+   {
+    "touches": "Truss top chord \\1(, past the wall \\d+)?"
+   }
+  ]
+ },
+ {
+  "thing": "Hanger of truss top chord (\\d+), (\\d+)",
+  "for": [
+   "part:Truss top chord \\1(, past the wall \\d+)?"
+  ],
+  "why": "Holds the short rafter where it meets the hip or ridge, with nothing below it.",
+  "here": "At that joint.",
+  "by": "consequence",
+  "true": [
+   {
+    "touches": "Truss top chord \\1(, past the wall \\d+)?"
+   }
+  ]
+ },
+ {
+  "thing": "Hanger of truss top chord (\\d+), at the wall (.*)",
+  "for": [
+   "part:Truss top chord \\1(, past the wall \\d+)?"
+  ],
+  "why": "Holds the cut end where a wall rises through the roof.",
+  "here": "On the face of that wall.",
+  "by": "consequence",
+  "true": [
+   {
+    "touches": "Truss top chord \\1(, past the wall \\d+)?"
+   }
+  ]
+ },
+ {
+  "thing": "Strap of rafter (\\d+), face hanger (\\d+)(a|b), (side|flange)",
+  "for": [
+   "part:Rafter \\1(, past the wall \\d+)?"
+  ],
+  "why": "Holds the cut end on the flush beam: one cheek each side, screwed to timber and beam. One cheek alone would twist.",
+  "here": "Where that end meets the beam.",
+  "by": "consequence",
+  "true": [
+   {
+    "within": 0.04,
+    "of": "Rafter \\1(, past the wall \\d+)?"
+   }
+  ]
+ },
+ {
+  "thing": "Strap of truss top chord (\\d+), face hanger (\\d+)(a|b), (side|flange)",
+  "for": [
+   "part:Truss top chord \\1(, past the wall \\d+)?"
+  ],
+  "why": "Holds the cut end on the flush beam: one cheek each side, screwed to timber and beam. One cheek alone would twist.",
+  "here": "Where that end meets the beam.",
+  "by": "consequence",
+  "true": [
+   {
+    "within": 0.04,
+    "of": "Truss top chord \\1(, past the wall \\d+)?"
+   }
+  ]
+ },
+ {
+  "thing": "Strap of hip (\\d+), face hanger (\\d+)(a|b), (side|flange)",
+  "for": [
+   "part:Hip or ridge \\1(, past the wall \\d+)?"
+  ],
+  "why": "Holds the cut end on the flush beam: one cheek each side, screwed to timber and beam. One cheek alone would twist.",
+  "here": "Where that end meets the beam.",
+  "by": "consequence",
+  "true": [
+   {
+    "within": 0.04,
+    "of": "Hip or ridge \\1(, past the wall \\d+)?"
+   }
+  ]
+ }
+]

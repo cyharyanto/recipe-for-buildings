@@ -1,0 +1,121 @@
+{
+ "about": "The parts of the home as inspectors share them. rooms: the rooms of plan.py that belong to each; places: the words in the names of the pictures that show it",
+ "rooms": {
+  "arrival": {
+   "rooms": [
+    "Reception",
+    "Entrance"
+   ],
+   "places": [
+    "street",
+    "gate",
+    "porch",
+    "spring",
+    "reception",
+    "entrance"
+   ]
+  },
+  "service": {
+   "rooms": [
+    "Laundry, technical",
+    "Helper",
+    "Helper's bath",
+    "Second kitchen",
+    "WC"
+   ],
+   "places": [
+    "yard",
+    "side way",
+    "laundry",
+    "helper",
+    "second kitchen",
+    "wc"
+   ]
+  },
+  "court-and-suites": {
+   "rooms": [
+    "Suite 1",
+    "Bath 1",
+    "Bath 2",
+    "Suite 2",
+    "Closed way"
+   ],
+   "places": [
+    "court",
+    "suite",
+    "bath 1",
+    "bath 2",
+    "closed way",
+    "family",
+    "work"
+   ]
+  },
+  "stream-wing": {
+   "rooms": [
+    "Guests",
+    "Guests' bath",
+    "Hall of the guests",
+    "Grandparents",
+    "Grandparents' bath",
+    "Hall of the grandparents"
+   ],
+   "places": [
+    "guests",
+    "grandparents",
+    "way along the stream",
+    "seat over the stream"
+   ]
+  },
+  "living-kitchen-table": {
+   "rooms": [
+    "Living",
+    "Kitchen",
+    "Dining, half outside",
+    "WC at the dining place",
+    "Lobby at the dining place"
+   ],
+   "places": [
+    "living",
+    "kitchen",
+    "dining",
+    "cooking place",
+    "terrace to the pond"
+   ]
+  },
+  "parents": {
+   "rooms": [
+    "Parents",
+    "Parents' bath, dressing",
+    "Way of the parents"
+   ],
+   "places": [
+    "parents"
+   ]
+  },
+  "above": {
+   "rooms": [
+    "Upper room",
+    "Upper hall",
+    "Upper bath",
+    "Balcony"
+   ],
+   "places": [
+    "upper",
+    "balcony",
+    "stair"
+   ]
+  },
+  "water-and-garden": {
+   "rooms": [],
+   "places": [
+    "pool",
+    "pond",
+    "stream",
+    "trail",
+    "garden",
+    "roof",
+    "steps"
+   ]
+  }
+ }
+}
