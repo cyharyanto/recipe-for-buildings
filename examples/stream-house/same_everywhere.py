@@ -5,7 +5,8 @@ Two processors may end the same sum or the same sine a hair apart, about one par
 steps, or asks whether a point lies on this side of a face, a hair decides, and a sleeve is suddenly 8 mm longer. Then GitHub builds another
 home than the one that was checked, and nobody can say which of them the drawings show. It happened before this program was written.
 
-So the home is built again with such a hair on every sum, length and sine, and has to come out with the same fingerprint.
+So the home is built again with such a hair on the lengths, angles and products of numpy that SHAKEN names, and has to come out with the
+same fingerprint. What Python adds up by itself, and its module math, are not shaken.
 """
 
 import collections
@@ -83,5 +84,9 @@ if __name__ == "__main__":
         for f in shaken.values():
             if fingerprint(f) != fingerprint(plain):
                 found += apart(*(json.loads(pathlib.Path(q).read_text(encoding="ascii")) for q in (plain, f)))
-    print(f"=> built {len(SEEDS)} times with a hair on every sum: {len(found)} kinds of parts come out differently", *found, sep="\n  ")
+    print(
+        f"=> built {len(SEEDS)} times with a hair on the lengths, angles and products of numpy: {len(found)} kinds of parts come out differently",
+        *found,
+        sep="\n  ",
+    )
     sys.exit(bool(found))

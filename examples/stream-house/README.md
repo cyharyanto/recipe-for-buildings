@@ -79,6 +79,6 @@ Programs ask thirteen groups of questions of the finished model, most of them fo
 
 Three of the inspectors came back to the design each time it was frozen, until none of them had an objection left to any room. What they still found near the end were mostly faults that the last repairs had brought in: a rain pipe that had lost its clips, a small lid that lay on the hatch beside it.
 
-Then they were asked about each wish of the owner, and about the code. **Three objections stand, and so the home is not finished:** it does not show that it meets the code, because the energy rating and more are missing; the upper room can be seen from the side; and it is designed for one place only. **What each of them says about this version stands in [what-was-checked.txt](result/what-was-checked.txt).**
+Then they were asked about each wish of the owner that no program holds, and about the code. **Three objections stand, and so the home is not finished:** it does not show that it meets the code, because the energy rating and more are missing; the upper room can be seen from the side; and it is designed for one place only. **What each of them says about this version stands in [what-was-checked.txt](result/what-was-checked.txt).**
 
 What this house taught about the recipe is in [friction.md](friction.md).
