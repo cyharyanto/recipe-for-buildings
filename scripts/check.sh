@@ -45,10 +45,12 @@ for dir in examples/*; do
   [ -f "$dir/build.py" ] || continue
   echo "== example $name: its calculation, its checks, and whether they notice faults"
   if ! in_scope "$name"; then echo "NOT RUN: nothing changed that this example stands on"; continue; fi
-  "${py[@]}" "$dir/build.py" check --out "$work/$name" >"$work/log" 2>&1 || bad "$name" "$(cat "$work/log")"
-  grep '==' "$work/log"
-  "${py[@]}" "$dir/build.py" trial --out "$work/$name-trial" >"$work/log" 2>&1 || bad "the trial of the checks of $name" "$(cat "$work/log")"
-  grep '==' "$work/log"
+  # An example whose whole check takes long says in a file "ci" what is asked of it here instead. Its page of what was checked is then bound to its data
+  for what in $(cat "$dir/ci" 2>/dev/null || echo check trial); do
+    out="$work/$name"; [ "$what" = trial ] && out="$out-trial"
+    "${py[@]}" "$dir/build.py" "$what" --out "$out" >"$work/log" 2>&1 || bad "$name, build.py $what" "$(cat "$work/log")"
+    grep '==' "$work/log"
+  done
   python3 - "$work/$name/$name.json" "$dir/result/$name.json" <<'PY' || bad "$dir/result shows another building than the data" "make it anew, see AGENTS.md"
 import json, sys
 def same(a, b):  # another processor may round the last digit differently

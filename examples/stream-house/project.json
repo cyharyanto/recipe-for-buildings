@@ -1,0 +1,62 @@
+{
+ "revision": "sketch 2",
+ "plot": {
+  "size": {
+   "value": [
+    20.0,
+    50.0
+   ],
+   "unit": "m",
+   "known": "told by the owner: about a quarter acre, roughly 20 x 50 m"
+  },
+  "coast": {
+   "value": 100.0,
+   "unit": "m from the highest sea level to the back boundary",
+   "known": "told by the owner"
+  },
+  "country": {
+   "value": "Australia, northern Queensland, like Cairns",
+   "known": "told by the owner. The plan shall also serve Darwin, Bali, other parts of Indonesia, and Malaysia"
+  },
+  "fall": {
+   "value": 0.06,
+   "unit": "m for each m from the street to the back, 3 m in all",
+   "known": "made up. The owner says that the back is lower, and not by how much",
+   "superseded_by": "a survey with levels"
+  },
+  "strip": {
+   "value": {
+    "sea": -5.5,
+    "beach_from_boundary": 85.0
+   },
+   "unit": "m; the highest sea level lies this far below the street",
+   "known": "made up: the strip falls gently to a beach, as the second picture shows it",
+   "superseded_by": "a survey of the strip, and the official height of the highest sea level, of storm waves and of a tsunami at this place"
+  },
+  "soil_pressure": {
+   "value": 50.0,
+   "unit": "kPa",
+   "known": "assumed, the safe side of this recipe for untested ground",
+   "superseded_by": "a soil investigation. In limestone it also has to look for hollows"
+  },
+  "soil_class": {
+   "value": "unknown",
+   "known": "assumed soft until somebody has tested the ground",
+   "superseded_by": "a soil investigation"
+  },
+  "setbacks": {
+   "value": {
+    "street": 6.0,
+    "side": 1.5
+   },
+   "unit": "m",
+   "known": "read on pages of councils that quote the code of the state. Higher parts keep more: sheet R-01 measures them",
+   "superseded_by": "what the council has adopted: its own plan, or the newer housing code of the state"
+  },
+  "faces": {
+   "value": "the sea to the east",
+   "known": "typical: the coast at Cairns looks to the east. The left side then looks north, to the sun",
+   "superseded_by": "a compass on the plot"
+  }
+ }
+}

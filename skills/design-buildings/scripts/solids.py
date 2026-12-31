@@ -98,9 +98,24 @@ def copy_of(comp, M=None, name=None, tag=None):
     return {k: v for k, v in dict(comp=comp, M=np.asarray(np.eye(4) if M is None else M, float).tolist(), name=name, tag=tag).items() if v is not None}
 
 
+def alike(a, b):
+    """Whether two components are the same thing: the same pieces, and every number within half a millimetre, since sizes are rounded."""
+    if isinstance(a, dict) and isinstance(b, dict):
+        return a.keys() == b.keys() and all(alike(a[k], b[k]) for k in a)
+    if isinstance(a, (list, tuple)) and isinstance(b, (list, tuple)):
+        return len(a) == len(b) and all(map(alike, a, b))
+    if isinstance(a, (int, float)) and isinstance(b, (int, float)):
+        return abs(a - b) < 5e-4
+    return a == b
+
+
 def define(name, body=(), children=(), about=""):
-    if name not in COMP:
-        COMP[name] = dict(name=name, about=about, body=list(body), children=list(children))
+    """The component of that name, made once and used by every copy. A second shape under the same name would be lost without a word: whoever
+    asked for it would get the first one. So it stops the build."""
+    new = dict(name=name, about=about, body=list(body), children=list(children))
+    old = COMP.setdefault(name, new)
+    if old is not new and not (alike(old["body"], new["body"]) and alike(old["children"], new["children"])):
+        raise ValueError(f"two different shapes are called {name!r}: say in the name what sets them apart, such as the size that differs")
     return name
 
 

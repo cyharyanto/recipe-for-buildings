@@ -1,0 +1,8 @@
+WHOLE: 0 faults
+ONCE: 0 faults
+AGAIN: 0 faults
+SOURCED: 0 faults
+KEPT: 0 faults
+TRACED: 0 faults
+FORMULAS: 0 faults
+=> 0 faults in 7 groups of checks of quantities and costs

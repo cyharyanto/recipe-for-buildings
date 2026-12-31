@@ -2,12 +2,23 @@
 
 *For AI assistants: open [`skills/design-buildings/SKILL.md`](skills/design-buildings/SKILL.md) and follow it.*
 
-| Steered step by step | Steered little, and left to the recipe |
-|---|---|
-| ![Two joined houses in a Japanese and Scandinavian style, white walls and light wood, under a dark metal roof](docs/images/cover.jpg) | ![Two joined houses with white walls, wooden slats before the balconies and a carport under the upper floor](docs/images/skylight-cover.jpg) |
-| [The twin house](examples/twin-house/README.md). Its owner looked on as it grew, and sent 58 messages | [The skylight house](examples/skylight-house/README.md). Its owner gave a brief, and five short remarks later on |
+[![The stream house: a home with an open dining place under a low roof, seen over a pond with water lilies in the morning](docs/images/stream-house.jpg)](examples/stream-house/README.md)
 
-*Two answers to the same question: one home on two plots, that can become two homes later. Both pictures are illustrations, rendered from the same models as the drawings.*
+### [Open the engineering-ready draft plans: one PDF, 156 sheets](examples/stream-house/result/drawings.pdf)
+
+**[The stream house](examples/stream-house/README.md)** is a home for several generations, between a quiet street and the sea. Pictures, plans, structure, pipes, cables and costs all come from one model.
+
+| How somebody lives in it | How somebody builds it |
+|---|---|
+| ![The living room, with the pool and the sea behind its glass doors](docs/images/stream-inside.jpg) | ![The same room cut open, with the room above it, the floor beams, the slab, the piles and the pool](docs/images/stream-section.jpg) |
+
+*Ready for an engineer to review, and not for building: no engineer has checked it yet, and by the recipe's own measure it is not finished. [What is left](examples/stream-house/result/what-was-checked.txt).*
+
+**Two small houses came before it:**
+
+| <img src="docs/images/cover.jpg" width="200" alt="Two joined houses in a Japanese and Scandinavian style, white walls and light wood, under a dark metal roof"> | <img src="docs/images/skylight-cover.jpg" width="200" alt="Two joined houses with white walls, wooden slats before the balconies and a carport under the upper floor"> |
+|---|---|
+| [The twin house](examples/twin-house/README.md), steered step by step | [The skylight house](examples/skylight-house/README.md), steered little |
 
 ## The goal
 
@@ -80,9 +91,35 @@ flowchart TD
 - **Somebody with an old house or a shop,** who wants to add a floor, split it or change its use.
 - **An engineer or architect,** who would like clients to arrive with better questions, and to spend less time on clashes.
 
-## See both buildings
+## See the buildings
 
-**The first was steered step by step, and the recipe grew out of it. The second had little steering, and leaned on the recipe.** Side by side they show what a person's eye brings, and how far the recipe carries without it.
+### The stream house, with every trade drawn
+
+It asks how far the recipe carries: a quarter acre between a street and the sea, a family of several generations, three terraces, a pool, a stream with fish, storms, and the rules and shop sizes of another country. Its owner looked on, and a short remark was often worth more than a round of checks: a path that led nowhere, a pond that was too deep, an umbrella with nobody under it.
+
+![The whole plot from above: the street at the left, roofs around a court, the stream along one side, the pond, the pool and the garden towards the sea](docs/images/stream-site.jpg)
+
+| What one sees | What an engineer gets |
+|---|---|
+| ![The home over its pond at dusk, with light in the dining place and on the steps](docs/images/stream-evening.jpg) | ![The plan of that side with furniture, door swings, sizes and levels](docs/images/stream-plan.jpg) |
+| The home from the pond, in the evening | The plan of the same side |
+| ![A long table under a high timber roof, open to the garden and the sea](docs/images/stream-table.jpg) | ![The framing of that roof, every rafter with its mark](docs/images/stream-roof.jpg) |
+| The table under its open roof | The rafters of that roof, each with its mark |
+| ![A small wooden bridge over the stream, beside the open way along the rooms](docs/images/stream-garden.jpg) | ![The way of the water through pond, filters, pumps and lamp back to the spring, and the steps of the stream](docs/images/stream-water.jpg) |
+| The stream beside the rooms | How its water goes round, and how it steps down |
+
+*The pictures are illustrations, rendered from the same model as the drawings, with plants, fish, neighbours, the coast and a laid table added. The drawings are cut out of their sheets, where each says that it is a draft and not for construction.*
+
+- **[One PDF](examples/stream-house/result/drawings.pdf):** a walk through the home in pictures, then plans, sections, joints, garden, structure with every bar, water, power, cooling and costs.
+- **Three ways to live in it,** each furnished, drawn and checked: a home, an apartment for relatives, an office.
+- **Everything in it has a reason:** why it is there, why there and not elsewhere, and why it has that shape.
+- **To open and change:** [the model for SketchUp](examples/stream-house/result/stream-house.skp), [the workbook](examples/stream-house/result/quantities.xlsx) with every part, prices and 50 years of use, and [the reports](examples/stream-house/result/reports).
+- **[What helped and what did not](examples/stream-house/friction.md),** such as two trades that were each right and wrong together.
+- **Finished?** No. [What is left](examples/stream-house/result/what-was-checked.txt).
+
+### Two small houses, steered much and little
+
+Both answer the same question: one home on two plots, that can become two homes later. **The first was steered step by step, and the recipe grew out of it. The second had little steering, and leaned on the recipe.** Side by side they show what a person's eye brings, and how far the recipe carries without it.
 
 | | The twin house | The skylight house |
 |---|---|---|
@@ -93,15 +130,11 @@ flowchart TD
 
 **What this does not prove:** it is one building each. The second was designed by the assistant that had designed the first one with the same owner, and knew what they had said there. Somebody who brings only the recipe has less to go by.
 
-| Inside the skylight house | Plans of the twin house |
-|---|---|
-| ![A sofa in a high room, with daylight falling in from the roof](docs/images/skylight-inside.jpg) | ![Plans of both floors with furniture, door swings and dimensions](docs/images/plans.jpg) |
+| <img src="docs/images/skylight-inside.jpg" width="190" alt="A sofa in a high room, with daylight falling in from the roof"> | <img src="docs/images/plans.jpg" width="190" alt="Plans of both floors with furniture, door swings and dimensions"> | <img src="docs/images/bars.jpg" width="190" alt="Two frames with all their reinforcing bars"> | <img src="docs/images/water.jpg" width="100" alt="Water and drain pipes on the plans of two floors"> |
+|---|---|---|---|
+| Inside the skylight house | Plans of the twin house | Every bar is drawn, and tested against every other | What a drain does under the floor |
 
-| Every bar is drawn, and tested against every other | What a drain does under the floor |
-|---|---|
-| ![Two frames with all their reinforcing bars](docs/images/bars.jpg) | ![Water and drain pipes on the plans of two floors](docs/images/water.jpg) |
-
-Everything is public:
+Everything of these two is public as well:
 
 | | [The twin house](examples/twin-house/result) | [The skylight house](examples/skylight-house/result) |
 |---|---|---|
@@ -124,7 +157,7 @@ How they came about is there too. For the first: [the conversation, round by rou
 
 ## Standards
 
-**The numbers of a country are data with a source, apart from the method.** [Indonesia](examples/standards/indonesia.json) is the first, and both examples use it.
+**The numbers of a country are data with a source, apart from the method.** [Indonesia](examples/standards/indonesia.json) is the first, for the two small houses. [Australia](examples/standards/australia.json) followed with the stream house, mostly quoted from public pages and not read in the standards themselves.
 
 **Other countries, regions and languages are meant to follow,** and the [roadmap](ROADMAP.md#more-countries-regions-and-languages) says what that takes beyond a standard: climate, local rules, units, what is sold there, and how people live.
 
@@ -147,7 +180,7 @@ This looks at your computer, says what is missing, and changes nothing:
 python3 skills/design-buildings/scripts/doctor.py
 ```
 
-**Tested only with** WSL2, one house, one standard and Claude Code. Its owner opened a version of the model in SketchUp; the drawings have not been used on a site.
+**Tested only with** WSL2, three houses, the numbers of two countries and Claude Code. The owner opened a version of the first model in SketchUp; the drawings have not been used on a site.
 
 ## Start
 
@@ -161,7 +194,7 @@ It fetches what it needs, asks before it installs anything, and begins with a fe
 
 **With git** (2.42 or newer, because this repository uses the newer SHA-256 format): clone this repository, start your assistant in its folder, and describe what you want.
 
-To see the first house being calculated and checked:
+To see the twin house being calculated and checked:
 
 ```sh
 uv venv && uv pip install -r skills/design-buildings/scripts/requirements.txt
@@ -169,20 +202,20 @@ uv venv && uv pip install -r skills/design-buildings/scripts/requirements.txt
 .venv/bin/python examples/twin-house/build.py trial
 ```
 
-The second one runs the same way, from `examples/skylight-house/build.py`.
+The skylight house runs the same way, from `examples/skylight-house/build.py`. The stream house does as well. Its whole check takes about half an hour, and needs [LibreOffice](https://www.libreoffice.org) to recalculate the workbook.
 
 While you change a building, `check --quick` asks again only what your change can touch, and says why it asks. Files for others always come from a full check. `rehearse` walks the whole way once on a first draft, tells what does not run yet, and leaves nothing behind.
 
 ## How good is it?
 
-Two buildings have been designed with it. No engineer has checked either of them yet, and neither is finished. The pages of [the twin house](examples/twin-house/README.md) and [the skylight house](examples/skylight-house/README.md) list what is close to its limit, what does not hold and what is open.
+Three buildings have been designed with it. No engineer has checked any of them yet, and none is finished. The pages of [the stream house](examples/stream-house/README.md), [the twin house](examples/twin-house/README.md) and [the skylight house](examples/skylight-house/README.md) list what is close to its limit, what does not hold and what is open.
 
 ## For technical users
 
 | Folder | What it is |
 |---|---|
 | `skills/design-buildings/` | outcomes, guidance and tools, as an [Agent Skill](https://agentskills.io) |
-| `examples/` | everything specific: two buildings with their data, calculation, checks, drawings and results, and the numbers of their country |
+| `examples/` | everything specific: three buildings with their data, calculation, checks, drawings and results, and the numbers of their countries |
 | `agents/`, `prompts/`, `judges/`, `SYSTEM.md` | the default agent, the room inspector, starting points, rubrics and the rules for every run, as a [recipe](https://github.com/introspection-org/recipes/blob/main/docs/recipe-format.md) |
 | `scripts/check.sh` | every check that works without SketchUp. CI runs those that a change can affect |
 
@@ -194,7 +227,7 @@ Reports and pull requests are welcome from people and their agents. Especially u
 
 To a civil engineer who guided what to look for, and to [irvan-putra](https://github.com/irvan-putra) for the idea of [universal design](ROADMAP.md), [#5](https://github.com/cyharyanto/recipe-for-buildings/issues/5) and [#6](https://github.com/cyharyanto/recipe-for-buildings/pull/6).
 
-This recipe follows the shape of [recipe-for-unreal-engine](https://github.com/cyharyanto/recipe-for-unreal-engine). SketchUp files are read with [openskp](https://github.com/iamahsanmehmood/openskp). The frame is compared with [OpenSees](https://opensees.berkeley.edu). The pictures use models, textures and a sky from [Poly Haven](https://polyhaven.com) under CC0, listed for [the first](examples/twin-house/render/assets.csv) and [the second](examples/skylight-house/render/assets.csv) house, and the typeface Jost by Owen Earl.
+This recipe follows the shape of [recipe-for-unreal-engine](https://github.com/cyharyanto/recipe-for-unreal-engine). SketchUp files are read with [openskp](https://github.com/iamahsanmehmood/openskp). The frame is compared with [OpenSees](https://opensees.berkeley.edu). The pictures use models, textures and a sky from [Poly Haven](https://polyhaven.com) under CC0, listed for [the twin house](examples/twin-house/render/assets.csv), [the skylight house](examples/skylight-house/render/assets.csv) and [the stream house](examples/stream-house/render/assets.csv), and the typeface Jost by Owen Earl.
 
 This is an unofficial project. SketchUp is a trademark of Trimble, which has no part in it. No file of Trimble's is in this repository, and no text of a standard.
 

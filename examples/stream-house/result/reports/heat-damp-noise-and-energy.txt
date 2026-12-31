@@ -1,0 +1,151 @@
+Draft for review. Not for construction. No engineer has checked it.
+
+THE STREAM HOUSE: HEAT, DAMP AND NOISE
+A first calculation, not approved for building.
+
+Cooling on the hottest afternoon, windows closed, shutters against the sun
+room                        floor  glass  through    sun  inside    air   damp   total   unit  W/m2
+Helper                      11.1    0.0       47      0     170     29     94     340    2.5    31
+Reception                   28.4   12.4      574   2000     430     73    295    3372    5.0   119
+Entrance                    13.0    0.0       61      0      50     34     66     210    2.5    16
+Guests                      13.2    4.5      250    305     290     34    142    1021    2.5    77
+Grandparents                17.4    6.7      348    453     290     45    164    1299    2.5    75
+Suite 1                     15.9    0.0      165      0     440     41    156     802    2.5    51
+Suite 2                     15.9    0.0      165      0     440     41    156     802    2.5    51
+Parents' bath, dressing     11.6    0.0      125      0     170     33    102     430    2.5    37
+Parents                     20.3    7.6      456   1215     340     57    188    2257    2.5   111
+Closed way                  19.2   18.4      559   1238      50     50     98    1995    2.5   104
+Kitchen                     17.3    2.6      198    175    1040     49    171    1633    2.5    94
+Living                      25.1   15.7      649   1566     860     71    439    3586    5.0   143
+Upper room                  27.7    5.5      358    882     440     72    216    1968    2.5    71
+Upper hall                   4.2    0.0       29      0      50     11     21     111    2.5    27
+All together 19.8 kW. Unit: nominal kW to buy, 10 % in hand. 'split': more than one unit is needed.
+Rooms that need two units or less glass in the sun: none.
+
+Outdoor unit 1 (front) carries 6.2 kW of rooms, outdoor unit 2 (back and suites) 13.6 kW; both are read as if every room were full
+at once. With the people moving from room to room the makers allow a sum of indoor units of up to 1.3 times the outdoor unit:
+outdoor unit 1 should be at least 5 kW, outdoor unit 2 at least 10 kW nominal. With three-phase multi or VRF units.
+
+Moving air first: ceiling fans in all bedrooms and living places give the comfort of 2 to 3 K less at 0.8 m/s, so that the coolers
+stand off most of the evenings from April to November (assumed, after the usual adaptive comfort method).
+
+DAMP AND MOULD
+Cooled volume 680 m3. Mould grows where the air stays above 70 % (14 g/kg at 24 C) for days.
+Closed and nobody home, wet season: 31 litres of water a day come in by leaks and must be taken out to stay at 70 %.
+Closed and lived in at 60 %: about 49 litres a day on average over the day.
+A unit in its dry mode takes about 1 to 1.5 litres an hour (makers, assumed). 'Away' therefore runs the units in dry mode in turn,
+together 26 unit-hours a day, about 1.8 h for each unit. Humidity sensors in the closed way and in the parents'
+bath start them above 65 % and stop them at 58 %. Wardrobes have louvred doors; a low-power heating rod in the dressing room wardrobe.
+Cold water pipes, the slab on ground and the glass stay above the dew point of indoor air (about 17 C) as long as rooms are not
+cooled below 22 C: the remotes are limited to that.
+
+NOISE
+Bedrooms: indoor units on low, 19 to 24 dB(A) (maker data of quiet wall or ducted units, a condition of the purchase);
+ceiling fans with DC motor on low below 25 dB(A). Exhaust fans are in the roof space on rubber, below 30 dB(A) in the bath.
+Neighbour: outdoor unit 52 dB(A) at 1 m (assumed), 41 dB(A) at 5.2 m with one reflecting wall; at night in quiet mode 4 dB less,
+37 dB(A). Queensland judges such noise against the background at night; a quiet street by the sea has 35 to 40 dB(A) (assumed).
+Pool pump and pond pumps stand in their lidded chambers, under 40 dB(A) at 1 m outside.
+
+MAKE-UP AIR AND EXHAUST
+Every bath, the laundry and both kitchens have a fan to the open (the ducts are in the model and checked). Make-up air comes under
+the doors (12 mm) from the closed way and the rooms; the kitchen hood at 150 l/s takes its air from a louvre or an open glass door,
+and is interlocked with nothing that burns: all cooking is electric.
+
+WHAT IS ASSUMED
+  outside, hottest afternoon: 33.0 C  (summer design day of Cairns, from memory)
+  outside humidity ratio, wet season: 18.5 g/kg  (26 C wet bulb, from memory)
+  inside temperature: 25.0 C  (comfort with a ceiling fan)
+  inside humidity ratio at 60 %: 12.0 g/kg  (25 C, 60 % relative humidity)
+  U of walls: 0.55 W/m2K  (block or framed wall, insulated)
+  U of the roof: 0.3 W/m2K  (metal roof, foil and 100 mm wool)
+  U of glass: 3.8 W/m2K  (laminated low-e single glass)
+  solar factor of glass: 0.45   (tinted low-e laminate, to be chosen)
+  shade of outside shutters: 0.3   (louvred, closed against the sun)
+  shade of the eaves: 0.65   (deep eaves and verandahs)
+  sun on glass to the east or west: 550.0 W/m2  (summer, 17 degrees south, from memory)
+  sun on glass to the north or south: 230.0 W/m2  (the same)
+  air changes by leaks, closed house: 0.35 1/h  (sealed doors and louvres; a blower door test decides)
+  heat of a person: 70.0 W  (sensible, at rest)
+  damp of a person: 55.0 g/h  (at rest)
+  panel: 440.0 Wp  (monocrystalline, maker class)
+  yield in a year: 1500.0 kWh/kWp  (Cairns, roof of low pitch, from memory)
+  battery, usable: 54.0 kWh  (three lithium iron phosphate towers of 20 kWh, 90 % usable)
+  generator: 15.0 kVA  (diesel, portable, on the inlet with interlock)
+
+THE STREAM HOUSE: ENERGY OF A YEAR
+A first calculation, not approved for building.
+
+Sun: 33 panels, 14.5 kWp, 21780 kWh a year, 60 kWh on an average day.
+
+The house takes, a day:
+  fridges and freezer                                              3.5 kWh
+  cooking and dishes, all electric                                 6.0 kWh
+  laundry with heat pump dryer                                     2.5 kWh
+  hot water, two heat pumps (8 people, 400 l)                      5.5 kWh
+  lights (from the scene plan)                                     2.6 kWh
+  stream pumps 2 x 0.25 kW, air, filter, UV, around the clock     11.9 kWh
+  pool pump, variable speed, and chlorinator                       5.0 kWh
+  network, cameras, alarms, standby                                2.4 kWh
+  fans, exhaust, small things                                      3.0 kWh
+  cooling on a summer day, about                                  21.1 kWh
+  two cars, 40 km a day each (not in the sums below)              14.0 kWh
+
+month   sun kWh  house kWh  balance
+Jan        1702       1969     -267
+Feb        1470       1778     -308
+Mar        1757       1871     -113
+Apr        1665       1683      -19
+May        1665       1576       89
+Jun        1647       1430      217
+Jul        1850       1445      405
+Aug        2072       1478      594
+Sep        2184       1525      659
+Oct        2312       1740      573
+Nov        2059       1810      248
+Dec        1905       1969      -64
+year      22288      20273     2015
+
+Wet season December to April: sun 8500, house 9270, balance -771 kWh. Dry season May to November: sun 13788,
+house 11003, balance 2785 kWh. With the cars charged at home, add 5110 kWh a year.
+
+WHAT THE BATTERY IS GOOD FOR
+By day the surplus charges it; in the evening and night it carries the house instead of the grid. Without the grid, the essential
+circuits (marked on the boards) stay on:
+  fridges and freezer (F01, F02)                                     0.14 kW
+  pond air pump, lamp against algae, sump pump (PD3)                 0.10 kW
+  sewage pumps, short runs (SW1)                                     0.05 kW
+  network, alarms, call buttons, gate (IT1, GT1, SM1)                0.12 kW
+  lights: night lights, laundry refuge, kitchen and living (L01, L22, N01, N11, N21) 0.15 kW
+  phones, a radio, one medical device (P01, P04)                     0.10 kW
+  ceiling fans (FN1, FN2, FN3)                                       0.20 kW
+  exhaust fans (EX1)                                                 0.02 kW
+  hot water: one heat pump, one short run (HW1)                      0.05 kW
+  rain water pump and its lamp, short runs: taps and toilets (RW1)   0.05 kW
+  together                                                           0.98 kW = 24 kWh a day
+
+Three days under a cyclone sky: the house takes 71 kWh, the full battery gives 54 kWh and the panels, if they stay on,
+27 kWh: 10 kWh to spare. With no sun at all the battery alone lasts 55 hours.
+After the storm with sun back (60 kWh a day) the house runs on its own as long as the panels hold.
+
+Without the grid: 0.98 kW on the essential breakers, 89 hours with the panels whole, nobody has to do anything.
+Cold food, fans, light, phones, water, toilets (the sewage pumps) and the air for the fish all run that long; no cooling.
+The pond pump and drum filter (PD2) stop by themselves: they are not on the backup. Do not feed the fish (assumed to be safe for 3 days).
+Panels torn off or buried: the battery alone lasts 55 hours. Switch off F02, the second fridge: its food moves to the kitchen; HW1, hot water; FN1 and FN3: those who sleep there move to the front rooms, which keep their fans:
+then 0.72 kW and 75 hours. The grandparents keep their fan, their socket, their light and their call buttons.
+Longer without sun: the 15 kVA generator on its inlet charges the battery in about 3 hours and uses about 8 litres of
+diesel a day (assumed). Panels are to be fixed and tested for region C wind (structure trade).
+Not on backup: stream cascade, pond pump and drum filter, cooktops, oven, dryer, washing machine, pool pump, car chargers, all cooling. They can be switched back on by hand
+at the board when the sun gives enough.
+
+THE STREAM HOUSE: LIGHT IN SCENES
+Each switch does what it shows; no app is needed. A dimmer knob where the light is for the evening. All lamps 2700 K or warmer, night and
+outside lamps 2200 K, none points up or to the sea.
+
+scene    what is on                                                                how it is called up
+cooking  kitchen: strips over the benches and pendants full; ceiling 60 %           the kitchen switch by the way in
+dinner   pendants over the long table 40 %, wall lights 20 %, path lights           one button "table" at the dining place
+late     strips under rails and in steps only; inside one lamp of the living room   one button "late" at the living door and the beds
+away     two lamps inside by clock, path lights by sensor, nothing on the water     the button "away" at the front door; also dry mode of the coolers
+storm    every light as normal; the essential circuits are marked on the boards     by itself when the grid fails
+day      ledge lights to the ceiling in kitchen, upper room and reception, 4000 K   the button "day" beside each of those switches
+night    step and night lights from each bed to its bath come by a sensor, 1 to 3 lux, amber; no switch to find in the dark

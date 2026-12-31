@@ -23,7 +23,7 @@ These rules apply to every agent that designs with this recipe or changes it, in
 
 ## Everything here is public
 
-- Buildings of other people stay with them: no address, plot, name or photograph. Bring the general lesson. The results of the two examples are here because their owner asked for it.
+- Buildings of other people stay with them: no address, plot, name or photograph. Bring the general lesson. The results of the examples are here because their owner asked for it.
 - Keep personal paths, names and credentials out.
 - Texts of standards, SketchUp's library, models, textures and fonts of others stay out. Name and link them.
 - Credit the human author. **Limit:** no "generated with" lines and no AI co-author trailers.
@@ -58,5 +58,5 @@ These rules apply to every agent that designs with this recipe or changes it, in
 | The build, its gate, and the page of what was checked | `scripts/pipeline.py` |
 | Whether the last answer of a step still holds | `scripts/kept.py` |
 | Measuring bodies | `scripts/measure.py`, `scripts/building.py` |
-| The buildings: one steered step by step, one steered little | `examples/twin-house/`, `examples/skylight-house/` |
+| The buildings: two small ones, steered step by step and steered little, and a large one | `examples/twin-house/`, `examples/skylight-house/`, `examples/stream-house/` |
 | What CI enforces, and what it may leave out | `scripts/check.sh`, `scripts/scope.py` |

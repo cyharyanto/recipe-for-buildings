@@ -1,0 +1,363 @@
+[
+ {
+  "thing": "(chair (back post|back post, upper|leg|rail|seat of cord|stretcher))(\\.\\d+)?",
+  "for": [
+   "wish:pictures-with-a-human-touch"
+  ],
+  "why": "The chair of the model has straight parts; this is the same chair as a joiner turns it, and one sees whether one would sit on it",
+  "here": "exactly where the model has its chair, turned the same way",
+  "by": "consequence",
+  "true": [
+   {
+    "in": "(Living|Reception|Upper room|Dining, half outside|Balcony|outside|Parents|Suite 1|Suite 2|Grandparents|Entrance|Kitchen)"
+   }
+  ]
+ },
+ {
+  "thing": "((back|seat|loose) cushion|sofa (arm|arm post|back rail|back slat|frame|leg)|low table( leg| tie)?)(\\.\\d+)?",
+  "for": [
+   "wish:pictures-with-a-human-touch"
+  ],
+  "why": "The sofas and low tables of the model as somebody would buy them, with cushions that give",
+  "here": "exactly where the model has its sofa or table",
+  "by": "consequence",
+  "true": [
+   {
+    "in": "(Living|Reception|Upper room|Dining, half outside|Balcony|outside|Parents|Suite 1|Suite 2|Grandparents|Entrance|Kitchen)"
+   }
+  ]
+ },
+ {
+  "thing": "(cover of linen|mattress|pillow)(\\.\\d+)?",
+  "for": [
+   "wish:pictures-with-a-human-touch"
+  ],
+  "why": "A bed that somebody made this morning tells whether the room is one to sleep in",
+  "here": "on the beds of the model",
+  "by": "consequence",
+  "true": [
+   {
+    "in": "(Parents|Grandparents|Guests|Suite 1|Suite 2|Helper|Upper room)"
+   }
+  ]
+ },
+ {
+  "thing": "(curtain)(\\.\\d+)?",
+  "for": [
+   "wish:pictures-with-a-human-touch"
+  ],
+  "why": "The curtains of the model as cloth, drawn aside in the day",
+  "here": "on the rails of the model, beside the glass",
+  "by": "consequence",
+  "true": [
+   {
+    "in": "(Closed way|Living|Reception|Upper room|Parents|Grandparents|Guests|Suite 1|Suite 2|Dining, half outside|outside|Balcony|Kitchen)"
+   }
+  ]
+ },
+ {
+  "thing": "(shade over the (island|table))(\\.\\d+)?",
+  "for": [
+   "wish:pictures-with-a-human-touch"
+  ],
+  "why": "The lamps of the model in their real shape: stoneware over the island, woven cord over the table",
+  "here": "at the end of the cords of the model",
+  "by": "consequence",
+  "true": [
+   {
+    "in": "(Kitchen|Dining, half outside)"
+   }
+  ]
+ },
+ {
+  "thing": "(book)(\\.\\d+)?",
+  "for": [
+   "wish:pictures-with-a-human-touch"
+  ],
+  "why": "An empty shelf says that nobody lives here, and a shelf is only worth its place when it is used",
+  "here": "on the shelves of the reception, the upper room and at one bed",
+  "shape": "of all sizes and a few lying down, as a family's books are",
+  "who": "whoever reads, and guests who look what the family reads",
+  "when": "evenings, rain, waiting for somebody",
+  "how": "taken out and put back wrong",
+  "what_if": {
+   "salt": "Paper takes the damp here: the open shelves stand in the rooms that can be cooled"
+  },
+  "instead": [
+   [
+    "the living room",
+    "it opens to the terrace all day, and paper would curl"
+   ]
+  ],
+  "by": "design"
+ },
+ {
+  "thing": "(plate|bowl|cup|cutlery|napkin|runner|water jug)(\\.\\d+)?",
+  "for": [
+   "wish:pictures-with-a-human-touch"
+  ],
+  "why": "One table is laid for a family dinner, so that one sees that twelve fit and that the dish can still be passed",
+  "here": "on the long table in the dining place",
+  "shape": "plain stoneware, no stems and no silver: it is an evening at home",
+  "who": "ten people of three ages",
+  "when": "just before dinner",
+  "how": "carried from the kitchen through the servery window, six steps",
+  "what_if": {
+   "full-house": "Twenty eat here when the two small tables are put to the ends; then plates come from the second kitchen",
+   "sits": "Elbow to elbow is 57 cm: enough to eat, not to spread a newspaper"
+  },
+  "instead": [
+   [
+    "the island",
+    "one does not sit down for two hours on a stool"
+   ]
+  ],
+  "by": "design"
+ },
+ {
+  "thing": "(wax|flame|candle glass)(\\.\\d+)?",
+  "for": [
+   "wish:pictures-with-a-human-touch"
+  ],
+  "why": "Three candles in glasses, because dinner is after dark at six all year, and the wind from the sea goes through",
+  "here": "in the middle of the long table, between the dishes",
+  "shape": "low, so that nobody looks at a flame instead of a face, and in a glass, so that it stays alight",
+  "who": "whoever sits at the table",
+  "when": "from six in the evening",
+  "how": "lit with a match; they are also the first light when the power goes",
+  "what_if": {
+   "power-out": "They are light for the table, not for the house: the lamps run on the battery",
+   "child-alone": "Out of reach in the middle of a table 1 m wide, and nobody leaves the table with them burning"
+  },
+  "instead": [
+   [
+    "along the edge of the terrace",
+    "there they are decoration, and the wind takes them"
+   ]
+  ],
+  "by": "design"
+ },
+ {
+  "thing": "(ceramic_vase_02|calathea_orbifolia_01)(\\.\\d+)?",
+  "for": [
+   "wish:pictures-with-a-human-touch"
+  ],
+  "why": "Leaves cut in the garden this afternoon: they are the reason that the garden has them, and they last a week in the heat, when flowers last a day",
+  "here": "beside the middle of the table, where nobody sits opposite",
+  "shape": "wide leaves in a plain jar, below the eyes of whoever stands",
+  "who": "whoever laid the table",
+  "when": "a dinner with guests",
+  "how": "cut, put in water, thrown on the compost",
+  "what_if": {
+   "sits": "One sees past it; at a real dinner for twelve it goes to the servery"
+  },
+  "instead": [
+   [
+    "the entrance hall",
+    "nobody stays there to look at it"
+   ]
+  ],
+  "by": "design"
+ },
+ {
+  "thing": "(bananas|food_(lime|lychee|pomegranate)_01|wooden_bowl_0[12]|bread board)(\\.\\d+)?",
+  "for": [
+   "wish:pictures-with-a-human-touch"
+  ],
+  "why": "Fruit from the market lies out because it does not keep in a fridge, and it shows how much of the island is left to work on",
+  "here": "on the island and on the table, where one takes it in passing",
+  "shape": "a bowl and a board that one works on, not a still life",
+  "who": "everybody who comes through the kitchen",
+  "when": "all day",
+  "how": "one takes one",
+  "what_if": {
+   "animals": "Fruit flies: the bowl goes into the cool pantry cupboard at night"
+  },
+  "instead": [
+   [
+    "the worktop beside the sink",
+    "there it is in the way of the washing up"
+   ]
+  ],
+  "by": "design"
+ },
+ {
+  "thing": "(towel)(\\.\\d+)?",
+  "for": [
+   "wish:pictures-with-a-human-touch"
+  ],
+  "why": "A bath without a towel cannot be judged: does it hang within reach of the shower, and does it dry?",
+  "here": "on the hooks and rails of each bath, one on the seat wall by the pool",
+  "shape": "hung as somebody left it",
+  "who": "whoever just had a shower or a swim",
+  "when": "morning and evening",
+  "how": "dries on the hook in the draught from the louvre",
+  "what_if": {
+   "still-heat": "In the wet season it does not dry by itself in a day: that is why each bath has a rail and the laundry a dryer"
+  },
+  "instead": [
+   [
+    "in a cupboard",
+    "then nobody sees that the hook is out of reach"
+   ]
+  ],
+  "by": "design"
+ },
+ {
+  "thing": "(fishermans_hat)(\\.\\d+)?",
+  "for": [
+   "wish:pictures-with-a-human-touch"
+  ],
+  "why": "At this latitude nobody goes out without one",
+  "here": "on a peg beside the front door, and one forgotten on the seat wall by the pool",
+  "shape": "an old one of cotton",
+  "who": "whoever goes to the garden or the beach",
+  "when": "from eight in the morning",
+  "how": "taken from the peg in passing",
+  "what_if": {
+   "walks": "With full hands one still reaches it: the peg is beside the handle"
+  },
+  "instead": [
+   [
+    "in the shoe cupboard",
+    "then it stays at home"
+   ]
+  ],
+  "by": "design"
+ },
+ {
+  "thing": "(rubber_boots)(\\.\\d+)?",
+  "for": [
+   "wish:pictures-with-a-human-touch"
+  ],
+  "why": "In the wet season somebody comes in from the garden with mud, and the porch has to have a place for that",
+  "here": "beside the bench under the porch, on the paving that is hosed down",
+  "shape": "one pair, for the picture",
+  "who": "whoever looks after garden and pumps",
+  "when": "January to April",
+  "how": "pulled off sitting on the bench, before the door",
+  "what_if": {
+   "animals": "One knocks them out before putting them on: toads and spiders like them"
+  },
+  "instead": [
+   [
+    "inside the entrance",
+    "the mud would be on the pale floor"
+   ]
+  ],
+  "by": "design"
+ },
+ {
+  "thing": "(wooden_broom(_bristles|_handle)?)(\\.\\d+)?",
+  "for": [
+   "wish:pictures-with-a-human-touch"
+  ],
+  "why": "Leaves fall all year here, and the yard is where it is put away",
+  "here": "in the yard of the machines, behind the slatted leaf",
+  "shape": "a yard broom",
+  "who": "the helper, or whoever sees the leaves",
+  "when": "every other morning",
+  "how": "taken out, put back",
+  "what_if": {
+   "cleans": "From here to the porch and the way it is under ten metres"
+  },
+  "instead": [
+   [
+    "leaning at the porch",
+    "it is the first thing that a guest would see"
+   ]
+  ],
+  "by": "design"
+ },
+ {
+  "thing": "(football)(\\.\\d+)?",
+  "for": [
+   "wish:pictures-with-a-human-touch"
+  ],
+  "why": "Somebody was called to dinner",
+  "here": "on the lawn beside the pond",
+  "shape": "a ball that was played with",
+  "who": "the children, and one uncle",
+  "when": "late afternoon",
+  "how": "kicked; now and then it is in the pond",
+  "what_if": {
+   "wrong-use": "The lawn is 6 m long: for a real game they go to the beach"
+  },
+  "instead": [
+   [
+    "the terrace",
+    "glass"
+   ]
+  ],
+  "by": "design"
+ },
+ {
+  "thing": "(covered_car(_wheel_0[1-4])?)(\\.\\d+)?",
+  "for": [
+   "wish:pictures-with-a-human-touch",
+   "wish:low-key-comfort"
+  ],
+  "why": "The second car stands under a cloth because of the salt, and it shows whether one can still get past it to the porch",
+  "here": "on the second place for a car",
+  "shape": "the size of a common family car",
+  "who": "whoever drives twice a week",
+  "when": "most days",
+  "how": "the cloth comes off in a minute",
+  "what_if": {
+   "salt": "Without the cloth the paint goes dull within a few years here",
+   "walks": "Shopping is carried past it on a way as wide as the walk test asks"
+  },
+  "instead": [
+   [
+    "a garage",
+    "the owner's plot has 6 m before the house, and a roof there needs the council"
+   ]
+  ],
+  "by": "design"
+ },
+ {
+  "thing": "(wicker_basket_01)(\\.\\d+)?",
+  "for": [
+   "wish:pictures-with-a-human-touch"
+  ],
+  "why": "The one open box on the shelf: chargers, cards, the remote",
+  "here": "on the book shelf, at the height of the hand",
+  "shape": "a basket, because it hides cables",
+  "who": "everybody",
+  "when": "evenings",
+  "how": "one rummages in it",
+  "what_if": {
+   "cleans": "Taken out in one piece when somebody dusts"
+  },
+  "instead": [
+   [
+    "a drawer",
+    "the drawers below are full of games"
+   ]
+  ],
+  "by": "design"
+ },
+ {
+  "thing": "(laptop|laptop, screen|paper)(\\.\\d+)?",
+  "for": [
+   "wish:pictures-with-a-human-touch"
+  ],
+  "why": "Two people work at the long desk, so that one sees that both have room, light from the side and the sea when they look up",
+  "here": "on the long desk of the upper room, one at each chair, a forearm in from the edge",
+  "shape": "thin and closed low enough that nobody loses the view behind it",
+  "who": "whoever studies or works at home that day",
+  "when": "a weekday morning",
+  "how": "its lead goes down to the outlet in the floor under the desk",
+  "what_if": {
+   "works": "Eight hours: the chair has a back, the window can be shaded, and the bath is one door away",
+   "storm": "The laptop runs on its own battery while the grid is down"
+  },
+  "instead": [
+   [
+    "the dining table",
+    "it is laid three times a day, and salt air is no friend of a keyboard"
+   ]
+  ],
+  "by": "design"
+ }
+]

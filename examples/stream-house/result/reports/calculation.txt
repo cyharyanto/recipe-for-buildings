@@ -1,0 +1,216 @@
+Draft for review. Not for construction. No engineer has checked it.
+
+STREAM HOUSE: STRUCTURE. NOT CHECKED BY AN ENGINEER. NOT FOR CONSTRUCTION.
+====================================================================================================
+
+THE SYSTEM
+  roof sheet - battens - rafters/trusses - straps - bond beams, wall plates, post caps - core-filled block walls, rods in stud walls,
+  steel posts - ground beams 350 x 500 - concrete piles 350, 6 to 10 m. A suspended slab 200 over all ground floors: no fill carries anything.
+  Sideways: filled block walls (ground), plywood walls and two closed steel frames (upper storey).
+
+ACTIONS (loads.py lists each with its source; all from memory = 'assumed')
+  wind region C: V 66.0 x Mc 1.05 x Mz 0.91 -> q = 2.39 kPa; roof uplift 2.65 kPa net, edges 4.15, open roofs 3.46; one opening broken (Cpi +0.7)
+  earthquake AS 1170.4: base shear 0.136 W (soft soil Ee assumed). Wind governs everywhere at Cairns.
+
+MEMBERS AND CONNECTIONS (demand / capacity)
+  ROOF
+     0.34  exposed rafter 45 x 190 LVL at 600, span 3.91: bending, wind lifting: 3.96 of 11.70 kNm
+     0.11  exposed rafter 45 x 190 LVL at 600, span 3.91: bending, own weight and a worker: 1.03 of 9.36 kNm
+     0.24  exposed rafter 45 x 190 LVL at 600, span 3.91: sag, G + Q (span/250): 3.70 of 15.63 mm
+     0.30  exposed rafter 45 x 190 LVL at 600, span 3.91: lift in a frequent storm (span/150): 7.84 of 26.05 mm
+     0.29  exposed deep rafter 45 x 240 LVL at 600, span 4.57: bending, wind lifting: 5.42 of 18.66 kNm
+     0.09  exposed deep rafter 45 x 240 LVL at 600, span 4.57: bending, own weight and a worker: 1.41 of 14.93 kNm
+     0.19  exposed deep rafter 45 x 240 LVL at 600, span 4.57: sag, G + Q (span/250): 3.43 of 18.28 mm
+     0.24  exposed deep rafter 45 x 240 LVL at 600, span 4.57: lift in a frequent storm (span/150): 7.28 of 30.47 mm
+     0.25  truss rafter 45 x 90 LVL at 600, span 1.80: bending, wind lifting: 0.64 of 2.62 kNm
+     0.10  truss rafter 45 x 90 LVL at 600, span 1.80: bending, own weight and a worker: 0.22 of 2.10 kNm
+     0.22  truss rafter 45 x 90 LVL at 600, span 1.80: sag, G + Q (span/250): 1.57 of 7.20 mm
+     0.21  truss rafter 45 x 90 LVL at 600, span 1.80: lift in a frequent storm (span/150): 2.54 of 12.00 mm
+     0.43  battens, field of the roof: 70 x 35 MGP12 at 900: bending, wind: 0.11 of 0.25 kNm
+     0.29  battens, field of the roof: 2 x 14g stainless screws to each rafter: pulled, wind: 1.43 of 5.00 kN
+     0.45  battens, edges, ridges, corners: 70 x 35 MGP12 at 600: bending, wind: 0.11 of 0.25 kNm
+     0.30  battens, edges, ridges, corners: 2 x 14g stainless screws to each rafter: pulled, wind: 1.49 of 5.00 kN
+     0.42  strap or bracket, rafter to wall or beam (316 stainless): pulled, wind, worst bearing: 6.65 of 16.00 kN
+     0.74  tail of a rafter past a flush beam, 0.73: strap 2 x 40 in 316 over the top, 10 screws 14g: pulled, wind or a worker on the tip: 11.15 of 15.00 kN
+     0.74  the same tail: rod M12 in 316 through the beam near the bottom, an angle with 8 screws each end: pulled, the other way of the couple: 11.15 of 15.00 kN
+     0.33  face hanger of a rafter at a flush beam, 316, 6 screws each side, span 2.30: down, G and Q with the tail: 2.66 of 8.00 kN
+     0.78  the same hanger: lifted, wind: 4.67 of 6.00 kN
+     0.81  tail of a hip past a flush beam, 1.15: two straps 2 x 40 and an M16 rod, angles with 12 screws: pulled, the couple of the tail: 19.46 of 24.00 kN
+     0.73  face hanger of a hip, 316, 8 screws each side: lifted or pushed: 8.73 of 12.00 kN
+     0.79  welded saddle of the eave beam to the sea on its side beams, 316, 2 M12: one end, wind: 15.73 of 20.00 kN
+     0.80  welded saddle of the eave beam at the landing on its side beams, 316, 2 M12: one end, wind: 16.02 of 20.00 kN
+     0.59  solar panel: 4 clamps fixed into battens and rafters: pulled, wind, one clamp: 2.07 of 3.50 kN
+  BEAMS
+     0.32  Beam in front: 130 x 270 GL17, span 5.00: bending, wind: 23.07 of 71.08 kNm
+     0.13  Beam in front: 130 x 270 GL17, span 5.00: bending, gravity: 7.19 of 56.86 kNm
+     0.10  Beam at the porch: 130 x 270 GL17, span 3.00: bending, wind: 7.18 of 71.08 kNm
+     0.04  Beam at the porch: 130 x 270 GL17, span 3.00: bending, gravity: 2.07 of 56.86 kNm
+     0.17  Beam along the ramps: 130 x 270 GL17, span 3.50: bending, wind: 12.11 of 71.08 kNm
+     0.06  Beam along the ramps: 130 x 270 GL17, span 3.50: bending, gravity: 3.25 of 56.86 kNm
+     0.07  Beam over the gap of the way: 130 x 270 GL17, span 1.90: bending, wind: 4.75 of 71.08 kNm
+     0.02  Beam over the gap of the way: 130 x 270 GL17, span 1.90: bending, gravity: 1.27 of 56.86 kNm
+     0.07  Beam of the dining place, behind: 130 x 270 GL17, span 5.35: bending, wind: 4.67 of 71.08 kNm
+     0.02  Beam of the dining place, behind: 130 x 270 GL17, span 5.35: bending, gravity: 1.22 of 56.86 kNm
+     0.24  Beam of the dining place, at the water: 130 x 270 GL17, span 3.30: bending, wind: 16.90 of 71.08 kNm
+     0.08  Beam of the dining place, at the water: 130 x 270 GL17, span 3.30: bending, gravity: 4.40 of 56.86 kNm
+     0.70  Beam of the dining place, to the pool: 130 x 270 GL17, span 5.35: bending, wind: 50.03 of 71.08 kNm
+     0.23  Beam of the dining place, to the pool: 130 x 270 GL17, span 5.35: bending, gravity: 13.04 of 56.86 kNm
+     0.09  Eave beam at the landing: 90 x 170 GL17, span 1.99: bending, wind: 1.76 of 19.51 kNm
+     0.04  Eave beam at the landing: 90 x 170 GL17, span 1.99: bending, gravity: 0.60 of 15.61 kNm
+     0.53  Eave beam to the sea: 90 x 170 GL17, span 4.13: bending, wind: 10.26 of 19.51 kNm
+     0.22  Eave beam to the sea: 90 x 170 GL17, span 4.13: bending, gravity: 3.50 of 15.61 kNm
+     0.52  Beam of the porch roof: 65 x 126 GL17, span 2.60: bending, wind: 4.00 of 7.74 kNm
+     0.16  Beam of the porch roof: 65 x 126 GL17, span 2.60: bending, gravity: 0.99 of 6.19 kNm
+  POSTS
+     0.66  post head and foot: stainless stirrup with 2 M16 through bolts: pulled, wind, worst post: 36.74 of 56.00 kN
+     0.06  timber post 140 x 140 GL17, 3.5 m long: pushed: 10.81 of 180.00 kN
+     0.04  steel post SHS 89 x 5 in the piers, 3.0 m: pushed: 10.81 of 290.00 kN
+     0.22  porch post: its own concrete pile 350 x 2.4: pulled, wind less the post's own weight: 8.90 of 40.55 kN
+     0.02  post 100 x 95 GL17 of the shutter beam: down, the beam and three leaves: 2.25 of 90.00 kN
+     0.42  post 100 x 95 GL17 of the shutter beam: bending, storm, shut (leaf beside it): 2.99 of 7.12 kNm
+     0.78  post 100 x 95 GL17 of the shutter beam: bending, storm, leaves stacked before it: 5.56 of 7.12 kNm
+     0.51  foot of the shutter post: 316 base plate, 2 M12 anchors in the slab, stirrup with 2 M12: sheared, storm, leaves stacked: 6.18 of 12.00 kN
+     0.02  the same foot: lifted, storm on the beam, less its weight: 0.33 of 14.00 kN
+     0.69  head of the shutter post: 2 straps in 316 past the track, 4 screws each: sheared, storm, leaves stacked: 6.18 of 9.00 kN
+  LINTELS
+     0.41  block lintel 335 deep, 2 N16 top and bottom, worst: wall 22, span 3.22: bending: 13.49 of 32.96 kNm
+     0.06  LVL lintel 2/45 x 120, worst: wall 52, span 0.92: bending: 0.46 of 7.46 kNm
+     0.15  steel channel 300 deep, worst: wall 11, span 3.60: bending: 12.24 of 81.90 kNm
+     0.45  lintel under the column of the sea frame: 190 block 390 deep with the bond beam, 2 N16 top and bottom: bending, column load from above: 23.96 of 53.49 kNm
+     0.14  lintel under the column of the sea frame: 190 block 390 deep with the bond beam, 2 N16 top and bottom: shear: 21.98 of 160.06 kN
+  UPPER FLOOR
+     0.28  joist 240 x 45 LVL at 450, span 4.33: bending: 4.14 of 14.93 kNm
+     0.60  joist 240 x 45 LVL at 450, span 4.33: sag, G + Q (span/300): 8.73 of 14.43 mm
+     0.41  joist 240 x 45 LVL at 450, span 4.33: bounce: sag under 1 kN (mm): 0.82 of 2.00 mm
+     0.30  joist of the balcony 2/170 x 45 LVL at 450 under the drained tray, span 4.33: bending: 4.56 of 14.98 kNm
+     0.91  joist of the balcony 2/170 x 45 LVL at 450 under the drained tray, span 4.33: sag, G + Q (span/300): 13.13 of 14.43 mm
+  GROUND FLOOR
+     0.40  suspended slab 200, N12 at 200 top and bottom, both ways, span 3.30: bending: 13.88 of 34.71 kNm/m
+     0.69  suspended slab 200: span over effective depth (32): 22.15 of 32.00 -
+     0.62  ground beam 350 x 500, 4 N16 top and bottom, worst span 2.73: bending: 86.27 of 138.71 kNm
+     0.25  ground beam, N10 stirrups at 200: shear: 63.27 of 249.64 kN
+  PILES
+     0.47  concrete pile 350 dia, 6 m, closest to its limit: pushed, G + 0.7 Q (working): 65.79 of 138.82 kN
+     0.14  the pile closest to lifting: pulled, wind less 0.9 G (ultimate): 11.74 of 84.67 kN
+     0.02  6 N16 in the pile: steel in tension: 11.74 of 512.55 kN
+  BLOCK WALLS
+     0.25  190 block, N16 at 400 in filled cores: wind on the face, 2.9 m between slab and bond beam: 3.64 of 14.43 kNm/m
+     0.71  stud walls to the court, 90 x 45 F17 at 450: wind on the face, 3.0 m: 1.75 of 2.46 kNm
+     0.51  tie-down rod M12 in stud and upper walls, at most 1.8 apart: pulled, wind: 13.61 of 26.88 kN
+     0.04  N16 at 400 from beam to bond beam: uplift per metre: 8.79 of 213.78 kN/m
+  BRACING
+     0.61  M20 8.8 rod at the end of a panel, wall 13, cast into the ground beam: pulled, couple of the panel: 97.15 of 160.00 kN
+     0.27  ground beam and piles under the end of a panel, wall 13: pulled, couple of the panel: 97.15 of 358.10 kN
+  BOUNDARY WALLS
+     0.63  wall to the street, 190 block, N16 at 400: bending at its foot, storm: 9.16 of 14.43 kNm/m
+     0.39  wall to the street, 190 block, N16 at 400: pier 450 x 4.0 at 2.4: sideways, storm (0.6 of Broms): 20.07 of 50.92 kN
+     0.63  wall to the street, 190 block, N16 at 400: pier, 6 N16: bending: 39.03 of 62.00 kNm
+     0.79  garden wall, 140 block, N16 at 400: bending at its foot, storm: 7.64 of 9.72 kNm/m
+     0.35  garden wall, 140 block, N16 at 400: pier 450 x 4.0 at 2.4: sideways, storm (0.6 of Broms): 18.33 of 52.12 kN
+     0.55  garden wall, 140 block, N16 at 400: pier, 6 N16: bending: 33.90 of 62.00 kNm
+     0.61  car gate, sliding, on a ground beam with two guide posts 125 x 6 SHS 316: post bending, storm (gate shut): 12.44 of 20.30 kNm
+  FENCES
+     0.61  beam over the shutters of the parents, 200 deep x 120 GL17 on two posts, span 4.52: bending sideways as if held at its ends only: 13.16 of 21.60 kNm
+     0.62  the same: a stainless angle to every rafter above it, at 0.6: pulled, wind: 3.09 of 5.00 kN
+     0.05  channel of the glass in its rebate: the couple of its two faces, 80 apart, on the concrete: bearing over 30 of the depth: 0.93 of 19.20 MPa
+     0.35  rebate: lip of concrete 110 wide beside the channel, with the rebate 85 deep: shear at its root: 27.92 of 79.34 kN/m
+     0.35  rails of stair, landing and balcony, posts at 1.2: bending at the foot, 0.35 kN/m or 0.6 kN: 0.63 of 1.80 kNm
+     0.26  footing beam of the glass 300 x 450, 4 N16 (316), N10 at 200: twisting between piles at 2.4: 3.50 of 13.33 kNm
+     0.30  short pile 350 x 2.8 under the glass, at 2.4: sideways, storm (0.6 of Broms): 8.25 of 27.84 kN
+     0.44  glass at the end of the garden: channel 200 deep bolted to the side of the capping beam, M12 316 chemical at 200: pulled, per anchor (supplier to confirm): 5.29 of 12.00 kN
+     0.33  the same: concrete behind the anchors, 210 wide, 110 embedment: shear on the breaking face, per metre: 26.46 of 79.34 kN/m
+     0.09  the same: N16 at 400 of the end wall, up into the capping beam: bending under the cap: 3.40 of 39.77 kNm/m
+  RETAINING
+     0.78  gate pier: filled core 200, 5 N16 from its footing: bending at its foot, storm: 22.96 of 29.50 kNm
+     0.08  gate piers: two short piles under each: pulled: overturning and the roof, less 0.9 of the weight: 3.87 of 50.80 kN
+     0.48  gate piers: two cross beams 300 x 350 under the path, 4 N16: bending, holding the two footings against turning: 21.75 of 45.01 kNm
+     0.07  wall of the bed at the dining place, concrete 100, N10 (316) at 250 both ways: bending at the lawn, soil and water behind it, people on the bed: 0.42 of 6.34 kNm/m
+     0.51  the same: the ground before its foot: pushed over, held by the ground below the lawn: 2.36 of 4.61 kN/m
+     0.07  kitchen wall behind the court, 190 block: 0.55 of soil and water: bending at its foot: 0.98 of 14.43 kNm/m
+     0.69  stream and pond shell 150, N12 at 200, on piers at 2.4, under 0.70 of water: bending between piers, water and stone: 14.13 of 20.54 kNm/m
+     0.09  seat wall before the beds: 140 block, N12 at 400, faced with stone: bending at its foot, soil and a surcharge: 0.58 of 6.32 kNm/m
+     0.17  seat wall: footing 350 x 300 on piles at 2.4: a person jumping on the cap (4 kN) and its own weight, per pile: 23.59 of 138.82 kN
+     0.41  wall at the end of the garden, 250, N16 at 400: holds 0.85 of fill and the glass: bending at its foot: 7.89 of 19.15 kNm/m
+     0.39  its short piles 350 x 3.5 at 1.8: sideways (0.6 of Broms): 15.86 of 40.64 kN
+     0.34  its short piles, 6 N16: bending: 14.20 of 42.00 kNm
+  STAIR
+     0.24  tread 290 x 42 spotted gum, span 1.0: bending, 1.8 kN on one tread: 0.68 of 2.76 kNm
+     0.16  beam 65 x 300 F17, two, span 4.6: bending: 4.92 of 31.59 kNm
+  BRIDGE
+     0.21  beam 85 x 170 F17, two, span 2.4 onto the two piers: bending: 2.82 of 13.27 kNm
+     0.30  the same: sag, G + Q (span/300): 2.39 of 8.00 mm
+  WATER STRUCTURES
+     0.35  swimming pool wall 200, N12 at 200 both faces (316): empty, wet ground outside: 11.81 of 33.50 kNm/m
+     0.36  rain tank wall 150, N12 at 200: empty, wet ground outside: 7.40 of 20.54 kNm/m
+     0.66  pond room wall 150, N12 at 200: empty, wet ground outside: 13.54 of 20.54 kNm/m
+     0.52  rain tank under the cars, on 4 tension piles: held down when empty (lid, floor, walls, the drive above and its piles): 302.74 of 583.19 kN
+     0.42  swimming pool shell with its 8 piles: held down when empty (own weight and piles; a pressure relief valve besides): 403.00 of 948.47 kN
+     0.14  pond room with 4 piles: held down when empty (own weight and piles): 50.98 of 363.12 kN
+     0.57  shell of pool 7 of the stream, empty, with its piers: held down when empty (rock bed, shell and piers in the ground): 267.42 of 466.36 kN
+
+PILES
+  159 concrete piles 350 dia below the ground beams: 148 of 6 m, 10 of 8 m, 1 of 10 m. Lengths chosen for ground half as strong as assumed; a geotechnical report sets them.
+  closest to its limit: 66 of 139 kN working; closest to lifting: 12 of 85 kN ultimate.
+  check of the takedown: 4948 kN of own weight put in, 4945 kN arrives at the piles.
+
+SIDEWAYS (both directions; force along x comes from the sides, along y from street or sea)
+  the roof and ceiling as a stiff plate on the walls, pushed a tenth off its middle; the twist is taken by the walls of both directions
+  part                         dir  wind kN  quake kN  walls along hold kN  stretches  most used wall                    share  drift mm (frequent storm)
+  front terrace                x        51        29                 328          7  wall 12 (block, 3.95 m)             0.23         0.60
+  front terrace                y       114        29                 259          5  wall 13 (steel panel, 0.94 m)       0.74         5.44
+  suites wing                  x        78        19                 256          3  wall 27 (steel panel, 2.27 m)       0.71         4.81
+  suites wing                  y        31        19                 350          6  wall 25 (block, 2.30 m)             0.14         0.43
+  wing beside the stream       x        98        40                 256          5  wall 18 (block, 0.73 m)             0.58         3.02
+  wing beside the stream       y        39        40                 425          9  wall 23 (block, 3.10 m)             0.18         0.09
+  sea end, ground floor        x       149        92                 556          8  wall 56 (block, 1.60 m)             0.59         1.02
+  sea end, ground floor        y       159        92                 770         12  wall 56 (block, 1.60 m)             0.59         0.70
+  Stud walls used for bracing are lined with 7 mm structural ply behind the lining, nailed to the maker's table and tied at both ends.
+  Strap braces in the plane of each roof are asked of the truss supplier. NOT CALCULATED: the diaphragm itself.
+
+UPPER STOREY
+  force along x 61 kN, along y 32 kN (ultimate). Weight at roof level 68 kN, quake 13.8 kN.
+  along x: two closed steel frames (columns and beams RHS 200 x 100 x 9). drift 5.2 mm in a frequent storm (limit 8.9 = h/300),
+  12 mm in the design storm. Moment 20.5 of 80 kNm. Push and pull below a column 20 kN.
+  GLASS: the doors in these frames must take 5 mm of racking in service and not fall out at 12 mm.
+  along y: the two long walls, 4.4 m of 7 mm structural ply each, hold 53 kN; end rods 14 kN each.
+
+WHAT IF (share of capacity used; above 1.00 is not enough)
+  case                                                 piles push  pull   strap kN  drift mm  highest use
+  as designed                                              0.47   0.14       6.6       5.2  joist of the balcony 2/170 x 45 LVL at 450 under the drain (0.91)
+  ground half as strong (skin 10, end 150 kPa)             0.95   0.28       6.6       5.2  concrete pile 350 dia, 6 m, closest to its limit (0.95)
+  ground twice as strong                                   0.24   0.07       6.6       5.2  joist of the balcony 2/170 x 45 LVL at 450 under the drain (0.91)
+  ground water 1 m down instead of at the surface          0.47   0.14       6.6       5.2  joist of the balcony 2/170 x 45 LVL at 450 under the drain (0.91)
+  ground water 0.5 m above the ground (flood)              0.47   0.14       6.6       5.2  joist of the balcony 2/170 x 45 LVL at 450 under the drain (0.91)
+  wind 10% faster (V 72.6 m/s)                             0.47   0.23       8.2       6.3  tail of a hip past a flush beam, 1.15: two straps 2 x 40 a (1.00)
+  wind of region D (V 80 m/s)                              0.47   0.35      10.1       7.6  tail of a hip past a flush beam, 1.15: two straps 2 x 40 a (1.22)
+      over capacity: Beam of the dining place; face hanger of a hip; garden wall; gate pier; head of the shutter post; post 100 x 95 GL17 of the shutter beam; post head and foot; stud walls to the court; tail of a hip past a flush beam; the same hanger; welded saddle of the eave beam at the landing on its side beams; welded saddle of the eave beam to the sea on its side beams; sideways, front terrace along y; sideways, suites wing along x
+  no broken opening (inside pressure 0.2)                  0.47   0.14       6.6       5.2  joist of the balcony 2/170 x 45 LVL at 450 under the drain (0.91)
+
+THE SAME PLAN IN BALI (SNI 1726, SDS 0.8 g; SNI 1727 wind is far weaker than Cairns)
+  weight above the ground slab about 1774 kN. Base shear 284 kN (Cs 0.16, reinforced masonry walls) against 241 kN of earthquake
+  and 376 kN of wind along x at Cairns. Upper storey: 23 kN (Cs 0.23) against 61 kN of wind here; drift 19 mm amplified.
+    front terrace                x:     34 kN asked,    328 kN held 
+    front terrace                y:     34 kN asked,    259 kN held 
+    suites wing                  x:     23 kN asked,    256 kN held 
+    suites wing                  y:     23 kN asked,    350 kN held 
+    wing beside the stream       x:     47 kN asked,    256 kN held 
+    wing beside the stream       y:     47 kN asked,    425 kN held 
+    sea end, ground floor        x:    109 kN asked,    556 kN held 
+    sea end, ground floor        y:    109 kN asked,    770 kN held 
+  What changes: walls become confined or specially reinforced masonry to SNI with ring beams and closer bars (hoops at ends);
+  ground beams and piles get ductile detailing (closer ties near joints, ACI/SNI 2847); piles checked for liquefaction;
+  the upper storey keeps its light weight and needs both frames as special or intermediate moment frames; no clay tiles; the
+  boundary walls get ring beams and columns at 3 m; glazing frames tolerate the larger drift. Corrosion and termites as severe.
+
+ASSUMED AND OPEN
+  - soil: unknown. Pile length, skin friction, liquefaction, acid sulfate soil and ground water need a geotechnical report.
+  - survey: natural ground is taken as falling 0.06 per metre; levels are made up.
+  - every code value is from memory; AS/NZS 1170, 2870, 2159 (piles), 3600, 3700, 4100, 1720, 4600 have to be read by the engineer.
+  - trusses, windows, glass, fence spigots, solar clamps: supplier's design to the forces given here.
+?> the forces in the plane of roofs and floors, and the connections bolt by bolt
+?> fire, fatigue, the states while it is being built, and vibration beyond the joists
+?> debris in a storm that hits an opening: screens or rated glass are asked of the supplier
+?> tsunami and storm tide: the council has not set the level of the floors yet
+?> trusses, windows, glass and solar clamps in detail: the design of their suppliers, to the forces given here
+
+=> 0 findings: over capacity in the design case, at 10 % more wind, on ground half as strong or in a flood; or drift without its reserve

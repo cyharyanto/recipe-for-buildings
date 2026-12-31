@@ -64,4 +64,19 @@ def test_a_component_turned_over_is_the_mirror_image():
     assert abs(a[3].volume - b[3].volume) < 1e-9 and b[3].volume > 0
 
 
+def test_a_name_stands_for_one_shape():
+    solids.COMP.clear()
+    piece = lambda high, wide=0.7: solids.define("Piece 120 x 70", [solids.block("body", "Oak", 0, 1.2, 0, wide, 0, high)])
+    piece(0.4)
+    assert piece(0.4, 0.7 + 1e-9) == "Piece 120 x 70", "the same shape again, and a rounding error is no other shape"
+    try:
+        piece(0.8)
+    except ValueError as e:
+        assert "Piece 120 x 70" in str(e)
+    else:
+        raise AssertionError("the higher piece was lost, because the low one had its name")
+    finally:
+        solids.COMP.clear()
+
+
 support.run(globals())

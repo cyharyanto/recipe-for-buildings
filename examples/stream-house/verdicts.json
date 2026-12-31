@@ -1,0 +1,310 @@
+[
+ {
+  "line": "arrival",
+  "who": "inspector",
+  "verdict": "holds",
+  "why": "Entrance, reception, street, gates, porch and spring looked at; nothing that has to be repaired",
+  "design": "e50f30605af5"
+ },
+ {
+  "line": "service",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "The paper in the helper's bath hangs behind whoever sits. Wishes: washing lines that come down, one low view for the helper",
+  "design": "e50f30605af5"
+ },
+ {
+  "line": "court-and-suites",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "BLOCKER: the table of the apartment is 0.38 m high, under chairs of 0.47 m, and a chair stands where the sofa bed opens. No night light in either suite, one bedside table short, the paper of bath 1 behind whoever sits",
+  "design": "e50f30605af5"
+ },
+ {
+  "line": "stream-wing",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "In the grandparents' bath paper, grab rail and call button are behind whoever sits, and the paper of the guests is too. The bench of the resting place leaves 0.74 m of a way of 1.50 m",
+  "design": "e50f30605af5"
+ },
+ {
+  "line": "living-kitchen-table",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "The toilet at the dining place has no paper holder and no towel. A double outlet and the lit shelf under the kitchen window share a place. The long table, the open sides and the sea from the sofa are what I would pay for",
+  "design": "e50f30605af5"
+ },
+ {
+  "line": "parents",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "All clothes hang in the room of an open shower, with one towel rail for two and no hook for a robe. The bed with its foot to the sea and the slatted screens are good",
+  "design": "e50f30605af5"
+ },
+ {
+  "line": "above",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "BLOCKER: the edge of the membrane stands 100 mm high across the door of the bath. No paper holder there, hooks where the door opens, and two floor boxes that stand on edge where feet go. The room and the view from the balcony hold up",
+  "design": "e50f30605af5"
+ },
+ {
+  "line": "water-and-garden",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "A hatch, a lid and an air pipe of 0.33 m stand in the deck over the pond, in the middle of the best view. The skimmer stands in open water. The path ends at the glass of the pool without a gate. The two loungers give the umbrella a purpose",
+  "design": "e50f30605af5"
+ },
+ {
+  "line": "opens-with-pictures",
+  "who": "inspector",
+  "verdict": "holds",
+  "why": "The cover makes me turn the page, it is this home, and it does not show off. Wishes: a line of sea in it, and the pool not cut off by the edge",
+  "design": "e50f30605af5"
+ },
+ {
+  "line": "every-thing-has-a-reason",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "43 things asked. Several answers are untrue in the model or name what nobody can do: whatever goes to the store under the stair before a storm has to be carried in creeping, one answer about air over a bed stands for panels and extinguishers too, and shutters are said to have a winder that they lack",
+  "design": "e50f30605af5"
+ },
+ {
+  "line": "inspected-and-handed-over",
+  "who": "inspector",
+  "verdict": "fails",
+  "why": "Required here and never looked up: the energy rating, walls that carry a rail later, the system against termites, bushfire. A gutter still touches the balustrade of the stair. Of 47 old blockers 45 are gone",
+  "design": "e50f30605af5"
+ },
+ {
+  "line": "arrival",
+  "who": "inspector",
+  "verdict": "holds",
+  "why": "Gutter ends are closed and nothing I looked at there objects.",
+  "design": "1780b5000975"
+ },
+ {
+  "line": "service",
+  "who": "inspector",
+  "verdict": "holds",
+  "why": "The trap covers are free to reach in all three uses, and the outdoor shower's grate lies flush over its trap.",
+  "design": "1780b5000975"
+ },
+ {
+  "line": "court-and-suites",
+  "who": "inspector",
+  "verdict": "holds",
+  "why": "A 150 mm gutter and a saddle sheet now take the water at the grandparents' roof corner, and the hall lamp sits wholly on its wall above its switch.",
+  "design": "1780b5000975"
+ },
+ {
+  "line": "stream-wing",
+  "who": "inspector",
+  "verdict": "holds",
+  "why": "I find nothing that objects.",
+  "design": "1780b5000975"
+ },
+ {
+  "line": "parents",
+  "who": "inspector",
+  "verdict": "holds",
+  "why": "Both sides of the bed are clear and alike, and the new little covers in their way sit high on the wall with nothing in front of them.",
+  "design": "1780b5000975"
+ },
+ {
+  "line": "living-kitchen-table",
+  "who": "inspector",
+  "verdict": "holds",
+  "why": "The two rain pipes beside the sea doors are fixed again below the balcony.",
+  "design": "1780b5000975"
+ },
+ {
+  "line": "above",
+  "who": "inspector",
+  "verdict": "holds",
+  "why": "Upstairs is as I passed it, and the roof corner below the upper wall now sheds its water on a folded sheet with no narrow gutter to clear.",
+  "design": "1780b5000975"
+ },
+ {
+  "line": "water-and-garden",
+  "who": "inspector",
+  "verdict": "holds",
+  "why": "The small lid and the hatch in the deck now each have their own boards, and pond, pool and path are as inviting as before.",
+  "design": "1780b5000975"
+ },
+ {
+  "line": "opens-with-pictures",
+  "who": "inspector",
+  "verdict": "holds",
+  "why": "The cover still makes me turn the page, is this home, and does not show off. Seen in small pictures of this design and the large ones of an earlier one.",
+  "design": "1780b5000975"
+ },
+ {
+  "line": "every-thing-has-a-reason",
+  "who": "inspector",
+  "verdict": "holds",
+  "why": "Every thing has a reason, the new roof piece, stop ends, traps, covers and shower grate included.",
+  "design": "1780b5000975"
+ },
+ {
+  "line": "generations",
+  "who": "inspector, front and suites",
+  "verdict": "holds",
+  "why": "Old and young each have a room with a door, and grandparents, parents, guests and suites reach bed, bath and table without a step.",
+  "design": "1780b5000975"
+ },
+ {
+  "line": "discreet",
+  "who": "inspector, front and suites",
+  "verdict": "fails",
+  "why": "Head on, the street sees wall, gate and roof, but walking past one sees up to 57 % of the upper room unless a neighbour's house hides it.",
+  "design": "1780b5000975"
+ },
+ {
+  "line": "fits-several-places",
+  "who": "inspector, front and suites",
+  "verdict": "fails",
+  "why": "The house is drawn and calculated for Cairns alone; Darwin, Bali and Malaysia have only a few notes, some unknown, that the calculation does not read.",
+  "design": "1780b5000975"
+ },
+ {
+  "line": "plot",
+  "who": "inspector, front and suites",
+  "verdict": "holds",
+  "why": "All solids of the three models lie within 20 x 50 m, street at one short side and sea at the other.",
+  "design": "1780b5000975"
+ },
+ {
+  "line": "coastal-strip",
+  "who": "inspector, front and suites",
+  "verdict": "holds",
+  "why": "Nothing of the home stands beyond the back boundary.",
+  "design": "1780b5000975"
+ },
+ {
+  "line": "low-key-comfort",
+  "who": "inspector, buyer",
+  "verdict": "holds",
+  "why": "There is shade and a good seat at the long table, in the living room and beside the pool, and nothing tries to impress.",
+  "design": "1780b5000975"
+ },
+ {
+  "line": "stream",
+  "who": "inspector, buyer",
+  "verdict": "holds",
+  "why": "The water runs in seven pools from beside the gate to the lily pond, and the ramped way beside the house goes with it to the table.",
+  "design": "1780b5000975"
+ },
+ {
+  "line": "dining-half-outside",
+  "who": "inspector, buyer",
+  "verdict": "holds",
+  "why": "The long table has a roof, twelve chairs, and no walls to the garden, the stream or the sea.",
+  "design": "1780b5000975"
+ },
+ {
+  "line": "tropical",
+  "who": "inspector, buyer",
+  "verdict": "holds",
+  "why": "Wide eaves, shade, moving air, louvres and thick green make it a house for a warm, wet coast.",
+  "design": "1780b5000975"
+ },
+ {
+  "line": "quiet-quality",
+  "who": "inspector, buyer",
+  "verdict": "holds",
+  "why": "Nothing is there only for show, and what you touch is timber, stone, bronze and steel.",
+  "design": "1780b5000975"
+ },
+ {
+  "line": "quiet-fence",
+  "who": "inspector, buyer",
+  "verdict": "holds",
+  "why": "From the terrace you see the sea first; the pool glass has no posts and no top rail.",
+  "design": "1780b5000975"
+ },
+ {
+  "line": "materials-that-one-would-build",
+  "who": "inspector, buyer",
+  "verdict": "holds",
+  "why": "The pool is concrete with mosaic inside, and I found no part made of something a builder would not use there.",
+  "design": "1780b5000975"
+ },
+ {
+  "line": "walls-lighter-than-floors",
+  "who": "inspector, buyer",
+  "verdict": "holds",
+  "why": "Every wall is lighter than its floor, most clearly upstairs.",
+  "design": "1780b5000975"
+ },
+ {
+  "line": "somebody-is-here",
+  "who": "inspector, buyer",
+  "verdict": "holds",
+  "why": "The seats, beds, ways and worktops are placed for a person.",
+  "design": "1780b5000975"
+ },
+ {
+  "line": "water-unseen-from-the-table",
+  "who": "inspector, buyer",
+  "verdict": "holds",
+  "why": "The pond lies 1.10 m below the dining floor, as you accepted.",
+  "design": "1780b5000975"
+ },
+ {
+  "line": "opens-with-pictures",
+  "who": "inspector, buyer",
+  "verdict": "holds",
+  "why": "The cover shows pond, stream, long table, upper room and pool in one calm view, and large pictures follow it.",
+  "design": "1780b5000975"
+ },
+ {
+  "line": "standard",
+  "who": "inspector, rules and reasons",
+  "verdict": "fails",
+  "why": "The energy rating a new home needs has not been calculated, the termite system is not chosen, bushfire and the council's own rules have not been looked up, and no flood level or standard text stands behind the design.",
+  "design": "1780b5000975"
+ },
+ {
+  "line": "pool-to-the-sea",
+  "who": "inspector, buyer",
+  "verdict": "holds",
+  "why": "From the water you look over a low green mat to the sea.",
+  "design": "1780b5000975"
+ },
+ {
+  "line": "pictures-with-a-human-touch",
+  "who": "inspector, buyer",
+  "verdict": "holds",
+  "why": "The pictures show a home in use, and each page of the walk says that books, towels, food and toys are in the pictures only. How falling water looks was left aside, as the owner said.",
+  "design": "1780b5000975"
+ },
+ {
+  "line": "like-the-picture-made-proper",
+  "who": "inspector, buyer",
+  "verdict": "holds",
+  "why": "It is your picture made buildable: the water steps down from the gate, with the court and its tree, the long table, the upper balcony, grey hipped roofs and the pool before the coast.",
+  "design": "1780b5000975"
+ },
+ {
+  "line": "fits-several-places",
+  "who": "inspector, front and suites",
+  "verdict": "fails",
+  "why": "The house is designed for Cairns; the same plan has only a rough earthquake calculation for Bali, Darwin and Malaysia have none, and no file for each place drives the design.",
+  "design": "1780b5000975"
+ },
+ {
+  "line": "justified",
+  "who": "inspector, rules and reasons",
+  "verdict": "holds",
+  "why": "Every thing says why it is there, why there and why that shape, and the one shape the drawings do not show, two bends of 45 degrees at every turn of the waste pipes, is now asked for on the drain sheets.",
+  "design": "1780b5000975"
+ },
+ {
+  "line": "inspected-and-handed-over",
+  "who": "inspector, rules and reasons",
+  "verdict": "holds",
+  "why": "Inspectors went through every room and somebody looked as a buyer would at handover, none has an objection left to any room, and the files and README are of this design and say what is still open.",
+  "design": "1780b5000975"
+ }
+]
