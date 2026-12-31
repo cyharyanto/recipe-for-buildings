@@ -158,6 +158,15 @@ def test_what_cannot_be_followed_is_always_asked():
             assert why in json.loads((at.parent / "out/kept/a-step.json").read_text())["beyond"], program
 
 
+def test_a_watched_program_knows_where_it_lies():
+    plain = "import pathlib, sys\nprint(pathlib.Path(__file__).is_absolute(), sys.argv[0])\nassert (pathlib.Path(__file__).parent.parent / 'building/step.py').exists()"
+    with workshop(plain) as (at, asked):
+        said = subprocess.run([sys.executable, "step.py"], cwd=at, capture_output=True, text=True).stdout
+        assert asked()
+        told = json.loads((at.parent / "out/kept/a-step.json").read_text())["said"]
+        assert told.strip() == said.strip() == "True step.py", f"by itself it says {said!r}, and watched {told!r}"
+
+
 def test_a_program_that_is_started_as_a_module():
     with tempfile.TemporaryDirectory() as d:
         at = pathlib.Path(d).resolve() / "building"

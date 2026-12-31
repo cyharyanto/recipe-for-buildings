@@ -285,5 +285,26 @@
   "verdict": "holds",
   "why": "It is your picture made buildable: the water steps down from the gate, with the court and its tree, the long table, the upper balcony, grey hipped roofs and the pool before the coast.",
   "design": "1780b5000975"
+ },
+ {
+  "line": "fits-several-places",
+  "who": "inspector, front and suites",
+  "verdict": "fails",
+  "why": "The house is designed for Cairns; the same plan has only a rough earthquake calculation for Bali, Darwin and Malaysia have none, and no file for each place drives the design.",
+  "design": "1780b5000975"
+ },
+ {
+  "line": "justified",
+  "who": "inspector, rules and reasons",
+  "verdict": "holds",
+  "why": "Every thing says why it is there, why there and why that shape, and the one shape the drawings do not show, two bends of 45 degrees at every turn of the waste pipes, is now asked for on the drain sheets.",
+  "design": "1780b5000975"
+ },
+ {
+  "line": "inspected-and-handed-over",
+  "who": "inspector, rules and reasons",
+  "verdict": "holds",
+  "why": "Inspectors went through every room and somebody looked as a buyer would at handover, none has an objection left to any room, and the files and README are of this design and say what is still open.",
+  "design": "1780b5000975"
  }
 ]

@@ -16,6 +16,7 @@ through, and not the program itself, are left out. A step that depends on one of
 import atexit
 import functools
 import hashlib
+import io
 import json
 import os
 import runpy
@@ -288,6 +289,16 @@ def _write(file, record):
         to.write(json.dumps(record, indent=1) + "\n")
 
 
+def _start(program):
+    """As Python starts a file itself: the program knows its full path, to find its neighbours, and its name as it was called"""
+    path = os.path.abspath(program)
+    with io.open_code(path) as file:
+        code = compile(file.read(), path, "exec")
+    sys.modules["__main__"] = home = types.ModuleType("__main__")
+    home.__file__ = path
+    exec(code, home.__dict__)
+
+
 def main():
     file, program, *more = sys.argv[1:]
     file = os.path.abspath(file)
@@ -304,7 +315,7 @@ def main():
     if module:
         runpy.run_module(module, run_name="__main__", alter_sys=True)
     else:
-        runpy.run_path(program, run_name="__main__")
+        _start(program)
 
 
 if __name__ == "__main__":

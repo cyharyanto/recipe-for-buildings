@@ -41,10 +41,10 @@ They looked at pictures while it grew, and most of what is good in it began with
 
 - **The upper room shows from the side.** From the front the street sees nothing of it. Walking past, one sees a little more than half of it at an angle, unless a neighbour's house stands there.
 - **The pond is open,** because its owner does not want many fences around the home. Only the pool has glass and gates. Queensland leaves ornamental ponds out of its pool laws, as long as nobody swims in them. A small child who is outside needs somebody with them.
-- **The pond gets warm.** On a still, humid day in January a rough model gives about 34 °C. A hatchery has to say which fish bear that, and how many.
+- **The pond gets warm.** The designer's own rough estimate, with assumed weather, is about 34 °C on a still, humid day in January. The sum is not among these files. A hatchery has to say which fish bear that, and how many.
 - **An apartment may count as a second dwelling.** The council has to say.
-- **It is drawn and calculated for Cairns only.** For Darwin, Bali and Malaysia there are a few notes and no calculation. The plan may fit there; wind, earthquake, rules and prices have to be asked again.
-- **The roof covers 49.8 % of the plot,** and 50 % is the limit that was assumed. The two cars stand in the open behind their gate, because a roof there would come too near to the street.
+- **It is designed for Cairns only.** For Bali, [reports/structure.txt](result/reports/structure.txt) has a rough calculation of an earthquake: the walls hold, the upper room moves 19 mm and needs stiffer frames, and walls, beams and piles need more steel. For Darwin and Malaysia there are a few notes. Rules and prices have to be asked again in each place.
+- **The roof covers 49.7 % of the plot,** and 50 % is the limit that was assumed. The two cars stand in the open behind their gate, because a roof there would come too near to the street.
 - **On soft ground the piles are at 95 %** of what they hold, with half of the assumed strength of the soil.
 - **Daylight in the kitchen** is half of what a handbook asks for such a room. The lamps are enough.
 - **The room for a cyclone** is too small for nine people who want to lie down.
@@ -77,6 +77,8 @@ The lines under `proposed` in [brief.json](brief.json) are choices of the design
 
 Programs ask thirteen groups of questions of the finished model, most of them for all three ways to live, and every one of these programs was tried with planted faults on this very design. Critics, inspectors for every room and somebody who looked as if they were buying it went through an early version and named 306 findings. Of the 47 that nobody could have accepted, 45 are gone, one is left in part, and one was no finding.
 
-Three of the inspectors came back to the design each time it was frozen, until none of them had an objection left. What they still found near the end were mostly faults that the last repairs had brought in: a rain pipe that had lost its clips, a small lid that lay on the hatch beside it. **What each of them says about this version stands in [what-was-checked.txt](result/what-was-checked.txt).**
+Three of the inspectors came back to the design each time it was frozen, until none of them had an objection left to any room. What they still found near the end were mostly faults that the last repairs had brought in: a rain pipe that had lost its clips, a small lid that lay on the hatch beside it.
+
+Then they were asked about each wish of the owner, and about the code. **Three objections stand, and so the home is not finished:** it does not show that it meets the code, because the energy rating and more are missing; the upper room can be seen from the side; and it is designed for one place only. **What each of them says about this version stands in [what-was-checked.txt](result/what-was-checked.txt).**
 
 What this house taught about the recipe is in [friction.md](friction.md).

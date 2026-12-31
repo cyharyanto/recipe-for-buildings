@@ -2,7 +2,7 @@ Draft for review. Not for construction. No engineer has checked it.
 
 Design 1780b5000975
 
-NOT FINISHED, so go on: discreet, fits-several-places, inspected-and-handed-over, justified, standard
+NOT FINISHED, so go on: discreet, fits-several-places, standard
 ASK THE PERSON whether they would feel at home in it: nobody has written down what they said to a draft of taste
 
 The gate, without which no file is made:
@@ -91,7 +91,7 @@ holds  wish     water-behind-gates: For the safety of children it is fine when t
 holds  wish     room-above: Prepare for a second floor in some of the area, for a convertible study or working room.
            house checks: holds, 13 checks
 OPEN   wish     fits-several-places: Make it closer to northern Queensland, like Cairns. The same design can be for Indonesia, Darwin, Bali or Malaysia. The primary aim is to show what the recipe can do.
-           inspector, front and suites: fails, fails: The house is drawn and calculated for Cairns alone; Darwin, Bali and Malaysia have only a few notes, some unknown, that the calculation does not read.
+           inspector, front and suites: fails, fails: The house is designed for Cairns; the same plan has only a rough earthquake calculation for Bali, Darwin and Malaysia have none, and no file for each place drives the design.
 holds  wish     sizes-that-exist: Check all the dimensions. They have to make sense under the Australian and New Zealand rules, or be for sale, for example in a builders' market.
            house checks: holds, 13 checks
 holds  wish     quiet-quality: Low key: the subtle Australian way that is not flashy, but grounded and down to earth, with its quality in the nuances. The buyer may have a lot of cash and prefers quality over everything else.
@@ -109,8 +109,8 @@ holds  wish     the-right-way-round: Did you notice that all the chairs seem rev
            house checks: holds, 13 checks
 holds  wish     plates-that-one-knows: Is that a switch or an outlet above the sink? Do not forget the Australian type of plug.
            house checks: holds, 13 checks
-OPEN   wish     inspected-and-handed-over: Send building inspectors into every single room, and a representative of a buyer as if they came to the handover.
-           inspector: saw an earlier version, and said fails: Required here and never looked up: the energy rating, walls that carry a rail later, the system against termites, bushfire. A gutter still touches the balustrade of the stair. Of 47 old blockers 45 are gone
+holds  wish     inspected-and-handed-over: Send building inspectors into every single room, and a representative of a buyer as if they came to the handover.
+           inspector, rules and reasons: holds, holds: Inspectors went through every room and somebody looked as a buyer would at handover, none has an objection left to any room, and the files and README are of this design and say what is still open.
 holds  wish     walls-lighter-than-floors: The colour of floor and wall is too similar in the upper room. The wall should be more pastel, lighter. Shown three tones in the same room: the pale eucalypt green looks great.
            inspector, buyer: holds, holds: Every wall is lighter than its floor, most clearly upstairs.
 holds  wish     upright-stays-upright: In a fence that follows a slope, the vertical bars remain vertical and are not tilted.
@@ -131,12 +131,12 @@ holds  decided  water-unseen-from-the-table: There is no need to see the water w
            inspector, buyer: holds, holds: The pond lies 1.10 m below the dining floor, as you accepted.
 holds  decided  a-place-to-lie-at-the-pool: Why does the large umbrella stand there, when nobody can sit or lie under it? Give it a purpose.
            house checks: holds, 13 checks
-OPEN   always   justified: Everything in it is justified, and so are its place and its shape
-           inspector: never looked at
+holds  always   justified: Everything in it is justified, and so are its place and its shape
+           inspector, rules and reasons: holds, holds: Every thing says why it is there, why there and why that shape, and the one shape the drawings do not show, two bends of 45 degrees at every turn of the waste pipes, is now asked for on the drain sheets.
 OPEN   always   standard: It meets the standard and code in force where it stands
            inspector, rules and reasons: fails, fails: The energy rating a new home needs has not been calculated, the termite system is not chosen, bushfire and the council's own rules have not been looked up, and no flood level or standard text stands behind the design.
 
-30 of 35 lines hold on this design.
+32 of 35 lines hold on this design.
 added by the designer, and no more than an example until the owner answers: Three low terraces, each under its own roof: arriving, sleeping, and living at the water. Above the lowest one an upper room.
 added by the designer, and no more than an example until the owner answers: Two gentle ramps beside the stream are the main way through the home, with a resting place, a bridge and a way across the court. There is no step from the car to any bed on the ground floor or to the table.
 added by the designer, and no more than an example until the owner answers: Parents at the pool, grandparents at the court and the stream, two suites along the court, one room for guests, one for a helper.
