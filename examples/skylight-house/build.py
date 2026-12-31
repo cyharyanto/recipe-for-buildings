@@ -11,6 +11,7 @@
   python3 build.py intent         every wish and decision, and how it stands on this very design
 
 Files for others are made only from a design that has just passed the gate. Add --out FOLDER to choose where they go.
+As long as the house is not finished, they lie there in the folder not-finished.
 """
 
 import argparse
@@ -102,8 +103,10 @@ class Home(Build):
         self.run(*(Step.of(f"room pack {n}", SKILL / "room_packs.py", self.model, "rooms.json", self.out / "rooms", n) for n in names))
         for n in names:
             (self.out / "rooms" / n / "specification.txt").write_text(specification.as_text() + "\n", encoding="utf-8")
-            (self.out / "rooms" / n / "brief.txt").write_text(intent.write_brief(intent.Intent.read(HERE), n) + "\n", encoding="utf-8")
-        print(f"Write down what an inspector says with: intent.py verdict {HERE} {self.design} LINE inspector holds|fails|unsure WHY")
+            (self.out / "rooms" / n / "brief.txt").write_text(intent.write_brief(intent.Intent.read(HERE), n, self.verdicts) + "\n", encoding="utf-8")
+        print(
+            f"Write down what an inspector says with: intent.py verdict {HERE} {self.design} LINE inspector holds|fails|unsure WHY. A line that several look at: 'inspector, ROOM'"
+        )
 
     def files(self):
         self.gate()

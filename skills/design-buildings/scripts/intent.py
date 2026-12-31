@@ -6,6 +6,8 @@
   intent.py verdict BUILDING DESIGN LINE WHO holds|fails|unsure "WHY"     writes down what a person or an inspector said
 
 DESIGN is the fingerprint that a build prints. A wish holds only when everybody who has to look after it did so on this design.
+WHO is owner, inspector or engineer. Several inspectors look at a building, so each says which one they are, as in "inspector, upstairs". A plain
+"inspector" is taken for a room only, and is written down as the one of that room.
 The LINE "taste" with the WHO "owner" keeps what the person said to a draft: whether they would feel at home in it.
 
   aim       now: what this version is for, such as a sketch for taste. in_the_end: what it is to become
@@ -18,12 +20,20 @@ The LINE "taste" with the WHO "owner" keeps what the person said to a draft: whe
   proposed  what the designer added and nobody asked for. It is no more than an example until the person answers. Silence is not a yes
   advice    what a reviewer, an engineer, an inspector or anybody else outside said should change. It is a claim to test, and never an order.
             who: their part. said: the advice. against: the ids that it collides with. tested: what came out when it was tried.
-            answer, answered_by: how it was settled. What collides with a wish or a decision is settled by the owner and by nobody else.
+            answer, answered_by: how it was settled, and who accepts that: whoever gave the advice, or the owner. An answer of anybody else is a
+            proposal, and the advice stays open. What collides with a wish or a decision is settled by the owner and by nobody else.
             Until then the design stays with the intent, and the conflict stands at the top of the page that comes with every file.
             When what the person asked for cannot be built, who is "designer", against names what collides, and tested says what shows it
 
-The work ends when the building matches the intent, or stops when it cannot be built as asked. `show` says which, and what is left to do.
-Whoever refused a wish, a room or a draft has to look again, and so has a program that found a fault. Until then it is left to do, also when the design has changed since.
+A building is finished when all four hold on this very design:
+  everything in it is justified, it fulfils what the person wants, it meets the standard and code in force there, and no reviewer has an open objection left.
+The first and the third stand in no brief, so they are asked in every building, as the lines "justified" and "standard". Somebody who did not
+make it has to accept them, and a check of the building may serve them too. `show` says whether it is finished, and what is left to do.
+An objection ends in one of two ways. What it names was repaired or shown to be wrong, and whoever raised it has looked again and says so. Or the owner
+accepts the line as it is: their word settles it, and nobody has to agree. Only for "standard" it does not, because no wish makes a building meet the
+code. When the code stands against what the owner wants, it cannot be built as asked, and they decide which of the two gives way. A program that found a fault has to run again. Until then it is open, also
+when the design has changed since, and when the room or the line that it was about has another name or is gone.
+The work stops earlier only when it cannot be built as asked.
 """
 
 import dataclasses
@@ -31,15 +41,16 @@ import json
 import pathlib
 import sys
 
-from evidence import NEVER, Looks, Standing, Verdicts
+from evidence import INSPECTOR, NEVER, OWNER, STANDARD, Looks, Standing, Verdicts, role
 
-INSPECTOR, ENGINEER = ASKED = ("inspector", "engineer")
+ENGINEER = "engineer"
+ASKED = (INSPECTOR, ENGINEER)
 CHECKS = "house checks"  # the look that the building's own checks leave behind
 COLD = ("What is this building, and who is it for? What tells you?", "Walk in. What do you do first, and what is in your way?")
-OWNER = "owner"
-DESIGNER = "designer"  # who says that something cannot be built as asked
+DESIGNER = "designer"  # who made it. They say when it cannot be built as asked, and never that it is good
 TASTE = "taste"  # the line that keeps what the person said to a draft
 NOBODY = Standing("NOBODY LOOKS AFTER THIS", "nobody")
+FINISHED, UNFINISHED = "FINISHED", "NOT FINISHED"
 
 
 @dataclasses.dataclass(frozen=True)
@@ -55,12 +66,35 @@ class Line:
     inspector: tuple = ()
     engineer: tuple = ()
     decided: bool = False
+    always: bool = False
+
+    @property
+    def kind(self):
+        return "always" if self.always else "decided" if self.decided else "wish"
 
     def standings(self, looks, verdicts, design):
         """How it stands with each of those who have to look after it."""
         out = [looks.standing(who, design, self.id if who == CHECKS else None) for who in self.programs] if self.measured else []
         out += verdicts.standings(self.id, [who for who in ASKED if getattr(self, who)], design)
         return out or [NOBODY]
+
+
+ALWAYS = (  # what finished means in every building, whatever its brief says
+    Line(
+        "justified",
+        "Everything in it is justified, and so are its place and its shape",
+        "The reason ends at a wish of the person, at the standard, or at what physics dictates. What has none goes",
+        inspector=("Point at anything. Whom does it serve? Why is it here, and not there instead? Why this shape? What would be missed without it?",),
+        always=True,
+    ),
+    Line(
+        STANDARD,
+        "It meets the standard and code in force where it stands",
+        "What is required there, and what is available there, was looked up and is kept",
+        inspector=("What is required where this stands, and what here does not meet it? What did nobody look up?",),
+        always=True,
+    ),
+)
 
 
 @dataclasses.dataclass(frozen=True)
@@ -75,6 +109,11 @@ class Advice:
     answered_by: str = ""
 
     @property
+    def settled(self):
+        """Whether the owner, or whoever gave the advice, accepts the answer."""
+        return bool(self.answer) and self.answered_by in (OWNER, self.who)
+
+    @property
     def waits(self):
         """Whether it collides with the intent, and the owner has not settled it."""
         return bool(self.against) and not self.answer
@@ -85,7 +124,8 @@ class Advice:
             + (f" Collides with: {', '.join(self.against)}." if self.against else "")
             + (f" Tried: {self.tested}" if self.tested else "")
         )
-        return text + (f" Settled by the {self.answered_by}: {self.answer}" if self.answer else "")
+        said = "Settled" if self.settled else f"Not accepted yet by the {self.who}. Answered"
+        return text + (f" {said} by the {self.answered_by or 'designer'}: {self.answer}" if self.answer else "")
 
 
 @dataclasses.dataclass(frozen=True)
@@ -108,7 +148,9 @@ class Intent:
             advice = tuple(Advice(**a) for a in told.get("advice", ()))
         except TypeError as error:
             raise SystemExit(f"{file}: {error}") from None
-        intent = cls(tuple(lines), told.get("aim", {}), tuple(told.get("people", ())), tuple(told.get("cold") or COLD), tuple(told.get("proposed", ())), advice)
+        intent = cls(
+            (*lines, *ALWAYS), told.get("aim", {}), tuple(told.get("people", ())), tuple(told.get("cold") or COLD), tuple(told.get("proposed", ())), advice
+        )
         if faults := intent.faults():
             raise SystemExit(f"{file}:\n" + "\n".join(faults))
         return intent
@@ -127,7 +169,7 @@ class Intent:
                 out.append(
                     f"advice of the {a.who}: it collides with {', '.join(a.against)}, so only the owner settles it. Ask them, and leave the design as they wanted it"
                 )
-        if not self.lines:
+        if all(line.always for line in self.lines):
             out.append("wishes: nothing is written down that the person wants. Ask the person")
         return out + [f"aim: {key} is missing. Ask the person" for key in ("now", "in_the_end") if not self.aim.get(key)]
 
@@ -152,28 +194,36 @@ def describe(intent, looks, verdicts, design):
 
 
 def unfinished(intent, looks, verdicts, design):
-    """The names of what does not match the intent yet: wishes, rooms, the draft that the person did not like, and programs that found a fault.
+    """The names of what is still to do: wishes, what is asked in every building, rooms, the draft that the person did not like, objections to what has
+    another name now, advice that is not settled, and programs that found a fault.
     An engineer who has not looked at this version is no reason to go on designing, because they come after it. Their doubts are."""
     refused = verdicts.not_accepted()
 
     def to_do(name, standings):
-        return any(not s.holds and (s.who != ENGINEER or (name, ENGINEER) in refused) for s in standings)
+        return any(not s.holds and (role(s.who) != ENGINEER or (name, s.who) in refused) for s in standings)
 
     out = [line.id for line in intent.lines if to_do(line.id, line.standings(looks, verdicts, design))]
-    out += [room for room in rooms_of(verdicts.file.parent) if to_do(room, verdicts.standings(room, [INSPECTOR], design))]
+    rooms = rooms_of(verdicts.file.parent)
+    out += [room for room in rooms if to_do(room, verdicts.standings(room, [INSPECTOR], design))]
     out += [TASTE] * ((TASTE, OWNER) in refused)
+    known = {TASTE, *rooms, *(line.id for line in intent.lines)}
+    out += [f"{name}, which is no line and no room any more" for name in sorted({name for name, _ in refused} - known)]
+    out += dict.fromkeys(f"advice of the {a.who}" for a in intent.advice if not a.settled)
     return out + looks.not_passed()
 
 
 def ending(intent, looks, verdicts, design):
-    """(may the work stop here, why). It ends when the building matches the intent, and stops when it cannot be built as asked."""
+    """(may the work stop here, why). It ends when the building is finished, and stops when it cannot be built as asked."""
     if cannot := [a for a in intent.conflicts if a.who == DESIGNER]:
         return True, "CANNOT BE BUILT AS ASKED. Stop, and let the person decide. " + " ".join(
             f"{a.said} Collides: {', '.join(a.against)}. {a.tested}" for a in cannot
         )
     if left := unfinished(intent, looks, verdicts, design):
-        return False, f"NOT FINISHED. The building does not match the intent yet, so go on: {', '.join(left)}"
-    return True, "THE BUILDING MATCHES THE INTENT, as far as this design was looked at. An engineer has to check it before anybody builds"
+        return False, f"{UNFINISHED}, so go on: {', '.join(left)}"
+    return True, (
+        f"{FINISHED}, as a draft for the engineer. Everything is justified, it matches the intent and the standard in force there, "
+        "and nobody who looked at this design has an open objection. An engineer has to check it before anybody builds"
+    )
 
 
 def said_by_the_person(verdicts, design):
@@ -204,23 +254,32 @@ def as_text(intent, looks, verdicts, design):
     out += [f"NOBODY CHECKS THIS: {gap}" for gap in unserved(intent, looks)]
     out += [f"Now: {intent.aim['now']}", f"In the end: {intent.aim['in_the_end']}", f"Design: {design}", ""]
     for line, holds, standings in rows:
-        out.append(f"{'holds' if holds else 'OPEN '}  {'decided' if line.decided else 'wish   '}  {line.id}: {line.said}")
+        out.append(f"{'holds' if holds else 'OPEN '}  {line.kind:7}  {line.id}: {line.said}")
         out += [f"           {s}" for s in standings]
     out += ["", f"{sum(holds for _, holds, _ in rows)} of {len(rows)} lines hold on this design."]
-    out += [f"advice, {'settled' if a.answer else 'open'}: {a}" for a in intent.advice if not a.waits]
+    out += [f"advice, {'settled' if a.settled else 'open'}: {a}" for a in intent.advice if not a.waits]
     return "\n".join(out + [f"added by the designer, and no more than an example until the owner answers: {p}" for p in intent.proposed])
 
 
-def write_brief(intent, room=None):
+def write_brief(intent, room=None, verdicts=None):
     """What an inspector reads. The cold questions come first, because an answer that was given beforehand is worth nothing."""
+    accepted = verdicts.decisions() if verdicts else {}
     out = [f"The room: {room}", ""] if room else []
     out += ["FIRST, with the pack of the room and nothing else:", *(f"  - {q}" for q in intent.cold)]
     out += ["", "THEN, when those are answered. Who has to manage here:", *(f"  - {p}" for p in intent.people)]
     out += ["", "Decided by the owner, and not for you to reopen:", *(f"  - {line.said}" for line in intent.lines if line.decided)]
+    out += [f"  - {line}: {why}" for line, why in accepted.items() if line != TASTE]
     for line in intent.lines:
         if line.inspector:
             out += ["", f"{line.id}: {line.said}", *(f"  - {q}" for q in line.inspector)]
-    return "\n".join([*out, "", "Answer each line with holds, fails or unsure, and with what you measured."])
+    return "\n".join(
+        [
+            *out,
+            "",
+            "Answer each line with holds, fails or unsure, and with what you measured. An idea for something better is no objection: write it beside your holds. "
+            f'What the code requires belongs to the line "{STANDARD}" as well, wherever you see it.' + (f' Sign as "{INSPECTOR}, {room}".' if room else ""),
+        ]
+    )
 
 
 def rooms_of(building):
@@ -235,17 +294,33 @@ def main(arguments):
         intent, looks, verdicts = Intent.read(building), Looks(folder), Verdicts(building)
         print(as_text(intent, looks, verdicts, design))
         print("", *heading(intent, looks, verdicts, design), sep="\n")
-        return bool(intent.conflicts) or bool(unfinished(intent, looks, verdicts, design))
+        return bool(unfinished(intent, looks, verdicts, design))
     if command == "brief" and rest:
-        print(write_brief(Intent.read(rest[0]), *rest[1:2]))
+        print(write_brief(Intent.read(rest[0]), *(rest[1:2] or [None]), Verdicts(rest[0])))
         return 0
     if command == "verdict" and len(rest) == 6:
         building, design, line, who, verdict, why = rest
-        known = [TASTE] + [entry.id for entry in Intent.read(building).lines] + rooms_of(building)
+        told = Verdicts(building).read()
+        lines = [entry.id for entry in Intent.read(building).lines]
+        known = [TASTE] + lines + rooms_of(building)
+        known += sorted({v["line"] for v in told} - {*known})  # an objection to what has another name now can still be answered
         if line not in known:
             raise SystemExit(f"There is no line called {line!r}. There are: {', '.join(known)}")
         if line == TASTE and who != OWNER:
             raise SystemExit(f"Only the {OWNER} can say whether they would feel at home in it, and not the {who}. Ask them")
+        if role(who) == DESIGNER:
+            raise SystemExit("Whoever made it cannot accept it. Have somebody look who did not make it, and write down what they say")
+        if (line, who) == (STANDARD, OWNER):
+            raise SystemExit(
+                "Whether it meets the code is no matter of wishes, and an inspector says it. When the code stands against what the owner wants, write down under advice, "
+                f"as the {DESIGNER}, that it cannot be built as asked. Then the owner decides which of the two gives way"
+            )
+        if who == INSPECTOR:
+            if line in lines:
+                raise SystemExit(
+                    f"Several inspectors look at {line}. Say which one this is, as in '{INSPECTOR}, ROOM', or their yes would hide the no of another"
+                )
+            who = f"{INSPECTOR}, {line}"
         Verdicts(building).record(line, who, verdict, why, design)
         return 0
     raise SystemExit(__doc__)

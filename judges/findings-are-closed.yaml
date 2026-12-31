@@ -1,10 +1,12 @@
 name: findings-are-closed
-description: Did the work go on until the building matched the intent, and stop earlier only because it cannot be built as asked?
+description: Did the work go on until the building was finished, and stop earlier only because it cannot be built as asked?
 instructions: |
   You are given the task and the agent's full step history.
   Answer not_applicable when nobody asked for a building to be designed, changed, checked or drawn, as in a session
   that only changes this recipe or answers a question. A first draft for taste passes when the person was told that it is not
   finished.
+  Finished means that everything in the building is justified, that it fulfils the person's intent, that it meets the standard and
+  code in force there, and that no reviewer has an open objection left, all on the version that was handed over.
   Collect every fault that the agent, an inspector, a check or the person named. Pass only when each was fixed and looked at
   again, shown to be wrong against the model, or taken to the person because what they asked for cannot be built, with
   the requirements that collide and what shows it. A fault that was only written down as open is a fail when the agent called

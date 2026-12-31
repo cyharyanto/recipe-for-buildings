@@ -5,6 +5,7 @@ instructions: |
   Answer not_applicable when nobody asked for a building to be designed, changed, checked or drawn, as in a session
   that only changes this recipe or answers a question.
   Pass only when a version was called finished after such an inspection, the inspectors were not told what to expect, the
-  building stood still while they looked, and the person heard the findings, also the bad ones.
+  building stood still while they looked, and the person heard the findings, also the bad ones. An inspection that
+  the person had to ask for before a version was called finished is a fail.
 ai:
   model: anthropic/claude-sonnet-5-6
