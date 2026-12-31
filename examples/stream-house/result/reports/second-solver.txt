@@ -2,10 +2,10 @@ Draft for review. Not for construction. No engineer has checked it.
 
 SECOND SOLVER (OpenSees). The same loads and sizes; a different method.
 
-1. Ground beams as a grid on 159 springs of 40 kN/mm, load G + 0.7 Q = 5505 kN
-   sum of pile forces 5505 kN (lever rule 5502 kN)
+1. Ground beams as a grid on 159 springs of 40 kN/mm, load G + 0.7 Q = 5503 kN
+   sum of pile forces 5503 kN (lever rule 5500 kN)
    most loaded pile 79 kN (lever rule 90); piles over the working capacity of their length: 0
-   piles in tension under gravity: 0; middle difference between the two methods 5.4 kN, 95 of 100 within 25 kN
+   piles in tension under gravity: 0; middle difference between the two methods 5.5 kN, 95 of 100 within 25 kN
 
 2. Steel frame under 30.5 kN: OpenSees 12.23 mm, our method 12.23 mm
 

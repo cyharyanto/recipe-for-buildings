@@ -151,7 +151,7 @@ MEMBERS AND CONNECTIONS (demand / capacity)
 PILES
   159 concrete piles 350 dia below the ground beams: 148 of 6 m, 10 of 8 m, 1 of 10 m. Lengths chosen for ground half as strong as assumed; a geotechnical report sets them.
   closest to its limit: 66 of 139 kN working; closest to lifting: 12 of 85 kN ultimate.
-  check of the takedown: 4949 kN of own weight put in, 4946 kN arrives at the piles.
+  check of the takedown: 4948 kN of own weight put in, 4945 kN arrives at the piles.
 
 SIDEWAYS (both directions; force along x comes from the sides, along y from street or sea)
   the roof and ceiling as a stiff plate on the walls, pushed a tenth off its middle; the twist is taken by the walls of both directions
@@ -187,7 +187,7 @@ WHAT IF (share of capacity used; above 1.00 is not enough)
   no broken opening (inside pressure 0.2)                  0.47   0.14       6.6       5.2  joist of the balcony 2/170 x 45 LVL at 450 under the drain (0.91)
 
 THE SAME PLAN IN BALI (SNI 1726, SDS 0.8 g; SNI 1727 wind is far weaker than Cairns)
-  weight above the ground slab about 1775 kN. Base shear 284 kN (Cs 0.16, reinforced masonry walls) against 241 kN of earthquake
+  weight above the ground slab about 1774 kN. Base shear 284 kN (Cs 0.16, reinforced masonry walls) against 241 kN of earthquake
   and 376 kN of wind along x at Cairns. Upper storey: 23 kN (Cs 0.23) against 61 kN of wind here; drift 19 mm amplified.
     front terrace                x:     34 kN asked,    328 kN held 
     front terrace                y:     34 kN asked,    259 kN held 

@@ -25,18 +25,18 @@ Battery: 3 towers, 54 kWh usable; what it carries without the grid is in energy.
 
 WATER FROM THE ROOF
 Into the tank: the porch roof 27 m2 and 33% of the front roof 125 m2 = 68 m2 in plan. Tank 8.9 m3.
-Demand: toilets and washing for 8 people, 35 m of drip line May to November. Pool and pond are filled from the mains.
+Demand: toilets and washing for 8 people, 36 m of drip line May to November. Pool and pond are filled from the mains.
 month  rain mm   in m3  need m3 from tank from mains  left
 Jan      388.7    22.6      8.2       8.2        0.0   8.9
 Feb      475.5    27.6      7.4       7.4        0.0   8.9
 Mar      367.4    21.3      8.2       8.2        0.0   8.9
 Apr      178.1    10.3      7.9       7.9        0.0   8.9
 May       81.0     4.7      9.8       9.8        0.0   3.8
-Jun       42.6     2.5      9.5       6.3        3.3   0.0
+Jun       42.6     2.5      9.5       6.2        3.3   0.0
 Jul       35.5     2.1      9.8       2.1        7.8   0.0
 Aug       26.6     1.5      9.8       1.5        8.3   0.0
 Sep       28.4     1.6      9.5       1.6        7.9   0.0
-Oct       63.4     3.7      9.8       3.7        6.1   0.0
+Oct       63.4     3.7      9.8       3.7        6.2   0.0
 Nov       85.1     4.9      9.5       4.9        4.6   0.0
 Dec      185.9    10.8      8.2       8.2        0.0   2.6
 

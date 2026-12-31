@@ -10,7 +10,7 @@
  {"things": "Batten \\d+", "shape": "A strip that is wide enough for every screw of the roof sheet to meet it."},
  {"things": "Tie-down rod, .*", "shape": "A thin round bar through the middle of the wall: it is only pulled."},
  {"things": "Steel (post|stool|core) .*", "shape": "Narrow enough to be lost in the wall or in the timber, and of steel, because so little of it holds so much."},
- {"things": "WS .*", "shape": "Round and smooth inside, so that it rinses itself with little water, and turned in two halves where it can be, because waste blocks in a sharp corner."},
+ {"things": "WS .*", "shape": "Round and smooth inside, so that it rinses itself with little water. The drawings show its axis; the sheets of the drains ask for every turn to be made of two bends of 45 degrees, because waste blocks in a sharp corner."},
  {"things": "SW drain of the condensate .*|Condensate, .*", "shape": "A thin round pipe that falls all the way: drops need no more."},
  {"things": "SW .*", "shape": "Round: it carries the most for its width, and is sold so."},
  {"things": "DP .*", "shape": "Round and upright: it carries the most for its width. It is wide enough to take the water of a blocked neighbour too."},

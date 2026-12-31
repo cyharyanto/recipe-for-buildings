@@ -326,10 +326,11 @@ def waste_plans(m, mark, no):
         plan_sheet(
             f"H-{no + k:02d}", "Waste water and vents", (k, half), mark, m, ("WS", "VT", "RM"), extra,
             lines=[
+                "Drains are drawn by their axes. Make every turn, and the foot of every drop, of two bends of 45 degrees and never of one of 90: waste blocks in a sharp corner.",
                 "Waste falls 1:60 or more to the shaft. A trap at every fixture (brown dot).",
                 "Vents go up through the roof; see the riser scheme.",
                 "Upper bath: its stack runs down in the boxed corner to the trunk under the kitchen.",
-                "Condensate of the cooling units runs to a trap; the dryer into the washer standpipe.",
+                "Condensate of the cooling units has its trap at the unit, see the sheets of the cooling; the dryer drains into the washer standpipe.",
             ],
         )  # fmt: skip
 

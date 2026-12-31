@@ -72,25 +72,37 @@
    "id": "pool-to-the-sea",
    "said": "It may have a swimming pool that faces the sea.",
    "understood": "From the water one looks to the sea.",
-   "why": "The sea is behind the plot"
+   "why": "The sea is behind the plot",
+   "inspector": [
+    "Get into the water. What do you see from there, and what stands between you and the sea?"
+   ]
   },
   {
    "id": "dining-half-outside",
    "said": "It may have a dining place that is half outside.",
    "understood": "A roof, no walls towards the garden, the water and the sea. The picture has twelve chairs.",
-   "why": "In the tropics the best room has a roof and no walls"
+   "why": "In the tropics the best room has a roof and no walls",
+   "inspector": [
+    "Sit down at the long table. What is around you, and what is above you?"
+   ]
   },
   {
    "id": "tropical",
    "said": "It must be in a tropical setting.",
    "understood": "Wide eaves, shade, moving air, much rain, salt in the wind, plants that grow by themselves.",
-   "why": "The place is by a warm sea"
+   "why": "The place is by a warm sea",
+   "inspector": [
+    "What here would be wrong in a cold, dry country, and what is missing for a hot, wet one?"
+   ]
   },
   {
    "id": "like-the-picture-made-proper",
    "said": "Here is a picture of what I have in mind, but made proper. A second picture is more representative, but its stream is reversed, because the back of the house is lower. A third one is perhaps a bit too extreme. It has the vibe, but not more.",
    "understood": "The third picture gives the feeling: a terraced house that steps down with the water, low hipped roofs in grey, pale stone and timber, a small roof over the gate. Its slope is steeper than meant. The second gives the arrangement: a court with a tree, the pool across the back, then lawn, hedge and fence, and green coast down to a beach. What the pictures leave out or get wrong is worked out, such as the cars and the ways without steps.",
-   "why": "The picture is painted. Nobody can build from it"
+   "why": "The picture is painted. Nobody can build from it",
+   "inspector": [
+    "Lay the pictures that the owner brought beside it. What of them is here, and what was made proper?"
+   ]
   },
   {
    "id": "easy-to-walk",
@@ -117,7 +129,10 @@
    "id": "fits-several-places",
    "said": "Make it closer to northern Queensland, like Cairns. The same design can be for Indonesia, Darwin, Bali or Malaysia. The primary aim is to show what the recipe can do.",
    "understood": "One plan, drawn for Cairns first. What a place decides stands in one file for each place: wind, earthquake, fish, fences, how one builds there.",
-   "why": "What is right in one place is not in another"
+   "why": "What is right in one place is not in another",
+   "inspector": [
+    "Take it to one of the other places. What has to change there before it may stand, and who has worked that out?"
+   ]
   },
   {
    "id": "sizes-that-exist",
@@ -246,19 +261,28 @@
    "id": "plot",
    "said": "A block of about a quarter acre, roughly 20 x 50 m. The front faces a quiet street in a neighbourhood, the back faces the sea.",
    "understood": "20 x 50 m, the short sides to the street and to the sea",
-   "why": "It is what the family has"
+   "why": "It is what the family has",
+   "inspector": [
+    "What reaches over a boundary, and what faces the wrong side?"
+   ]
   },
   {
    "id": "coastal-strip",
    "said": "The strip of 100 m from the highest sea level lies outside the property. The boundary is already at that distance.",
    "understood": "All of the plot can be used. Between the back boundary and the sea lie 100 m that belong to somebody else and may be open to everybody.",
-   "why": "The rule for the coast is kept by the plot itself"
+   "why": "The rule for the coast is kept by the plot itself",
+   "inspector": [
+    "What stands or leads beyond the boundary at the back?"
+   ]
   },
   {
    "id": "water-unseen-from-the-table",
    "said": "There is no need to see the water while sitting at the dining table.",
    "understood": "The pond stays at its level, 1.10 m below the floor of the dining place. One sees it from the edge of the terrace, from the trail and from the swimming pool. To raise it would have put a stone edge as high as a knee beside the trail.",
-   "why": "The trail beside the water stays natural"
+   "why": "The trail beside the water stays natural",
+   "inspector": [
+    "Sit down at the table. What was given up only so that one sees the water from there?"
+   ]
   },
   {
    "id": "a-place-to-lie-at-the-pool",
