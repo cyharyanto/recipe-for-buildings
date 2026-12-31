@@ -43,6 +43,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 WISHES = {w["id"]: w for w in json.load(open(os.path.join(HERE, "brief.json")))["wishes"]}
 WISHES |= {w["id"]: w for w in json.load(open(os.path.join(HERE, "brief.json")))["decided"]}
 QUESTIONS = json.load(open(os.path.join(HERE, "why", "what-if.json")))
+SHAPES = [(re.compile(q["things"]), q["shape"]) for q in json.load(open(os.path.join(HERE, "why", "shapes.json")))]  # what a whole kind of things shares
 TOUCH = 0.006  # metres
 NEEDS_CHOICE = ("design", "owner")
 
@@ -50,7 +51,7 @@ NEEDS_CHOICE = ("design", "owner")
 def reasons():
     """[entry], each with its file, as the trades wrote them"""
     out = []
-    for path in sorted(set(glob.glob(os.path.join(HERE, "why", "*.json"))) - {os.path.join(HERE, "why", "what-if.json")}):
+    for path in sorted(set(glob.glob(os.path.join(HERE, "why", "*.json"))) - {os.path.join(HERE, "why", n) for n in ("what-if.json", "shapes.json")}):
         for k, e in enumerate(json.load(open(path))):
             out.append(dict(e, home=f"{os.path.basename(path)} {k + 1}", match=re.compile(e["thing"])))
     return out
@@ -117,6 +118,25 @@ def own(pattern, hit):
     return pattern
 
 
+def elsewhere(e, hit):
+    """Why a thing that follows from another one cannot stand somewhere else: what is measured of its place says it"""
+    out, name = [], lambda q: re.sub(r"\\(.)", r"\1", own(q, hit)).replace("[.]d+", "").replace("|", " or ")
+    for claim in e.get("true", []):
+        if "touches" in claim:
+            out.append(f"It has to touch {name(claim['touches'])}")
+        elif "within" in claim:
+            out.append(f"It has to stay within {claim['within'] * 1000:.0f} mm of {name(claim['of'])}")
+        elif "clear" in claim:
+            out.append(f"It has to stay {claim['clear']} m clear of {name(claim['of'])}")
+        elif "height" in claim:
+            out.append(f"It has to begin {claim['height'][0]} to {claim['height'][1]} m above the floor")
+        elif "in" in claim:
+            out.append(f"It belongs in {name(claim['in'])}")
+        elif "joins" in claim:
+            out.append(f"It has to reach {' and '.join(map(name, claim['joins']))}")
+    return out
+
+
 def untrue(t, k, e, hit):
     """What the reason claims of the place, and the model does not show"""
     bad = []
@@ -162,6 +182,13 @@ def ask(t):
             continue
         e, hit = fits[0]
         used[e["home"]] += 1
+        e = dict(e, place=elsewhere(e, hit))
+        if not e.get("shape"):
+            e["shape"] = next((shape for things, shape in SHAPES if things.fullmatch(n)), "")
+        if not e["shape"]:
+            faults.append((n, "nobody says why it has this shape"))
+        if not (e.get("instead") or e["place"]):
+            faults.append((n, "nobody says why it does not stand somewhere else"))
         targets = []
         for goal in e["for"]:
             kind, _, name = goal.partition(":")
@@ -222,6 +249,8 @@ def tell(t, answers, k):
             print(f"  {asks:22} {e[word]}")
     for place, no in e.get("instead", []):
         print(f"  Why not {place}?  {no}")
+    for so in [] if e.get("instead") else e["place"]:
+        print(f"  Why not elsewhere?     {so}")
     for word, answer in e.get("what_if", {}).items():
         print(f"  {QUESTIONS.get(word, {}).get('asks', word)}  {answer}")
     print(f"  Who decided?           {e['by']}")
@@ -264,10 +293,14 @@ def planted(data):
         far = any(n == t.names[k] and (n, b) not in before for n, b in ask(t)[1])
         print("noticed" if far else "MISSED ", "a socket three metres from what it serves")
         ok &= far
+    kept, SHAPES[:] = SHAPES[:], []
+    plain = any("why it has this shape" in b for _, b in ask(Things(data))[1])
+    SHAPES[:] = kept
+    print("noticed" if plain else "MISSED ", "a pipe whose shape nobody explains")
     told_ = [dict(e, what_if=dict(e["what_if"], **{"power-out": "On the battery."})) for e in reasons() if "[CK1]" in e["thing"].replace("\\", "")]
     wrong = bool(told_) and bool(in_a_power_cut(told_))
     print("noticed" if wrong else "MISSED ", "a cooktop that says it runs on the battery")
-    return ok and wrong
+    return ok and wrong and plain
 
 
 if __name__ == "__main__":

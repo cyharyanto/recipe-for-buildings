@@ -262,8 +262,36 @@ _l.new(_p.outputs[0], _s.inputs["Vector"])
 _l.new(_s.outputs[0], _r.inputs[0])
 _l.new(_r.outputs[0], _n["Principled BSDF"].inputs["Alpha"])
 M["Falling water"] = falling
-THREAD = mat("thread of water", (0.80, 0.88, 0.90), rough=0.25)
-THREAD.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.55
+
+
+def veil():
+    """Water as it falls: a clear skin with fine white streaks along the way it falls, and open where the skin has torn"""
+    m = mat("veil of water", (0.82, 0.89, 0.92), rough=0.12)
+    n, link = m.node_tree.nodes, m.node_tree.links.new
+    place, total = n.new("ShaderNodeTexCoord"), None
+    for scale, detail, part in (((150, 0, 3.0), 3, 0.62), ((19, 0, 1.1), 2, 0.55)):  # streaks as thin as a straw, in strands as wide as a hand
+        turn, noise, by = n.new("ShaderNodeMapping"), n.new("ShaderNodeTexNoise"), n.new("ShaderNodeMath")
+        turn.inputs["Scale"].default_value, noise.inputs["Scale"].default_value, noise.inputs["Detail"].default_value = scale, 1.0, detail
+        by.operation, by.inputs[1].default_value = "MULTIPLY", part
+        link(place.outputs["Object"], turn.inputs[0])
+        link(turn.outputs[0], noise.inputs["Vector"])
+        link(noise.outputs[0], by.inputs[0])
+        if total:
+            add = n.new("ShaderNodeMath")
+            link(total.outputs[0], add.inputs[0])
+            link(by.outputs[0], add.inputs[1])
+            by = add
+        total = by
+    seen = n.new("ShaderNodeMapRange")
+    for k, v in (("From Min", 0.53), ("From Max", 0.80), ("To Min", 0.03), ("To Max", 0.62)):
+        seen.inputs[k].default_value = v
+    link(total.outputs[0], seen.inputs[0])
+    link(seen.outputs[0], n["Principled BSDF"].inputs["Alpha"])
+    return m
+
+
+DROP = mat("drops and foam", (0.78, 0.84, 0.86), rough=0.12)
+DROP.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.55
 GREEN, DEEPGREEN, LIME, YOUNG = (
     leafy("leaf", (0.075, 0.165, 0.028)),
     leafy("deep leaf", (0.035, 0.095, 0.022)),
@@ -371,8 +399,8 @@ for part, tag, material, me in read(SRC):
         xs, ys, zs = ([v.co[i] for v in me.vertices] for i in range(3))
         FALLS.append((min(xs), max(xs), min(ys), min(zs) + 0.02, max(zs)))
         continue
-    if part.startswith(("Shelf of pool", "Bed of pool", "Stone of fall")):
-        continue  # the shelves are built in steps, and pebbles lie on them as a slope: see bottom()
+    if part.startswith(("Shelf of pool", "Bed of pool")):
+        continue  # the shelves are built in steps, and pebbles lie on them as a slope: see bottom(). The stone of a fall stays: one sees it through the water
     o = bpy.data.objects.new(part, me)
     o["built"] = True  # and not grown: a name is no proof, Blender shortens it
     me.materials.clear()
@@ -903,31 +931,58 @@ def fish(seed, back, side):
     return mesh("fish", v, f, [mat("back", back, rough=0.3), mat("side", side, rough=0.2)], w)
 
 
+G_ = 1.618034
+ICO = [
+    (-1, G_, 0),
+    (1, G_, 0),
+    (-1, -G_, 0),
+    (1, -G_, 0),
+    (0, -1, G_),
+    (0, 1, G_),
+    (0, -1, -G_),
+    (0, 1, -G_),
+    (G_, 0, -1),
+    (G_, 0, 1),
+    (-G_, 0, -1),
+    (-G_, 0, 1),
+]
+ICO_FACES = [(0, 11, 5), (0, 5, 1), (0, 1, 7), (0, 7, 10), (0, 10, 11), (1, 5, 9), (5, 11, 4), (11, 10, 2), (10, 7, 6), (7, 1, 8)]
+ICO_FACES += [(3, 9, 4), (3, 4, 2), (3, 2, 6), (3, 6, 8), (3, 8, 9), (4, 9, 5), (2, 4, 11), (6, 2, 10), (8, 6, 7), (9, 8, 1)]
+
+
 def threads():
-    """Falling water: many thin threads that leave the stone with a little speed, bend down as anything does that falls, and break into foam"""
-    v, f = [], []
+    """Falling water: two thin skins that leave the stone with a little speed and bend down as anything does that falls, drops that have left them,
+    and the foam where they land"""
+    ball = [(x * s, y * s, z * s) for s in (1 / math.sqrt(1 + 1.618**2),) for x, y, z in ICO]
+    v, f, w = [], [], []
+
+    def drop(x, y, z, r, flat=1.0):
+        k = len(v)
+        v.extend((x + r * a, y + r * b, z + r * c * flat) for a, b, c in ball)
+        f.extend([k + q for q in face] for face in ICO_FACES)
+        w.extend([1] * len(ICO_FACES))
+
     for a, b, y, foot, lip in FALLS:
-        x = a
-        while x < b:
-            wide = random.choice((0.006, 0.010, 0.016, 0.028, 0.045)) * random.uniform(0.7, 1.3)
-            speed, end = random.uniform(0.18, 0.46), foot + random.choice((0, 0, 0, 0.05, 0.12)) * random.random()
-            n, down, k0 = 9, lip - end, len(v)
-            for i in range(n + 1):
-                s = (i / n) ** 0.7
-                fall, w = down * s * s, wide * (1 - 0.35 * s)
-                out = y - 0.05 + speed * math.sqrt(2 * fall / 9.81) + 0.05 * min(1, i / 1.5)
-                sway = 0.004 * math.sin(9 * s + x * 90)
-                v += [(x + wide / 2 - w / 2 + sway, out, lip - fall), (x + wide / 2 + w / 2 + sway, out + 0.004, lip - fall)]
-            f += [[k0 + 2 * i, k0 + 2 * i + 1, k0 + 2 * i + 3, k0 + 2 * i + 2] for i in range(n)]
-            x += wide + random.choice((0.001, 0.003, 0.004, 0.02))
-        for _ in range(int((b - a) * 90)):  # foam where it lands
-            cx, cy, r, k0 = random.uniform(a - 0.05, b + 0.05), y + 0.10 + abs(random.gauss(0, 0.07)), random.uniform(0.006, 0.035), len(v)
-            v += [
-                (cx + r * math.cos(q) * random.uniform(0.7, 1.2), cy + r * math.sin(q) * random.uniform(0.7, 1.2), foot + 0.004 + random.random() * 0.006)
-                for q in np.linspace(0, 5.6, 9)
-            ]
-            f.append(list(range(k0, k0 + 9)))
-    col.objects.link(bpy.data.objects.new("threads", mesh("threads", v, f, [THREAD])))
+        down, columns, rows = lip - foot, max(8, int((b - a) / 0.02)), 14
+        lands = lambda speed, fall: y - 0.035 + speed * math.sqrt(2 * fall / 9.81)
+        for speed in (0.26, 0.36):
+            wave, k0 = [random.uniform(0, 6.28) for _ in range(3)], len(v)
+            for c in range(columns + 1):
+                x = a + (b - a) * c / columns
+                own = speed + 0.030 * math.sin(7 * x + wave[0]) + 0.018 * math.sin(19 * x + wave[1]) + 0.010 * math.sin(47 * x + wave[2])
+                v += [(x, lands(own, down * (r / rows) ** 1.6) + 0.045 * min(1, r / 2), lip + 0.004 - down * (r / rows) ** 1.6) for r in range(rows + 1)]
+            f += [[k0 + c * (rows + 1) + r + q for q in (0, 1, rows + 2, rows + 1)] for c in range(columns) for r in range(rows)]
+            w += [0] * (columns * rows)
+        there = lands(0.31, down) + 0.045
+        for _ in range(int((b - a) * 170)):
+            fall = down * random.random() ** 0.6
+            drop(random.uniform(a, b), lands(random.uniform(0.22, 0.44), fall) + 0.045, lip - fall, random.uniform(0.0012, 0.0032))
+        for _ in range(int((b - a) * 150)):  # what splashes up
+            drop(random.uniform(a, b), there + random.gauss(0, 0.05), foot + abs(random.gauss(0, 0.03)), random.uniform(0.0012, 0.0035))
+        for _ in range(int((b - a) * 420)):  # foam, close together where the water lands and lost a hand's width further
+            drop(random.uniform(a - 0.03, b + 0.03), there + random.gauss(0.03, 0.055), foot, random.uniform(0.002, 0.008), 0.45)
+    me = mesh("threads", v, f, [veil(), DROP], w)
+    col.objects.link(bpy.data.objects.new("threads", me))
 
 
 def life():

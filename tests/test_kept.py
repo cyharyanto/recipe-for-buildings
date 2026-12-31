@@ -158,6 +158,29 @@ def test_what_cannot_be_followed_is_always_asked():
             assert why in json.loads((at.parent / "out/kept/a-step.json").read_text())["beyond"], program
 
 
+def test_a_program_that_is_started_as_a_module():
+    with tempfile.TemporaryDirectory() as d:
+        at = pathlib.Path(d).resolve() / "building"
+        (at / "parts").mkdir(parents=True)
+        (at / "parts/__init__.py").write_text("")
+        (at / "parts/sums.py").write_text("LARGE = 1\n")
+        whole = "import sys, parts.sums\nprint(sys.argv[1:], parts.sums.LARGE, sys.modules['__main__'].__spec__.name)"
+        (at / "parts/calc.py").write_text(whole)
+
+        def asked():
+            build = Build(at, at.parent / "out", [support.SCRIPTS], keep=True)
+            with contextlib.redirect_stdout(io.StringIO()) as said:
+                build.run(Step.of("a step", "-m", "parts.calc", "7"))
+            return not build.kept, said.getvalue()
+
+        first, said = asked()
+        assert first and "['7'] 1 parts.calc" in said, f"it was not run as python -m runs it: {said}"
+        assert not asked()[0], "nothing changed, and it was asked again"
+        for file, text in (("parts/sums.py", "LARGE = 2222\n"), ("parts/calc.py", whole + "\n")):
+            (at / file).write_text(text)
+            assert asked()[0], f"{file} changed, and the old answer was kept"
+
+
 def test_a_failure_is_never_kept():
     with workshop("raise SystemExit('a finding')") as (_, asked):
         for _ in range(2):

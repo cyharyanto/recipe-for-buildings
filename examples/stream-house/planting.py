@@ -98,6 +98,10 @@ BEDS = [  # name, x0, x1, y0, y1, how many of each kind on 10 m2
     ("along the neighbour at the pool", 0, 0.8, 43.0, 48.2, {"ginger": 10, "cordyline": 16, "flax lily": 22}),
     ("at the end of the garden", 0, 13.4, 48.2, 49.1, {"morning glory": 14, "flax lily": 20, "mat rush": 5}),
 ]
+# Whoever swims looks over this bed at the sea, with the eyes a hand's width above the water. Rushes and flax lilies stood in the way, until somebody
+# asked what one sees from the water. Their places stay, so that no other plant in the garden moves, and in all of them lies goat's foot
+BEFORE_THE_SEA, LIES_FLAT = "at the end of the garden", "morning glory"
+EYES = 0.25  # metres above the water, of somebody who swims. Assumed
 
 
 def flat(part):
@@ -145,7 +149,7 @@ def plants(model, seed=5):
                 raise SystemExit(f"planting.py: {kind} at {x}, {y} does not stand in soil. Choose another place for it in AT.")
             out.append((kind, x, y, round(KINDS[kind][2] * r.uniform(0.92, 1.08), 2), round(r.uniform(0, 6.28), 2)))
             stand.append((x, y, 0.35))
-    for _name, x0, x1, y0, y1, mix in BEDS:
+    for name, x0, x1, y0, y1, mix in BEDS:
         bed = soil.intersection(box(x0, y0, x1, y1)).difference(P.trail_beds())  # that one has its own plants: BESIDE
         inside, edge = prep(bed), bed.boundary
         for kind in sorted(mix, key=lambda k: -KINDS[k][3]):
@@ -163,7 +167,8 @@ def plants(model, seed=5):
                     continue  # it would hang over the way, or grow against a wall
                 if high > 0.3 and trail.distance(q) < wide * 0.4:
                     continue  # on the trail nothing hangs into a face or hides the next step
-                out.append((kind, round(x, 3), round(y, 3), round(high * r.uniform(0.78, 1.12), 2), round(r.uniform(0, 6.28), 2)))
+                grows = LIES_FLAT if name == BEFORE_THE_SEA else kind
+                out.append((grows, round(x, 3), round(y, 3), round(KINDS[grows][2] * r.uniform(0.78, 1.12), 2), round(r.uniform(0, 6.28), 2)))
                 stand.append((x, y, wide * 0.42))
                 want -= 1
     return out + beside_the_path(soil, walls, stand, r) + at_the_water(soil, trail, r)
@@ -308,6 +313,18 @@ def in_the_way(all_plants):
     return [(k, x, y, round(far(x, y), 2)) for k, x, y, high, _ in all_plants if high > 0.3 and far(x, y) < reach(k, high)]
 
 
+def before_the_sea(model, all_plants):
+    """Plants that hide the sea from whoever swims: between the pool and the end of the garden, and higher than their eyes"""
+    water = next(p for p in model["parts"] if p["name"] == "Swimming pool, water")
+    x0, _, x1, y1 = flat(water).bounds
+    eyes = max(q[2] + max(0.0, water["vec"][2]) for q in water["outline"]) + EYES
+    ground = lambda x, y: max(
+        (max(q[2] + max(0.0, p["vec"][2]) for q in p["outline"]) for p in model["parts"] if p["material"] == "Soil" and flat(p).contains(Point(x, y))),
+        default=P.land(y),
+    )
+    return [(k, x, y) for k, x, y, high, _ in all_plants if y > y1 and x0 < x < x1 and ground(x, y) + high > eyes]
+
+
 BARE = 1.2  # metres: so far one walks along the path at most with no green between it and the wall. The seat is its own reason
 
 
@@ -340,20 +357,25 @@ def main():
         missed |= not reeds
         gone = bare_stretches([q for q in got if not 36.0 < q[2] < 38.0])
         print("noticed" if gone else "MISSED", "  nothing grows beside two metres of the path")
-        return missed or not ok or not gone
+        rushes = before_the_sea(model, [*got, ("mat rush", 6.0, 48.6, 0.8, 0.0)])
+        print("noticed" if rushes else "MISSED", "  a rush stands between the pool and the sea")
+        return missed or not ok or not gone or not rushes
     bad, hang, bare = climbable(got, fences), in_the_way(got) + [(*q, 0.0) for q in through_the_bridge(got)], bare_stretches(got)
+    hidden = before_the_sea(model, got)
     for k, about in KINDS.items():
         if n := sum(q[0] == k for q in got):
             print(f"{n:5} {about[1]:26} {about[0]}")
     print(*(f"{k} at {x}, {y}: {far} m beside the path, and its leaves stand in it" for k, x, y, far in hang), sep="\n")
+    print(*(f"{k} at {x}, {y}: hides the sea from whoever swims" for k, x, y in hidden), sep="\n")
     print(*(f"the path runs beside a bare wall from y {a} to {b}" for a, b in bare), sep="\n")
     print(
-        f"=> {len(got)} plants; {len(bad)} that a child could climb near a fence to the water; {len(hang)} in the way; {len(bare)} bare stretches along the path",
+        f"=> {len(got)} plants; {len(bad)} that a child could climb near a fence to the water; {len(hang)} in the way; {len(bare)} bare stretches along the path; "
+        f"{len(hidden)} between a swimmer and the sea",
         bad or "",
     )
     if len(sys.argv) > 2:
         json.dump(got, open(sys.argv[2], "w"))
-    return bool(bad or hang or bare)
+    return bool(bad or hang or bare or hidden)
 
 
 if __name__ == "__main__":

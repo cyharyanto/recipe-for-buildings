@@ -29,7 +29,7 @@ WIDE, HIGH, BAND, GAP = 420, 297, 28.2, 3.0  # A3; the band below the pictures, 
 DPI = 200
 WALLS = unary_union([box(w.a, w.lo, w.b, w.lo + w.t) if w.way == "x" else box(w.lo, w.a, w.lo + w.t, w.b) for w in P.WALLS])
 PAPER, INK, GREY = (247, 244, 238), "#2c2a27", "#8a857c"
-NOTE = "Rendered from the model that these drawings are cut from. Furniture and light are one example. Draft, not for construction."
+NOTE = "Rendered from the model that these drawings are cut from. Furniture and light are one example; books, towels, food and toys are in the pictures only. Draft, not for construction."
 
 
 def font(size):

@@ -82,7 +82,7 @@ class Home(Build):
         self.gate()
 
     def quick(self):
-        """What a change is asked before every merge. All questions take about twenty minutes and are asked by whoever changes the design; here the page
+        """What a change is asked before every merge. All questions take about half an hour and are asked by whoever changes the design; here the page
         that they left has to be about this very design, and the questions that need seconds are asked again"""
         self.run(*(Step.of(f"home as solids, {use}", "house.py", model, use) for use, model in self.models.items()))
         self.design = fingerprint(HERE / "project.json", *self.models.values())

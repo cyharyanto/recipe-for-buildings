@@ -19,6 +19,7 @@ import sys
 import numpy as np
 import evidence
 import plan as P
+from revision import REVISION
 import sheet
 import sheets_forces
 import sheets_rebar
@@ -1349,8 +1350,7 @@ def main(source, out, planted=False):
         mark="DRAFT, NOT FINISHED",
         limit="NOT FOR CONSTRUCTION",
         checked="Not checked by an engineer",
-        rev="4",
-        date="30-12-2026",
+        **REVISION,
     )
     m, r = make(json.loads(pathlib.Path(source).read_text()))
     if planted:  # a label too small to read: the check of the text size has to say so

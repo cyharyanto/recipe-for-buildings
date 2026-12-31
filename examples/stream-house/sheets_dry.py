@@ -23,6 +23,7 @@ import dry
 import dry_checks as C
 import evidence
 import plan as P
+from revision import REVISION
 import sheet
 from sheet import BLUE, BROWN, GREEN, GREY, INK, RED
 from sheets_kit import BODY, HALVES, Model, Plan, head, new, notes, shadow, table
@@ -1253,8 +1254,7 @@ if __name__ == "__main__":
         mark="DRAFT, NOT FINISHED",
         limit="NOT FOR CONSTRUCTION",
         checked="Not checked by an engineer",
-        rev="4",
-        date="30-12-2026",
+        **REVISION,
     )
     data_ = json.loads(pathlib.Path(sys.argv[1]).read_text())
     mark_ = mark_of_model(data_)

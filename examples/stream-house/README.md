@@ -2,7 +2,7 @@
 
 One home for a family of several generations, on a quarter acre of 20 x 50 m between a quiet street and the sea. It is drawn for the coast of northern Queensland, and meant to be moved to other tropical coasts.
 
-![The home in the morning, seen over its pond](result/pictures/cover.jpg)
+![The home in the morning, seen over its pond](result/cover.jpg)
 
 **This is an example of a large home, with every trade drawn.** Beside it stand [the twin house](../twin-house/README.md), steered step by step, and [the skylight house](../skylight-house/README.md), steered little, both for small plots in Indonesia. Nothing in any of them is a rule for another building.
 
@@ -26,12 +26,11 @@ They looked at pictures while it grew, and most of what is good in it began with
 
 ## The files
 
-`python3 build.py check` calculates the home and asks everything that is asked of it, in about twenty minutes. `build.py trial` plants faults and tells which checks notice, `build.py more` runs a second solver, and `build.py files` makes the models, the drawings and the workbook, and only when the gate holds. The drawings need `pypdf` as well, see `requirements.txt`.
+`python3 build.py check` calculates the home and asks everything that is asked of it, in about half an hour. `build.py trial` plants faults and tells which checks notice, `build.py more` runs a second solver, and `build.py files` makes the models, the drawings and the workbook, and only when the gate holds. The drawings need `pypdf` as well, see `requirements.txt`.
 
 | File in `result/` | What it holds |
 |---|---|
 | `drawings.pdf` | a walk through the home in pictures, then every trade: plans, sections, details 1:5, garden, ways, what was measured, structure with all bars, water, power, cooling and costs |
-| `pictures/` | some of the pictures, made with Blender from the same model |
 | `quantities.xlsx` | every part counted once, prices with their source, fifty years of upkeep |
 | `stream-house.json` | the solids as data, for programs |
 | `stream-house.skp` | the same for SketchUp 2017 and newer, made of named components on layers. `to_blender.py` turns it into a file for Blender |
@@ -44,6 +43,7 @@ They looked at pictures while it grew, and most of what is good in it began with
 - **The pond is open,** because its owner does not want many fences around the home. Only the pool has glass and gates. Queensland leaves ornamental ponds out of its pool laws, as long as nobody swims in them. A small child who is outside needs somebody with them.
 - **The pond gets warm.** On a still, humid day in January a rough model gives about 34 °C. A hatchery has to say which fish bear that, and how many.
 - **An apartment may count as a second dwelling.** The council has to say.
+- **It is drawn and calculated for Cairns only.** For Darwin, Bali and Malaysia there are a few notes and no calculation. The plan may fit there; wind, earthquake, rules and prices have to be asked again.
 - **The roof covers 49.8 % of the plot,** and 50 % is the limit that was assumed. The two cars stand in the open behind their gate, because a roof there would come too near to the street.
 - **On soft ground the piles are at 95 %** of what they hold, with half of the assumed strength of the soil.
 - **Daylight in the kitchen** is half of what a handbook asks for such a room. The lamps are enough.
@@ -59,6 +59,8 @@ They looked at pictures while it grew, and most of what is good in it began with
 - The energy rating. A new home in Queensland needs seven stars, and 60 of 100 points for the whole home. Nobody has calculated either. Walls, glass and roof may have to change for it.
 - The system against termites, with its lasting notice in the meter box, and whether the council names the place for bushfire.
 - Whether the council follows a newer code for setbacks than the one that was measured against.
+- Where the rain may go in the end. The overflow of the pond and the drains of the walls end half a metre inside the lower boundary.
+- The official levels of flood, storm surge and tsunami, and that of the sewer.
 
 ## What waits for the owner
 

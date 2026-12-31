@@ -7912,7 +7912,13 @@
   ],
   "why": "Water off the floor; two, far apart, so that nobody is held by suction.",
   "here": "In the floor, about 1.8 m apart.",
-  "by": "rule"
+  "by": "rule",
+  "instead": [
+   [
+    "one drain in the middle",
+    "whoever lies on it is held by its suction, because no second one gives way"
+   ]
+  ]
  },
  {
   "thing": "Skimmer of the pool \\d",

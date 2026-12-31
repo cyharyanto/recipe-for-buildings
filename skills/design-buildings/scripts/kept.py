@@ -2,6 +2,7 @@
 """Runs a program and writes down what its answer stands on, so that it is asked again only when some of that has changed.
 
   python3 kept.py RECORD.json PROGRAM.py ARGUMENTS...
+  python3 kept.py RECORD.json -m MODULE ARGUMENTS...
 
 Nobody has to say what a program reads, because what is said can be wrong. It is watched: every file that it opens or only looks at, every
 folder that it lists or imports from, and every setting of the environment that it asks for. Its answer holds as long as all of these are
@@ -294,12 +295,16 @@ def main():
     if os.path.exists(file):
         os.remove(file)
     stands_on = python()
-    sys.argv = [program, *more]
-    sys.path[0] = os.path.dirname(os.path.abspath(program))
+    module = more.pop(0) if program == "-m" else None
+    sys.argv = [module or program, *more]
+    sys.path[0] = os.getcwd() if module else os.path.dirname(os.path.abspath(program))
     watch = Watch()
     atexit.register(lambda: _write(file, dict(watch.record(), python=stands_on)))  # the first to be registered is the last to run
     watch.begin()
-    runpy.run_path(program, run_name="__main__")
+    if module:
+        runpy.run_module(module, run_name="__main__", alter_sys=True)
+    else:
+        runpy.run_path(program, run_name="__main__")
 
 
 if __name__ == "__main__":

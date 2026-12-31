@@ -23,12 +23,13 @@ import numpy as np
 import read_model
 import sheet
 import shapely
+from revision import REVISION
 from shapely.geometry import Polygon, box
 from sheet import BLUE, GREY, INK, RED, Sheet  # noqa: F401  BLUE and RED are passed on to the sheet modules
 
 HERE = pathlib.Path(__file__).resolve().parent
 DPI = 500
-PHOTO = HERE / "result/pictures/cover.jpg"  # none: the cover goes without
+PHOTO = HERE / "result/cover.jpg"  # none: the cover goes without
 X, Y, Z = (1, 0, 0), (0, 1, 0), (0, 0, 1)
 neg = lambda a: tuple(-q for q in a)
 SERVICES = ("20", "21", "22", "23", "24", "25", "26", "30", "31", "32", "33", "34")
@@ -47,8 +48,7 @@ def block():
         mark="DRAFT, NOT FINISHED",
         limit="NOT FOR CONSTRUCTION",
         checked="Not checked by engineer, certifier",
-        rev="4",
-        date="30-12-2026",
+        **REVISION,
     )
 
 
