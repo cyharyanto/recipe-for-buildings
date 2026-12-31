@@ -25,9 +25,10 @@ import types
 
 STARTS = "os.exec os.fork os.forkpty os.posix_spawn os.spawn os.startfile os.system pty.spawn subprocess.Popen _winapi.CreateProcess".split()
 STARTS += [f"import multiprocessing.popen_{how}" for how in ("fork", "forkserver", "spawn_posix", "spawn_win32")]
+NETWORK = "socket.__new__ socket.getaddrinfo socket.gethostbyaddr socket.gethostbyname socket.getnameinfo".split()  # any socket, also one without a connection
 BEYOND = {  # what cannot be followed, by the name under which Python tells it
     **dict.fromkeys(STARTS, "it starts another program"),
-    **dict.fromkeys(("socket.bind", "socket.connect", "socket.getaddrinfo"), "it talks to a network"),
+    **dict.fromkeys(NETWORK, "it talks to a network"),
     **dict.fromkeys(("dbm.open", "sqlite3.connect", "winreg.OpenKey"), "it reads a database"),
 }
 WRITES = os.O_WRONLY | os.O_RDWR

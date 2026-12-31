@@ -146,6 +146,8 @@ def test_what_cannot_be_followed_is_always_asked():
         spawn: "it starts another program",
         "import sqlite3; sqlite3.connect('aside/db')": "it reads a database",
         "import socket; socket.socket().bind(('127.0.0.1', 0))": "it talks to a network",
+        "import socket; socket.socket(type=socket.SOCK_DGRAM).sendto(b'?', ('127.0.0.1', 9))": "it talks to a network",
+        "import socket; socket.gethostbyname('localhost')": "it talks to a network",
         "import threading, time; threading.Thread(target=time.sleep, args=(9,), daemon=True).start()": "a part of it still runs",
         "import os; dict(os.environ)": "it goes through all settings",
         "import os; print(os.environ)": "it goes through all settings",
