@@ -109,7 +109,7 @@ Everything is public:
 | Materials, bars to cut, costs | [workbook](examples/twin-house/result/quantities.xlsx) | [workbook](examples/skylight-house/result/quantities.xlsx), with 50 years of use |
 | The house for SketchUp 2017 and newer, made of components | [model](examples/twin-house/result/twin-house.skp) | [model](examples/skylight-house/result/skylight-house.skp) |
 | The frame of one unit with every bar | [model](examples/twin-house/result/twin-house-structure.skp) | [model](examples/skylight-house/result/skylight-house-structure.skp) |
-| The house for Blender | [model](examples/twin-house/result/twin-house.glb) | [model](examples/skylight-house/result/skylight-house.glb). The pictures made with it are in the drawings |
+| The house for Blender | [model](examples/twin-house/result/twin-house.glb) | [model](examples/skylight-house/result/skylight-house.glb). Pictures made with it are in the drawings |
 | The calculation rule by rule, a second solver, other soils and earthquakes, the checks and the faults planted to test them | [reports](examples/twin-house/result/reports) | [reports](examples/skylight-house/result/reports) |
 
 How they came about is there too. For the first: [the conversation, round by round](examples/twin-house/iterations.md), with its detours and mistakes, and [what each remark of its owner was for](examples/twin-house/steering.md). For the second: [what helped and what did not](examples/skylight-house/friction.md) while it was designed.

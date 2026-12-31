@@ -42,6 +42,22 @@ out/
 *.npz
 *.pickle
 *.pkl
+*.avif
+*.heic
+*.psd
+*.mp3
+*.wav
+*.webm
+*.stl
+*.ply
+*.dae
+*.ifc
+*.dwg
+*.dxf
+*.tar
+*.gz
+*.7z
+*.parquet
 
 # What is published on purpose, one line for each kind. A heavy file that no line names here is not meant to be here
 !docs/images/*.jpg
