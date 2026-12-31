@@ -1,8 +1,6 @@
 """Bodies are closed, share space only for a reason, and hang together."""
 
-import collections
-
-from checking import Seen, check
+from checking import Excused, Seen, check
 from measure import folds_back
 
 from .contacts import SLEEVE, base_building
@@ -28,20 +26,21 @@ def clashes(house, state):
             yield f"{a.group[:6]} {a.name}  x  {b.name}: {volume * 1e6:.1f} cm3 at {bounds.mean(0).round(2).tolist()}"
 
 
-def reasons(house, state):
-    count = collections.Counter(reason for _, _, reason, _, _ in house.contacts.among(house.then(state)) if reason)
-    return ", ".join(f"{n} {reason}" for reason, n in sorted(count.items()))
+def meant(house, state):
+    shared = [(a, b, reason, volume) for a, b, reason, _, volume in house.contacts.among(house.then(state)) if reason]
+    yield Seen(f"{len(shared)} pairs share space for a reason")
+    yield from (Excused(reason, f"{a.name} and {b.name}, {volume * 1000:.1f} l", volume) for a, b, reason, volume in shared)
 
 
 @check("no two solids share space, today", serves=["one-home-two-later", "doors-and-rooms", "services-of-today"])
 def apart_today(house):
-    yield Seen(f"allowed: {reasons(house, TODAY)}")
+    yield from meant(house, TODAY)
     yield from clashes(house, TODAY)
 
 
 @check("no two solids share space, after the split", serves=["one-home-two-later"])
 def apart_after(house):
-    yield Seen(f"allowed: {reasons(house, AFTER)}")
+    yield from meant(house, AFTER)
     known = set(clashes(house, TODAY))
     yield from (c for c in clashes(house, AFTER) if c not in known)
 

@@ -12,7 +12,7 @@ SKILL = support.ROOT / "skills/design-buildings"
 TEXTS = [SKILL / "SKILL.md", *SKILL.glob("references/*.md"), support.ROOT / "SYSTEM.md", support.ROOT / "ROADMAP.md"]
 TEXTS += [f for folder in ("prompts", "judges", "agents", ".claude/agents") for f in (support.ROOT / folder).iterdir() if f.is_file()]
 ORDINARY = set(  # words in the names of an example's things that say something else in the recipe
-    "the and one two three with over under left back open data space hand family living table frame structure room unit light turn set stop range fixed "
+    "the and one two three with over under left back open data space hand family box living table frame structure room unit light turn set stop range fixed "
     "high low solid below night outlet front length profile cover store corner future access floor wall column beam slab roof screen "
     "base before beside call case down drawn end for four from gate half house inspection its itself led lines mesh number opens out outside right "
     "small stand starts steps ten that top units ways when who all along behind between can closed come comes every faces hidden hold large level load enough reach "
@@ -36,7 +36,7 @@ def things():
 
 def said_by(tool):
     """What a tool tells about itself, at its top."""
-    return re.match(r'(?:#!.*\n)?"""(.*?)"""', tool.read_text(encoding="utf-8"), re.S)[1]
+    return re.match(r'(?:#![^\n]*\n)?"""(.*?)"""', tool.read_text(encoding="utf-8"), re.S)[1]
 
 
 def test_the_recipe_names_no_thing_of_an_example():

@@ -2,7 +2,7 @@ Draft for review. Not for construction. No engineer has checked it.
 
 Design aca6b32cafba
 
-NOT FINISHED. The building does not match the intent yet, so go on: real-use, reduced-mobility, worst-surroundings, weather, storage, maintenance, mistakes, safety, arrival, living, kitchen-dining, lower-bedroom-bath, upper-front, upper-middle-back, garden-services, taste
+NOT FINISHED, so go on: real-use, reduced-mobility, worst-surroundings, weather, storage, maintenance, mistakes, safety, justified, standard, arrival, living, kitchen-dining, lower-bedroom-bath, upper-front, upper-middle-back, garden-services, taste
 What the person said to a draft of taste: owner: saw an earlier version, and said fails: it lacks human quality, and somebody would feel weird in it
 
 The gate, without which no file is made:
@@ -114,8 +114,12 @@ holds  decided  split-on-the-border: One home today. Later it can be split into 
            house checks: holds, 62 checks
 holds  decided  plot: Two plots of 6 x 15 m; setback 2.5 m; at most 60 % covered; an open balcony under 1.5 m is not counted; a place for one car of 5 m on each plot; two floors, about 200 m2.
            house checks: holds, 62 checks
+OPEN   always   justified: Everything in it is justified, and so are its place and its shape
+           inspector: never looked at
+OPEN   always   standard: It meets the standard and code in force where it stands
+           inspector: never looked at
 
-12 of 21 lines hold on this design.
+12 of 23 lines hold on this design.
 added by the designer, and no more than an example until the owner answers: One stair today. Where the second one comes, the family sits two storeys high under the light of the roof.
 added by the designer, and no more than an example until the owner answers: Six bedrooms: grandparents and a guest below, parents, children and one more above. The large rooms in front can be divided.
 added by the designer, and no more than an example until the owner answers: Living, dining and kitchen are one open space through both halves, from the street to the garden.

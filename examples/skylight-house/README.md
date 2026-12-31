@@ -24,7 +24,7 @@ Everything else was worked out with the recipe. **It was no fresh start, though.
 
 ## The files
 
-`python3 build.py files` makes the model, the drawings, the workbook and the page of what was checked in `out/`, and only when the gate holds. `build.py trial` and `build.py more` write further reports there. What is published in `result/` was copied from it. The workbook was computed in Excel in between, so that every formula has its value. The pictures come from `render/make.py`, and the drawings take them up when they show the same design.
+`python3 build.py files` makes the model, the drawings, the workbook and the page of what was checked in `out/`, and only when the gate holds. As long as the house is not finished, they lie in `out/not-finished/`. `build.py trial` and `build.py more` write further reports there. What is published in `result/` was copied from it. The workbook was computed in Excel in between, so that every formula has its value. The pictures come from `render/make.py`, and the drawings take them up when they show the same design.
 
 | File | What it holds |
 |---|---|

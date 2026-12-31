@@ -4,7 +4,7 @@ import re
 
 import layers as ly
 import numpy as np
-from checking import Seen, check
+from checking import Excused, Seen, check
 from levels import BALCONY, BORDER, DEPTH, FRONT, GAP, WIDTH
 from project import PLOT
 from shapely.geometry import Polygon, box as rect
@@ -76,7 +76,7 @@ def closed(home):
 
 @check("Bodies share space only for a reason", serves=["files", "real-use"])
 def overlaps(home):
-    pairs, known, seen = 0, set(), {}
+    pairs, known = 0, set()
     serves = {}  # pipes that end at a thing go into it
     lines = [s for s in home if s.name.startswith(("Pipa", "Kabel", "Saluran udara"))]
     for u in home.units:
@@ -102,13 +102,13 @@ def overlaps(home):
                     if id(b) in serves.get(id(a), ()) or id(a) in serves.get(id(b), ())
                     else meant(a, b)
                 )
-                if why:
-                    seen[why] = seen.get(why, 0) + 1
-                    continue
-                if (home.body(a) ^ home.body(b)).volume() * 1000 > LEAST:
+                litres = (home.body(a) ^ home.body(b)).volume() * 1000
+                if why and litres > 0:
+                    yield Excused(why, f"{a.name} and {b.name}, {litres:.1f} l", litres)
+                elif litres > LEAST:
                     c = (home.body(a) ^ home.body(b)).bounding_box()
                     yield f"{name}: {a.group} {a.name} and {b.group} {b.name} share {(c[3] - c[0]) * 1000:.0f} x {(c[4] - c[1]) * 1000:.0f} x {(c[5] - c[2]) * 1000:.0f} mm at {c[0]:.2f}, {c[1]:.2f}, {c[2]:.2f}"
-    yield Seen(f"{pairs} pairs that come close; meant: " + "; ".join(f"{v} {k}" for k, v in seen.items()))
+    yield Seen(f"{pairs} pairs that come close")
 
 
 @check("Each half stays on its side, and leaves the gap that an earthquake needs", serves=["split-on-the-border", "structure"])

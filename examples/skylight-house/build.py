@@ -3,6 +3,8 @@
 
   python3 build.py sketch         the model in seconds, with nothing tested: for taste, and its name says so
   python3 build.py check          calculate the frame, test every bar, test the home in each configuration, hold it against the brief
+  python3 build.py check --quick  the same while you work on it: asks again only what your change can touch
+  python3 build.py rehearse       the whole way once, from the data to the last file, to see what does not run yet. Hands nothing over
   python3 build.py trial          plant faults and see whether the checks notice
   python3 build.py more           a second solver; other soils and earthquakes; light, heat, water and energy
   python3 build.py rooms          a pack and a brief for each room, for the inspectors
@@ -11,6 +13,7 @@
   python3 build.py intent         every wish and decision, and how it stands on this very design
 
 Files for others are made only from a design that has just passed the gate. Add --out FOLDER to choose where they go.
+As long as the house is not finished, they lie there in the folder not-finished.
 """
 
 import argparse
@@ -24,7 +27,7 @@ sys.path[:0] = [str(SKILL), str(HERE)]
 import intent  # noqa: E402 - they lie in the skill
 import specification  # noqa: E402
 from evidence import fingerprint  # noqa: E402
-from pipeline import Build, Step  # noqa: E402
+from pipeline import Build, Step, rehearse  # noqa: E402
 
 GATE = ("concrete rules", "bars", "house checks", "quantities and costs")
 BY_HAND = (
@@ -38,8 +41,8 @@ BY_HAND = (
 
 
 class Home(Build):
-    def __init__(self, out):
-        super().__init__(HERE, out, (SKILL, HERE, HERE / "structure"))
+    def __init__(self, out, keep=False):
+        super().__init__(HERE, out, (SKILL, HERE, HERE / "structure"), keep)
         self.model, self.bars, self.frame = (self.out / f"skylight-house{part}.json" for part in ("", "-structure", "-frame"))
 
     def checks(self, model, name="house checks"):
@@ -102,8 +105,10 @@ class Home(Build):
         self.run(*(Step.of(f"room pack {n}", SKILL / "room_packs.py", self.model, "rooms.json", self.out / "rooms", n) for n in names))
         for n in names:
             (self.out / "rooms" / n / "specification.txt").write_text(specification.as_text() + "\n", encoding="utf-8")
-            (self.out / "rooms" / n / "brief.txt").write_text(intent.write_brief(intent.Intent.read(HERE), n) + "\n", encoding="utf-8")
-        print(f"Write down what an inspector says with: intent.py verdict {HERE} {self.design} LINE inspector holds|fails|unsure WHY")
+            (self.out / "rooms" / n / "brief.txt").write_text(intent.write_brief(intent.Intent.read(HERE), n, self.verdicts) + "\n", encoding="utf-8")
+        print(
+            f"Write down what an inspector says with: intent.py verdict {HERE} {self.design} LINE inspector holds|fails|unsure WHY. A line that several look at: 'inspector, ROOM'"
+        )
 
     def files(self):
         self.gate()
@@ -126,10 +131,13 @@ class Home(Build):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("what", choices="sketch check trial more rooms files intent".split())
+    ap.add_argument("what", choices="sketch check rehearse trial more rooms files intent".split())
     ap.add_argument("--out", type=pathlib.Path, default=HERE / "out")
+    ap.add_argument("--quick", action="store_true", help="ask again only what has changed")
     a = ap.parse_args()
-    getattr(Home(a.out.resolve()), a.what)()
+    if a.what == "rehearse":
+        return rehearse(Home, Home.sketch, Home.trial, Home.more, Home.rooms, Home.files)
+    getattr(Home(a.out.resolve(), a.quick), a.what)()
 
 
 if __name__ == "__main__":

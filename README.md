@@ -45,7 +45,8 @@ Advice is forgotten under pressure, by people and by AI. A plan that cannot be b
 - **Then scripts stop the work.** Files for others are made only from a design that has just passed its checks. When one fails, no file appears.
 - **Checks are tested with planted faults,** so that a pass means something.
 - **Reviewers look at what no script can judge:** an inspector for each room, and rubrics for how the assistant worked.
-- **Every wish and decision is held against this very design.** Each says who looks after it: a program, an inspector or the engineer. When the design changes, a yes to the earlier one no longer counts, and a no stays until whoever said it has looked again. Advice from outside is tested against the same wishes, and what collides goes to the owner. A page that goes out with every file names what is open and why, and says at its top whether the building matches the intent. Until it does there is no reason to stop, unless it cannot be built as asked. Then the person decides.
+- **Finished has a definition, and the maker does not decide it.** Everything in the building is justified, it fulfils the person's intent, it meets the standard and code in force there, and no reviewer has an open objection left, all on this very design. Until then the files for others lie in a folder called `not-finished`, and those of an earlier design in one called `earlier`.
+- **Every wish and decision is held against this very design.** Each says who looks after it: a program, an inspector or the engineer. When the design changes, a yes to the earlier one no longer counts, and a no stays until whoever said it has looked again. Advice from outside is tested against the same wishes, and what collides goes to the owner. A page that goes out with every file names what is open and why, and says at its top whether the building is finished. Until it is there is no reason to stop, unless it cannot be built as asked. Then the person decides.
 - **A number of a country or a plot without a source is refused.**
 
 This lowers the probability of a draft that cannot be engineered. It does not bring it to zero. **What it should make possible:** somebody without engineering knowledge arrives at a draft that is good enough to work on, and a small engineering team takes it from there, round by round, until it can be built.
@@ -180,6 +181,8 @@ uv venv && uv pip install -r skills/design-buildings/scripts/requirements.txt
 ```
 
 The second one runs the same way, from `examples/skylight-house/build.py`.
+
+While you change a building, `check --quick` asks again only what your change can touch, and says why it asks. Files for others always come from a full check. `rehearse` walks the whole way once on a first draft, tells what does not run yet, and leaves nothing behind.
 
 ## How good is it?
 
