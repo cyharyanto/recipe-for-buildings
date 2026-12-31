@@ -30,8 +30,7 @@ Everything else was worked out with the recipe. **It was no fresh start, though.
 |---|---|
 | `skylight-house.skp` | the home as named components on layers. Layer 17 is there only today, layer 18 only after the split |
 | `skylight-house-structure.skp` | concrete and every bar of one half |
-| `drawings.pdf` | a cover and 34 sheets, in Indonesian |
-| `pictures/` | the home as somebody would see it, made with Blender from the same model |
+| `drawings.pdf` | a cover and 34 sheets, in Indonesian, with pictures of the home made in Blender from the same model |
 | `quantities.xlsx` | quantities, costs, bar list, 50 years, energy, carbon |
 | `what-was-checked.txt` | what was looked at on this very design, by whom, and what nobody looked at |
 | `skylight-house.json` | the same solids as data, for programs |

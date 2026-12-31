@@ -96,7 +96,10 @@ else missing "the recipe format" "npm install -g @introspection-ai/cli"; fi
 echo "== only our own work, and nothing private"
 files="$(git ls-files --cached --others --exclude-standard)"
 # Standards, libraries, models, textures and fonts of others stay out. Our own pictures and results have their own places.
-found="$(grep -iE '\.(pdf|skp|xlsx?|docx?|glb|gltf|blend|fbx|obj|dll|exe|zip|7z|png|jpe?g|webp|gif|tiff?|hdr|exr|ttf|otf|npz)$' <<<"$files" | grep -vE '^(docs/images/[a-z0-9-]+\.jpg|examples/[a-z-]+/result/(pictures/)?[a-z-]+\.(pdf|skp|xlsx|glb|jpg))$' || true)"
+# A heavy file comes in by a line in .gitignore that names it, and not by accident
+found="$(git ls-files -ci --exclude-standard)"
+[ -z "$found" ] || bad "files that .gitignore keeps out are in the repository:" "$found"$'\n'"  Take them out with git rm --cached, or name their kind at the end of .gitignore when they are published on purpose"
+found="$(grep -iE '\.(pdf|skp|xlsx?|docx?|glb|gltf|blend|fbx|obj|dll|exe|zip|7z|png|jpe?g|webp|gif|tiff?|hdr|exr|ttf|otf|npz)$' <<<"$files" | grep -vE '^(docs/images/[a-z0-9-]+\.jpg|examples/[a-z-]+/result/[a-z-]+\.(pdf|skp|xlsx|glb|jpg))$' || true)"
 [ -z "$found" ] || bad "files that do not belong in public:" "$found"
 R='/ro''ot/'; G='generated with'' \[?(claude|codex|chatgpt|copilot|cursor|gemini)|claude\.ai/code/''session'; C='co-author''ed-by:'   # in parts, so that this file does not match itself
 search() { git grep --untracked -nIiE "$1" -- . || true; }

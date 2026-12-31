@@ -26,6 +26,7 @@ These rules apply to every agent that designs with this recipe or changes it, in
 - Buildings of other people stay with them: no address, plot, name or photograph. Bring the general lesson. The results of the examples are here because their owner asked for it.
 - Keep personal paths, names and credentials out.
 - Texts of standards, SketchUp's library, models, textures and fonts of others stay out. Name and link them.
+- **Commit on purpose.** Renders, photographs, models and papers that every improvement makes anew stay out, because their weight stays in the history for good. `.gitignore` lists the heavy kinds that stay out, and names the few files that are published all the same; `scripts/check.sh` fails on a tracked file that it keeps out.
 - Credit the human author. **Limit:** no "generated with" lines and no AI co-author trailers.
 
 ## How a change gets in
