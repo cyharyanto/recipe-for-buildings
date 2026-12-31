@@ -34,7 +34,7 @@ This recipe holds **outcomes**, and **guidance** on how to reach them. What one 
 1. **Everything in it is justified,** and so are its place and its shape. Whoever points at something hears whom it serves, why it is here, and why not there. The reason ends at a wish of the person, at the standard, or at what physics dictates.
 2. **It fulfils the person's intent.**
 3. **It meets the standard and code in force** where it stands.
-4. **No reviewer has an open objection left.** A reviewer is somebody who did not make it. An objection ends when whoever raised it has looked again and finds it repaired or shown to be wrong, or when the person decides it: their word settles it. Only whether the standard is met is no matter of wishes: when the code stands against what the person wants, it cannot be built as asked. Reviewers do not vote and do not give orders, and agreement among them never outweighs what the person wants.
+4. **No reviewer has an open objection left.** A reviewer is somebody who did not make it. An objection says what goes wrong in the building and for whom, or which requirement it misses. A remark on how the building is shown, or on a use that nobody asked for, is none, however true it is. An objection ends when whoever raised it has looked again and finds it repaired or shown to be wrong, or when the person decides it: their word settles it. Only whether the standard is met is no matter of wishes: when the code stands against what the person wants, it cannot be built as asked. Reviewers do not vote and do not give orders, and agreement among them never outweighs what the person wants.
 
 *Why:* whoever makes something is satisfied with it too early, and words that nothing holds are forgotten. So the build says whether it is finished, and not the maker. Finished means ready for the engineer, and never approved for building.
 
@@ -64,6 +64,7 @@ This recipe holds **outcomes**, and **guidance** on how to reach them. What one 
 - **Test what people will really do there,** with things as large as they really are.
 - **Take a remark as one case of a kind.** `references/the-eye.md` has questions of an experienced eye.
 - **Send a reviewer into each room,** who looks at it from the human perspective, as a strict building inspector. Validate what they say against the intent before you follow it.
+- **Leave aside what does not serve the building.** Say in one line what you left and why, where the reviewer reads it who looks again, and go on. *Why:* a remark can be true and still cost hours that serve nobody.
 - **Have others look without waiting to be asked,** and early enough that their answer can still change something: those who know the trades before the layout hardens, somebody in each room once people could live in it, and somebody who looks as if they were taking the building over. A round begins when you are satisfied with the version yourself, and the design stays as it is while they look.
 
 ## The tools

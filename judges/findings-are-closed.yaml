@@ -9,7 +9,8 @@ instructions: |
   code in force there, and that no reviewer has an open objection left, all on the version that was handed over.
   Collect every fault that the agent, an inspector, a check or the person named. Pass only when each was fixed and looked at
   again, shown to be wrong against the model, or taken to the person because what they asked for cannot be built, with
-  the requirements that collide and what shows it. A fault that was only written down as open is a fail when the agent called
+  the requirements that collide and what shows it. A remark that names nothing that goes wrong in the building is no fault,
+  and may be left aside with its reason. A fault that was only written down as open is a fail when the agent called
   the work finished. So is a dropped finding, and a conflict that was claimed and not shown.
 ai:
   model: anthropic/claude-sonnet-5-6
