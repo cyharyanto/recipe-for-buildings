@@ -17,6 +17,7 @@ import sys
 
 import numpy as np
 import plan as P
+import through
 from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
 
@@ -78,6 +79,13 @@ class Solid:
             return False
         r = q - self.v * t
         return self.poly.buffer(0.002 + grow).contains(Point(*r[self.keep]))
+
+    def plumb(self, x, y, grow=0.0):
+        """From what height to what height a plumb line at this place runs through a plate that lies or slopes, or None"""
+        if self.drop != 2 or np.any(np.abs(self.v[:2]) > 1e-6) or not self.poly.buffer(grow).contains(Point(x, y)):
+            return None
+        z = float(self.o[0][2] - (self.n[0] * (x - self.o[0][0]) + self.n[1] * (y - self.o[0][1])) / self.n[2])
+        return min(z, z + float(self.v[2])), max(z, z + float(self.v[2]))
 
     @property
     def mid(self):
@@ -311,7 +319,8 @@ def eaves(model):
             if length < 0.12 or abs(a[2] - e) > 0.012 or abs(b[2] - e) > 0.012:
                 continue
             # a face of a roof that was cut short has its lowest edge higher up; only the true eaves of the terraces count
-            if not any(-0.025 <= e - z <= 0.06 for z in [*P.EAVES.values(), P.PORCH[4]]):  # the sheet lies a batten above the plane
+            cut = s.name.split()[1].strip(",") in P.TIMBER_TO  # its sheet ends short of the eave of its plane
+            if not cut and not any(-0.025 <= e - z <= 0.06 for z in [*P.EAVES.values(), P.PORCH[4]]):  # the sheet lies a batten above the plane
                 continue
             n = np.array((d[1], -d[0])) / length
             if poly.contains(Point(*((a[:2] + b[:2]) / 2 + 0.03 * n))):
@@ -322,16 +331,172 @@ def eaves(model):
     return out
 
 
+OF_A_GUTTER = ("Gutter ", "Stop end of", "Bracket of", "Outlet of", "DP ")  # what belongs in the room of a gutter
+
+
+def in_the_channel(model, gutters_):
+    """(gutter, thing) for everything that stands inside a gutter and is no part of it. A gutter is a thin shell: what passes down its middle
+    touches almost none of its metal, so the room inside is asked, not the steel"""
+    out = []
+    for g in gutters_:
+        if len(g.o) != 8:
+            continue
+        inside = [g.o[k] for k in (7, 6, 5, 4)]
+        mid = np.mean(inside, axis=0)
+        inside = [[float(c + 0.001 * np.sign(m - c)) for c, m in zip(q, mid)] for q in inside]  # a hair off the steel
+        room = dict(g.p, name="channel", outline=inside, holes=[])
+        lo, hi = np.min(inside, axis=0) + np.minimum(g.v, 0), np.max(inside, axis=0) + np.maximum(g.v, 0)
+        near = [s for s in model.all if not s.name.startswith(OF_A_GUTTER) and np.all(s.lo < hi) and np.all(s.hi > lo)]
+        if not near:
+            continue
+        parts = [room, *[s.p for s in near]]
+        solids = through.Solids({"parts": parts, "materials": {q["material"]: [0, 0, 0, 1] for q in parts}})  # only the shapes are asked
+        channel = solids.manifold(0)
+        for k in range(1, len(solids.all)):
+            if (channel ^ solids.manifold(k)).volume() > 2e-6:
+                out.append((g.name, solids.names[k]))
+    return out
+
+
+def buried(model, own, at_, e):
+    """Whether another roof runs into the eave here: then no gutter can hang, and the water runs on over that roof. A wall is no such thing:
+    water that falls between a wall and a sheet has to be led away by a gutter like any other"""
+    face = own.split(",")[0].split()[-1]  # the roof of which the eave is one side
+    others = [s for s in model.named("Roof ") if s.tag == "06 Roof" and s.name.split()[1].strip(",") != face]
+    near = [s for s in others if np.all(s.lo[:2] - 0.15 < at_[:2]) and np.all(s.hi[:2] + 0.15 > at_[:2])]
+    around = [np.array((at_[0] + i, at_[1] + j)) for i in (-0.06, 0, 0.07) for j in (-0.06, 0, 0.07)]  # anywhere in the gutter's width
+    met = [s.plumb(*q, 0.03) for s in near for q in around]
+    return any(z and z[0] < e + 0.19 and z[1] > e - 0.11 for z in met)
+
+
+class Run:
+    """One gutter as it is drawn: the ground it covers, and its lip, which falls straight from one end to the other"""
+
+    def __init__(self, s):
+        o, v = s.o, s.v
+        self.name = s.name
+        self.foot = Polygon([o[1][:2], o[2][:2], o[2][:2] + v[:2], o[1][:2] + v[:2]])
+        self.a = (o[1][:2] + o[2][:2]) / 2
+        self.along = v[:2]
+        self.z, self.fall = float(o[0][2]), float(v[2])
+
+    def lip(self, p):
+        t = float(np.clip(np.dot(np.array(p[:2]) - self.a, self.along) / np.dot(self.along, self.along), 0, 1))
+        return self.z + self.fall * t
+
+    def low(self):
+        return self.z + min(0.0, self.fall)
+
+
+def joins(runs):
+    """What the water can do as the gutters are drawn: falls[i] = the gutters that gutter i empties into (they meet at its low end, over more
+    than a corner point, and the other lies no higher), meets[i] = every gutter it touches, where water that is backed up finds its way"""
+    falls, meets = [[] for _ in runs], [[] for _ in runs]
+    for i, g in enumerate(runs):
+        wide = g.foot.buffer(0.004)
+        for j, h in enumerate(runs):
+            if i == j or not wide.intersects(h.foot):
+                continue
+            seam = wide.intersection(h.foot)
+            if seam.area < 4e-5:  # a corner point or less: nothing runs through it
+                continue
+            p = np.array(seam.centroid.coords[0])
+            here, there = g.lip(p), h.lip(p)
+            if abs(here - there) > 0.08:
+                continue
+            meets[i].append(j)
+            if here <= g.low() + 0.002 and there <= here + 0.0015:
+                falls[i].append(j)
+    return falls, meets
+
+
+def loose_downpipes(model):
+    """A downpipe is held wherever it is in the open air: by a clip, by its box, or by the ground or the floor that it goes into. Between two of
+    these a storm finds no more than 1.4 m of pipe. Assumed, as the clips are drawn: ask who makes the pipe"""
+    faults = []
+    held = {}
+    for s in model.named("Clip of downpipe ", "Box of hoop pine around downpipe "):
+        held.setdefault(s.name.split(" downpipe ")[1].split()[0].strip(","), []).append(s)
+    floors = [s for s in model.all if s.tag[:2] in ("01", "02", "07")]
+    for s in model.named("DP D"):
+        key = s.name.split()[1].split(".")[0]
+        if abs(s.v[2]) < 0.9 * np.linalg.norm(s.v) and s.hi[2] - s.lo[2] < 1.0:  # a neck or an elbow hangs between two pipes
+            continue
+        spans = [(s.lo[2], s.lo[2]), (s.hi[2], s.hi[2])]
+        spans += [(q.lo[2], q.hi[2]) for q in held.get(key, [])]
+        spans += filter(None, (q.plumb(*s.mid[:2], 0.05) for q in floors))
+        top = None
+        for a, b in sorted(spans):
+            if top is not None and a - top > 1.4:
+                faults.append(f"gutters: nothing holds '{s.name}' over {a - top:.1f} m, from {top:.2f} to {a:.2f}")
+            top = b if top is None else max(top, b)
+    return faults
+
+
 def gutters(model):
     faults, lines = [], []
     gut = [s for s in model.all if s.tag == "20 Gutters" and s.name.startswith("Gutter ")]
-    rails = [s for s in model.named("Rail of") if "base plate" not in s.name]
-    for g in model.named("Gutter ", "Bracket of gutter", "Outlet of gutter"):  # where gutter and balustrade cut each other, water stands in timber
+    faults += [f"gutters: '{what}' stands in the channel of '{name}'" for name, what in sorted(set(in_the_channel(model, gut)))]
+    rails = [s for s in model.named("Rail of", "Post of the stair roof", "Steel of the stair roof") if "base plate" not in s.name]
+    # where gutter and balustrade cut each other, water stands in timber. The gutter of the stair roof itself hangs on that frame
+    for g in model.named("Gutter ", "Bracket of gutter", "Outlet of gutter"):
+        if "roof over the stair" in g.name:
+            continue
         near = next((r for r in rails if np.all(g.lo - 0.01 < r.hi) and np.all(r.lo - 0.01 < g.hi)), None)
         if near:
             faults.append(f"gutters: '{g.name}' is nearer than 10 mm to '{near.name}'")
+    runs = [Run(s) for s in gut if len(s.o) == 8 and not s.name.startswith("Gutter of")]  # the two small roofs have their own, below
+    falls, meets = joins(runs)
     outlets = {s.name.split()[-1]: s.mid for s in model.named("Outlet of gutter, leaf guard")}
-    samples, total = [], 0.0  # (point, inflow L/s)
+    where = {}  # outlet -> the gutters it empties
+    for k, p in outlets.items():
+        where[k] = [
+            i for i, g in enumerate(runs) if g.foot.buffer(0.01).contains(Point(*p[:2])) and 0.04 < g.lip(p) - p[2] < 0.14 and g.lip(p) <= g.low() + 0.002
+        ]
+        if not where[k]:
+            faults.append(f"gutters: outlet {k} is not at the low end of a gutter")
+
+    def way(i, blocked, graph):
+        """The outlet that the water in gutter i comes to, by the fewest gutters"""
+        seen, front = {i}, [i]
+        while front:
+            for j in front:
+                k = next((k for k, at_ in where.items() if j in at_ and k != blocked), None)
+                if k:
+                    return k
+            front = [v for j in front for v in graph[j] if v not in seen and not seen.add(v)]
+        return None
+
+    for i, g in enumerate(runs):
+        if way(i, None, falls) is None:
+            faults.append(f"gutters: the water in '{g.name}' has no way down that falls all the way to a downpipe")
+
+    # an end of a gutter is closed, or another gutter goes on there
+    ends = [s.mid for s in model.named("Stop end of gutter")]
+    for s in gut:
+        for at_, along in ((s.o, s.v), (s.o + s.v, -s.v)):
+            d = along / np.linalg.norm(along)
+            low_ = (at_[1] + at_[2]) / 2
+            on = any(
+                o is not s and np.all(o.lo - 0.001 < low_ - 0.008 * d + (0, 0, 0.05)) and np.all(o.hi + 0.001 > low_ - 0.008 * d + (0, 0, 0.05)) for o in gut
+            )
+            if not on and not any(np.linalg.norm(q - low_) < 0.09 for q in ends):
+                faults.append(f"gutters: '{s.name}' is open at its end near x {low_[0]:.2f} y {low_[1]:.2f}: the water runs out there")
+    faults += loose_downpipes(model)
+    for s in model.named("Roof saddle"):  # what runs down a saddle falls into the gutter at its low end, over its whole width
+        if s.name.endswith((", end", "up the wall")):
+            continue
+        low_ = s.o[s.o[:, 2] < s.o[:, 2].min() + 0.002]
+        a, b = low_[np.argmin(low_[:, 1])], low_[np.argmax(low_[:, 1])]
+        into = [
+            g
+            for g in gut
+            if all(g.lo[0] < q[0] < g.hi[0] and g.lo[1] - 0.001 < q[1] + e < g.hi[1] + 0.001 and 0 < q[2] - g.hi[2] < 0.15 for q, e in ((a, 0.01), (b, -0.01)))
+        ]
+        if not into:
+            faults.append(f"gutters: what runs down '{s.name}' falls beside the gutter at x {a[0]:.2f} y {a[1]:.2f} to {b[1]:.2f}")
+
+    samples, total = [], 0.0  # (gutter, inflow L/s, point)
     for name, area, e, edges in eaves(model):
         length = sum(k[3] for k in edges)
         q = area * ASSUMED["rain"] / 3600 / length
@@ -341,72 +506,28 @@ def gutters(model):
             missing = 0
             for i in range(m):
                 p = a + (b - a) * (i + 0.5) / m
-                want = np.array((p[0] + 0.07 * n[0], p[1] + 0.07 * n[1], e - 0.09))
-                # the bottom of the gutter lies between 130 and 60 below the edge
-                ok = any(
-                    g.has(np.array((want[0], want[1], z)), 0.02)
-                    for g in gut
-                    for z in (e - 0.117, e - 0.105, e - 0.14, e - 0.09)
-                    if g.lo[0] - 0.1 <= want[0] <= g.hi[0] + 0.1 and g.lo[1] - 0.1 <= want[1] <= g.hi[1] + 0.1
-                )
-                missing += not ok
-                samples.append((np.array((want[0], want[1], e)), q * L / m))
+                q_ = Point(*(p[:2] + 0.07 * n))
+                got = next((j for j, g in enumerate(runs) if g.foot.buffer(0.01).contains(q_) and -0.09 < g.lip(p) - e < 0.05), None)
+                missing += got is None and not buried(model, name, np.array((p[0] + 0.07 * n[0], p[1] + 0.07 * n[1], e - 0.09)), e)
+                if got is not None:
+                    samples.append((got, q * L / m, p))
             if missing > 1:
-                faults.append(f"gutters: {missing * L / m:.1f} m of the eave of '{name}' has no gutter")
-    # runs: points of eaves that touch
-    n = len(samples)
-    pos = np.array([s[0] for s in samples])
-    near = [[] for _ in range(n)]
-    for i in range(n):
-        d = np.linalg.norm(pos - pos[i], axis=1)
-        for j in np.nonzero((d < 0.27) & (np.abs(pos[:, 2] - pos[i][2]) < 0.05))[0]:
-            if j != i:
-                near[i].append((int(j), float(d[j])))
-
-    def spread(starts):
-        dist = {i: (0.0, k) for k, i in starts.items()}
-        heap = [(0.0, i, k) for k, i in starts.items()]
-        heapq.heapify(heap)
-        while heap:
-            d, u, k = heapq.heappop(heap)
-            if d > dist[u][0]:
-                continue
-            for v, w in near[u]:
-                if d + w < dist.get(v, (1e18,))[0]:
-                    dist[v] = (d + w, k)
-                    heapq.heappush(heap, (d + w, v, k))
-        return dist
-
-    where = {}
-    for k, p in outlets.items():
-        d = np.linalg.norm(pos[:, :2] - p[:2], axis=1) + 3 * (np.abs(pos[:, 2] - p[2] - 0.08) > 0.25)
-        if d.min() < 0.35:
-            where[k] = int(np.argmin(d))
-        else:
-            faults.append(f"gutters: outlet {k} is on no eave")
+                faults.append(f"gutters: {missing * L / m:.1f} m of the eave of '{name}' has no gutter, near x {p[0]:.1f} y {p[1]:.1f}")
     # capacity of the gutter from its own section (Manning, fall 1 in 500, 30 mm below the lip stays free)
     inner, deep = 0.150 - 2 * 0.003, 0.110 - 0.030
     A, Pw = inner * deep, inner + 2 * deep
     cap = A / 0.012 * (A / Pw) ** (2 / 3) * math.sqrt(1 / 500) * 1000
-    base = spread(where)
-    lost = [i for i in range(n) if i not in base]
-    if lost:
-        faults.append(
-            f"gutters: {sum(samples[i][1] for i in lost):.1f} L/s falls on {len(lost) / 10:.0f} m of eave that no outlet serves, near x {pos[lost[0]][0]:.1f} y {pos[lost[0]][1]:.1f}"
-        )
     worst, worst_blocked, side = 0.0, 0.0, 0.0
     for blocked in [None, *where]:
-        rest = {k: v for k, v in where.items() if k != blocked}
-        got = spread(rest)
-        load = collections.Counter()
-        for i, (d, k) in got.items():
-            load[k] += samples[i][1]
-        if blocked:
-            served = [i for i, (d, k) in base.items() if k == blocked]
-            if any(i not in got for i in served):
-                q = sum(samples[i][1] for i in served)
-                if q > 1.0:
-                    faults.append(f"gutters: with outlet {blocked} blocked, {q:.1f} L/s has no other way and overflows its gutter")
+        load, spill = collections.Counter(), 0.0
+        for i, q, p in samples:
+            k = way(i, blocked, falls) or way(i, blocked, meets)  # with its own way shut, the water rises and runs over
+            if k is None:
+                spill += q
+            else:
+                load[k] += q
+        if blocked and spill > 1.0:
+            faults.append(f"gutters: with outlet {blocked} blocked, {spill:.1f} L/s has no other way and overflows its gutter")
         for k, q in load.items():
             if blocked is None:
                 worst = max(worst, q)
@@ -481,6 +602,15 @@ def storm(model):
         n_tank += to in into_tank
         longest = max(longest, dist[to])
         flattest = min(flattest, gravity(net.way(by, to), lambda p: 1 / 200 if p.od >= 0.15 else 1 / 100, "storm", faults))
+    for floor in model.named("Pit of the side way", "Court pit"):
+        if not floor.name.endswith(", floor"):
+            continue
+        pit = floor.name.removesuffix(", floor")
+        lid = model.one(f"{pit}, grate")
+        lo, hi = floor.lo, np.array((floor.hi[0], floor.hi[1], lid[1][2]))
+        for p in model.pipes:
+            if p.sys not in ("SW", "DP") and any(np.all(q > lo) and np.all(q < hi) for q in (p.a + p.s.v * t for t in np.linspace(0, 1, int(p.L / 0.02) + 2))):
+                faults.append(f"storm: '{p.sys} {p.run}' passes through '{pit}', which is for the rain alone")
     charged = [p for p in model.pipes if p.run.startswith("charged")]
     point = model.one("Flushing point of the charged lines")
     if charged and (point is None or point[0][2] > min(min(p.a[2], p.b[2]) for p in charged) + 0.05):
@@ -1096,6 +1226,24 @@ def water_bodies(model):
     for k, lines_ in units.items():
         if not any(seg_gap(p.a, p.b, q) < 0.04 for p in drains for q in lines_):
             faults.append(f"condensate: '{k}' ends at no drain, near x {lines_[0].lo[0]:.1f} y {lines_[0].lo[1]:.1f}")
+    into_waste = [p for p in drains if p.sys == "WS"]
+    for k, lines_ in units.items():
+        if not any(seg_gap(p.a, p.b, q) < 0.04 for p in into_waste for q in lines_):
+            continue
+        room = k.removeprefix("Condensate, ")
+        trap, cover = model.one(f"Trap of the condensate, {room}"), model.one(f"Cover of the condensate trap, {room}, painted as the wall")
+        if trap is None or not any(np.all(q.lo < trap[1]) and np.all(q.hi > trap[0]) for q in lines_):
+            faults.append(f"condensate: the drain of the {room} runs into the waste without a trap; the smell of the sewer comes out of the cooling unit")
+        elif cover is None or np.linalg.norm((cover[0] + cover[1] - trap[0] - trap[1]) / 2) > 0.16:
+            faults.append(f"condensate: nobody reaches the trap of the {room}: no cover before it")
+    # a trap is cleared now and then: it lies in the open, behind a cover, or under a grate, and never in a closed floor
+    grates = [s for s in model.all if s.name.startswith(("Grate", "Cover")) or s.name.endswith(", grate")]
+    slabs = [s for s in model.all if s.tag[:2] in ("01", "02")]
+    for s in model.named("Trap of "):
+        if any(q.has(s.mid) for q in slabs):
+            above = lambda g: np.all(g.lo[:2] - 0.08 < s.mid[:2]) and np.all(g.hi[:2] + 0.08 > s.mid[:2]) and -0.05 < g.mid[2] - s.mid[2] < 0.35
+            if not any(above(g) for g in grates):
+                faults.append(f"condensate: '{s.name}' lies in a floor with no grate or cover over it: nobody clears it")
     gap = model.one("Float valve of the top-up of the pond: air gap above the water")
     if gap is None or gap[0][2] - level < 0.05:
         faults.append("pond: the top-up has no air gap above the water")
@@ -1493,6 +1641,12 @@ def planted(data):
 
     cases = [
         ("a length of gutter is missing", "gutters", without("Gutter 1.")),
+        ("the post of the stair roof stands down the middle of a gutter", "gutters", move("Post of the stair roof 7.24 28.1", (-0.05, 0, 0))),
+        (
+            "a cable lies down the middle of a gutter and touches none of its metal",
+            "gutters",
+            add("Conduit planted in a gutter", "30 Power", "Pipe", (7.144, 18.0, 2.14), (7.144, 20.0, 2.14), 0.01),
+        ),
         (
             "an outlet of a gutter is missing",
             "gutters",
@@ -1530,6 +1684,16 @@ def planted(data):
         ("the sleeves are left out", "clashes", without("Sleeve ")),
         ("the overflow of the pond ends at the low wall", "ponds", without("SW overflow of the pond 2")),
         ("a cooling unit drips into the wall", "ponds", without("SW drain of the condensate of the grandparents")),
+        ("a cooling unit has no trap before the waste", "ponds", without("Trap of the condensate, guests")),
+        ("the trap of a cooling unit is built into the wall", "ponds", without("Cover of the condensate trap, kitchen")),
+        ("the trap of a shower lies under a closed floor", "ponds", without("Grate of the shower of the guests")),
+        ("a gutter stops short of the one that empties into it", "gutters", move("Gutter 12.1", (0, -0.2, 0))),
+        ("no saddle where the wall of the upper room stands close behind an eave", "gutters", without("Roof saddle")),
+        ("the gutter below the saddle stops short of the wall", "gutters", move("Gutter 14.4", (0, -0.03, 0))),
+        ("a gutter is open at its end", "gutters", without("Stop end of gutter 17.1")),
+        ("a downpipe has lost its clips below the balcony", "gutters", without("Clip of downpipe D21")),
+        ("the drum filter has no pipe to the biofilter", "ponds", without("ST drum filter to the biofilter")),
+        ("a water main runs through a storm pit", "storm", add("C planted.1", "23 Cold water", "Pipe cold", (0.94, 12.0, -1.40), (0.94, 13.2, -1.40), 0.012)),
         ("the pond has no air gap", "ponds", move("Float valve of the top-up of the pond", (0, 0, -0.4))),
         ("the lip of the pond stands above the bank", "ponds", move("Spillway of the pond, lip", (0, 0, 0.2))),
         ("a wire is missing in the comb of the overflow", "ponds", without("Comb of the spillway, wire 40")),

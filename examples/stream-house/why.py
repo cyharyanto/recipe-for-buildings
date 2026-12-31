@@ -34,6 +34,7 @@ import os
 import re
 import sys
 
+import dry
 import numpy as np
 import plan as P
 from held import Solids
@@ -52,6 +53,22 @@ def reasons():
     for path in sorted(set(glob.glob(os.path.join(HERE, "why", "*.json"))) - {os.path.join(HERE, "why", "what-if.json")}):
         for k, e in enumerate(json.load(open(path))):
             out.append(dict(e, home=f"{os.path.basename(path)} {k + 1}", match=re.compile(e["thing"])))
+    return out
+
+
+def in_a_power_cut(every):
+    """[(home, what is wrong)]: what a lamp or an outlet says that it does without the grid has to be what its circuit does. The answers had been
+    copied from thing to thing, and a pump that runs on the battery said that it stops"""
+    dry.circuits()
+    out = []
+    for e in every:
+        codes = [c for c in dry.CIRCUITS if f"[{c}]" in e["thing"].replace("\\", "")]
+        says = e.get("what_if", {}).get("power-out", "")
+        backed = [dry.CIRCUITS[c]["essential"] for c in codes]
+        if codes and says.startswith(("Off", "It is off")) and all(backed):
+            out.append((e["home"], f"{e['thing']}: says that it is off in a power cut, and circuit {', '.join(codes)} is on the battery"))
+        if codes and says.startswith(("On the battery", "It is on the battery")) and not all(backed):
+            out.append((e["home"], f"{e['thing']}: says that the battery feeds it, and circuit {', '.join(codes)} is not on the battery"))
     return out
 
 
@@ -184,6 +201,7 @@ def ask(t):
             faults.append((e["home"], f"{e['thing']}: nobody says who decided it"))
         if e.get("by") == "consequence" and not e.get("true"):
             faults.append((e["home"], f"{e['thing']}: follows from another thing, and nothing of that is measured"))
+    faults += in_a_power_cut(every)
     said = {w for e in every if used[e["home"]] for w in e.get("what_if", {})}
     faults += [("what-if.json", f"{QUESTIONS[w]['asks']} Nothing in this home answers") for w in QUESTIONS if w not in said]
     unused = [(e["home"], f"{e['thing']}: a reason, and no such thing in this model") for e in every if not used[e["home"]]]
@@ -233,7 +251,7 @@ def told(faults, most=60):
 
 
 def planted(data):
-    """A gnome that nobody asked for, and a socket far from what it serves"""
+    """A gnome that nobody asked for, a socket far from what it serves, and a cooktop that promises to work in a power cut"""
     gnome = dict(data["parts"][0], name="Gnome beside the pond", tag="09 Things")
     more = dict(data, parts=[*data["parts"], gnome])
     ok = any(n == "Gnome beside the pond" for n, _ in ask(Things(more))[1])
@@ -246,7 +264,10 @@ def planted(data):
         far = any(n == t.names[k] and (n, b) not in before for n, b in ask(t)[1])
         print("noticed" if far else "MISSED ", "a socket three metres from what it serves")
         ok &= far
-    return ok
+    told_ = [dict(e, what_if=dict(e["what_if"], **{"power-out": "On the battery."})) for e in reasons() if "[CK1]" in e["thing"].replace("\\", "")]
+    wrong = bool(told_) and bool(in_a_power_cut(told_))
+    print("noticed" if wrong else "MISSED ", "a cooktop that says it runs on the battery")
+    return ok and wrong
 
 
 if __name__ == "__main__":

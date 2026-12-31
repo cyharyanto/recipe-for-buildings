@@ -25,8 +25,7 @@
   "what_if": {
    "works": "At the working height or beside the appliance: nothing to bend for, and the lead stays off the board where one cuts.",
    "child-alone": "Safety shutters on every socket and a 30 mA breaker on every circuit that trips within a moment; a fork gets no further than the shutter.",
-   "power-out": "It is off until the grid or the sun is back; nothing in it is harmed, and the family loses its use, not its safety.",
-   "storm": "This is the refuge: a light, a socket, a wired line, a 35 W fan and the alarm, all on the battery, 54 kWh behind them."
+   "power-out": "It is off until the grid or the sun is back; nothing in it is harmed, and the family loses its use, not its safety."
   },
   "shape": "A flat double plate, 116 by 76 mm: two things at once without an adaptor, in the pattern every shop and electrician knows."
  },
@@ -56,8 +55,7 @@
   "what_if": {
    "works": "At the working height or beside the appliance: nothing to bend for, and the lead stays off the board where one cuts.",
    "child-alone": "Safety shutters on every socket and a 30 mA breaker on every circuit that trips within a moment; a fork gets no further than the shutter.",
-   "power-out": "It is off until the grid or the sun is back; nothing in it is harmed, and the family loses its use, not its safety.",
-   "storm": "This is the refuge: a light, a socket, a wired line, a 35 W fan and the alarm, all on the battery, 54 kWh behind them."
+   "power-out": "It is off until the grid or the sun is back; nothing in it is harmed, and the family loses its use, not its safety."
   },
   "shape": "A flat double plate, 116 by 76 mm: two things at once without an adaptor, in the pattern every shop and electrician knows."
  },
@@ -614,7 +612,7 @@
    "wish:low-key-comfort"
   ],
   "why": "The lamp, laptop or vacuum cleaner of this corner; where one works at home it is the desk, in the apartment the end of the sofa bed.",
-  "here": "In the corner by the window: over the desk top where there is one, low where there is none.",
+  "here": "By the window: over the outer end of the desk top where there is a desk, reached from beside it, and low in the corner where there is none.",
   "by": "design",
   "instead": [
    [
@@ -953,40 +951,6 @@
   "for": [
    "wish:low-key-comfort"
   ],
-  "why": "The hair dryer at dressing.",
-  "here": "At 1.0 m beside the wardrobes, more than 1.2 m from shower and basins.",
-  "by": "design",
-  "instead": [
-   [
-    "at the basin",
-    "a hair dryer over water"
-   ],
-   [
-    "low",
-    "one bends with wet hair"
-   ]
-  ],
-  "true": [
-   {
-    "within": 0.9,
-    "of": "Wardrobes of the parents.*"
-   }
-  ],
-  "who": "the parents",
-  "when": "Whenever that thing is used, most days.",
-  "how": "Plug in; the rocker on the plate switches it, and its breaker in the board of this wing.",
-  "what_if": {
-   "stands": "Away from basin and shower by the distances of the wiring rules: a wet hand does not reach it from the water.",
-   "child-alone": "Safety shutters on every socket and a 30 mA breaker on every circuit that trips within a moment; a fork gets no further than the shutter.",
-   "power-out": "It is off until the grid or the sun is back; nothing in it is harmed, and the family loses its use, not its safety."
-  },
-  "shape": "A flat double plate, 116 by 76 mm: two things at once without an adaptor, in the pattern every shop and electrician knows."
- },
- {
-  "thing": "Socket\\ 033\\ \\[P21\\]\\ Parents'\\ bath,\\ dressing",
-  "for": [
-   "wish:low-key-comfort"
-  ],
   "why": "Toothbrush and shaver of the parents.",
   "here": "Past the basin, above its top and well clear of the bowl, 1.9 m from the shower.",
   "by": "design",
@@ -1017,21 +981,21 @@
   "shape": "A flat double plate, 116 by 76 mm: two things at once without an adaptor, in the pattern every shop and electrician knows."
  },
  {
-  "thing": "Socket\\ 034\\ \\[P21\\]\\ Parents'\\ bath,\\ dressing",
+  "thing": "Socket\\ 033\\ \\[P21\\]\\ Parents'\\ bath,\\ dressing",
   "for": [
    "wish:low-key-comfort"
   ],
   "why": "A towel rail on a timer: towels dry in a wet season instead of souring.",
-  "here": "On the dry wall of the dressing side, out of reach of the shower.",
+  "here": "Under the rail itself, on its own wall, 0.7 m up and 1.3 m from the shower: the lead is short and hidden by the towels.",
   "by": "design",
   "instead": [
    [
-    "a plug-in rail anywhere",
-    "a lead on a wet floor"
+    "by the wardrobes",
+    "3 m of lead across the room to the rail"
    ],
    [
     "none, towels on the line",
-    "three weeks of rain"
+    "three weeks of rain dry nothing"
    ]
   ],
   "who": "the parents",
@@ -1045,7 +1009,7 @@
   "shape": "A flat double plate, 116 by 76 mm: two things at once without an adaptor, in the pattern every shop and electrician knows."
  },
  {
-  "thing": "Socket\\ 035\\ \\[P22\\]\\ Second\\ kitchen",
+  "thing": "Socket\\ 034\\ \\[P22\\]\\ Second\\ kitchen",
   "for": [
    "wish:low-key-comfort"
   ],
@@ -1055,7 +1019,7 @@
   "instead": [
    [
     "behind the hob",
-    "cord over flames"
+    "the cord lies over hot pans"
    ],
    [
     "by the sink",
@@ -1079,12 +1043,12 @@
   "shape": "A flat double plate, 116 by 76 mm: two things at once without an adaptor, in the pattern every shop and electrician knows."
  },
  {
-  "thing": "Socket\\ 036\\ \\[P22\\]\\ Second\\ kitchen",
+  "thing": "Socket\\ 035\\ \\[P22\\]\\ Second\\ kitchen",
   "for": [
    "wish:low-key-comfort"
   ],
   "why": "A second appliance at the same time: a rice cooker beside the kettle.",
-  "here": "Over the drawers on the far side of the hob, a hand and more from the flame and well away from the bowl.",
+  "here": "Over the drawers on the far side of the hob, a hand and more from the hot plate and well away from the bowl.",
   "by": "design",
   "instead": [
    [
@@ -1109,7 +1073,7 @@
   "shape": "A flat double plate, 116 by 76 mm: two things at once without an adaptor, in the pattern every shop and electrician knows."
  },
  {
-  "thing": "Socket\\ 037\\ \\[DW2\\]\\ Second\\ kitchen",
+  "thing": "Socket\\ 036\\ \\[DW2\\]\\ Second\\ kitchen",
   "for": [
    "wish:low-key-comfort"
   ],
@@ -1143,7 +1107,7 @@
   "shape": "A flat double plate, 116 by 76 mm: two things at once without an adaptor, in the pattern every shop and electrician knows."
  },
  {
-  "thing": "Socket\\ 038\\ \\[F02\\]\\ Second\\ kitchen",
+  "thing": "Socket\\ 037\\ \\[F02\\]\\ Second\\ kitchen",
   "for": [
    "wish:low-key-comfort"
   ],
@@ -1173,7 +1137,7 @@
   "shape": "A flat double plate, 116 by 76 mm: two things at once without an adaptor, in the pattern every shop and electrician knows."
  },
  {
-  "thing": "Socket\\ 039\\ \\[EX3\\]\\ Second\\ kitchen",
+  "thing": "Socket\\ 038\\ \\[EX3\\]\\ Second\\ kitchen",
   "for": [
    "wish:low-key-comfort"
   ],
@@ -1197,7 +1161,7 @@
   "shape": "A flat double plate, 116 by 76 mm: two things at once without an adaptor, in the pattern every shop and electrician knows."
  },
  {
-  "thing": "Socket\\ 040\\ \\[P23\\]\\ Kitchen",
+  "thing": "Socket\\ 039\\ \\[P23\\]\\ Kitchen",
   "for": [
    "wish:low-key-comfort"
   ],
@@ -1234,17 +1198,17 @@
   "shape": "A flat double plate, 116 by 76 mm: two things at once without an adaptor, in the pattern every shop and electrician knows."
  },
  {
-  "thing": "Socket\\ 041\\ \\[P23\\]\\ Kitchen",
+  "thing": "Socket\\ 040\\ \\[P23\\]\\ Kitchen",
   "for": [
    "wish:low-key-comfort"
   ],
   "why": "Mixer and rice cooker where one prepares.",
-  "here": "Between hob and sink under the sill of the long window: 0.4 m from the flame, 0.5 m from the water.",
+  "here": "Between hob and sink under the sill of the long window: 0.4 m from the hob, 0.5 m from the water.",
   "by": "design",
   "instead": [
    [
     "beside the hob",
-    "the cord lies over the flame"
+    "the cord lies over hot pans"
    ],
    [
     "in the window",
@@ -1275,7 +1239,7 @@
   "shape": "A flat double plate, 116 by 76 mm: two things at once without an adaptor, in the pattern every shop and electrician knows."
  },
  {
-  "thing": "Socket\\ 042\\ \\[P23\\]\\ Kitchen",
+  "thing": "Socket\\ 041\\ \\[P23\\]\\ Kitchen",
   "for": [
    "wish:low-key-comfort"
   ],
@@ -1312,7 +1276,7 @@
   "shape": "A flat double plate, 116 by 76 mm: two things at once without an adaptor, in the pattern every shop and electrician knows."
  },
  {
-  "thing": "Socket\\ 043\\ \\[P23\\]\\ Kitchen",
+  "thing": "Socket\\ 042\\ \\[P23\\]\\ Kitchen",
   "for": [
    "wish:low-key-comfort"
   ],
@@ -1349,7 +1313,7 @@
   "shape": "A flat double plate, 116 by 76 mm: two things at once without an adaptor, in the pattern every shop and electrician knows."
  },
  {
-  "thing": "Socket\\ 044\\ \\[DW1\\]\\ Kitchen",
+  "thing": "Socket\\ 043\\ \\[DW1\\]\\ Kitchen",
   "for": [
    "wish:low-key-comfort"
   ],
@@ -1380,7 +1344,7 @@
   "shape": "A flat double plate, 116 by 76 mm: two things at once without an adaptor, in the pattern every shop and electrician knows."
  },
  {
-  "thing": "Socket\\ 045\\ \\[EX3\\]\\ Kitchen",
+  "thing": "Socket\\ 044\\ \\[EX3\\]\\ Kitchen",
   "for": [
    "wish:low-key-comfort"
   ],
@@ -1405,7 +1369,7 @@
   "shape": "A flat double plate, 116 by 76 mm: two things at once without an adaptor, in the pattern every shop and electrician knows."
  },
  {
-  "thing": "Socket\\ 046\\ \\[F01\\]\\ Kitchen",
+  "thing": "Socket\\ 045\\ \\[F01\\]\\ Kitchen",
   "for": [
    "wish:low-key-comfort"
   ],
@@ -1436,7 +1400,7 @@
   "shape": "A flat double plate, 116 by 76 mm: two things at once without an adaptor, in the pattern every shop and electrician knows."
  },
  {
-  "thing": "Socket\\ 047\\ \\[OV1\\]\\ Kitchen",
+  "thing": "Socket\\ 046\\ \\[OV1\\]\\ Kitchen",
   "for": [
    "wish:low-key-comfort"
   ],
@@ -1467,7 +1431,7 @@
   "shape": "A flat double plate, 116 by 76 mm: two things at once without an adaptor, in the pattern every shop and electrician knows."
  },
  {
-  "thing": "Socket\\ 048\\ \\[P25\\]\\ Living",
+  "thing": "Socket\\ 047\\ \\[P25\\]\\ Living",
   "for": [
    "wish:low-key-comfort"
   ],
@@ -1509,7 +1473,7 @@
   "shape": "A flat double plate, 116 by 76 mm: two things at once without an adaptor, in the pattern every shop and electrician knows."
  },
  {
-  "thing": "Socket\\ 049\\ \\[P25\\]\\ Living",
+  "thing": "Socket\\ 048\\ \\[P25\\]\\ Living",
   "for": [
    "wish:low-key-comfort"
   ],
@@ -1547,7 +1511,7 @@
   "shape": "A flat double plate, 116 by 76 mm: two things at once without an adaptor, in the pattern every shop and electrician knows."
  },
  {
-  "thing": "Socket\\ 050\\ \\[P25\\]\\ Living",
+  "thing": "Socket\\ 049\\ \\[P25\\]\\ Living",
   "for": [
    "wish:low-key-comfort"
   ],
@@ -1577,7 +1541,7 @@
   "shape": "A flat double plate, 116 by 76 mm: two things at once without an adaptor, in the pattern every shop and electrician knows."
  },
  {
-  "thing": "Socket\\ 051\\ \\[P26\\]\\ Dining,\\ half\\ outside",
+  "thing": "Socket\\ 050\\ \\[P26\\]\\ Dining,\\ half\\ outside",
   "for": [
    "wish:dining-half-outside"
   ],
@@ -1611,7 +1575,7 @@
   "shape": "A flat double plate, 116 by 76 mm: two things at once without an adaptor, in the pattern every shop and electrician knows."
  },
  {
-  "thing": "Socket\\ 052\\ \\[P26\\]\\ Dining,\\ half\\ outside",
+  "thing": "Socket\\ 051\\ \\[P26\\]\\ Dining,\\ half\\ outside",
   "for": [
    "wish:dining-half-outside"
   ],
@@ -1639,7 +1603,7 @@
   "shape": "A flat double plate, 116 by 76 mm: two things at once without an adaptor, in the pattern every shop and electrician knows."
  },
  {
-  "thing": "Socket\\ 053\\ \\[P27\\]\\ Upper\\ room",
+  "thing": "Socket\\ 052\\ \\[P27\\]\\ Upper\\ room",
   "for": [
    "wish:room-above"
   ],
@@ -1673,7 +1637,7 @@
   "shape": "A flat double plate, 116 by 76 mm: two things at once without an adaptor, in the pattern every shop and electrician knows."
  },
  {
-  "thing": "Socket\\ 054\\ \\[P27\\]\\ Upper\\ room",
+  "thing": "Socket\\ 053\\ \\[P27\\]\\ Upper\\ room",
   "for": [
    "wish:room-above"
   ],
@@ -1707,7 +1671,7 @@
   "shape": "A flat double plate, 116 by 76 mm: two things at once without an adaptor, in the pattern every shop and electrician knows."
  },
  {
-  "thing": "Socket\\ 055\\ \\[P27\\]\\ Upper\\ hall",
+  "thing": "Socket\\ 054\\ \\[P27\\]\\ Upper\\ hall",
   "for": [
    "wish:low-key-comfort"
   ],
@@ -1731,7 +1695,7 @@
   "shape": "A flat double plate, 116 by 76 mm: two things at once without an adaptor, in the pattern every shop and electrician knows."
  },
  {
-  "thing": "Socket\\ 056\\ \\[P27\\]\\ Upper\\ bath",
+  "thing": "Socket\\ 055\\ \\[P27\\]\\ Upper\\ bath",
   "for": [
    "wish:low-key-comfort"
   ],
@@ -1765,7 +1729,7 @@
   "shape": "A flat double plate, 116 by 76 mm: two things at once without an adaptor, in the pattern every shop and electrician knows."
  },
  {
-  "thing": "Socket\\ 057\\ \\[RW1\\]\\ Drying\\ place",
+  "thing": "Socket\\ 056\\ \\[RW1\\]\\ Drying\\ place",
   "for": [
    "wish:sustainable"
   ],
@@ -1788,12 +1752,12 @@
   "what_if": {
    "works": "At the working height or beside the appliance: nothing to bend for, and the lead stays off the board where one cuts.",
    "child-alone": "Safety shutters on every socket and a 30 mA breaker on every circuit that trips within a moment; a fork gets no further than the shutter.",
-   "power-out": "It is off until the grid or the sun is back; nothing in it is harmed, and the family loses its use, not its safety."
+   "power-out": "On the battery: the toilets and the garden taps go on with rain water."
   },
   "shape": "A flat double plate, 116 by 76 mm: two things at once without an adaptor, in the pattern every shop and electrician knows."
  },
  {
-  "thing": "Socket\\ 058\\ \\[PD1\\]\\ Room\\ of\\ the\\ pond",
+  "thing": "Socket\\ 057\\ \\[PD1\\]\\ Room\\ of\\ the\\ pond",
   "for": [
    "wish:stream"
   ],
@@ -1817,13 +1781,13 @@
   "how": "Plug in; the rocker on the plate switches it, and its breaker in the board of this wing.",
   "what_if": {
    "works": "At the working height or beside the appliance: nothing to bend for, and the lead stays off the board where one cuts.",
-   "power-out": "Air and sump stay on, 0.10 kW, as long as the rest of the backup: 89 hours with sun, 55 without (alone they would run 540). Filter and cascade stop; the family does not feed the fish.",
+   "power-out": "Off until the grid or the sun is back: the stream stands still. The air pump of the pond stays on.",
    "nobody-home": "The pumps run on their own; a neighbour with the key looks at the pond weekly."
   },
   "shape": "A flat double plate, 116 by 76 mm: two things at once without an adaptor, in the pattern every shop and electrician knows."
  },
  {
-  "thing": "Socket\\ 059\\ \\[PD2\\]\\ Room\\ of\\ the\\ pond",
+  "thing": "Socket\\ 058\\ \\[PD2\\]\\ Room\\ of\\ the\\ pond",
   "for": [
    "wish:stream"
   ],
@@ -1847,13 +1811,13 @@
   "how": "Plug in; the rocker on the plate switches it, and its breaker in the board of this wing.",
   "what_if": {
    "works": "At the working height or beside the appliance: nothing to bend for, and the lead stays off the board where one cuts.",
-   "power-out": "Air and sump stay on, 0.10 kW, as long as the rest of the backup: 89 hours with sun, 55 without (alone they would run 540). Filter and cascade stop; the family does not feed the fish.",
+   "power-out": "Off until the grid or the sun is back: filter and cascade stop, and the family does not feed the fish. The air pump of the pond stays on.",
    "nobody-home": "The pumps run on their own; a neighbour with the key looks at the pond weekly."
   },
   "shape": "A flat double plate, 116 by 76 mm: two things at once without an adaptor, in the pattern every shop and electrician knows."
  },
  {
-  "thing": "Socket\\ 060\\ \\[PD3\\]\\ Room\\ of\\ the\\ pond",
+  "thing": "Socket\\ 059\\ \\[PD3\\]\\ Room\\ of\\ the\\ pond",
   "for": [
    "wish:stream"
   ],
@@ -1877,13 +1841,13 @@
   "how": "Plug in; the rocker on the plate switches it, and its breaker in the board of this wing.",
   "what_if": {
    "works": "At the working height or beside the appliance: nothing to bend for, and the lead stays off the board where one cuts.",
-   "power-out": "Air and sump stay on, 0.10 kW, as long as the rest of the backup: 89 hours with sun, 55 without (alone they would run 540). Filter and cascade stop; the family does not feed the fish.",
+   "power-out": "On the battery: air pump and sump stay on, 0.10 kW, as long as the rest of the backup: 89 hours with sun, 55 without.",
    "nobody-home": "The pumps run on their own; a neighbour with the key looks at the pond weekly."
   },
   "shape": "A flat double plate, 116 by 76 mm: two things at once without an adaptor, in the pattern every shop and electrician knows."
  },
  {
-  "thing": "Socket 061 \\[P27\\] Upper room",
+  "thing": "Socket 060 \\[P27\\] Upper room",
   "for": [
    "wish:room-above"
   ],
@@ -1913,14 +1877,18 @@
   "shape": "A flat double plate, 116 by 76 mm: two things at once without an adaptor, in the pattern every shop and electrician knows."
  },
  {
-  "thing": "Socket 062 \\[P11\\] Suite 1",
+  "thing": "Socket 061 \\[P11\\] Suite 1",
   "for": [
    "wish:low-key-comfort"
   ],
   "why": "Laptop, phone or a lamp for whoever sits at the table of the apartment.",
-  "here": "On the left wall beside the table, above its top and under the sill: the lead lies on the table and crosses no way.",
+  "here": "On the left wall above the far end of the table and under the sill: reached from the end of the table, and the lead lies on the table and crosses no way.",
   "by": "design",
   "instead": [
+   [
+    "at the middle of the table, or under it",
+    "the table stands 20 cm off the wall: no hand with a plug gets there"
+   ],
    [
     "the corner by the window",
     "a lead across the chair at the end of the table"
@@ -3046,7 +3014,7 @@
   "instead": [
    [
     "by the hob",
-    "reached over the flame"
+    "reached over hot pans"
    ]
   ],
   "true": [
@@ -3539,7 +3507,7 @@
   "instead": [
    [
     "over the hob",
-    "one reaches through the flame"
+    "one reaches over hot pans"
    ],
    [
     "only the breaker in the board",
@@ -3566,7 +3534,7 @@
   "instead": [
    [
     "over the hob",
-    "one reaches through the flame"
+    "one reaches over hot pans"
    ],
    [
     "only the breaker",
@@ -4429,7 +4397,7 @@
  {
   "thing": "Smoke\\ 001\\ \\[SM1\\]\\ Helper",
   "for": [
-   "wish:water-behind-gates"
+   "wish:generations"
   ],
   "why": "Wakes the helper when fire starts anywhere: all alarms sound together.",
   "here": "On the ceiling of the bedroom, clear of the fan's blades and the walls, as Queensland asks of every bedroom.",
@@ -4453,7 +4421,7 @@
  {
   "thing": "Smoke\\ 002\\ \\[SM1\\]\\ Guests",
   "for": [
-   "wish:water-behind-gates"
+   "wish:generations"
   ],
   "why": "Wakes guests when fire starts anywhere: all alarms sound together.",
   "here": "On the ceiling of the bedroom, clear of the fan's blades and the walls, as Queensland asks of every bedroom.",
@@ -4477,7 +4445,7 @@
  {
   "thing": "Smoke\\ 003\\ \\[SM1\\]\\ Grandparents",
   "for": [
-   "wish:water-behind-gates"
+   "wish:generations"
   ],
   "why": "Wakes the grandparents when fire starts anywhere: all alarms sound together.",
   "here": "On the ceiling of the bedroom, clear of the fan's blades and the walls, as Queensland asks of every bedroom.",
@@ -4501,7 +4469,7 @@
  {
   "thing": "Smoke\\ 004\\ \\[SM1\\]\\ Suite\\ 1",
   "for": [
-   "wish:water-behind-gates"
+   "wish:generations"
   ],
   "why": "Wakes who sleeps in suite 1 when fire starts anywhere: all alarms sound together.",
   "here": "On the ceiling of the bedroom, clear of the fan's blades and the walls, as Queensland asks of every bedroom.",
@@ -4525,7 +4493,7 @@
  {
   "thing": "Smoke\\ 005\\ \\[SM1\\]\\ Suite\\ 2",
   "for": [
-   "wish:water-behind-gates"
+   "wish:generations"
   ],
   "why": "Wakes who sleeps in suite 2 when fire starts anywhere: all alarms sound together.",
   "here": "On the ceiling of the bedroom, clear of the fan's blades and the walls, as Queensland asks of every bedroom.",
@@ -4549,7 +4517,7 @@
  {
   "thing": "Smoke\\ 006\\ \\[SM1\\]\\ Parents",
   "for": [
-   "wish:water-behind-gates"
+   "wish:generations"
   ],
   "why": "Wakes the parents when fire starts anywhere: all alarms sound together.",
   "here": "On the ceiling of the bedroom, clear of the fan's blades and the walls, as Queensland asks of every bedroom.",
@@ -4573,7 +4541,7 @@
  {
   "thing": "Smoke\\ 007\\ \\[SM1\\]\\ Upper\\ room",
   "for": [
-   "wish:water-behind-gates"
+   "wish:generations"
   ],
   "why": "Wakes who sleeps upstairs when fire starts anywhere: all alarms sound together.",
   "here": "On the ceiling of the bedroom, clear of the fan's blades and the walls, as Queensland asks of every bedroom.",
@@ -4597,7 +4565,7 @@
  {
   "thing": "Smoke\\ 008\\ \\[SM1\\]\\ Closed\\ way",
   "for": [
-   "wish:water-behind-gates"
+   "wish:generations"
   ],
   "why": "Smoke on the only way out of the suites.",
   "here": "On the way's ceiling near its street end.",
@@ -4621,7 +4589,7 @@
  {
   "thing": "Smoke\\ 009\\ \\[SM1\\]\\ Closed\\ way",
   "for": [
-   "wish:water-behind-gates"
+   "wish:generations"
   ],
   "why": "The same at the sea end of the way.",
   "here": "On the way's ceiling near the grandparents.",
@@ -4645,7 +4613,7 @@
  {
   "thing": "Smoke\\ 010\\ \\[SM1\\]\\ Way\\ of\\ the\\ parents",
   "for": [
-   "wish:water-behind-gates"
+   "wish:generations"
   ],
   "why": "Smoke between the parents and the rest.",
   "here": "In the parents' own way.",
@@ -4669,7 +4637,7 @@
  {
   "thing": "Smoke\\ 011\\ \\[SM1\\]\\ Entrance",
   "for": [
-   "wish:water-behind-gates"
+   "wish:generations"
   ],
   "why": "The way out by the front door.",
   "here": "In the entrance.",
@@ -4693,7 +4661,7 @@
  {
   "thing": "Smoke\\ 012\\ \\[SM1\\]\\ Reception",
   "for": [
-   "wish:water-behind-gates"
+   "wish:generations"
   ],
   "why": "The reception is the way between the helper's room and the rest.",
   "here": "On its ceiling.",
@@ -4717,7 +4685,7 @@
  {
   "thing": "Smoke\\ 013\\ \\[SM1\\]\\ Upper\\ hall",
   "for": [
-   "wish:water-behind-gates"
+   "wish:generations"
   ],
   "why": "The stair is the only way down from upstairs.",
   "here": "At the head of the stair.",
@@ -4741,7 +4709,7 @@
  {
   "thing": "Heat\\ 001\\ \\[SM1\\]\\ Kitchen",
   "for": [
-   "wish:water-behind-gates"
+   "wish:generations"
   ],
   "why": "A pan fire in the kitchen, without false alarms from toast.",
   "here": "On the kitchen ceiling away from the hob and the fan.",
@@ -4764,7 +4732,7 @@
  {
   "thing": "Heat\\ 002\\ \\[SM1\\]\\ Second\\ kitchen",
   "for": [
-   "wish:water-behind-gates"
+   "wish:generations"
   ],
   "why": "The same in the second kitchen.",
   "here": "On its ceiling.",
@@ -4787,7 +4755,7 @@
  {
   "thing": "Heat\\ 003\\ \\[SM1\\]\\ Laundry,\\ technical",
   "for": [
-   "wish:water-behind-gates"
+   "wish:generations"
   ],
   "why": "Dryer and charging fires in the laundry.",
   "here": "Over the machines' side.",
@@ -5492,7 +5460,7 @@
   "what_if": {
    "works": "The light falls on the work from in front of the shoulder, so one's own head throws no shadow on it.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "On the battery: it still gives light.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept.",
    "storm": "This is the refuge: a light, a socket, a wired line, a 35 W fan and the alarm, all on the battery, 54 kWh behind them."
   },
@@ -5518,7 +5486,7 @@
   "what_if": {
    "works": "The light falls on the work from in front of the shoulder, so one's own head throws no shadow on it.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "On the battery: it still gives light.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept.",
    "storm": "This is the refuge: a light, a socket, a wired line, a 35 W fan and the alarm, all on the battery, 54 kWh behind them."
   },
@@ -5548,7 +5516,7 @@
   "what_if": {
    "lies": "Seen from the pillow there is no bright point: the sources are deep or hidden, and each bed side has its own.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "On the battery: it still gives light.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept."
   },
   "shape": "A 90 mm hole with the source deep inside: from a chair one sees a quiet ceiling, not a lamp."
@@ -5571,13 +5539,13 @@
     "it wakes the other"
    ]
   ],
-  "who": "the grandparents",
+  "who": "Helper: the helper; Guests: guests, or a grown child home for a month; Grandparents: the grandparents; Suite 1: whoever lives in suite 1; Suite 2: whoever lives in suite 2; Parents: the parents; Upper room: who works or sleeps upstairs",
   "when": "Evenings and nights; the ledges also on dull days.",
   "how": "By the switches of the room, or by dusk and movement for night lights; the LED is replaced from below.",
   "what_if": {
    "lies": "Seen from the pillow there is no bright point: the sources are deep or hidden, and each bed side has its own.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "In the front of the house, on circuit L01, it still gives light from the battery; elsewhere it is off until the grid or the sun is back, and the night lights stay on.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept."
   },
   "shape": "A small head on a short arm: it turns to one page and leaves the other sleeper in the dark."
@@ -5606,7 +5574,7 @@
   "what_if": {
    "lies": "Seen from the pillow there is no bright point: the sources are deep or hidden, and each bed side has its own.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "Off until the grid or the sun is back; the night lights and the lamps of living, kitchen and laundry stay on.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept."
   },
   "shape": "A 90 mm hole with the source deep inside: from a chair one sees a quiet ceiling, not a lamp."
@@ -5635,7 +5603,7 @@
   "what_if": {
    "lies": "Seen from the pillow there is no bright point: the sources are deep or hidden, and each bed side has its own.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "Off until the grid or the sun is back; the night lights and the lamps of living, kitchen and laundry stay on.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept."
   },
   "shape": "A 90 mm hole with the source deep inside: from a chair one sees a quiet ceiling, not a lamp."
@@ -5664,7 +5632,7 @@
   "what_if": {
    "lies": "Seen from the pillow there is no bright point: the sources are deep or hidden, and each bed side has its own.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "Off until the grid or the sun is back; the night lights and the lamps of living, kitchen and laundry stay on.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept."
   },
   "shape": "A ledge with a lip: one sees a lit ceiling and never the source."
@@ -5687,13 +5655,13 @@
     "glare, and the fan's blades flicker through it"
    ]
   ],
-  "who": "whoever lives in suite 1",
+  "who": "Suite 1: whoever lives in suite 1; Suite 2: whoever lives in suite 2",
   "when": "Evenings and nights; the ledges also on dull days.",
   "how": "By the switches of the room, or by dusk and movement for night lights; the LED is replaced from below.",
   "what_if": {
    "sits": "From a chair one sees lit surfaces, not lamps; the book and the face opposite are lit, warm, and it can be turned off behind one's back.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "Off until the grid or the sun is back; the night lights and the lamps of living, kitchen and laundry stay on.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept."
   },
   "shape": "A 90 mm hole with the source deep inside: from a chair one sees a quiet ceiling, not a lamp."
@@ -5722,7 +5690,7 @@
   "what_if": {
    "lies": "Seen from the pillow there is no bright point: the sources are deep or hidden, and each bed side has its own.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "Off until the grid or the sun is back; the night lights and the lamps of living, kitchen and laundry stay on.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept."
   },
   "shape": "The same 90 mm hole with more light and true colour, so the knife and the food are seen."
@@ -5751,7 +5719,7 @@
   "what_if": {
    "works": "The light falls on the work from in front of the shoulder, so one's own head throws no shadow on it.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "Off until the grid or the sun is back; the night lights and the lamps of living, kitchen and laundry stay on.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept."
   },
   "shape": "A 90 mm hole with the source deep inside: from a chair one sees a quiet ceiling, not a lamp."
@@ -5776,7 +5744,7 @@
   "what_if": {
    "works": "The light falls on the work from in front of the shoulder, so one's own head throws no shadow on it.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "Off until the grid or the sun is back; the night lights and the lamps of living, kitchen and laundry stay on.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept."
   },
   "shape": "A ledge with a lip: one sees a lit ceiling and never the source."
@@ -5801,7 +5769,7 @@
   "what_if": {
    "works": "The light falls on the work from in front of the shoulder, so one's own head throws no shadow on it.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "On the battery: it still gives light.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept."
   },
   "shape": "An 80 mm eye low on the wall: enough to see the floor, too little to wake anybody."
@@ -5830,7 +5798,7 @@
   "what_if": {
    "sits": "From a chair one sees lit surfaces, not lamps; the book and the face opposite are lit, warm, and it can be turned off behind one's back.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "On the battery: it still gives light.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept."
   },
   "shape": "A 90 mm hole with the source deep inside: from a chair one sees a quiet ceiling, not a lamp."
@@ -5859,7 +5827,7 @@
   "what_if": {
    "sits": "From a chair one sees lit surfaces, not lamps; the book and the face opposite are lit, warm, and it can be turned off behind one's back.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "On the battery: it still gives light.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept."
   },
   "shape": "A ledge with a lip: one sees a lit ceiling and never the source."
@@ -5888,7 +5856,7 @@
   "what_if": {
    "walks": "The next step is lit before the foot is on it, low and warm, also with full hands.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "On the battery: it still gives light.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept."
   },
   "shape": "The same 90 mm hole with more light and true colour, so the knife and the food are seen."
@@ -5917,7 +5885,7 @@
   "what_if": {
    "sits": "From a chair one sees lit surfaces, not lamps; the book and the face opposite are lit, warm, and it can be turned off behind one's back.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "On the battery: it still gives light.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept."
   },
   "shape": "The same 90 mm hole with more light and true colour, so the knife and the food are seen."
@@ -5942,7 +5910,7 @@
   "what_if": {
    "sits": "From a chair one sees lit surfaces, not lamps; the book and the face opposite are lit, warm, and it can be turned off behind one's back.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "On the battery: it still gives light.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept."
   },
   "shape": "A ledge with a lip: one sees a lit ceiling and never the source."
@@ -5967,7 +5935,7 @@
   "what_if": {
    "works": "The light falls on the work from in front of the shoulder, so one's own head throws no shadow on it.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "On the battery: it still gives light.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept."
   },
   "shape": "The same 90 mm hole with more light and true colour, so the knife and the food are seen."
@@ -5992,7 +5960,7 @@
   "what_if": {
    "works": "The light falls on the work from in front of the shoulder, so one's own head throws no shadow on it.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "On the battery: it still gives light.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept."
   },
   "shape": "A shade of 450 mm that hides the source from a seated eye and makes one pool of light on the table."
@@ -6017,7 +5985,7 @@
   "what_if": {
    "works": "The light falls on the work from in front of the shoulder, so one's own head throws no shadow on it.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "On the battery: it still gives light.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept."
   },
   "shape": "A thin line under a shelf: light where the hand looks, nothing hanging."
@@ -6042,7 +6010,7 @@
   "what_if": {
    "works": "The light falls on the work from in front of the shoulder, so one's own head throws no shadow on it.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "On the battery: it still gives light.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept."
   },
   "shape": "A ledge with a lip: one sees a lit ceiling and never the source."
@@ -6067,7 +6035,7 @@
   "what_if": {
    "works": "The light falls on the work from in front of the shoulder, so one's own head throws no shadow on it.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "Off until the grid or the sun is back; the night lights and the lamps of living, kitchen and laundry stay on.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept."
   },
   "shape": "The same 90 mm hole with more light and true colour, so the knife and the food are seen."
@@ -6092,7 +6060,7 @@
   "what_if": {
    "works": "The light falls on the work from in front of the shoulder, so one's own head throws no shadow on it.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "Off until the grid or the sun is back; the night lights and the lamps of living, kitchen and laundry stay on.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept."
   },
   "shape": "A thin line under a shelf: light where the hand looks, nothing hanging."
@@ -6111,13 +6079,13 @@
     "the mirror lamp already gives that light"
    ]
   ],
-  "who": "the parents",
+  "who": "Helper's bath: the helper; Guests' bath: guests; Grandparents' bath: the grandparents and who helps them; Bath 1: suite 1; Bath 2: suite 2; Parents' bath, dressing: the parents; WC: family and visitors; WC at the dining place: guests at the table; Upper bath: who is upstairs",
   "when": "Evenings and nights; the ledges also on dull days.",
   "how": "By the switches of the room, or by dusk and movement for night lights; the LED is replaced from below.",
   "what_if": {
    "stands": "At the basin the face is lit from the mirror; under the shower the lamp is sealed and not above the eyes.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "In the front of the house, on circuit L01, it still gives light from the battery; elsewhere it is off until the grid or the sun is back, and the night lights stay on.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept."
   },
   "shape": "The same 90 mm hole with a wide, sealed face: one lamp lights a small wet room without shadows at the face."
@@ -6142,7 +6110,7 @@
   "what_if": {
    "stands": "At the basin the face is lit from the mirror; under the shower the lamp is sealed and not above the eyes.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "Off until the grid or the sun is back; the night lights and the lamps of living, kitchen and laundry stay on.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept."
   },
   "shape": "A 90 mm hole with the source deep inside: from a chair one sees a quiet ceiling, not a lamp."
@@ -6161,13 +6129,13 @@
     "shadows under eyes and chin"
    ]
   ],
-  "who": "the parents",
+  "who": "Helper's bath: the helper; Guests' bath: guests; Grandparents' bath: the grandparents and who helps them; Bath 1: suite 1; Bath 2: suite 2; Parents' bath, dressing: the parents; WC: family and visitors; WC at the dining place: guests at the table; Upper bath: who is upstairs",
   "when": "Evenings and nights; the ledges also on dull days.",
   "how": "By the switches of the room, or by dusk and movement for night lights; the LED is replaced from below.",
   "what_if": {
    "stands": "At the basin the face is lit from the mirror; under the shower the lamp is sealed and not above the eyes.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "In the front of the house, on circuit L01, it still gives light from the battery; elsewhere it is off until the grid or the sun is back, and the night lights stay on.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept."
   },
   "shape": "A long bar of 450 mm: it lights both cheeks instead of the top of the head."
@@ -6186,13 +6154,13 @@
     "glare for who just woke"
    ]
   ],
-  "who": "the grandparents",
+  "who": "Hall of the guests: guests at night; Hall of the grandparents: the grandparents",
   "when": "Evenings and nights; the ledges also on dull days.",
   "how": "By the switches of the room, or by dusk and movement for night lights; the LED is replaced from below.",
   "what_if": {
    "walks": "The next step is lit before the foot is on it, low and warm, also with full hands.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "Off until the grid or the sun is back; the night lights and the lamps of living, kitchen and laundry stay on.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept."
   },
   "shape": "A 140 mm body that only shines down: the face at the door is seen, the sky and the neighbour are not."
@@ -6215,13 +6183,13 @@
     "a stick catches them"
    ]
   ],
-  "who": "the parents",
+  "who": "Closed way: everybody on the way to bed; Way of the parents: the parents",
   "when": "Evenings and nights; the ledges also on dull days.",
   "how": "By the switches of the room, or by dusk and movement for night lights; the LED is replaced from below.",
   "what_if": {
    "walks": "The next step is lit before the foot is on it, low and warm, also with full hands.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "Off until the grid or the sun is back; the night lights and the lamps of living, kitchen and laundry stay on.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept."
   },
   "shape": "A 140 mm body that only shines down: the face at the door is seen, the sky and the neighbour are not."
@@ -6244,13 +6212,13 @@
     "it glares into old eyes"
    ]
   ],
-  "who": "the grandparents",
+  "who": "Helper: the helper; Helper's bath: the helper; Guests: guests, or a grown child home for a month; Hall of the guests: guests at night; Grandparents: the grandparents; Grandparents' bath: the grandparents and who helps them; Hall of the grandparents: the grandparents; Closed way: everybody on the way to bed; Suite 1: whoever lives in suite 1; Suite 2: whoever lives in suite 2; Bath 1: suite 1; Bath 2: suite 2; Parents: the parents; Parents' bath, dressing: the parents; Way of the parents: the parents; WC: family and visitors; Upper hall: who is upstairs; Upper bath: who is upstairs; Way along the water: grandparents and guests walking down",
   "when": "Evenings and nights; the ledges also on dull days.",
   "how": "By the switches of the room, or by dusk and movement for night lights; the LED is replaced from below.",
   "what_if": {
    "walks": "The next step is lit before the foot is on it, low and warm, also with full hands.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "On the battery: it still gives light.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept.",
    "child-alone": "Low-voltage lamps behind a 30 mA breaker; no box a child can open stands at the water."
   },
@@ -6278,9 +6246,9 @@
   "when": "Evenings and nights; the ledges also on dull days.",
   "how": "By the switches of the room, or by dusk and movement for night lights; the LED is replaced from below.",
   "what_if": {
-   "stands": "At the basin the face is lit from the mirror; under the shower the lamp is sealed and not above the eyes.",
+   "stands": "The lock and the face of whoever rings are lit from the side; nobody looks into the lamp.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "Off until the grid or the sun is back; the night lights and the lamps of living, kitchen and laundry stay on.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept."
   },
   "shape": "A 140 mm body that only shines down: the face at the door is seen, the sky and the neighbour are not."
@@ -6305,7 +6273,7 @@
   "what_if": {
    "walks": "The next step is lit before the foot is on it, low and warm, also with full hands.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "Off until the grid or the sun is back; the night lights and the lamps of living, kitchen and laundry stay on.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept."
   },
   "shape": "A 140 mm body that only shines down: the face at the door is seen, the sky and the neighbour are not."
@@ -6330,7 +6298,7 @@
   "what_if": {
    "works": "The light falls on the work from in front of the shoulder, so one's own head throws no shadow on it.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "Off until the grid or the sun is back; the night lights and the lamps of living, kitchen and laundry stay on.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept."
   },
   "shape": "A 140 mm body that only shines down: the face at the door is seen, the sky and the neighbour are not."
@@ -6355,7 +6323,7 @@
   "what_if": {
    "walks": "The next step is lit before the foot is on it, low and warm, also with full hands.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "Off until the grid or the sun is back; the night lights and the lamps of living, kitchen and laundry stay on.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept."
   },
   "shape": "A shielded slot of 120 mm, low: the tread is lit and the eye is not."
@@ -6380,7 +6348,7 @@
   "what_if": {
    "walks": "The next step is lit before the foot is on it, low and warm, also with full hands.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "Off until the grid or the sun is back; the night lights and the lamps of living, kitchen and laundry stay on.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept."
   },
   "shape": "A 140 mm body that only shines down: the face at the door is seen, the sky and the neighbour are not."
@@ -6405,7 +6373,7 @@
   "what_if": {
    "walks": "The next step is lit before the foot is on it, low and warm, also with full hands.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "On the battery: it still gives light.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept.",
    "child-alone": "Low-voltage lamps behind a 30 mA breaker; no box a child can open stands at the water."
   },
@@ -6431,7 +6399,7 @@
   "what_if": {
    "walks": "The next step is lit before the foot is on it, low and warm, also with full hands.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "On the battery: it still gives light.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept.",
    "child-alone": "Low-voltage lamps behind a 30 mA breaker; no box a child can open stands at the water."
   },
@@ -6457,7 +6425,7 @@
   "what_if": {
    "walks": "The next step is lit before the foot is on it, low and warm, also with full hands.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "On the battery: it still gives light.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept."
   },
   "shape": "A thin strip as long as its bay, hidden under the rail: an even path, no row of dots."
@@ -6486,7 +6454,7 @@
   "what_if": {
    "walks": "The next step is lit before the foot is on it, low and warm, also with full hands.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "Off until the grid or the sun is back; the night lights and the lamps of living, kitchen and laundry stay on.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept.",
    "child-alone": "Low-voltage lamps behind a 30 mA breaker; no box a child can open stands at the water."
   },
@@ -6512,7 +6480,7 @@
   "what_if": {
    "walks": "The next step is lit before the foot is on it, low and warm, also with full hands.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "On the battery: it still gives light.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept."
   },
   "shape": "A thin strip as long as its bay, hidden under the rail: an even path, no row of dots."
@@ -6537,7 +6505,7 @@
   "what_if": {
    "walks": "The next step is lit before the foot is on it, low and warm, also with full hands.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "On the battery: it still gives light.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept."
   },
   "shape": "A shielded slot of 120 mm, low: the tread is lit and the eye is not."
@@ -6562,7 +6530,7 @@
   "what_if": {
    "walks": "The next step is lit before the foot is on it, low and warm, also with full hands.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "On the battery: it still gives light.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept."
   },
   "shape": "A shielded slot of 120 mm, low: the tread is lit and the eye is not."
@@ -6587,7 +6555,7 @@
   "what_if": {
    "walks": "The next step is lit before the foot is on it, low and warm, also with full hands.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "On the battery: it still gives light.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept."
   },
   "shape": "A 140 mm body that only shines down: the face at the door is seen, the sky and the neighbour are not."
@@ -6612,7 +6580,7 @@
   "what_if": {
    "sits": "From a chair one sees lit surfaces, not lamps; the book and the face opposite are lit, warm, and it can be turned off behind one's back.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "Off until the grid or the sun is back; the night lights and the lamps of living, kitchen and laundry stay on.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept."
   },
   "shape": "A woven dome of 500 mm: the lamp deep inside, and the sea wind passes through it."
@@ -6637,7 +6605,7 @@
   "what_if": {
    "sits": "From a chair one sees lit surfaces, not lamps; the book and the face opposite are lit, warm, and it can be turned off behind one's back.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "Off until the grid or the sun is back; the night lights and the lamps of living, kitchen and laundry stay on.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept."
   },
   "shape": "A 140 mm body that only shines down: the face at the door is seen, the sky and the neighbour are not."
@@ -6662,7 +6630,7 @@
   "what_if": {
    "sits": "From a chair one sees lit surfaces, not lamps; the book and the face opposite are lit, warm, and it can be turned off behind one's back.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "Off until the grid or the sun is back; the night lights and the lamps of living, kitchen and laundry stay on.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept."
   },
   "shape": "A thin strip as long as its bay, hidden under the rail: an even path, no row of dots."
@@ -6687,7 +6655,7 @@
   "what_if": {
    "walks": "The next step is lit before the foot is on it, low and warm, also with full hands.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "Off until the grid or the sun is back; the night lights and the lamps of living, kitchen and laundry stay on.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept."
   },
   "shape": "A thin strip as long as its bay, hidden under the rail: an even path, no row of dots."
@@ -6712,7 +6680,7 @@
   "what_if": {
    "sits": "From a chair one sees lit surfaces, not lamps; the book and the face opposite are lit, warm, and it can be turned off behind one's back.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "Off until the grid or the sun is back; the night lights and the lamps of living, kitchen and laundry stay on.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept."
   },
   "shape": "A thin strip as long as its bay, hidden under the rail: an even path, no row of dots."
@@ -6737,7 +6705,7 @@
   "what_if": {
    "sits": "From a chair one sees lit surfaces, not lamps; the book and the face opposite are lit, warm, and it can be turned off behind one's back.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "Off until the grid or the sun is back; the night lights and the lamps of living, kitchen and laundry stay on.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept.",
    "child-alone": "12 V from a transformer out of reach."
   },
@@ -6763,7 +6731,7 @@
   "what_if": {
    "sits": "From a chair one sees lit surfaces, not lamps; the book and the face opposite are lit, warm, and it can be turned off behind one's back.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "Off until the grid or the sun is back; the night lights and the lamps of living, kitchen and laundry stay on.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept."
   },
   "shape": "A 140 mm body that only shines down: the face at the door is seen, the sky and the neighbour are not."
@@ -6792,7 +6760,7 @@
   "what_if": {
    "walks": "The next step is lit before the foot is on it, low and warm, also with full hands.",
    "night": "Low and warm: nobody is blinded and nobody else wakes.",
-   "power-out": "Night lights, living, kitchen and the refuge stay on; 0.10 kW is allowed for light.",
+   "power-out": "Off until the grid or the sun is back; the night lights and the lamps of living, kitchen and laundry stay on.",
    "broken": "One lamp is exchanged without the others; spare ones of the same colour are kept."
   },
   "shape": "A 90 mm hole with the source deep inside: from a chair one sees a quiet ceiling, not a lamp."
@@ -6887,13 +6855,63 @@
    "part:Cooling unit, \\1.*"
   ],
   "why": "The water a cooling unit wrings out of tropical air runs away by gravity instead of down a wall.",
-  "here": "Falling all the way from its unit to the plumber's drain or a garden bed.",
+  "here": "Falling all the way from its unit to the plumber's drain or a garden bed, inside the wall. Only that of the parents shows for a hand's width below its unit, painted as the wall, because a rod that ties down the roof stands in the wall right behind.",
   "by": "consequence",
   "true": [
    {
     "touches": "Condensate, .*|Cooling unit.*|SW drain.*|WS drain.*|Sleeve .*"
    }
   ]
+ },
+ {
+  "thing": "Trap of the condensate, (.+)",
+  "for": [
+   "wish:quiet-quality",
+   "wish:generations"
+  ],
+  "why": "This drain ends in the waste. Without a trap the smell of the sewer comes out of the cooling unit, into the room where somebody sleeps or eats.",
+  "here": "In the falling line of its unit, a little over two metres above the floor, where somebody on a step reaches it. Those of the parents, the kitchen and the upper room are together in the way of the parents.",
+  "by": "design",
+  "instead": [
+   [
+    "a bend full of water under the floor",
+    "it dries out in the months without cooling, and nobody can clear it"
+   ],
+   [
+    "a pipe to the storm line",
+    "none passes below this unit"
+   ]
+  ],
+  "true": [
+   {
+    "within": 0.05,
+    "of": "Condensate, \\1 \\d+"
+   }
+  ],
+  "who": "Whoever services the cooling.",
+  "when": "Once a year, with the filters.",
+  "how": "The cover off, the trap unscrewed and rinsed.",
+  "what_if": {
+   "broken": "The membrane is exchanged by itself.",
+   "cleans": "Rinsed under a tap."
+  },
+  "shape": "A short sleeve with a membrane that opens for water and closes by itself."
+ },
+ {
+  "thing": "Cover of the condensate trap, (.+), painted as the wall",
+  "for": [
+   "part:Trap of the condensate, \\1"
+  ],
+  "why": "One reaches the trap through it, and otherwise does not see it.",
+  "here": "Flat on the wall before its trap, above the eye.",
+  "by": "consequence",
+  "true": [
+   {
+    "within": 0.2,
+    "of": "Trap of the condensate, \\1"
+   }
+  ],
+  "shape": "Big enough for a hand: 100 x 140 mm."
  },
  {
   "thing": "Duct of (?!the )(.*), \\d+ l/s, DN\\d+, part \\d+",
@@ -7002,7 +7020,7 @@
   "how": "Switched at the hood; filters go in the dishwasher.",
   "what_if": {
    "cleans": "The filters go into the dishwasher; the front is one flat sheet.",
-   "fire": "A pan fire is met by the cooktop isolator and a blanket; the hood is off the wall of flame.",
+   "fire": "A pan fire is met with a blanket and at the isolator of the cooktop, which sits beside the hob and not over it.",
    "still-heat": "It takes the cooking heat out of a room with no wind."
   },
   "shape": "As wide as the cooktop under it, so the steam has no way round."
@@ -7223,7 +7241,7 @@
    "wish:stream"
   ],
   "why": "Pond, pool and sewage pumps on their own board, so a wet fault outdoors never darkens the house.",
-  "here": "By the pumps, dry and above water.",
+  "here": "Beside the pumps for the waste water, dry and above water; the pumps of pond and pool are 14 and 20 m away on cables of their own.",
   "by": "design",
   "instead": [
    [
@@ -7378,7 +7396,7 @@
   "what_if": {
    "cleans": "The filters slide out from below and are rinsed monthly.",
    "power-out": "Off: no cooling is on the battery. With sun back a unit is switched on at the board by hand.",
-   "stands-still": "The fan of the room still moves air."
+   "stands-still": "The air stands until the glass or the louvres are opened: there is no ceiling fan here."
   },
   "shape": "A long low body under the ceiling that throws air along the room, not down on a bed."
  },
@@ -7402,7 +7420,7 @@
   "what_if": {
    "cleans": "The filters slide out from below and are rinsed monthly.",
    "power-out": "Off: no cooling is on the battery. With sun back a unit is switched on at the board by hand.",
-   "stands-still": "The fan of the room still moves air."
+   "stands-still": "The exhaust fan still draws the damp out, and the louvres open."
   },
   "shape": "A long low body under the ceiling that throws air along the room, not down on a bed."
  },
@@ -7464,7 +7482,7 @@
   "for": [
    "wish:low-key-comfort"
   ],
-  "why": "Guards the cable that rises through the grill cupboard from pans, a gas hose and a hand.",
+  "why": "Guards the cable that rises through the grill cupboard from pans, the gas hose of the grill and a hand.",
   "here": "Against the end panel of the bench, under its socket.",
   "by": "design",
   "instead": [

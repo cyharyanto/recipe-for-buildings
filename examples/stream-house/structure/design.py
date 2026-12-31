@@ -371,7 +371,9 @@ def roof_framing():
     for fi, (n, k, region, (a, b, c)) in enumerate(faces):
         floor = ROOF_FLOOR[n]
         way = "x" if abs(a) > 1e-9 else "y"  # rafters run down the slope
-        inner = region.buffer(-0.03, join_style=2)
+        # beside the stair the timber stops at the back of the fascia, short of the sheet edge; a rafter that runs along that edge by half its width more
+        stop = P.TIMBER_TO.get(n, 99) - 0.019 - (0.023 if way == "y" else 0)
+        inner = region.buffer(-0.03, join_style=2).intersection(box(-99, -99, stop, 199))
         x0, y0, x1, y1 = region.bounds
         lo, hi = (y0, y1) if way == "x" else (x0, x1)
         g = math.ceil((lo - 0.3) / RAFTER_S) * RAFTER_S + 0.3
@@ -474,6 +476,12 @@ def roof_framing():
                 if part.geom_type != "LineString" or part.length < 0.4:
                     continue
                 p, q = part.coords[0], part.coords[-1]
+                stop = P.TIMBER_TO.get(n, 99) - 0.019 - 0.023
+                if max(p[0], q[0]) > stop:  # the hip ends behind the fascia too
+                    if min(p[0], q[0]) >= stop:
+                        continue
+                    (p, q) = sorted((p, q))
+                    q = (stop, p[1] + (q[1] - p[1]) * (stop - p[0]) / (q[0] - p[0]))
                 if math.dist(p, q) < 0.4 or abs((abc[0] * p[0] + abc[1] * p[1] + abc[2]) - (abc2[0] * p[0] + abc2[1] * p[1] + abc2[2])) > 0.02:
                     continue
                 hips.append(dict(roof=n, p=p, q=q, plane=abc))

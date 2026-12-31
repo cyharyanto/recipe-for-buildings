@@ -212,7 +212,8 @@ def contents():
         14,
         y,
         "Every plan, elevation and section is cut out of the three-dimensional model of the house. Words marked 'assumed' or 'specified' are not "
-        "measured on it. Metres for levels, millimetres for sizes. x counts from the left neighbour, y from the street.",
+        "measured on it. Metres for levels, millimetres for sizes. x counts from the left neighbour, y from the street. The mark at the foot of some sheets "
+        "names the model of everyday life that they were cut from. The page of what was checked names the whole design, with all three ways to live in it.",
         390,
         3.2,
     )

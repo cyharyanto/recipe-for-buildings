@@ -78,6 +78,7 @@ LIFE = [
     ("exhaust_fan", "Exhaust fans replaced", 12, 1.0, "electrician", "from below, through its grille"),
     ("hood", "Rangehoods replaced", 15, 1.0, "electrician", "floor"),
     ("cowl", "Roof cowls replaced", 25, 1.0, "roofer", "roof"),
+    ("condensate_trap", "Membrane traps of the cooling units replaced", 10, 1.0, "plumber", "step ladder"),
     ("pv", "Solar panels replaced", 27, 0.8, "solar installer", "roof"),
     ("inverter", "Inverter replaced", 12, 1.0, "solar installer", "ground"),
     ("battery", "Battery towers replaced", 13, 0.8, "solar installer", "ground"),

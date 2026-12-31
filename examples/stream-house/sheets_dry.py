@@ -485,8 +485,9 @@ def site_sheet(no, w):
         190,
         y,
         [
-            "Heavy-duty orange conduit, 500 deep under lawn and paving (AS/NZS 3000 underground wiring, assumed), marker tape above, 300 clear of water and sewer pipes.",
-            "Along the water: conduit under the walk, up through the bore of the fence post to the strip under its rail; glands at the foot, no joint below ground.",
+            "Heavy-duty orange conduit, 500 deep under lawn and paving, marker tape above (AS/NZS 3000 underground wiring, assumed). Beside a water, sewer or storm water pipe "
+            "100 clear, as drawn; beside pipes above DN65 a guide asks 300, to be settled before anybody digs.",
+            "Beside the ramps: conduit under the way, up through the bore of the rail's post to the lamp in the rail; glands at the foot, no joint below ground.",
             "Pumps, pool and sewage from DB-P on 30 mA; lamps in the pool are 12 V from a transformer at DB-P, outside the water zones.",
             "Nothing outside looks up, to a neighbour or to the sea; night and step lights by sensor and dusk cell.",
         ],
@@ -720,7 +721,7 @@ def board_sheets(w):
         [
             "MEN system to AS/NZS 3000; one earth electrode at the MSB; slab and pile reinforcement connected to the main earth bar (a cast-in point, asked of the structure).",
             "Swimming pool: shell reinforcement, every metal part within arm's reach, fence feet, ladders and light niches bonded with 6 mm2 to a point at DB-P.",
-            "Ponds and stream: pumps, filter and air on 30 mA; lamps in water class III 12 V with the transformer outside the zones; metal fence along the water bonded to earth.",
+            "Ponds and stream: pumps, filter and air on 30 mA; lamps in water class III 12 V with the transformer outside the zones; metal rails near the water bonded to earth.",
             "Surge protection type 1+2 at the MSB, type 2 at DB-P; the network rack on its own surge strip; antenna and panel frames bonded.",
             "Without the grid the inverter keeps its own earth link; the generator connects only with the main switch off (mechanical interlock).",
             "The energy manager sheds what is not essential; the car chargers take only the free capacity of each phase.",
@@ -764,6 +765,7 @@ def circuit_rows(w):
 CABLE_RULES = [
     "Far m: the longest way along the conduits from the board; drop: at that point, with the sub-main. Lengths without tails: add 10 %.",
     "Roof spaces and walls: PVC conduit, 20 mm, 32 mm where five or more cables share it. Sleeved and sealed through concrete.",
+    "Rafters and joists are drilled only across, in the middle of their height, with 20 mm of wood left above and below. Trusses are never drilled: lines lie on them.",
     "Test and certify to AS/NZS 3000 before cover: insulation, polarity, earth continuity, RCD trip time.",
 ]
 
@@ -985,6 +987,7 @@ def cooling_plan(no, w, res, half):
             "Condensate DN20 falls all the way, inside walls, to the point shown; trap where it joins a waste.",
             "Bath exhaust DN125, hoods DN150, smooth wall, insulated in the roof space, fall back to nothing.",
             "Rooms make up their air under doors with 12 mm gap.",
+            "Pipes cross rafters only in the middle of their height, and never go through a truss.",
         ],
         405 - x,
     )
@@ -1003,7 +1006,7 @@ def cooling_schedule(no, w, res):
             run = sum(math.dist(a, b) for n, a, b in segments(w.kit.data, rf"^Refrigerant {system}\.") if room in n.split("{")[1][:-1].split(";"))
             drain = sum(math.dist(a, b) for n, a, b in segments(w.kit.data, rf"^Condensate, {re.escape(room)} "))
             pipes = PIPES.get(unit, ("9.52", "15.9"))
-            where = "the condensate drain of the plumber (sheets of water)"
+            where = "the plumber's waste, membrane trap at the unit" if room in dry.TRAPS else "the plumber's storm line (sheets of water)"
             rows.append(
                 (
                     room,
@@ -1060,7 +1063,7 @@ def results(data, start):
             f"{res['loads'][n]['sun']:.0f}",
             f"{res['loads'][n]['latent']:.0f}",
             f"{res['loads'][n]['total']:.0f}",
-            res["units"][n] or "two",
+            (res["units"][n] or "two") if any(n.lower().startswith(room) for rooms in dry.SYSTEMS.values() for room in rooms) else "none",
             f"{res['loads'][n]['total'] / r['floor']:.0f}",
         )
         for n, r in res["rooms"].items()

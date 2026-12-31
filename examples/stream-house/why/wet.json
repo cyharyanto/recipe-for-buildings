@@ -306,91 +306,6 @@
   ]
  },
  {
-  "thing": "SW\\ from\\ pit\\ of\\ side\\ way\\ 1[.]\\d+",
-  "for": [
-   "wish:tropical"
-  ],
-  "why": "In a tropical downpour this water has to leave the roofs, the paving or the pond by itself; without the pipe it stands against the house.",
-  "here": "Under the ground or slab on the shortest falling way between what it drains and the next pit, tank or spreader.",
-  "by": "consequence",
-  "true": [
-   {
-    "joins": [
-     "Pit\\ of\\ the\\ side\\ way\\ 1,\\ wall\\ 2",
-     "SW\\ main\\ of\\ the\\ side\\ way[.]\\d+"
-    ]
-   }
-  ]
- },
- {
-  "thing": "SW\\ from\\ pit\\ of\\ side\\ way\\ 2[.]\\d+",
-  "for": [
-   "wish:tropical"
-  ],
-  "why": "In a tropical downpour this water has to leave the roofs, the paving or the pond by itself; without the pipe it stands against the house.",
-  "here": "Under the ground or slab on the shortest falling way between what it drains and the next pit, tank or spreader.",
-  "by": "consequence",
-  "true": [
-   {
-    "joins": [
-     "Pit\\ of\\ the\\ side\\ way\\ 2,\\ wall\\ 2",
-     "SW\\ main\\ of\\ the\\ side\\ way[.]\\d+"
-    ]
-   }
-  ]
- },
- {
-  "thing": "SW\\ from\\ pit\\ of\\ side\\ way\\ 3[.]\\d+",
-  "for": [
-   "wish:tropical"
-  ],
-  "why": "In a tropical downpour this water has to leave the roofs, the paving or the pond by itself; without the pipe it stands against the house.",
-  "here": "Under the ground or slab on the shortest falling way between what it drains and the next pit, tank or spreader.",
-  "by": "consequence",
-  "true": [
-   {
-    "joins": [
-     "Pit\\ of\\ the\\ side\\ way\\ 3,\\ wall\\ 2",
-     "SW\\ main\\ of\\ the\\ side\\ way[.]\\d+"
-    ]
-   }
-  ]
- },
- {
-  "thing": "SW\\ from\\ pit\\ of\\ side\\ way\\ 4[.]\\d+",
-  "for": [
-   "wish:tropical"
-  ],
-  "why": "In a tropical downpour this water has to leave the roofs, the paving or the pond by itself; without the pipe it stands against the house.",
-  "here": "Under the ground or slab on the shortest falling way between what it drains and the next pit, tank or spreader.",
-  "by": "consequence",
-  "true": [
-   {
-    "joins": [
-     "Pit\\ of\\ the\\ side\\ way\\ 4,\\ wall\\ 2",
-     "SW\\ main\\ of\\ the\\ side\\ way[.]\\d+"
-    ]
-   }
-  ]
- },
- {
-  "thing": "SW\\ from\\ pit\\ of\\ side\\ way\\ 5[.]\\d+",
-  "for": [
-   "wish:tropical"
-  ],
-  "why": "In a tropical downpour this water has to leave the roofs, the paving or the pond by itself; without the pipe it stands against the house.",
-  "here": "Under the ground or slab on the shortest falling way between what it drains and the next pit, tank or spreader.",
-  "by": "consequence",
-  "true": [
-   {
-    "joins": [
-     "Pit\\ of\\ the\\ side\\ way\\ 5,\\ wall\\ 2",
-     "Way\\ beside\\ the\\ home\\ 5"
-    ]
-   }
-  ]
- },
- {
   "thing": "SW\\ line\\ of\\ the\\ stream\\ side[.]\\d+",
   "for": [
    "wish:tropical"
@@ -751,8 +666,8 @@
   "for": [
    "wish:tropical"
   ],
-  "why": "In a tropical downpour this water has to leave the roofs, the paving or the pond by itself; without the pipe it stands against the house.",
-  "here": "Under the ground or slab on the shortest falling way between what it drains and the next pit, tank or spreader.",
+  "why": "The water that this cooling unit wrings out of the air runs away here by gravity. It is clean, so it goes to the storm line and needs no trap.",
+  "here": "From the foot of the wall, falling to the storm line that passes nearest.",
   "by": "consequence",
   "true": [
    {
@@ -768,8 +683,8 @@
   "for": [
    "wish:tropical"
   ],
-  "why": "In a tropical downpour this water has to leave the roofs, the paving or the pond by itself; without the pipe it stands against the house.",
-  "here": "Under the ground or slab on the shortest falling way between what it drains and the next pit, tank or spreader.",
+  "why": "The water that this cooling unit wrings out of the air runs away here by gravity. It is clean, so it goes to the storm line and needs no trap.",
+  "here": "From the foot of the wall, falling to the storm line that passes nearest.",
   "by": "consequence",
   "true": [
    {
@@ -785,8 +700,8 @@
   "for": [
    "wish:tropical"
   ],
-  "why": "In a tropical downpour this water has to leave the roofs, the paving or the pond by itself; without the pipe it stands against the house.",
-  "here": "Under the ground or slab on the shortest falling way between what it drains and the next pit, tank or spreader.",
+  "why": "The water that this cooling unit wrings out of the air runs away here by gravity. It is clean, so it goes to the storm line and needs no trap.",
+  "here": "From the foot of the wall, falling to the storm line that passes nearest.",
   "by": "consequence",
   "true": [
    {
@@ -809,7 +724,7 @@
    {
     "joins": [
      "Condensate,\\ reception\\ 3",
-     "Trap\\ of\\ the\\ condensate\\ of\\ the\\ reception"
+     "WS\\ trunk\\ of\\ the\\ front[.]\\d+"
     ]
    }
   ]
@@ -826,7 +741,7 @@
    {
     "joins": [
      "Condensate,\\ guests\\ 4",
-     "Trap\\ of\\ the\\ condensate\\ of\\ the\\ guests"
+     "WS\\ Basin\\ of\\ the\\ guests[.]\\d+"
     ]
    }
   ]
@@ -842,8 +757,8 @@
   "true": [
    {
     "joins": [
-     "Floor\\ of\\ the\\ suites",
-     "Trap\\ of\\ the\\ condensate\\ of\\ the\\ closed\\ way"
+     "Condensate,\\ closed\\ way\\ 3",
+     "WS\\ trunk\\ across\\ the\\ court[.]\\d+"
     ]
    }
   ]
@@ -860,7 +775,7 @@
    {
     "joins": [
      "Condensate,\\ upper\\ room\\ 3",
-     "Trap\\ of\\ the\\ condensate\\ of\\ the\\ parents\\ and\\ the\\ upper\\ room"
+     "WS\\ trunk\\ under\\ the\\ kitchen[.]\\d+"
     ]
    }
   ]
@@ -876,8 +791,8 @@
   "true": [
    {
     "joins": [
-     "Floor\\ of\\ kitchen\\ and\\ living",
-     "Trap\\ of\\ the\\ condensate\\ of\\ the\\ parents"
+     "Condensate,\\ parents\\ 4",
+     "WS\\ drain\\ of\\ the\\ condensate\\ of\\ the\\ parents\\ and\\ the\\ upper\\ room[.]\\d+"
     ]
    }
   ]
@@ -893,8 +808,8 @@
   "true": [
    {
     "joins": [
-     "Floor\\ of\\ the\\ parents",
-     "Trap\\ of\\ the\\ condensate\\ of\\ the\\ parents'\\ bath"
+     "Condensate,\\ parents'\\ bath\\ 3",
+     "WS\\ drain\\ of\\ the\\ condensate\\ of\\ the\\ parents\\ and\\ the\\ upper\\ room[.]\\d+"
     ]
    }
   ]
@@ -910,8 +825,8 @@
   "true": [
    {
     "joins": [
-     "Floor\\ of\\ kitchen\\ and\\ living",
-     "Trap\\ of\\ the\\ condensate\\ of\\ the\\ kitchen"
+     "Condensate,\\ kitchen\\ 3",
+     "WS\\ drain\\ of\\ the\\ condensate\\ of\\ the\\ parents\\ and\\ the\\ upper\\ room[.]\\d+"
     ]
    }
   ]
@@ -921,8 +836,8 @@
   "for": [
    "wish:tropical"
   ],
-  "why": "In a tropical downpour this water has to leave the roofs, the paving or the pond by itself; without the pipe it stands against the house.",
-  "here": "Under the ground or slab on the shortest falling way between what it drains and the next pit, tank or spreader.",
+  "why": "The water that this cooling unit wrings out of the air runs away here by gravity. It is clean, so it goes to the storm line and needs no trap.",
+  "here": "From the foot of the wall, falling to the storm line that passes nearest.",
   "by": "consequence",
   "true": [
    {
@@ -1819,8 +1734,8 @@
   "true": [
    {
     "joins": [
-     "Trap\\ of\\ the\\ condensate\\ of\\ the\\ reception",
-     "Way\\ beside\\ the\\ home\\ 1"
+     "Way\\ beside\\ the\\ home\\ 1",
+     "WS\\ main\\ of\\ the\\ side\\ way[.]\\d+"
     ]
    }
   ]
@@ -1837,7 +1752,7 @@
    {
     "joins": [
      "Trap\\ of\\ Shower\\ of\\ the\\ helper",
-     "Trap\\ of\\ the\\ condensate\\ of\\ the\\ reception"
+     "WS\\ trunk\\ of\\ the\\ front[.]\\d+"
     ]
    }
   ]
@@ -1871,7 +1786,7 @@
    {
     "joins": [
      "Trap\\ of\\ Toilet\\ of\\ the\\ helper",
-     "Trap\\ of\\ the\\ condensate\\ of\\ the\\ reception"
+     "WS\\ trunk\\ of\\ the\\ front[.]\\d+"
     ]
    }
   ]
@@ -1938,8 +1853,8 @@
   "true": [
    {
     "joins": [
-     "Trap\\ of\\ the\\ condensate\\ of\\ the\\ reception",
-     "Cleanout\\ cover\\ 6\\.2\\ 11\\.8"
+     "Cleanout\\ cover\\ 6\\.2\\ 11\\.8",
+     "WS\\ trunk\\ of\\ the\\ front[.]\\d+"
     ]
    }
   ]
@@ -1983,13 +1898,13 @@
   "for": [
    "wish:generations"
   ],
-  "why": "Carries used water away by gravity; without it the fixture cannot be used.",
-  "here": "Under the floor, falling on the way to the shaft, so that no pump or sound is at the fixture.",
+  "why": "Takes the dirty water of the filter cartridge to the sewer, and not into the garden or the sea.",
+  "here": "From the gully in the side way down to the shaft of the waste pumps, close by.",
   "by": "consequence",
   "true": [
    {
     "joins": [
-     "Pit\\ of\\ the\\ side\\ way\\ 5,\\ wall\\ 3",
+     "Lid\\ of\\ the\\ gully\\ where\\ the\\ pool\\ filter\\ is\\ washed",
      "Way\\ beside\\ the\\ home\\ 5"
     ]
    }
@@ -2465,7 +2380,7 @@
   "true": [
    {
     "joins": [
-     "Pit\\ of\\ the\\ side\\ way\\ 4,\\ wall\\ 3",
+     "C\\ main\\ up\\ the\\ side\\ way[.]\\d+",
      "Manifold\\ M4,\\ cabinet\\ \\(kitchens,\\ WC\\ and\\ parents,\\ door\\ from\\ the\\ WC\\)"
     ]
    }
@@ -2584,7 +2499,7 @@
   "true": [
    {
     "joins": [
-     "Pit\\ of\\ the\\ side\\ way\\ 4,\\ wall\\ 3",
+     "RW\\ main\\ up\\ the\\ side\\ way[.]\\d+",
      "Manifold\\ M4,\\ valve\\ RW"
     ]
    }
@@ -4064,6 +3979,24 @@
   ]
  },
  {
+  "thing": "ST\\ drum\\ filter\\ to\\ the\\ biofilter[.]\\d+",
+  "for": [
+   "wish:stream",
+   "wish:water-goes-round"
+  ],
+  "why": "Moves the pond water through the filters and back to the spring; without it the stream stands still and the fish die.",
+  "here": "The short bend in the pond room, from the one filter to the next.",
+  "by": "consequence",
+  "true": [
+   {
+    "joins": [
+     "Drum\\ filter",
+     "Biofilter"
+    ]
+   }
+  ]
+ },
+ {
   "thing": "ST\\ biofilter\\ to\\ the\\ two\\ pumps[.]\\d+",
   "for": [
    "wish:stream",
@@ -4604,8 +4537,8 @@
   "for": [
    "wish:pool-to-the-sea"
   ],
-  "why": "Water round the pool filter; without it the pool turns green in a week.",
-  "here": "Under the deck between the pool and its machines.",
+  "why": "Takes what a cloudburst adds to the pool into the storm water, before it runs over the coping.",
+  "here": "Beside the pool on the street side, falling to the main of the side way.",
   "by": "consequence",
   "true": [
    {
@@ -4638,8 +4571,8 @@
   "for": [
    "wish:pool-to-the-sea"
   ],
-  "why": "Water round the pool filter; without it the pool turns green in a week.",
-  "here": "Under the deck between the pool and its machines.",
+  "why": "Fills the pool from the mains through a gap of air, so that pool water never finds its way back to a tap.",
+  "here": "In the box of the pool machines, from the open cup to the line of the skimmers.",
   "by": "consequence",
   "true": [
    {
@@ -5851,6 +5784,48 @@
   ]
  },
  {
+  "thing": "Lid of the gully where the pool filter is washed",
+  "for": [
+   "part:WS wash-down of the pool filter.1"
+  ],
+  "why": "The cartridge of the pool filter is hosed here and the dirt goes to the sewer, never to the garden or the sea.",
+  "here": "In the side way near the pool, over the head of its own line.",
+  "by": "design",
+  "instead": [
+   [
+    "wash it on the lawn",
+    "chlorinated dirt runs to the pond and the sea"
+   ],
+   [
+    "an open grate",
+    "every storm would pour into the sewer"
+   ]
+  ],
+  "who": "Whoever looks after the pool.",
+  "when": "Every few weeks.",
+  "how": "Lid off, hose the cartridge over it, lid on.",
+  "what_if": {
+   "cleans": "Hosed through as it is used."
+  },
+  "shape": "A small lid in the paving, 200 mm square."
+ },
+ {
+  "thing": "Stop end of gutter (.+), \\d",
+  "for": [
+   "wish:tropical"
+  ],
+  "why": "Closes the gutter where no other one goes on; without it the water runs out there, onto a door, a path or down a wall.",
+  "here": "In the last millimetres of its own gutter, 12 mm lower than its inner edge like the front.",
+  "by": "consequence",
+  "true": [
+   {
+    "within": 0.05,
+    "of": "Gutter \\1"
+   }
+  ],
+  "shape": "A plate the size of the channel, sealed on three sides."
+ },
+ {
   "thing": "Gutter (\\d+)\\.(\\d+)",
   "for": [
    "wish:tropical"
@@ -6019,7 +5994,7 @@
    "wish:tropical"
   ],
   "why": "A place to rake out silt and rod the storm line; without it a blocked line means digging up the way.",
-  "here": "Where the line turns or takes a branch, flush in the side way.",
+  "here": "On the storm main, which runs through it, flush in the side way and clear of the supply pipes beside it.",
   "by": "design",
   "instead": [
    [
@@ -6123,7 +6098,7 @@
     "a clogged joint or a settled stone sends the water indoors"
    ]
   ],
-  "who": "Whoever comes in through that door.",
+  "who": "Whoever walks through the door or over the deck beside it.",
   "when": "Driving rain.",
   "how": "Grate lifts, body is brushed out.",
   "what_if": {
@@ -6362,7 +6337,7 @@
   "how": "Starts on falling pressure; lifts out through the hatch on its rope.",
   "what_if": {
    "works": "Pulled up by its rope, no one goes into the tank.",
-   "power-out": "Without a circuit on the battery it stops and toilets flush once: asked of the electrical trade.",
+   "power-out": "On the battery: the toilets and the garden taps go on with rain water.",
    "stands-still": "Toilets stop flushing until swapped; a plug-in pump of common make, not yet chosen."
   },
   "shape": "A cylinder that passes the hatch."
@@ -6686,7 +6661,7 @@
   "shape": "A narrow box the width of the basin."
  },
  {
-  "thing": "Trap of (.+)",
+  "thing": "Trap of (?!the condensate)(.+)",
   "for": [
    "wish:quiet-quality",
    "wish:generations"
@@ -6749,6 +6724,26 @@
   "what_if": {
    "cleans": "Lifts with a finger.",
    "nobody-home": "Its trap can dry in weeks: a smell on return, cured with a jug of water."
+  },
+  "shape": "A small square grate, stock."
+ },
+ {
+  "thing": "Grate of the outdoor shower",
+  "for": [
+   "wish:pool-to-the-sea",
+   "wish:generations"
+  ],
+  "why": "The water of the shower goes down here, with the sand and the salt, and does not run along the side way.",
+  "here": "Under the head, over its trap, in the paving that falls to it.",
+  "by": "consequence",
+  "true": [
+   {
+    "within": 0.12,
+    "of": "Trap of Outdoor shower"
+   }
+  ],
+  "what_if": {
+   "cleans": "Lifts with a finger: sand is scooped out of the trap."
   },
   "shape": "A small square grate, stock."
  },
@@ -7231,7 +7226,7 @@
   "how": "Water runs through its media.",
   "what_if": {
    "cleans": "Rinsed from above.",
-   "stands-still": "Bacteria die after hours without flow: the pond pump is on the battery circuit."
+   "stands-still": "Bacteria die after hours without flow. In a power cut the pond pump is off: the fish are not fed, and the filter is rinsed before it starts again."
   },
   "shape": "A stock chamber, gravity fed from the drum."
  },
@@ -7257,7 +7252,7 @@
    "works": "Unscrewed by hand at both unions.",
    "stands-still": "The other circuit still runs; the stream pools keep their water behind their lips.",
    "still-heat": "Water 0.7 m at most, 19 m3, a third shaded: a rough estimate gives 32 C on a clear January day and 36 C on a still muggy one; the grunter bears 34. More shade or a night run of the stream pump if a thermometer says so.",
-   "power-out": "Pond pump on the battery circuit, stream pump not."
+   "power-out": "Both are off until the grid or the sun is back; the air pump on the battery keeps the fish alive."
   },
   "shape": "A compact dry pump between two valves."
  },
@@ -7363,13 +7358,13 @@
   ]
  },
  {
-  "thing": "Air pipe of the pond room(, cap|, riser)?",
+  "thing": "Air pipe of the pond room(, grille)?",
   "for": [
    "part:Room of the pond, walls",
    "wish:quiet-quality"
   ],
   "why": "A damp room under the ground breathes, or its pumps rust and it smells.",
-  "here": "Rising from the room where the cap stays above splash.",
+  "here": "High in the wall, under the edge of the deck: warm damp air leaves at the top, and nothing stands up in the bed.",
   "by": "consequence",
   "true": [
    {

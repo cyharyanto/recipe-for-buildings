@@ -75,5 +75,75 @@
   "verdict": "fails",
   "why": "Required here and never looked up: the energy rating, walls that carry a rail later, the system against termites, bushfire. A gutter still touches the balustrade of the stair. Of 47 old blockers 45 are gone",
   "design": "e50f30605af5"
+ },
+ {
+  "line": "arrival",
+  "who": "inspector",
+  "verdict": "holds",
+  "why": "Gutter ends are closed and nothing I looked at there objects.",
+  "design": "1780b5000975"
+ },
+ {
+  "line": "service",
+  "who": "inspector",
+  "verdict": "holds",
+  "why": "The trap covers are free to reach in all three uses, and the outdoor shower's grate lies flush over its trap.",
+  "design": "1780b5000975"
+ },
+ {
+  "line": "court-and-suites",
+  "who": "inspector",
+  "verdict": "holds",
+  "why": "A 150 mm gutter and a saddle sheet now take the water at the grandparents' roof corner, and the hall lamp sits wholly on its wall above its switch.",
+  "design": "1780b5000975"
+ },
+ {
+  "line": "stream-wing",
+  "who": "inspector",
+  "verdict": "holds",
+  "why": "I find nothing that objects.",
+  "design": "1780b5000975"
+ },
+ {
+  "line": "parents",
+  "who": "inspector",
+  "verdict": "holds",
+  "why": "Both sides of the bed are clear and alike, and the new little covers in their way sit high on the wall with nothing in front of them.",
+  "design": "1780b5000975"
+ },
+ {
+  "line": "living-kitchen-table",
+  "who": "inspector",
+  "verdict": "holds",
+  "why": "The two rain pipes beside the sea doors are fixed again below the balcony.",
+  "design": "1780b5000975"
+ },
+ {
+  "line": "above",
+  "who": "inspector",
+  "verdict": "holds",
+  "why": "Upstairs is as I passed it, and the roof corner below the upper wall now sheds its water on a folded sheet with no narrow gutter to clear.",
+  "design": "1780b5000975"
+ },
+ {
+  "line": "water-and-garden",
+  "who": "inspector",
+  "verdict": "holds",
+  "why": "The small lid and the hatch in the deck now each have their own boards, and pond, pool and path are as inviting as before.",
+  "design": "1780b5000975"
+ },
+ {
+  "line": "opens-with-pictures",
+  "who": "inspector",
+  "verdict": "holds",
+  "why": "The cover still makes me turn the page, is this home, and does not show off. Seen in small pictures of this design and the large ones of an earlier one.",
+  "design": "1780b5000975"
+ },
+ {
+  "line": "every-thing-has-a-reason",
+  "who": "inspector",
+  "verdict": "holds",
+  "why": "Every thing has a reason, the new roof piece, stop ends, traps, covers and shower grate included.",
+  "design": "1780b5000975"
  }
 ]

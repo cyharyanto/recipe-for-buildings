@@ -21,7 +21,7 @@ They looked at pictures while it grew, and most of what is good in it began with
 - **The court** in the middle gives shade, air and a view to the rooms around it.
 - **Living, kitchen and the long table** lie at the lowest terrace, open to each other and to the sea. A second kitchen takes the strong cooking.
 - **Above** is one room for work, study or a guest, with a balcony.
-- **Three ways to live in it:** as a home, with two suites closed off as an apartment for relatives, or with an office that visitors reach by the side. All three are furnished, drawn and checked.
+- **Three ways to live in it:** as a home, with two suites closed off as an apartment for relatives (a table, a sink and beds, and no hob or fridge of its own), or with an office that visitors reach by the side. All three are furnished, drawn and checked.
 - **Rain, sun and storm:** rain water for toilets, washing and garden, panels and a battery for three days without the grid, and a roof that is held down to the piles, link by link.
 
 ## The files
@@ -49,7 +49,10 @@ They looked at pictures while it grew, and most of what is good in it began with
 - **Daylight in the kitchen** is half of what a handbook asks for such a room. The lamps are enough.
 - **The room for a cyclone** is too small for nine people who want to lie down.
 - **Nobody hears the call buttons of the grandparents** when the home is empty.
-- **Two switches in the apartment** need a shallow box, because a steel post stands close behind them.
+- **Where one roof runs in over another,** the gutter ends, and the rain is assumed to run on over the lower roof. Nobody has calculated how much, and no detail of the valley is drawn.
+- **Nobody can look above the flat ceilings.** Ducts and cables run there, and no hatch is drawn yet.
+- **Cables lie 100 mm beside the pipes** in the trench of the side way. Beside the larger ones a guide asks for 300 mm, and there is no room for it.
+- **Fifteen plates,** eight switches, six outlets and the intercom, sit in front of the hidden steel that braces the walls, with 18 to 25 mm behind them. Nobody has shown that a box fits there. If none does, each moves by a hand's width.
 
 **Required where it stands, and still open:**
 
@@ -64,12 +67,14 @@ The lines under `proposed` in [brief.json](brief.json) are choices of the design
 ## What has to be true before anybody builds
 
 - The land is surveyed, the soil is tested, and the calculation is run again with both.
-- An engineer has judged piles, frames, bracing and the way of the wind into the ground, and a certifier the rules for pools, energy, fire and access.
+- An engineer has judged piles, frames, bracing, the holes that cables and cooling lines make in rafters, and the way of the wind into the ground, and a certifier the rules for pools, energy, fire and access.
 - The standards were read in their own text. Wherever this design says "quoted" or "assumed", nobody has.
 - Prices come from offers. The range that is given is wide.
 
 ## How it was looked at
 
-Programs ask thirteen groups of questions of the finished model, most of them for all three ways to live, and most of these programs were tried with planted faults on earlier versions. Before that, critics, inspectors for every room and somebody who looked as if they were buying it went through an earlier version and named 306 findings. The design has changed much since then. Of the 47 findings that nobody could have accepted, 45 are gone, one is left in part, and one was no finding. **Who has looked at this version, and who has not, stands in [what-was-checked.txt](result/what-was-checked.txt).**
+Programs ask thirteen groups of questions of the finished model, most of them for all three ways to live, and every one of these programs was tried with planted faults on this very design. Critics, inspectors for every room and somebody who looked as if they were buying it went through an early version and named 306 findings. Of the 47 that nobody could have accepted, 45 are gone, one is left in part, and one was no finding.
+
+Three of the inspectors came back to the design each time it was frozen, until none of them had an objection left. What they still found near the end were mostly faults that the last repairs had brought in: a rain pipe that had lost its clips, a small lid that lay on the hatch beside it. **What each of them says about this version stands in [what-was-checked.txt](result/what-was-checked.txt).**
 
 What this house taught about the recipe is in [friction.md](friction.md).

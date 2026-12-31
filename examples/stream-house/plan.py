@@ -292,11 +292,15 @@ class Roof:
 
 
 GUTTER = 1.52  # nearer to the boundary than 1.5 m needs the council
+# Beside the stair to the upper room the two roofs keep their planes and end short of it, so that the gutter hangs before the fascia as
+# everywhere and passes the frame of the stair roof (x 7.24) and its balustrade: the sheet ends here and reaches 50 mm into the gutter
+STAIR_EAVE = 7.12
+TIMBER_TO = {name: STAIR_EAVE - 0.051 for name in ("suites", "second_kitchen")}  # the outer face of their fascia; rafters and lining behind it
 ROOFS = dict(
     front=Roof((GUTTER, 16.95, 7.5, 15.8), EAVES[A], (W0, E2, FRONT, F1)),
-    suites=Roof((GUTTER, 7.22, 9.0, 27.5), EAVES[M], (W0, W2, F1, WEST2)),
+    suites=Roof((GUTTER, 7.22, 9.0, 27.5), EAVES[M], (W0, W2, F1, WEST2), (-9, STAIR_EAVE, -9, 99)),
     grandparents=Roof((10.35, 16.95, 9.0, 29.5), EAVES[M], (E0, E1, F1, EAST2)),
-    second_kitchen=Roof((GUTTER, 7.22, 21.0, 40.3), EAVES[D], (W0, W2, WEST2, KITCHEN), (-9, 99, -9, KITCHEN)),
+    second_kitchen=Roof((GUTTER, 7.22, 21.0, 40.3), EAVES[D], (W0, W2, WEST2, KITCHEN), (-9, STAIR_EAVE, -9, KITCHEN)),
     # these two lean against the upper room, so that no rain runs to its walls
     parents=Roof((GUTTER, 11.72, 20.0, 40.3), EAVES[D], (W0, W2, KITCHEN, BACK), (-9, W2 - T / 2, KITCHEN, 99)),
     water=Roof((4.95, 16.95, 29.3, 40.3), EAVES[D], (E0, E2, DINING, BACK), (E0 + T / 2, 99, -9, 99)),
@@ -377,7 +381,10 @@ SPOTS = {
     "Sink of the cooking place outside": (12.70, 30.61),
     "Grill of the cooking place outside": (12.70, 31.36),  # at the outer end, away from the wall
 }
-SPINDLES = ((14.80, 40.45), (15.00, 40.70))  # x, y: the valves of the two bottom drains are turned from the deck, under a small lid each
+# where a wall stands so close behind an eave that no gutter fits: roof, from x to x along its eave towards the sea, how far to the wall. A saddle
+# carries the rain over the slot and down to the gutter round the corner: nothing in it to clear
+SADDLES = (("grandparents", 10.35, 11.035, 0.03),)
+SPINDLES = ((14.45, 40.60), (14.62, 40.85))  # x, y: the valves of the two bottom drains are turned from the deck, under a small lid each
 TANK_HATCH = (4.14, 4.76, 2.30, 2.92)  # x, x, y, y: between the two cars, so that one gets to the pump of the rain tank without moving them
 STEP_OUT, TO_PORCH = (
     0.95,

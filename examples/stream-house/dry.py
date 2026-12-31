@@ -17,6 +17,7 @@ import pathlib
 import re
 import sys
 
+import lanes
 import plan as P
 import solids
 from shapely.geometry import Point
@@ -111,7 +112,7 @@ def free(o, normal):
     """Room for a plate here: no wall comes across and no furniture stands before it"""
     q = [o[i] + 0.03 * normal[i] for i in range(3)]
     for p in solids.parts:
-        if p["tag"][:2] not in ("03", "09"):
+        if p["tag"][:2] not in ("03", "09") and not p["name"].startswith("Box of hoop pine around downpipe"):
             continue
         pts = [[v[i] + p["vec"][i] * t for i in range(3)] for v in p["outline"] for t in (0, 1)]
         if all(
@@ -228,7 +229,10 @@ def covered():
 
 
 def lining_on(room, side, s, z):
-    """How thick the boards are that line this wall here. Upstairs they lie on the inner face of the timber walls, in the bath above its tiles"""
+    """How thick the boards are that line this wall here. Upstairs they lie on the inner face of the timber walls, in the bath above its tiles.
+    The two rooms under the front terrace have a lining before their street wall"""
+    if side == "s" and room in ("Suite 1", "Guests") and z < P.A:
+        return max(0.0, P.F1 + {"Suite 1": 0.08, "Guests": 0.10}[room] - face(room, side, s)[0][1])  # as house.py draws it
     if P.ROOMS.get(room, (0,) * 5)[4] != P.U:
         return 0.0
     way, at = {"w": ("y", 0), "e": ("y", 1), "s": ("x", 2), "n": ("x", 3)}[side]
@@ -567,9 +571,9 @@ def cupboard():
     cab = define(
         "Communications cupboard, hoop pine, louvred doors",
         [
-            block("side l", "Timber light", 0, 0.02, 0, 0.42, 0, 2.10),
-            block("side r", "Timber light", 0.98, 1.0, 0, 0.42, 0, 2.10),
-            block("top", "Timber light", 0.02, 0.98, 0, 0.42, 2.08, 2.10),
+            block("side l", "Timber light", 0, 0.02, 0, 0.40, 0, 2.10),
+            block("side r", "Timber light", 0.98, 1.0, 0, 0.40, 0, 2.10),
+            block("top", "Timber light", 0.02, 0.98, 0, 0.40, 2.08, 2.10),
             *[block(f"door slat {k}", "Timber light", 0.02, 0.98, 0.0, 0.02, 0.05 + 0.08 * k, 0.11 + 0.08 * k) for k in range(25)],
             block("rack 12U", "Board steel", 0.20, 0.80, 0.06, 0.40, 0.90, 1.45),
             block("patch panel", "Dark metal", 0.25, 0.75, 0.05, 0.06, 1.30, 1.38),
@@ -595,7 +599,7 @@ def guests():
     on_wall(PLATES, "Socket", SOCKET(), "P03", r, "e", 18.45, 0.45, "E", 250)
     for x, y in ((11.6, 17.7), (14.2, 15.6)):
         ceil_light("DL", "L02", r, x, y, "E")
-    light("WALL", "L02", "Hall of the guests", (P.BATH + 0.055, 19.95, M + 2.0), "E", (1, 0, 0))
+    wall_light("WALL", "L02", "Hall of the guests", "e", 18.90, 2.0, "E")  # above its own switch, before the door that opens along this wall
     wall_light("NIGHT", "N01", r, "n", 13.45, 0.30, "E")
     r = "Guests' bath"
     point(PLATES, "Switch", SWITCH(2), "L02", r, (P.BATH + 0.055, 18.68, M + 1.0), (1, 0, 0), "E")
@@ -681,7 +685,12 @@ def suite(n, use):
         # of its small kitchen is 0.5 m and more from both
         on_wall(PLATES, "Switch", SWITCH(2), "L11", r, "n", 3.34, 0.97 if use == "family" else 1.0, "S")
         sock = [
-            ("s", 2.25, 1.00 if use == "work" else 0.30, 200),  # the corner by the window: over the desk where there is one, low where there is none
+            (
+                "s",
+                2.62 if use == "work" else 2.25,
+                1.00 if use == "work" else 0.30,
+                200,
+            ),  # by the window: over the outer end of the desk, where an arm gets to it, else low in the corner
             ("e", 18.60, 1.15, 1000),
         ]
         data = []  # a desk or a screen there is a matter of how the wing is furnished: see as_furnished
@@ -694,7 +703,7 @@ def suite(n, use):
     for side, s, h, w in sock:
         on_wall(PLATES, "Socket", SOCKET(), c, r, side, s, h, "S", w)
     for s, t in (
-        ((2.90, 3.25), (5.00, 4.60)) if n == 1 else ((2.72, 3.20), (4.68, 4.20))
+        ((2.90, 3.25), (5.14, 4.60)) if n == 1 else ((2.72, 3.20), (4.68, 4.20))
     ):  # a socket beside each side of the bed, a reading light over each pillow
         on_wall(PLATES, "Socket", SOCKET_USB(), c, r, head, s, 0.70, "S", 100)
         wall_light("RD", "L11", r, head, t, 1.15, "S")
@@ -725,7 +734,7 @@ def small_baths(use):
 def parents():
     r = "Parents"
     on_wall(PLATES, "Switch", SWITCH(2), "L21", r, "e", 35.22, 1.0, "D2")
-    for s, t, sw in ((2.62, 2.40, 2.40), (4.92, 4.90, 4.68)):
+    for s, t, sw in ((2.62, 2.40, 2.62), (4.92, 4.90, 4.68)):  # the switch towards the bed, the lamp beside it: both sides alike
         on_wall(PLATES, "Socket", SOCKET_USB(), "P21", r, "s", s, 0.70, "D2", 100)
         wall_light("RD", "L21", r, "s", t, 1.15, "D2")
         on_wall(PLATES, "Switch", SWITCH(3), "L21", r, "s", sw, 1.12, "D2")  # both sides of the bed at one height
@@ -737,11 +746,11 @@ def parents():
         wall_light("NIGHT", "N21", r, side, s, 0.30, "D2")
     r = "Parents' bath, dressing"
     on_wall(PLATES, "Switch", SWITCH(2), "L21", r, "e", 34.0, 1.0, "D2")  # beside the sliding door
-    on_wall(PLATES, "Socket", SOCKET(), "P21", r, "e", 34.45, 1.00, "D2", 1800)
     on_wall(
         PLATES, "Socket", SOCKET(), "P21", r, "s", 5.18, 0.98, "D2", 1000
     )  # for a toothbrush: under the mirror, beside and above the basin, far from the shower
-    on_wall(PLATES, "Socket", SINGLE("towel rail with timer"), "P21", r, "e", 34.75, 1.20, "D2", 80)
+    # the heated rail's own outlet, below it on its wall, at the end farthest from the shower: 1.3 m from the pane
+    on_wall(PLATES, "Socket", SINGLE("towel rail with timer"), "P21", r, "w", 34.15, 0.70, "D2", 80)
     ceil_light("DLW", "L21", r, 2.7, 32.3, "D2")
     ceil_light("DL", "L21", r, 3.7, 34.0, "D2")
     mirror_light(r, "L21", "the parents", "D2")
@@ -762,7 +771,9 @@ def second_kitchen():
     for s in (2.45, hob[0] + 0.65):  # over the bench on both sides of the hob, a hand and more away from it; the wall of the hob has a window and a door
         on_wall(PLATES, "Socket", SOCKET(), "P22", r, "s", s, 1.15, "D2", 1500)
     on_wall(PLATES, "Socket", SINGLE("dishwasher, in the cupboard of the sink"), "DW2", r, "w", sink[1] + 0.25, 0.45, "D2", 2000)
-    on_wall(PLATES, "Isolator", ISOLATOR("cooktop, second kitchen"), "CK2", r, "s", 2.22, 1.40, "D2", 5500)  # in the corner beside the hob, never over it
+    on_wall(
+        PLATES, "Isolator", ISOLATOR("cooktop, second kitchen"), "CK2", r, "s", 2.62, 1.40, "D2", 5500
+    )  # beside the hob, never over it; at 2.22, deep in the corner, no arm got there
     on_wall(PLATES, "Socket", SINGLE("fridge"), "F02", r, "s", fridge[0], 1.95, "D2", 150)
     on_wall(PLATES, "Socket", SINGLE("rangehood, over the window"), "EX3", r, "w", hob[1], 2.50, "D2", 150)
     for y in (27.4, 29.1):
@@ -801,7 +812,7 @@ def kitchen():
     mid = (sink[0] + washer[0]) / 2
     for a, b in ((mid - 0.75, sink[0] - 0.07), (sink[0] + 0.07, mid + 0.75)):  # one on each side of the tap
         light("STRIP", "L22", r, ((a + b) / 2, 29.709, D + 1.04), "K", (0, 1, 0), round(b - a, 2), feed=((a + b) / 2, 29.70, D + 1.04))
-    light("COVE", "L22", r, (8.6, 29.70, D + 2.43), "K", (0, 1, 0), 3.8)  # by day: the ceiling is the lamp
+    light("COVE", "L22", r, (8.61, 29.70, D + 2.43), "K", (0, 1, 0), 3.77)  # by day: the ceiling is the lamp
     light("COVE", "L22", r, (face(r, "w", 31.9)[0][0], 31.9, D + 2.42), "K", length=3.3, turn=1)  # ends before the cooling unit
 
 
@@ -1037,11 +1048,11 @@ def outside():
             (0, 1, 0),
             x1 - x0 - 0.24,
         )
-    # both stand on the steel post between two glass doors; their cable rises in the strip of wall beside it, never inside it
-    point(PLATES, "Switch", SWITCH(1), "L24", "Stair to the upper room", (P.W2 + 0.055, 24.575, P.COURT + P.PAVED + 1.10), (1, 0, 0), "ST")
-    POINTS[-1].update(at=(6.645, 24.615, P.COURT + P.PAVED + 1.10), normal=(0, 0, 1))
-    point(LIGHT, "Sensor", SENSOR(), "N21", "Stair to the upper room", (P.W2 + 0.055, 24.575, P.COURT + P.PAVED + 1.45), (1, 0, 0), "ST")
-    POINTS[-1].update(at=(6.645, 24.615, P.COURT + P.PAVED + 1.45), normal=(0, 0, 1))
+    # glass doors on both sides of one short pier, and the downpipe boxed cornerwise before its post. The switch and the eye above it sit on the strip
+    # of the pier that the box leaves free, on the side of who comes to the stair, before the first step
+    for kind, comp, circuit, h in (("Switch", SWITCH(1), "L24", 1.10), ("Sensor", SENSOR(), "N21", 1.45)):
+        z = P.COURT + P.PAVED + h
+        point(PLATES if kind == "Switch" else LIGHT, kind, comp, circuit, "Stair to the upper room", (P.W2 + 0.055, 24.455, z), (1, 0, 0), "ST")
     light(
         "RAIL",
         "N01",
@@ -1056,12 +1067,12 @@ def outside():
     on_post(POINTS[-1], 16.214)
     # court
     for y, z, side in ((20.045, 1.75, 1), (21.655, 1.69, -1)):
-        light("RAIL", "N11", "Court", (8.58, y, z), "X", (0, side, 0), 3.84, feed=(6.66, y, z))
+        light("RAIL", "N11", "Court", (8.589, y, z), "X", (0, side, 0), 3.822, feed=(6.668, y, z))  # from the wall of the closed way
     for k in range(4):  # in the riser of each step, the cable in the slab under it
         top = A - (A - P.COURT - P.PAVED) * (k + 2) / 5
         light("STEP", "N01", "Court", (10.2, P.F1 + 0.32 * (k + 1), top + 0.085), "C", (0, 1, 0))
     # side way, steps to the garden and the outdoor shower
-    for y in (9.5, 13.0, 17.0, 20.5, 24.5, 28.0, 31.5, 34.5, 38.5):
+    for y in (9.5, 13.0, 17.0, 20.5, 24.5, 28.0, 32.4, 34.5, 38.5):  # 32.4: past the shaft of the waste pumps and the door
         z = side_ground(y) + 0.45
         light("STEP", "N11" if y > 15 else "N01", "Side way", (1.90 if y > 8.4 else 1.9, y, z), "W", (-1, 0, 0))
     point(LIGHT, "Sensor", SENSOR(), "N11", "Side way", (1.90, 19.6, side_ground(19.6) + 2.1), (-1, 0, 0), "W")
@@ -1085,7 +1096,7 @@ def outside():
         define("Camera, small, looks along the side way only, 316 housing, IP67", [block("body", "Dark metal", -0.05, 0.05, 0, 0.09, -0.04, 0.04)]),
         "IT1",
         "Side way",
-        (1.90, 31.4, D + 2.25),
+        (1.90, 30.8, D + 2.25),  # not over the shaft of the waste pumps, so its cable passes beside it
         (-1, 0, 0),
         "W",
         8,
@@ -1242,8 +1253,8 @@ def plant():
         (1, 0, 0),
     )
     for name, o, n in (
-        ("DC isolator of the roof, south", (2.10, 8.30, 1.95), (1, 0, 0)),
-        ("DC isolator of the roof, north", (2.10, 8.30, 1.75), (1, 0, 0)),
+        ("DC isolator of the roof, south", (2.10, 8.335, 1.95), (1, 0, 0)),
+        ("DC isolator of the roof, north", (2.10, 8.335, 1.75), (1, 0, 0)),
         ("Battery isolator", (4.25, 6.95, 1.20), (-1, 0, 0)),
     ):
         put(POWER, name, ISOLATOR(name.lower()), o, n)
@@ -1264,11 +1275,11 @@ def plant():
         "Sub-board for pool and pond, outdoor IP66, 316 stainless, lockable door",
         [block("body", "Board steel", -0.26, 0.26, 0, 0.15, -0.35, 0.35), block("door", "Steel", -0.27, 0.27, 0.15, 0.165, -0.36, 0.36)],
     )
-    put(POWER, "Board DB-P", subp, (P.W0 - 0.10, 35.10, D + 0.75), (-1, 0, 0))  # on the side way, far from the outdoor shower
-    BOARDS["DB-P"] = (P.W0 - 0.05, 35.10, D + 1.10)  # into its back, out of the wall
+    put(POWER, "Board DB-P", subp, (P.W0 - 0.10, 34.70, D + 0.75), (-1, 0, 0))  # on the side way, clear of the downpipe, far from the outdoor shower
+    BOARDS["DB-P"] = (P.W0 - 0.05, 34.70, D + 1.10)  # into its back, out of the wall
     # the steel of the pool, its rails and the board, joined to earth
     shell = extent("Swimming pool, shell")
-    way = [(1.95, 35.10, D + 0.40), (1.95, 35.10, -2.65), (1.95, shell[0][1] + 0.05, -2.65), (shell[0][0] + 0.05, shell[0][1] + 0.05, -2.65)]
+    way = [(1.95, 34.70, D + 0.40), (1.95, 34.70, -2.65), (1.95, shell[0][1] + 0.05, -2.65), (shell[0][0] + 0.05, shell[0][1] + 0.05, -2.65)]
     for k, (a, b) in enumerate(zip(way, way[1:]), 1):
         line_solid(f"Bonding conductor of the pool steel, 6 mm2 green and yellow {k}", POWER, "Conduit", a, b, 0.008)
     # outdoor units and hot water
@@ -1289,7 +1300,7 @@ def plant():
     )
     point(POWER, "Isolator", ISOLATOR("hot water heat pump back, IP66"), "HW2", "Side way", (P.W0 - 0.10, 32.75, D + 1.0), (-1, 0, 0), "W", 1100)
     point(
-        POWER, "Socket", SINGLE("rain water pump and ultraviolet lamp, IP56"), "RW1", "Drying place", (4.45, 6.82, 0.95), (1, 0, 0), "F", 900
+        POWER, "Socket", SINGLE("rain water pump and ultraviolet lamp, IP56"), "RW1", "Drying place", (4.45, 6.61, 0.95), (1, 0, 0), "F", 900
     )  # beside its cabinet: the lead to the pump in the tank goes through the cabinet
     # pool, pond, sewage
     box_ = extent("Machines of the swimming pool, in a box")
@@ -1391,10 +1402,10 @@ TRUNKS = {  # zone: polylines. Each begins where it leaves another, so that the 
             (0.30, 38.92, -2.65),
             (0.30, 39.9, G - 0.55),
         ],
-        [(0.30, 38.92, -2.65), (0.30, 35.10, -2.65), (1.95, 35.10, -2.65), (1.95, 35.10, D + 1.10)],
+        [(0.30, 38.92, -2.65), (0.30, 34.70, -2.65), (1.95, 34.70, -2.65), (1.95, 34.70, D + 1.10)],
     ],
     "P": [
-        [(1.95, 35.10, -2.65), (1.78, 35.10, -2.65), (1.78, 38.92, -2.65)],
+        [(1.95, 34.70, -2.65), (1.78, 34.70, -2.65), (1.78, 38.92, -2.65)],
         [(1.78, 38.92, -2.65), (1.78, 39.6, -2.75), (13.0, 39.6, -2.75), (13.9, 39.6, -2.75)],
         [(13.0, 39.6, -2.75), (12.9, 43.2, -2.75), (12.9, 48.0, -2.75)],
         [(0.30, 39.9, G - 0.55), (0.30, 48.0, G - 0.55)],
@@ -1528,6 +1539,10 @@ def line_solid(name, tag, mat, a, b, r):
     v = [(d[1] * u[2] - d[2] * u[1]) / L, (d[2] * u[0] - d[0] * u[2]) / L, (d[0] * u[1] - d[1] * u[0]) / L]
     ring = [tuple(a[i] + r * (s * u[i] + t * v[i]) for i in range(3)) for s, t in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
     solids.prism("Dry", name, tag, mat, ring, tuple(d))
+
+
+def line_gone(name, a, b):
+    """A drawn run that gives way to another way: what counts the runs asked for takes it off again"""
 
 
 FLATS = []
@@ -1680,7 +1695,7 @@ def breakers():
             x, y, z = 6.512, 27.36 + 0.06 * col, D + 2.21 - 0.11 * row
             solids.box("Dry", text, POWER, "Dark metal", x, x + 0.006, y, y + 0.05, z, z + 0.08)
         else:
-            x, y, z = P.W0 - 0.256, 34.86 + 0.06 * col, D + 0.9 - 0.13 * row
+            x, y, z = P.W0 - 0.256, BOARDS["DB-P"][1] - 0.24 + 0.06 * col, D + 0.9 - 0.13 * row
             solids.box("Dry", text, POWER, "Dark metal", x, x + 0.006, y, y + 0.05, z, z + 0.085)
 
 
@@ -1694,7 +1709,7 @@ CONDENSATE = {  # from the unit to where it ends: inside the walls, and it only 
     "helper": [(2.8, 14.90, None), (1.97, 14.90, None), (1.97, 14.90, 0.02), (1.86, 14.90, None)],
     "guests": [(None, 18.25, None), (12.75, 18.25, None), (12.75, 18.25, M + 0.45)],
     "grandparents": [(None, 24.29, None), (10.95, 24.29, None), (10.95, 24.5, None), (10.95, 24.5, M - 0.02)],  # past the vent pipe
-    "suite 1": [(3.0, 14.92, None), (1.97, 14.92, None), (1.97, 14.92, M - 0.10), (1.86, 14.92, None)],
+    "suite 1": [(3.0, 14.92, None), (2.01, 14.92, None), (2.01, 14.92, M - 0.10), (1.86, 14.92, None)],  # beside the one of the helper
     "suite 2": [(3.0, 26.6, None), (1.97, 26.6, None), (1.97, 26.6, D + 0.10), (1.86, 26.6, None)],
     "closed way": [(P.W1, 21.45, None), (P.W1, 21.45, M - 0.02)],
     "parents' bath": [(P.ROOMS["Parents' bath, dressing"][1], 32.4, None), (P.ROOMS["Parents' bath, dressing"][1], 32.4, D - 0.02)],
@@ -1703,6 +1718,29 @@ CONDENSATE = {  # from the unit to where it ends: inside the walls, and it only 
     "living": [(6.62, 39.14, None), (6.62, 39.14, D + 0.03)],
     "upper room": [(6.625, 34.53, None), (6.625, 34.53, D + 0.10)],  # straight down, to the trap in the parents' bath
 }
+
+
+# A drain that runs into the waste has its trap at the unit and not under the floor: there somebody reaches it, and a membrane closes it when nothing
+# drips for months, where water in a bend would dry out and let the smell of the sewer into the room. A small cover hides it, a little over two
+# metres above the floor. room: (height of its middle, the axis square to the wall, the face of the wall on the side of the cover, +1 or -1)
+TRAPS = {
+    "reception": (A + 2.13, 0, 6.675, 1),
+    "guests": (M + 2.17, 1, 18.195, -1),
+    "closed way": (M + 2.29, 0, 5.505, 1),
+    "parents' bath": (D + 2.19, 0, 5.475, 1),  # these four in the way of the parents
+    "parents": (D + 2.13, 0, 6.52, -1),
+    "upper room": (D + 2.13, 0, 6.52, -1),
+    "kitchen": (D + 2.13, 0, 6.52, -1),
+}
+
+
+def trap_at_the_unit(room, pts):
+    z, ax, face_, way = TRAPS[room]
+    x, y = next(a[:2] for a, b in zip(pts, pts[1:]) if math.dist(a[:2], b[:2]) < 0.005 and b[2] < z - 0.06 and a[2] > z + 0.06)  # where the line falls
+    solids.box("Dry", f"Trap of the condensate, {room}", AIR, "Drain line", x - 0.022, x + 0.022, y - 0.022, y + 0.022, z - 0.055, z + 0.055)
+    near, far = sorted((face_, face_ + 0.004 * way))
+    side = (near, far, y - 0.05, y + 0.05) if ax == 0 else (x - 0.05, x + 0.05, near, far)
+    solids.box("Dry", f"Cover of the condensate trap, {room}, painted as the wall", AIR, "White", *side, z - 0.07, z + 0.07)
 
 
 def extra_units():
@@ -1748,18 +1786,21 @@ def sleeves():
     within = lambda q, b: all(b[0][i] <= q[i] <= b[1][i] for i in range(3))
     beams = [(p, extent_of(p)) for p in solids.parts if p["name"].startswith("Bond beam, wall ")]
     cast = [extent_of(p) for p in solids.parts if p["name"].startswith("Sleeve of the pipes")]
+    backs = list(units().values())  # once: finding them reads every part of the house
     for p in [p for p in solids.parts if p["name"].startswith(("Refrigerant ", "Condensate, "))]:
-        a = [sum(v[i] for v in p["outline"]) / len(p["outline"]) for i in range(3)]
+        a, _, r = lanes.ends(p)
+        along = max(range(3), key=lambda i: abs(p["vec"][i]))
+        covered = lambda q, b: all(b[0][i] <= q[i] - r * (i != along) + 1e-6 and q[i] + r * (i != along) - 1e-6 <= b[1][i] for i in range(3))
         for k in range(41):
             q = [a[i] + p["vec"][i] * k / 40 for i in range(3)]
             hit = next((beam for beam, box in beams if within(q, box)), None)
-            if hit and not any(within(q, box) for box in cast):
+            if hit and not any(covered(q, box) for box in cast):
                 wall = hit["name"].split(",")[1].strip()
-                lo, hi = [v - 0.06 for v in q], [v + 0.06 for v in q]
+                lo, hi = [v - r - 0.012 for v in q], [v + r + 0.012 for v in q]  # the pipe and its insulation, no wider
                 thick = next(box for beam, box in beams if beam is hit)  # no wider than the beam
                 across = 0 if thick[1][0] - thick[0][0] < thick[1][1] - thick[0][1] else 1
                 lo[across], hi[across] = max(lo[across], thick[0][across]), min(hi[across], thick[1][across])
-                for u0, u1 in units().values():  # it ends at the back of a cooling unit
+                for u0, u1 in backs:  # it ends at the back of a cooling unit
                     if all(lo[i] < u1[i] and u0[i] < hi[i] for i in range(3)):
                         ax = 0 if u1[0] - u0[0] < u1[1] - u0[1] else 1
                         if q[ax] < u0[ax]:
@@ -1770,6 +1811,117 @@ def sleeves():
                     "Dry", f"Sleeve of the pipes through the bond beam, {wall}, {len(cast) + 1}", AIR, "Conduit", lo[0], hi[0], lo[1], hi[1], lo[2], hi[2]
                 )
                 cast.append((lo, hi))
+
+
+STEEL = r"Steel bracing panel.*post"
+
+
+def openings_and_steel():
+    return openings() + [extent_of(p) for p in solids.parts if re.match(STEEL, p["name"])]
+
+
+PITS = ("Pit of the side way ", "Court pit ", "First flush pit", "Skimmer of the pond")  # storm water stands in them, and no line passes
+SHAFT = "Pumps for the waste water, shaft"  # of concrete, full of water and pumps: no line goes through it
+
+
+def rafters_at_beams(by):
+    """The rafters where they lie on a bond beam, a little widened"""
+    beams = [extent_of(p) for p in solids.parts if p["name"].startswith("Bond beam, wall ")]
+    near = lambda lo, hi: any(all(lo[i] - 0.08 < b1[i] and b0[i] < hi[i] + 0.08 for i in range(3)) for b0, b1 in beams)
+    boxes = [b for p in solids.parts if p["name"].startswith("Rafter ") for b in lanes.boxes_of(p)]
+    return [([v - by for v in lo], [v + by for v in hi]) for lo, hi in boxes if near(lo, hi)]
+
+
+def cooling_clear():
+    """The lines of the cooling move clear of water, ducts, condensate, fans and boards, and the second system clear of the first"""
+    for system in SYSTEMS:
+        mine = [p for p in solids.parts if p["name"].startswith(f"Refrigerant {system}.")]
+
+        def others(system=system):
+            space = lanes.obstacles(
+                lambda n: (
+                    lanes.water_and_air(n)
+                    or n.startswith(
+                        ("Exhaust ", "Board DB", "Ceiling ", "Lintel, ", SHAFT, "Flat ceiling", "Porch roof", "Room for the machines, lid", "Truss ", *PITS)
+                    )
+                    or n.startswith("Refrigerant ")
+                    and not n.startswith(f"Refrigerant {system}.")
+                ),
+                openings_and_steel() + rafters_at_beams(0.014),  # a line is drilled through a rafter; beside a beam its sleeve needs room
+                flat="$^",  # its lines go through no ceiling at all: they come down inside walls
+            )
+            wood = lanes.Timbers()
+            space.shut = lambda q, r: in_the_sheet(q, r) or wood.shut(q, r)
+            return space
+
+        def draw(p, k, a, b, r):
+            number, rooms = p["name"].split(" ", 2)[1:]
+            line_solid(f"Refrigerant {number}{k:02d} {rooms}", AIR, "Copper", a, b, r)
+
+        stuck = lanes.clear(mine, others, ceiling, draw, line_gone)
+        if stuck:
+            raise SystemExit("dry.py: the cooling finds no free way:\n  " + "\n  ".join(stuck))
+
+
+PLANES = {}
+
+
+def in_the_sheet(q, r):
+    """Is q in a roof, or so near under it that a run there would stand in its sheets?"""
+    if q[2] <= -0.4 or q[1] <= 8.45:
+        return False
+    at = (round(q[0], 2), round(q[1], 2))
+    if at not in PLANES:  # asked many times for the same place
+        PLANES[at] = tuple(roofs_at(*at).values())
+    return any(v - 0.05 < q[2] + r and q[2] - r < v + 0.06 for v in PLANES[at])
+
+
+TRENCH = -1.5  # below this, west of the house, lies the trench of the side way
+
+
+def buried_pipes():
+    """The pipes in that trench, each box widened by the 100 mm that a buried cable keeps from a drain or a water service up to DN65.
+    Source: WA guidance IB 52 on AS/NZS 3000, read at second hand, not in the standard; it asks orange tape and a protecting conduit"""
+    out = []
+    for p in solids.parts:
+        if lanes.PIPE.match(p["name"]):
+            lo, hi = extent_of(p)
+            if hi[2] < TRENCH and lo[0] < P.W0:
+                out += [([v - 0.10 for v in a], [v + 0.10 for v in b]) for a, b in lanes.boxes_of(p)]
+    return out
+
+
+def cables_clear():
+    """Every cable moves clear of what is not a cable: each kind of line has its own lane"""
+    kinds = (("Conduit ", POWER, "Conduit"), ("Data conduit ", NET, "Data line"), ("Solar cable", POWER, "Red mark"), ("Bonding conductor", POWER, "Conduit"))
+    stuck = []
+    for start, tag, mat in kinds:
+        mine = [p for p in solids.parts if p["name"].startswith(start)]
+
+        def draw(p, k, a, b, r, tag=tag, mat=mat):
+            line_solid(p["name"], tag, mat, a, b, r)
+
+        def others(start=start):
+            space = lanes.obstacles(
+                lambda n: (
+                    lanes.water_and_air(n)
+                    or n.startswith(("Refrigerant ", "Sleeve of the pipes", "Porch roof", "Room for the machines, lid", SHAFT, "Truss ", *PITS))
+                ),
+                openings_and_steel(),
+            )
+            for lo, hi in buried_pipes():
+                space.add((tuple(lo), tuple(hi)), beside=True)
+            wood = lanes.Timbers()
+            inside = start.endswith("onduit ")  # the cables of the panels do go out through the roof
+            space.shut = lambda q, r: inside and in_the_sheet(q, r) or wood.shut(q, r)
+            return space
+
+        stuck += lanes.clear(mine, others, ceiling, draw, line_gone)
+        if start.endswith("onduit "):  # one number for each length, as before
+            for k, p in enumerate((p for p in solids.parts if p["name"].startswith(start)), 1):
+                p["name"] = f"{start}{k} {p['name'][p['name'].index('{') :]}"
+    if stuck:
+        raise SystemExit("dry.py: cables find no free way:\n  " + "\n  ".join(stuck))
 
 
 def extent_of(p):
@@ -1827,9 +1979,9 @@ def refrigerant(found):
             edges += [(a, b, COOL_ZONE[room]) for a, b in zip(way, way[1:])]
             ends.append((room, way[-1]))
         if system == 2:  # and where they pass the bond beam of the wall of the kitchen
-            solids.box("Dry", "Sleeve of the pipes through the bond beam, wall 40", AIR, "Conduit", 6.52, 6.72, 31.30, 31.62, 1.36, 1.56)
+            solids.box("Dry", "Sleeve of the pipes through the bond beam, wall 40", AIR, "Conduit", 6.52, 6.72, 31.30, 31.62, 1.36, 1.517)
         if system == 2:  # the drain of the upper room passes the same beam
-            solids.box("Dry", "Sleeve of the pipes through the bond beam, wall 40, for the drain", AIR, "Conduit", 6.52, 6.72, 34.46, 34.60, 1.30, 1.56)
+            solids.box("Dry", "Sleeve of the pipes through the bond beam, wall 40, for the drain", AIR, "Conduit", 6.52, 6.72, 34.46, 34.60, 1.30, 1.517)
         tree = shortest(edges, start)
         used = {}
         for room, end in ends:
@@ -1878,6 +2030,8 @@ def condensate(found):
             pts.append((x, y, z))
         for k, (a, b) in enumerate(zip(pts, pts[1:]), 1):
             line_solid(f"Condensate, {room} {k}", AIR, "Drain line", a, b, 0.012)
+        if room in TRAPS:
+            trap_at_the_unit(room, pts)
 
 
 # ---------------------------------------------------------------- air: a fan for every wet room and hood, a duct to the open
@@ -2281,8 +2435,8 @@ def as_furnished(use):
     """What only one way of furnishing the home needs. Drawn after all others, so that no other point changes its number"""
     if use == "family":  # the bed upstairs takes two sleepers, each with a socket
         on_wall(PLATES, "Socket", SOCKET(), "P27", "Upper room", "w", 34.85, 0.60, "U", 100)
-    if use == "family":  # the table of the apartment stands near the left wall: a lead from its socket lies on the table and crosses no way
-        on_wall(PLATES, "Socket", SOCKET(), "P11", "Suite 1", "w", 16.70, 0.60, "S", 200)
+    if use == "family":  # above the table and under the sill, at its far end, where a hand gets to it from the end of the table
+        on_wall(PLATES, "Socket", SOCKET(), "P11", "Suite 1", "w", 17.18, 0.86, "S", 200)
     if use != "adults":  # a desk, or the television of the apartment, in the corner of suite 1
         on_wall(NET, "Data", DATA(2), "IT1", "Suite 1", "s", 2.45, 1.00 if use == "work" else 0.30, "S")
 
@@ -2338,5 +2492,7 @@ def build(use="adults"):
     breakers()
     refrigerant(found)
     condensate(found)
-    sleeves()
     solar()
+    cooling_clear()  # before the sleeves: they are cast where the lines end up
+    sleeves()
+    cables_clear()

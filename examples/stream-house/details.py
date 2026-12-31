@@ -78,7 +78,8 @@ def wall_pieces():
     return out
 
 
-def look(model):
+def placed(model):
+    """The things that somebody put down: does each stand, face and give room as it is used? Returns them too"""
     comps = {c["name"]: c for c in model["components"]}
     things = [Thing(i, comps[i["comp"]]) for i in model["instances"] if i["tag"].startswith("09") and not i["name"].startswith("Car")]
     corner = lambda p: np.array([np.add(q, v) for q in p["outline"] for v in ((0, 0, 0), p["vec"])], float)
@@ -136,7 +137,42 @@ def look(model):
         ]
         if floors and min(abs(here[0][2] - z) for z in floors) > 0.15 and "bunk" not in t.name.lower() and t.kind != "basin":  # a basin hangs on the wall
             out.append(f"{t.name} does not stand on the floor")
-    return things, sorted(set(out + in_line(model) + filled(model) + used(model)))
+    return things, out
+
+
+def built(model):
+    """What is built into the home can be used: openings, doors, switches and sockets, ceilings"""
+    solids, walls = all_solids(model), [(lo, hi) for lo, hi, _ in wall_pieces()]
+    return openings_used(solids) + doors_used(model, solids) + devices_free(model, solids, walls) + ceilings_whole(model, solids)
+
+
+def seen_from_inside(model):
+    """What one sees from where one stands: into no roof space, and no pipe"""
+    seen = eyes_and_surfaces(model)
+    return roof_space_seen(model, seen) + pipes_seen(model, seen)
+
+
+def questions():
+    """All that the gate asks of a home, the quick ones first: the trial of planted faults stops at the first that notices"""
+    return (
+        lambda m: placed(m)[1],
+        in_line,
+        filled,
+        flush_floors,
+        gutters_clear,
+        built,
+        plumb,
+        posts_under_rails,
+        linings_closed,
+        eaves_closed,
+        nobody_looks_into_a_roof,
+        seen_from_inside,
+    )
+
+
+def look(model):
+    """(the things, everything that is to repair)"""
+    return placed(model)[0], sorted({line for ask in questions() for line in ask(model)})
 
 
 # ---- what one passes on one way: (the axis, along x or y, [what has its middle on it]). "a | b" is the opening between two bodies
@@ -733,7 +769,7 @@ def linings_closed(model):
 
     out = []
     for roof, r in P.ROOFS.items():
-        x0, x1, y0, y1 = r.rect
+        x0, x1, y0, y1 = max(r.rect[0], r.clip[0]), min(r.rect[1], r.clip[1]), max(r.rect[2], r.clip[2]), min(r.rect[3], r.clip[3])
         for side, k, edge, inward, a, b in (("left", 1, x0, 1, y0, y1), ("right", 1, x1, -1, y0, y1), ("street", 0, y0, 1, x0, x1), ("sea", 0, y1, -1, x0, x1)):
             found = []
             for s in np.arange(a + 0.2, b - 0.15, 0.27):
@@ -743,7 +779,7 @@ def linings_closed(model):
                     continue  # this part of the roof is cut away
                 if sum(q.rect[0] <= xy[0] <= q.rect[1] and q.rect[2] <= xy[1] <= q.rect[3] for q in P.ROOFS.values()) > 1:
                     continue
-                under = r.eave + P.SLOPE * min(xy[0] - x0, x1 - xy[0], xy[1] - y0, y1 - xy[1])
+                under = r.eave + P.SLOPE * min(xy[0] - r.rect[0], r.rect[1] - xy[0], xy[1] - r.rect[2], r.rect[3] - xy[1])
                 t0, t1 = sorted((edge - inward * 0.4, edge + inward * 0.6))
                 z0, z1 = under - 0.7, under + 0.3
                 near = np.flatnonzero((lo[:, k] <= s) & (hi[:, k] >= s) & (hi[:, 1 - k] > t0) & (lo[:, 1 - k] < t1) & (hi[:, 2] > z0) & (lo[:, 2] < z1))
@@ -822,26 +858,8 @@ def gutters_clear(model):
     return [f"{g} is nearer than 10 mm to {r}" for g, a, b in gutters for r, c, e in rails if (a - 0.01 < e).all() and (c - 0.01 < b).all()]
 
 
-def used(model):
-    solids, walls = all_solids(model), [(lo, hi) for lo, hi, _ in wall_pieces()]
-    seen = eyes_and_surfaces(model)
-    built = openings_used(solids) + doors_used(model, solids) + devices_free(model, solids, walls) + ceilings_whole(model, solids)
-    return (
-        built
-        + plumb(model)
-        + posts_under_rails(model)
-        + eaves_closed(model)
-        + linings_closed(model)
-        + nobody_looks_into_a_roof(model)
-        + roof_space_seen(model, seen)
-        + pipes_seen(model, seen)
-        + flush_floors(model)
-        + gutters_clear(model)
-    )
-
-
 def planted(model):
-    """Faults put in on purpose: each has to be noticed"""
+    """Faults put in on purpose: each has to be noticed. One planted home at a time, made when its turn comes"""
     import copy
 
     def moved(name, dx, dy):
@@ -950,22 +968,21 @@ def planted(model):
             )
         return m
 
-    whole = set(look(model)[1])
     cases = {
-        "a window has no screen": without("Fly screen, wall", "mesh"),
-        "a door has a handle on one face only": one_handle(),
-        "a wardrobe stands before a switch": before_a_switch(),
-        "a ceiling leaves a slot along a wall": ceiling(cut=0.2),
-        "a pipe shows below a ceiling": ceiling(pipe=True),
-        "a bar of a rail stands square to its slope, not plumb": changed(
+        "a window has no screen": lambda: without("Fly screen, wall", "mesh"),
+        "a door has a handle on one face only": lambda: one_handle(),
+        "a wardrobe stands before a switch": lambda: before_a_switch(),
+        "a ceiling leaves a slot along a wall": lambda: ceiling(cut=0.2),
+        "a pipe shows below a ceiling": lambda: ceiling(pipe=True),
+        "a bar of a rail stands square to its slope, not plumb": lambda: changed(
             ", bar ", lambda p: {**p, "vec": [p["vec"][0] + 0.06 * p["vec"][2], p["vec"][1], p["vec"][2]]}
         ),
-        "a post ends flush with the top of its rail": changed("Rail of the balcony, sea, post 2", lambda p: {**p, "vec": [0, 0, p["vec"][2] + 0.042]}),
-        "the board behind a gutter is forgotten": without("Fascia suites behind the gutter", ""),
-        "the end of a lower roof under the higher one stays open": without("Fascia grandparents, end under the higher roof"),
-        "the ceiling of the bath upstairs is cut for pipes of the storey below, as it was": holed("Flat ceiling, Upper bath", 0.42, 1.38),
-        "the lining at the landing is cut for a beam that runs above it, as it was": holed("Ceiling upper, side to the street", 1.9, 0.09),
-        "a water pipe stands bare in a room": {
+        "a post ends flush with the top of its rail": lambda: changed("Rail of the balcony, sea, post 2", lambda p: {**p, "vec": [0, 0, p["vec"][2] + 0.042]}),
+        "the board behind a gutter is forgotten": lambda: without("Fascia suites, side to the stream", ""),
+        "the end of a lower roof under the higher one stays open": lambda: without("Fascia grandparents, end under the higher roof"),
+        "the ceiling of the bath upstairs is cut for pipes of the storey below, as it was": lambda: holed("Flat ceiling, Upper bath", 0.42, 1.38),
+        "the lining at the landing is cut for a beam that runs above it, as it was": lambda: holed("Ceiling upper, side to the street", 1.9, 0.09),
+        "a water pipe stands bare in a room": lambda: {
             **model,
             "parts": model["parts"]
             + [
@@ -978,20 +995,30 @@ def planted(model):
                 }
             ],
         },
-        "the wall behind the dining place ends open into the roof": unboarded(30.0, 30.3),
-        "the path lies 35 cm beside the gate, as it did": moved("Way from the gate", -0.35, 0),
-        "the bridge is 10 cm off its line": moved("Bridge,", 0, 0.10),
-        "a chair turns its back to the table, as ten did": turned("Dining chair 3"),
-        "a bed stands in the room with its head in the open": moved("Bed of the parents", 0, 0.8),
-        "a shutter is missing": moved("Shutter 32", -30.0, 0),
-        "a shutter ends 300 mm too low, as many did": lower("Shutter 32", 0.30),
-        "a louvre has lost its upper bank": moved("Shutter 60", -30.0, 0),
-        "a lid stands proud of the deck": changed_any("Hatch to the room of the pond", lambda p: {**p, "vec": [0, 0, p["vec"][2] + 0.04]}),
-        "the balustrade of the stair stands in the gutter": moved("Rail of the stair 7.3", -0.04, 0),
+        "the wall behind the dining place ends open into the roof": lambda: unboarded(30.0, 30.3),
+        "the path lies 35 cm beside the gate, as it did": lambda: moved("Way from the gate", -0.35, 0),
+        "the bridge is 10 cm off its line": lambda: moved("Bridge,", 0, 0.10),
+        "a chair turns its back to the table, as ten did": lambda: turned("Dining chair 3"),
+        "a bed stands in the room with its head in the open": lambda: moved("Bed of the parents", 0, 0.8),
+        "a shutter is missing": lambda: moved("Shutter 32", -30.0, 0),
+        "a shutter ends 300 mm too low, as many did": lambda: lower("Shutter 32", 0.30),
+        "a louvre has lost its upper bank": lambda: moved("Shutter 60", -30.0, 0),
+        "a lid stands proud of the deck": lambda: changed_any("Hatch to the room of the pond", lambda p: {**p, "vec": [0, 0, p["vec"][2] + 0.04]}),
+        "the balustrade of the stair stands in the gutter": lambda: moved("Rail of the stair 7.3", -0.07, 0),
     }
+    ask_all, whole = questions(), {}  # what the home as it is answers, per question, asked when first needed
     missed = 0
-    for name, m in cases.items():
-        new = sorted(set(look(m)[1]) - whole)
+    for name, make in cases.items():
+        m, new = make(), []
+        for k, ask in enumerate(ask_all):
+            found = set(ask(m))
+            if found:
+                if k not in whole:
+                    whole[k] = set(ask(model))
+                new = sorted(found - whole[k])
+            if new:
+                break
+        del m
         missed += not new
         print(f"{'noticed' if new else 'MISSED '}  {name}: {'; '.join(new)[:120]}")
     return missed

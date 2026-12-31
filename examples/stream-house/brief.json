@@ -139,7 +139,7 @@
   {
    "id": "quiet-fence",
    "said": "The posts of the fence around the pool are too visible. Make it more subtle.",
-   "understood": "Clear glass without posts or rail on low feet. The latch sits behind the glass, and no hand gets around it.",
+   "understood": "Clear glass without posts or rail, standing in a channel sunk into the paving. The latch sits behind the glass, and no hand gets around it.",
    "why": "One wants to see the water and the sea, and not the fence",
    "measured": "dimensions.py: glass sizes of the shops, slits beside the latch, height and distance to climb on",
    "inspector": [
@@ -171,6 +171,20 @@
    "understood": "Every solid of the model, and every thing that only a picture brings along, is held down to the ground by what it touches. What is only put down stands on its own feet.",
    "why": "One thing that hangs in the air, and nobody believes the rest",
    "measured": "held.py asks every solid; the picture program asks what only it brings along"
+  },
+  {
+   "id": "the-right-way-round",
+   "said": "Did you notice that all the chairs seem reversed? Pay closer attention to the details.",
+   "understood": "Every thing stands the way it is used: a chair to its table, a sofa to its room, a door that opens past what stands behind it.",
+   "why": "One thing that stands wrong makes people doubt all the others",
+   "measured": "details.py: every thing is asked for its front, and for the room that it needs before it"
+  },
+  {
+   "id": "plates-that-one-knows",
+   "said": "Is that a switch or an outlet above the sink? Do not forget the Australian type of plug.",
+   "understood": "One sees what each plate on a wall is: outlets have the holes of the Australian plug, switches their keys, and both keep away from water.",
+   "why": "What one cannot tell apart, one does not trust, and beside water it is dangerous",
+   "measured": "dry_checks.py: the holes of every outlet, its distance from sink, basin and shower, and whether a plug with its cord fits before it"
   },
   {
    "id": "inspected-and-handed-over",

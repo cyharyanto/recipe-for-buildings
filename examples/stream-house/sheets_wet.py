@@ -287,7 +287,8 @@ def storm_plans(m, mark, no):
         plan_sheet(
             f"H-{no + k:02d}", "Roof water and storm water", (k, half), mark, m, ("SW", "DP"), extra,
             lines=[
-                "Gutters (blue fill) 150 x 110 prefinished aluminium with leaf guard, on brackets at 1 m, falling 1:500 to their outlets; overflow slots in the front face, below the back.",
+                "Gutters (blue fill) 150 x 110 prefinished aluminium with leaf guard, on brackets at 1 m, falling 1:500 to their outlets; overflow slots in the front face, below the back; a stop end wherever no other gutter goes on.",
+                "At the wall of the upper room a saddle of roof sheet carries the rain past the corner of the grandparents' eave, where no gutter fits: upper edge folded in under the roof sheet, turned up 100 mm behind the boards of the wall.",
                 "Falls are of the pipe as drawn; IL is the invert. P marks: pits, see the pit schedule.",
                 "Under floors the pipes run in fill. A drain passes beside a ground beam, never down through it (sleeves: own sheets).",
             ],
@@ -306,7 +307,7 @@ def waste_plans(m, mark, no):
             place(v, *v.P(x, y), f"shaft: inlet IL {inlet:+.2f}, floor {lo[2]:+.2f}", c=RED)
         for q in m.named("Trap of "):
             c = middle(q)
-            if v.has(c[0], c[1]) and not q.name.startswith("Trap of the condensate"):
+            if v.has(c[0], c[1]) and not q.name.startswith("Trap of the condensate"):  # these are on the sheets of the cooling
                 s.circ(*v.P(c[0], c[1]), 0.9, fill=BROWN, w=0.2, c=BROWN)
                 place(v, *v.P(c[0], c[1]), short(q.name[8:]), c=GREY)
         for q in m.named("Cover of inspection opening", "Cleanout cover"):

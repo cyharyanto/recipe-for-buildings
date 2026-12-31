@@ -8,12 +8,15 @@ Zones: under the ground floors pipes lie in fill, in the zones told to the struc
 in sight. Levels are metres above the street; x from the left neighbour, y from the street.
 """
 
+import heapq
+import itertools
 import math
 
 import numpy as np
 import plan as P
 import solids
 from shapely.geometry import Point, Polygon, box
+from shapely.prepared import prep
 
 GUTTERS, STORM, WASTE, COLD, HOT, STREAM, POOL = (
     "20 Gutters",
@@ -150,12 +153,13 @@ class Ground:
         skip = ("Stair to", "Way across", "Bridge", "Stone in the court", "Seat", "Bird", "Step", "Kerb", "Low wall", "Floor of the upper", "Floor of the balc")
         self.all = [s for s in surfaces(("01 Ground", "02 Floors")) if not s[3].startswith(skip)]
 
-    def __call__(self, x, y):
+    def __call__(self, x, y, open_air=False):
+        """open_air: what lies on the land, also below a balcony"""
         pt = Point(x, y)
         hits = [
             float(k[0] * x + k[1] * y + k[2])
-            for poly, (x0, y0, x1, y1), k, _ in self.all
-            if x0 - 0.01 <= x <= x1 + 0.01 and y0 - 0.01 <= y <= y1 + 0.01 and poly.intersects(pt)
+            for poly, (x0, y0, x1, y1), k, name in self.all
+            if x0 - 0.01 <= x <= x1 + 0.01 and y0 - 0.01 <= y <= y1 + 0.01 and poly.intersects(pt) and not (open_air and "balcony" in name)
         ]
         if hits:
             return max(hits)
@@ -271,8 +275,8 @@ def cover(name, tag, x0, x1, y0, y1, thick=0.03):
     solids.prism("Home", name, tag, mat, top, (0.0, 0.0, thick))
 
 
-def pit(name, x, y, rim, invert, side=0.40, tag=STORM):
-    """A pit: four walls, a floor and a grate that one lifts"""
+def pit(name, x, y, rim, invert, side=0.40, tag=STORM, through=None):
+    """A pit: four walls, a floor and a grate that one lifts. through = (x, z, r): a line along y runs in at one wall and out at the other"""
     a, t = side / 2, 0.05
     floor = invert - 0.12
     bx(f"{name}, floor", tag, "Concrete pit", x - a, x + a, y - a, y + a, floor - t, floor)
@@ -285,7 +289,14 @@ def pit(name, x, y, rim, invert, side=0.40, tag=STORM):
         ),
         1,
     ):
-        bx(f"{name}, wall {k}", tag, "Concrete pit", x0, x1, y0, y1, floor, min(GROUND_AT(x + i * a, y + j * a) for i in (-1, 1) for j in (-1, 1)) - 0.03)
+        head = min(GROUND_AT(x + i * a, y + j * a) for i in (-1, 1) for j in (-1, 1)) - 0.03
+        if through and k > 2:  # the wall has its opening for the line
+            px, pz, r = through[0], through[1], through[2] + 0.002
+            square = lambda x0_, x1_, z0_, z1_: [(px_, y0, pz_) for px_, pz_ in ((x0_, z0_), (x1_, z0_), (x1_, z1_), (x0_, z1_))]
+            hole = square(px - r, px + r, pz - r, pz + r)
+            solids.prism("Home", f"{name}, wall {k}", tag, "Concrete pit", square(x0, x1, floor, head), (0.0, y1 - y0, 0.0), [hole])
+        else:
+            bx(f"{name}, wall {k}", tag, "Concrete pit", x0, x1, y0, y1, floor, head)
     cover(f"{name}, grate", tag, x - a, x + a, y - a, y + a)
 
 
@@ -319,6 +330,8 @@ def eaves():
         roof = p["name"].split()[1].strip(",")
         if p["name"].startswith("Porch"):
             e = float(o[:, 2].min())
+        elif roof in P.TIMBER_TO:  # its sheet ends short of the plane's eave: the lowest of the sheet itself is its edge
+            e = float(o[:, 2].min())
         elif roof in EAVE_OF:
             e = EAVE_OF[roof]  # the plane of the roof; the sheet lies a batten above it
             if 0 <= float(o[:, 2].min()) - e < 0.08:
@@ -339,6 +352,17 @@ def eaves():
     return out
 
 
+def grid(a, b, step, least=2):
+    """Places from a to b, a step or a little more apart. The steps are counted after rounding: the last digit of a length, which another
+    processor may end differently, must not add one or take one away"""
+    return np.linspace(a, b, max(least, int(round(float(b - a) / step, 6)) + 1))
+
+
+def to_mm(v):
+    """Rounded twice, so that a value halfway between two millimetres goes the same way on every computer"""
+    return round(round(float(v), 9), 3)
+
+
 def gutter(a, b, n, za, zb, name):
     """A gutter of folded steel, 150 wide and 110 deep, hung outside the edge of the roof. za, zb: the height of its lip at both ends"""
     n3 = np.array((n[0], n[1], 0.0))
@@ -348,13 +372,31 @@ def gutter(a, b, n, za, zb, name):
     solids.prism("Home", name, GUTTERS, "Gutter steel", section, (float(b[0] - a[0]), float(b[1] - a[1]), float(zb - za)))
 
 
+def stop_ends():
+    """A gutter is open only where the next one goes on or takes its water. At every other end a plate closes it, or the water runs out there"""
+    all_ = []
+    for p in solids.parts:
+        if p["tag"] == GUTTERS and p["name"].startswith("Gutter "):
+            o, v = np.array(p["outline"], float), np.array(p["vec"], float)
+            all_.append((p["name"], o, v, Polygon([o[1][:2], o[2][:2], (o[2] + v)[:2], (o[1] + v)[:2]])))
+    for name, o, v, _ in all_:
+        for k, (at_, along) in enumerate(((o, v), (o + v, -v)), 1):  # its section at this end, and the way into the gutter from here
+            d = along / np.linalg.norm(along)
+            beyond = Point(*((at_[1] + at_[2]) / 2 - 0.008 * d)[:2])  # the joints of the gutters are a few millimetres wide
+            if any(q.contains(beyond) and abs(float(o2[1][2] - at_[1][2])) < 0.06 for other, o2, _, q in all_ if other != name):
+                continue
+            plate = [tuple(float(c) for c in q) for q in (at_[5], at_[6], at_[6] + (0, 0, GUT_D - GUT_T - 0.012), at_[4])]
+            name_ = f"Stop end of {name[0].lower() + name[1:]}, {k}"
+            solids.prism("Home", name_, GUTTERS, "Gutter steel", plate, tuple(float(c) for c in d * GUT_T))
+
+
 # downpipes: name, roof, the eave it hangs from (a place near its outlet), where it comes down (x, y)
 DOWNPIPES = [
     # name, roof, outlet on the eave line, foot
     ("D01", "front", (1.52, 8.70), (1.835, 8.70)),
     ("D24", "front", (1.52, 12.30), (1.835, 12.30)),  # on the wall beside the shutters, not before one
     ("D25", "front", (16.95, 14.00), (16.43, 14.00)),
-    ("D26", "second_kitchen", (7.22, 28.00), (6.74, 28.00)),
+    ("D26", "second_kitchen", (P.STAIR_EAVE, 28.00), (6.74, 28.00)),
     ("D02", "front", (16.95, 8.60), (16.43, 8.60)),
     ("D03", "porch", (1.875, 6.00), (1.875, 6.25)),
     ("D04", "porch", (12.705, 6.00), (12.705, 6.25)),
@@ -367,8 +409,8 @@ DOWNPIPES = [
     ("D11", "grandparents", (10.35, 28.35), (10.785, 28.35)),
     ("D12", "suites", (1.52, 18.55), (1.835, 18.55)),
     ("D13", "suites", (1.52, 26.30), (1.835, 26.30)),
-    ("D14", "suites", (7.22, 24.22), (6.74, 24.55)),  # on the pier between the two doors: nothing before an opening half
-    ("D15", "suites", (7.22, 26.00), (6.74, 26.00)),
+    ("D14", "suites", (P.STAIR_EAVE, 24.22), (6.74, 24.55)),  # on the pier between the two doors: nothing before an opening half
+    ("D15", "suites", (P.STAIR_EAVE, 26.00), (6.74, 26.00)),
     ("D16", "parents", (1.52, 35.20), (1.835, 35.20)),
     ("D17", "parents", (1.52, 39.15), (1.835, 39.15)),
     ("D18", "water", (16.95, 30.30), (16.43, 30.30)),
@@ -379,12 +421,11 @@ DOWNPIPES = [
 
 
 def set_back(roof, a, b, n):
-    """The eaves beside the stair hang so near to it that a gutter outside the edge would cross its rail: it hangs under the edge instead,
-    as far in as keeps its outer face 12 mm clear of the balustrade"""
-    if not (roof in ("suites", "second_kitchen") and abs(a[0] - 7.22) < 0.05 and abs(b[0] - 7.22) < 0.05):
+    """The eaves beside the stair end short, so that the gutter stays clear of the frame of the stair roof: it hangs on the board before the
+    rafters, and the sheet reaches into it. How far it stands back from the edge of the sheet"""
+    if not (roof in P.TIMBER_TO and abs(a[0] - P.STAIR_EAVE) < 0.02 and abs(b[0] - P.STAIR_EAVE) < 0.02):
         return 0.0
-    rail = min(float(extent(p)[0][0]) for p in solids.parts if p["name"].startswith("Rail of the stair") and "base plate" not in p["name"])
-    return max(0.0, round(float(a[0]) + GUT_W - (rail - 0.012), 3))
+    return round(P.STAIR_EAVE - P.TIMBER_TO[roof], 3)
 
 
 def small_roofs(feet):
@@ -395,7 +436,7 @@ def small_roofs(feet):
         edge = sorted((q for q in o if q[2] < low_ + 0.012), key=lambda q: q[0])
         a, b = np.array(edge[0][:2]), np.array(edge[-1][:2])
         gutter(a, b, n, low_ + dz, low_ + dz - 0.006, f"Gutter of {starts[0].lower() + starts[1:]}")
-        for j, x_ in enumerate(np.linspace(a[0] + 0.05, b[0] - 0.05, int(float(b[0] - a[0])) + 2), 1):
+        for j, x_ in enumerate(np.linspace(a[0] + 0.05, b[0] - 0.05, len(grid(a[0], b[0], 1.0, 1)) + 1), 1):
             at(
                 f"Bracket of the gutter of {starts[0].lower() + starts[1:]}, {j}",
                 GUTTERS,
@@ -413,22 +454,128 @@ def small_roofs(feet):
         feet[name] = (x, y, x, y, top + 0.004, top - 0.05, top - 0.10)
 
 
-def lower_roof(pt, own, z):
-    """Whether the sheet of another roof lies at this place about as high as z"""
+def in_the_eaves():
+    """What a gutter can run into, collected once: the boxes of walls and closure boards, and each sheet of a roof with its roof, its outline
+    and its plane. A gutter asks every few centimetres, and the whole model is too large to be searched each time"""
+    walls = np.array([extent(p) for p in solids.parts if p["name"].startswith(("Wall ", "Boards up to"))])
+    sheets = []
     for q in solids.parts:
-        if q["tag"] != "06 Roof" or not q["name"].startswith("Roof ") or q["name"].split()[1].strip(",") == own:
+        if q["tag"] != "06 Roof" or not q["name"].startswith("Roof "):
             continue
         o = np.array(q["outline"], float)
-        if Polygon(o[:, :2]).buffer(0.02).contains(Point(*pt)):
-            k = np.linalg.lstsq(np.c_[o[:, :2], np.ones(len(o))], o[:, 2], rcond=None)[0]
-            if z - 0.12 < float(k @ (pt[0], pt[1], 1)) + 0.07 < z + 0.20:
-                return True
+        poly = Polygon(o[:, :2]).buffer(0.02)
+        k = np.linalg.lstsq(np.c_[o[:, :2], np.ones(len(o))], o[:, 2], rcond=None)[0]
+        sheets.append((q["name"].split()[1].strip(","), poly.bounds, prep(poly), k))
+    return walls, sheets
+
+
+def lower_roof(sheets, pt, own, z):
+    """Whether the sheet of another roof lies at this place about as high as z"""
+    for roof, (x0, y0, x1, y1), poly, k in sheets:
+        if roof == own or not (x0 <= pt[0] <= x1 and y0 <= pt[1] <= y1):
+            continue
+        if z - 0.12 < float(k @ (pt[0], pt[1], 1)) + 0.07 < z + 0.20 and poly.contains(Point(*pt)):
+            return True
     return False
+
+
+def taken(eaves_, at_, n, roof, z):
+    """Whether the room of a gutter at this place of an eave holds another roof or a wall: n points out from the eave, z is its lip"""
+    walls, sheets = eaves_
+    lo_, hi_ = np.minimum(at_, at_ + n * GUT_W) - 0.004, np.maximum(at_, at_ + n * GUT_W) + 0.004  # the width of the gutter here
+    lo, hi = walls[:, 0], walls[:, 1]
+    if np.any(np.all(lo[:, :2] < hi_, 1) & np.all(hi[:, :2] > lo_, 1) & (lo[:, 2] < z - 0.02) & (hi[:, 2] > z - GUT_D)):
+        return True
+    return any(lower_roof(sheets, at_ + n * out_, roof, z) for out_ in (0.01, GUT_W / 2, GUT_W - 0.01))
+
+
+def along_the_eaves(es, eaves_, outlets):
+    """How the eaves run into each other. Returns for each eave: where its gutter may start and end (s0, s1),
+    and the way along the gutters from each of its two ends to the nearest outlet. Two eaves join where their ends meet at one height"""
+    sheets = eaves_[1]
+    runs = []
+    for roof, a, b, n, e in es:
+        L = float(np.linalg.norm(b - a))
+        d = (b - a) / L
+        back = set_back(roof, a, b, n)
+
+        def is_free(m, a=a, d=d, n=n, back=back, roof=roof, e=e):
+            return not taken(eaves_, a + d * m - n * back, n, roof, e - 0.015)  # about the height of the lip
+
+        free = [float(m) for m in grid(0, L, 0.02) if is_free(float(m))]
+        s0, s1 = (free[0], free[-1]) if free else (L, 0.0)
+        for m0, m1 in ((0.0, s0), (s1, L)):  # the pieces at an end where no gutter has room
+            if m1 - m0 > 0.05:
+                pts = [a + d * m - n * back for m in grid(m0, m1, 0.02)]
+                if not any(lower_roof(sheets, p + n * o, roof, e + 0.005) for p in pts for o in (0.01, GUT_W / 2, GUT_W - 0.01)):
+                    raise SystemExit(
+                        f"wet.py: along {m1 - m0:.2f} m of the eave of roof {roof} near x {pts[0][0]:.2f} y {pts[0][1]:.2f} a wall leaves no room for a gutter,"
+                        " and no roof takes the water. Move the wall or the eave, or lead the rain past it with a saddle (plan.SADDLES)."
+                    )
+        runs.append(dict(roof=roof, a=a, b=b, n=n, e=e, eg=e, L=L, d=d, back=back, s0=s0, s1=s1, ext=[0.0, 0.0], free=is_free))
+    joined = {(i, k): [] for i in range(len(runs)) for k in (0, 1)}
+    ends = lambda r: ((r["a"], r["s0"] < 0.05), (r["b"], r["s1"] > r["L"] - 0.05))
+    for i, j in itertools.permutations(range(len(runs)), 2):
+        r, q = runs[i], runs[j]
+        # two sides of one roof round a corner, one a little higher than the other: the gutter of the higher one hangs as low as the other,
+        # runs past the corner and takes its water
+        if r["roof"] != q["roof"] or abs(r["n"][0]) < 0.5 or abs(q["n"][0]) > 0.5 or not 0.002 < r["e"] - q["e"] < 0.08:
+            continue
+        for (k, p), (h, p2) in itertools.product(enumerate((r["a"], r["b"])), enumerate((q["a"], q["b"]))):
+            away = -r["d"] if k == 0 else r["d"]
+            if np.linalg.norm(p - p2) <= 0.15 and np.dot(p2 - p, away) > 0:
+                r["eg"] = q["e"]
+                r["ext"][k] = to_mm(np.dot(p2 - p, away) + GUT_W)
+                q["ext"][h] = -r["back"]  # it ends against the side of that gutter
+                joined[i, k].append(((j, h), 0.0))
+                joined[j, h].append(((i, k), 0.0))
+    for i, r in enumerate(runs):
+        joined[i, 0].append(((i, 1), r["L"]))
+        joined[i, 1].append(((i, 0), r["L"]))
+        for k, (p, whole) in enumerate(ends(r)):
+            away = -r["d"] if k == 0 else r["d"]  # the way the eave would run on beyond this end
+            for j, q in enumerate(runs):
+                if i == j or abs(q["eg"] - r["eg"]) > 0.002:
+                    continue
+                for h, (p2, whole2) in enumerate(ends(q)):
+                    if np.linalg.norm(p - p2) > 0.02:
+                        continue
+                    if whole and whole2:
+                        joined[i, k].append(((j, h), 0.0))
+                    into = q["d"] if h == 0 else -q["d"]
+                    if np.dot(into, r["n"]) < -0.9 and abs(r["n"][0]) > 0.5:  # an outer corner: the gutter along y covers it
+                        m = 0.0
+                        for step in np.arange(0.002, GUT_W + 0.001, 0.002):
+                            if not r["free"](float((r["L"] if k else 0.0) + (step if k else -step))):
+                                break
+                            m = float(step)
+                        r["ext"][k] = max(r["ext"][k], m if np.dot(away, q["n"]) > 0.9 else 0.0)
+    for roof, xa, _, gap in P.SADDLES:  # the gutter round the corner takes the water of the whole saddle, up to the wall
+        for r in runs:
+            for k, (p, whole) in enumerate(ends(r)):
+                if r["roof"] == roof and abs(r["n"][0]) > 0.5 and whole and abs(p[0] - xa) < 0.02 and p[1] > min(r["a"][1], r["b"][1]) + 0.01:
+                    r["ext"][k] = max(r["ext"][k], to_mm(gap - 0.004))
+    dist, heap = {}, []
+    for i, s, name, foot in outlets:
+        for k, d_ in ((0, s), (1, runs[i]["L"] - s)):
+            heap.append((max(0.0, d_), (i, k)))
+    heapq.heapify(heap)
+    while heap:
+        d_, u = heapq.heappop(heap)
+        if u in dist:
+            continue
+        dist[u] = d_
+        for v, w in joined[u]:
+            if v not in dist:
+                heapq.heappush(heap, (d_ + w, v))
+    for i, r in enumerate(runs):
+        r["way"] = (dist.get((i, 0), 1e3), dist.get((i, 1), 1e3))
+    return runs
 
 
 def rain_above(g):
     """Gutters on every eave and the downpipes. Returns the foot of each downpipe: name -> (x, y)"""
-    es = eaves()
+    es, eaves_ = eaves(), in_the_eaves()
     outlets = []  # (eave index, distance along, name)
     for name, roof, out, foot in DOWNPIPES:
         best = None
@@ -445,34 +592,46 @@ def rain_above(g):
             raise SystemExit(f"wet.py: downpipe {name} finds no eave of roof {roof} at {out}. The roof moved; set the outlet again.")
         outlets.append((best[1], best[2], name, foot))
     feet = {}
-    for i, (roof, a, b, n, e) in enumerate(es, 1):
-        L = float(np.linalg.norm(b - a))
-        d = (b - a) / L
+    for i, r in enumerate(along_the_eaves(es, eaves_, outlets), 1):
+        roof, a, b, n, e, L, d, back = (r[k] for k in ("roof", "a", "b", "n", "e", "L", "d", "back"))
         here = sorted((s, name, foot) for j, s, name, foot in outlets if j == i - 1)
-        # the gutter falls to its outlets and is highest between them
-        marks = [0.0] + [s for s, *_ in here] + [L]
-        if here:
-            marks += [(here[k][0] + here[k + 1][0]) / 2 for k in range(len(here) - 1)]
-        marks = sorted(set(round(float(m), 3) for m in marks))
-        low = [s for s, *_ in here] or [L]
-        lip = lambda s: e + 0.005 - GUT_FALL * max(0.0, 12.0 - min(abs(s - q) for q in low))
-        # the two ends of a run meet their neighbour at the corner
+
+        def way(s):  # along the gutters to the nearest outlet
+            return min([abs(s - q) for q, *_ in here] + [r["way"][0] + s, r["way"][1] + L - s])
+
+        lip = lambda s: r["eg"] + 0.005 - GUT_FALL * max(0.0, 12.0 - way(s))  # it falls all the way to that outlet
+        # a piece ends at each outlet and at each highest point between two ways down
+        m_ = grid(0, L, 0.01, 3)
+        high = [float(m) for p, m, q in zip(m_, m_[1:], m_[2:]) if way(m) > way(p) + 1e-9 and way(m) >= way(q) - 1e-9]
+        marks = sorted(set(to_mm(m) for m in [0.0, L, *high, *[s for s, *_ in here if s < L]]))
+        on = [any(np.linalg.norm(p - q) < 0.02 for j, o in enumerate(es, 1) if j != i for q in o[1:3]) for p in (a, b)]  # a gutter runs on
         for k, (s0, s1) in enumerate(zip(marks, marks[1:]), 1):
+            is_free = lambda m: not taken(eaves_, a + d * m - n * back, n, roof, lip(m))
+            free = [float(m) for m in grid(s0, s1, 0.02) if is_free(float(m))]
+            if not free:
+                continue
+            for end, step, stop in ((0, -0.001, s0), (-1, 0.001, s1)):  # up to what stands there, to the millimetre
+                m = to_mm(free[end])
+                while abs(m - stop) > 0.0015 and abs(m - free[end]) < 0.03 and is_free(m + 1.5 * step):  # asked between two millimetres
+                    m = to_mm(m + step)
+                free[end] = m if abs(m - free[end]) > 0.0015 else free[end]
+            # it stops short of the roof or the wall that runs into its eave; a few centimetres where the next gutter goes on are no such thing
+            s0 = s0 if s0 < 0.02 and on[0] and free[0] < 0.05 else free[0]
+            s1 = s1 if s1 > L - 0.02 and on[1] and free[-1] > L - 0.05 else free[-1]
             if s1 - s0 < 0.02:
                 continue
-            p, q = a + d * s0, a + d * s1
-            back = set_back(roof, a, b, n)
-            gutter(p - n * back, q - n * back, n, lip(s0), lip(s1), f"Gutter {i}.{k}")
+            m0 = s0 - (r["ext"][0] if s0 < 0.02 else 0.0)
+            m1 = s1 + (r["ext"][1] if s1 > L - 0.02 else 0.0)
+            gutter(a + d * m0 - n * back, a + d * m1 - n * back, n, lip(m0), lip(m1), f"Gutter {i}.{k}")
             # it hangs: a bracket each metre from the edge of the sheet, and the fall is taken up in the brackets
-            for j, m in enumerate(np.linspace(s0 + 0.04, s1 - 0.04, max(2, int((s1 - s0) / 1.0) + 1)), 1):
-                c, z = a + d * m - n * back + n * (0.0 if back else 0.014), lip(float(m))  # against the edge of the sheet, not in it
-                if lower_roof(c + n * 0.008, roof, z):  # it passes close over a lower roof: the gutter spans to the next bracket
+            for j, m in enumerate(np.linspace(s0 + 0.04, s1 - 0.04, len(grid(s0, s1, 1.0))), 1):
+                c, z = a + d * m - n * back + n * 0.014, lip(float(m))  # against the edge of the sheet, or the board behind the gutter, not in it
+                if lower_roof(eaves_[1], c + n * 0.008, roof, z):  # it passes close over a lower roof: the gutter spans to the next bracket
                     continue
                 at(f"Bracket of gutter {i}.{k}, {j}", GUTTERS, "Grate", float(c[0]), float(c[1]), (z - 0.012 + e + 0.004) / 2, 0.028, 0.028, e - z + 0.016)
 
         for s, name, foot in here:
-            back = set_back(roof, a, b, n)
-            p = a + d * s + n * (GUT_W / 2 - back + (0.02 if back else 0.0))  # set back: the outlet clears the lining
+            p = a + d * s + n * (GUT_W / 2 - back)
             top = lip(s) - GUT_D + 0.004
             at(f"Outlet of gutter, leaf guard {name}", GUTTERS, "Brass", *p, top + 0.015, 0.11, 0.11, 0.03)
             drop = (
@@ -484,6 +643,7 @@ def rain_above(g):
             elbow = drop - (0.02 if name in ("D05", "D06") else max(0.10, 0.35 * reach))
             feet[name] = (fx, fy, p[0], p[1], top, drop, elbow)
     small_roofs(feet)
+    stop_ends()
     return feet, es
 
 
@@ -512,19 +672,15 @@ def boxed(name, pts, half):
         solids.prism("Home", f"Box of hoop pine around downpipe {name}, {k}", GUTTERS, "Timber", square, tuple(float(c) for c in n * 2 * half))
 
 
-SOFFIT_CLEAR = 7.252  # x of a downpipe beside the stair: its wall clears the edge of the lining under those roofs
-
-
 def down(feet, name, z_foot, then=()):
     """The downpipe itself, from the gutter to its foot and on to where it ends: then = further points"""
     fx, fy, px, py, top, drop, elbow = feet[name]
     over = {"D05": (6.50, 14.795), "D06": (10.93, 14.795)}.get(name)  # first straight over the court wall, then along it
-    if 7.15 < px < SOFFIT_CLEAR:  # from a gutter hung under the edge of the stair's roofs: a short offset below it takes the pipe past the lining
-        neck = [(px, py, top), (SOFFIT_CLEAR, py, top - 0.055), (SOFFIT_CLEAR, py, drop)]
-    else:
-        neck = [(px, py, top), (px, py, drop), *([(*over, elbow + 0.005)] if over else [])]
+    neck = [(px, py, top), (px, py, drop), *([(*over, elbow + 0.005)] if over else [])]
     run("DP", name, [*neck, (fx, fy, elbow), (fx, fy, z_foot)], "dp")
     for z in np.arange(elbow - 0.3, z_foot + 0.3, -1.2):
+        if z < GROUND_AT(fx, fy, open_air=True) + 0.15:  # below the paving the pipe needs no clip
+            continue
         at(f"Clip of downpipe {name} {z:.1f}", GUTTERS, "Grate", fx, fy, float(z), 0.115, 0.115, 0.025)
     if then:
         run("SW", f"from {name}", [(fx, fy, z_foot), *then], "storm_small")
@@ -589,7 +745,10 @@ def storm(g):
         (0.95, 8.4, -1.30),
         (0.95, 15.0, -1.55),
         (0.95, 21.25, -1.75),
-        (0.95, 31.0, -2.22),
+        (0.95, 29.8, -2.166),
+        (0.62, 30.5, -2.196),  # past the shaft of the waste pumps, on the side of the boundary
+        (0.62, 32.7, -2.29),
+        (0.95, 33.4, -2.32),
         (0.95, 39.55, -2.58),
         (0.95, 42.0, -2.62),
         (0.60, 42.6, -2.63),
@@ -600,15 +759,16 @@ def storm(g):
     over = [(tlo[0] + 0.05, 4.00, -1.07), (tlo[0] - 0.20, 4.00, -1.09), (0.95, 4.20, -1.15)]
     run("SW", "overflow of the tank", over, "storm")
     at("Flap on the overflow of the tank", STORM, "Grate", tlo[0] - 0.2, 4.0, -1.09, 0.06, 0.2, 0.2)
-    run("SW", "main of the side way", west, "storm")
-    zw = lambda y: along(west[:7], y, 1)
+    way_ = list(west[:11])
+    zw = lambda y: along(way_, y, 1)
+    pits = (12.6, 19.0, 27.6, 29.6, 40.4)  # beside the mains of the supply, the conduits and the branches that cross the side way
+    run("SW", "main of the side way", sorted([*way_, *[(0.95, y, zw(y)) for y in pits]], key=lambda p: p[1]) + west[11:], "storm")
     for name in ("D12", "D13", "D16", "D17"):
         y = feet[name][1]
         down(feet, name, zw(y) + 0.10, [(0.95, y, zw(y))])
-    for k, y in enumerate((12.6, 19.0, 28.0, 30.4, 40.4), 1):
-        rim = g(0.55, y)
-        pit(f"Pit of the side way {k}", 0.62, y, rim, rim - 0.40, 0.30)
-        run("SW", f"from pit of side way {k}", [(0.70, y, max(zw(y) + 0.06, rim - 0.45)), (0.95, y, zw(y))], "storm_small")
+    for k, y in enumerate(pits, 1):  # the main runs through it from end to end, and its own floor is the channel
+        rim = g(0.95, y)
+        pit(f"Pit of the side way {k}", 0.94, y, rim, zw(y) - OD["storm"] / 2, 0.30, through=(0.95, zw(y), OD["storm"] / 2))
     # ---- the line of the stream side, under the floors, inside the posts
     ex = 15.95
     eline = [(ex, 9.75, -0.80), (ex, 17.20, -1.50), (ex, 25.20, -1.96), (ex, 28.70, -2.10), (ex, 30.60, -2.15), (ex, 36.70, -2.26), (ex, 38.90, -2.30)]
@@ -671,7 +831,7 @@ def storm(g):
         "basin",
     )
     # ---- every cooling unit drips into a drain, taken over inside the wall: clean water, so into the storm line where one passes
-    # below, and else into the waste through a trap
+    # below, and else into the waste: then its trap sits at the unit (dry.TRAPS), where somebody reaches it
     for who, y, z in (("the helper and suite 1", 14.91, 0.03), ("suite 2", 26.6, -0.68)):
         zm = zw(y)
         run(
@@ -693,9 +853,6 @@ def storm(g):
     ):
         into_ = "SW" if who == "the living room" else "WS"
         run(into_, f"drain of the condensate of {who}", pts, "home" if into_ == "SW" else 0.025)
-        if into_ == "WS":
-            x, y, z = pts[-1]  # where it joins
-            at(f"Trap of the condensate of {who}", WASTE, "Pipe waste", x, y, z - 0.02, 0.07, 0.07, 0.09)
     # ---- the doors of the two halls open onto the court: a channel before each, into the court pit on its side
     for k, (who, y0_, y1_, line) in enumerate((("guests", 18.84, 19.76, court_lines[0]), ("grandparents", 21.96, 22.88, court_lines[1]))):
         channel(f"before the hall door of the {who}", 13.50, 13.60, y0_, y1_, P.M - 0.02, -0.9)
@@ -718,9 +875,9 @@ def storm(g):
 
     channel("before the front door and reception", 6.75, 14.80, 9.66, 9.76, P.A - P.LIP, -0.6)
     run("SW", "from the channel at the front", [(14.75, 9.71, P.A - 0.11), (14.75, 9.71, -0.72), (ex, 9.75, -0.80)], "storm_small")
-    channel("before the sea doors", 2.10, 10.80, 39.43, 39.53, P.D - P.LIP, -2.2)
+    channel("before the sea doors", 2.10, 10.80, 39.52, 39.62, P.D - P.LIP, -2.2)
     for x in (3.0, 9.0):
-        run("SW", f"from the channel at the sea {x:.0f}", [(x, 39.48, P.D - 0.11), (x, 39.48, zx(x) + 0.05), (x, 38.90, zx(x))], "storm_small")
+        run("SW", f"from the channel at the sea {x:.0f}", [(x, 39.57, P.D - 0.11), (x, 39.57, zx(x) + 0.05), (x, 38.90, zx(x))], "storm_small")
     channel("before the doors to the dining place", 11.08, 11.18, 33.70, 39.30, P.D - P.LIP, -2.2)
     run("SW", "from the channel of the dining place", [(11.13, 39.2, P.D - 0.11), (11.13, 39.2, zx(11.13) + 0.05), (11.13, 38.90, zx(11.13))], "storm_small")
     # ---- the garden: nothing of the lawn or the deck runs into the pond
@@ -1095,14 +1252,18 @@ def waste(g, fx):
             (13.75, 40.9, -1.70),
             (13.25, 40.15, -1.705),
             (2.0, 40.15, -2.25),
-            (1.25, 40.15, -2.66),
-            (1.25, sy + 0.6, -2.66),
+            (1.45, 40.15, -2.66),
+            (1.45, sy + 0.6, -2.66),
             (sx + 0.15, sy + 0.2, -2.40),
         ],
         "rising",
     )
     at("Air gap of the sludge line at the shaft", WASTE, "Brass", sx + 0.15, sy + 0.2, -2.35, 0.12, 0.12, 0.12)
-    run("WS", "wash-down of the pool filter", [(0.55, 40.3, -2.50), (0.55, 37.8, -2.56), (sx, sy, -2.62)], "shower")
+    # the cartridge is hosed over a gully of its own, on the sewer: its lid stays on until then, so that no rain gets in
+    gx, gy = 0.78, 40.10
+    cover("Lid of the gully where the pool filter is washed", WASTE, gx - 0.10, gx + 0.10, gy - 0.10, gy + 0.10)
+    wash = [(gx, gy, g(gx, gy) - 0.03), (gx, gy, -2.50), (0.55, 39.70, -2.52), (0.55, 37.8, -2.56), (sx, sy, -2.62)]
+    run("WS", "wash-down of the pool filter", wash, "shower")
     # ---- the pumping station, and its rising main along the side way to the street
     for k, dx in enumerate((-0.22, 0.22), 1):
         at(f"Grinder pump {k}", WASTE, "Pump", sx + dx, sy, -3.68, 0.26, 0.26, 0.42)
@@ -1113,7 +1274,7 @@ def waste(g, fx):
     way += [(1.62, 1.3, -0.50), (1.62, 0.9, -0.50)]  # below the beam of the car gate
     run("RM", "rising main to the street", way, "rising")
     at("Boundary shaft of the sewer connection", WASTE, "Concrete pit", 1.70, 0.35, g(1.7, 0.35) - 0.45, 0.45, 0.45, 0.9)
-    for y in (31.6, 19.5, 8.4):
+    for y in (30.85, 19.5, 8.4):  # the first stands on the main just before it turns into the pumping shaft, clear of the shaft's lid
         at(f"Flushing point of the rising main {y:.0f}", WASTE, "Brass", 1.62, y, min(g(1.62, y - 0.11), g(1.62, y + 0.11)) - 0.20, 0.10, 0.20, 0.10)
         cover(f"Cover of the flushing point {y:.0f}", WASTE, 1.54, 1.70, y - 0.11, y + 0.11)
     at("High level float and alarm of the shaft", WASTE, "Cabinet", sx + 0.3, sy + 0.2, -2.45, 0.08, 0.08, 0.14)
@@ -1129,17 +1290,17 @@ def waste(g, fx):
     # ---- vents: at the head of every branch, up inside a wall and through the roof
     roofs = roof_planes()
     vent("front", 4.85, 11.85, c(4.85), roofs, aside=(3.02, 4.75, 11.85))
-    vent("suites", P.BATHS, 20.90, a(P.BATHS), roofs, out=(4.06, 20.90), aside=(2.30, P.BATHS + 0.105, 20.90))
+    vent("suites", P.BATHS, 20.90, a(P.BATHS), roofs, out=(4.03, 20.90), aside=(2.30, P.BATHS + 0.105, 20.90))
     run("VT", "stream side, to the wall", [(13.0, 20.90, a(13.0)), (13.25, 22.30, a(13.0) + 0.008), (12.15, 24.20, a(13.0) + 0.02)], "vent")
-    vent("stream side", 12.15, 24.20, a(13.0) + 0.02, roofs, aside=(2.30, 12.15, 24.105))
+    vent("stream side", 12.15, 24.20, a(13.0) + 0.02, roofs, aside=(2.30, 12.18, 24.105))
     run("VT", "dining place, to the corner", [(12.55, 29.55, b(12.55) + 0.01), (11.16, 28.95, b(12.55) + 0.04)], "vent")
     # the free corner of that WC, behind the pan's side; above its ceiling east, clear of the upper eave, and out of the lower roof
     vent("dining place", 11.16, 28.95, b(12.55) + 0.04, roofs, aside=(1.55, 12.0, 28.95))
     bx("Boxed vent of hoop pine in the corner of the WC at the dining place", WASTE, "Cabinet", 11.05, 11.21, 28.70, 29.02, P.D, 1.15)
     run("VT", "kitchen, up the duct", [(sx_, sy_, 1.56), (10.95, 29.76, 1.75)], "vent")
     vent("upper bath and kitchen", 10.95, 29.76, 1.75, roofs, aside=(4.15, 11.045, 29.76))  # out under the eave
-    run("VT", "parents, up in the wall", [(5.0, 31.15, b(5.0)), (4.2, 31.60, b(5.0) + 0.1)], "vent")
-    vent("parents", 4.2, 31.60, b(5.0) + 0.1, roofs, out=(4.2, 29.74), aside=(1.55, 4.2, 31.505))
+    run("VT", "parents, up in the wall", [(5.0, 31.15, b(5.0)), (4.11, 31.60, b(5.0) + 0.1)], "vent")
+    vent("parents", 4.11, 31.60, b(5.0) + 0.1, roofs, out=(4.17, 29.74), aside=(1.55, 4.17, 31.505))
     vent("second kitchen", 2.05, 26.90, second_vent[-1], roofs, aside=(second_vent[-1], 1.865, 26.90))  # up outside, past the bond beam
     under_ = lining_under((1.825, 26.90)) - 0.004  # its low side
     bx("Box of hoop pine around the vent of the second kitchen", WASTE, "Timber", 1.825, 1.90, 26.86, 26.94, second_vent.pop() - 0.05, under_)
@@ -1159,7 +1320,7 @@ def waste(g, fx):
             (3.73, 31.637, 1.09),
             (3.86, 31.637, 1.095),
             (3.89, 31.60, 1.095),
-            (4.2, 31.60, 1.11),
+            (4.11, 31.60, 1.11),
         ],
         "vent",
     )
@@ -1173,7 +1334,9 @@ def supplies(g, fx):
     """Under the floors, in PE-X pipe in a sleeve pipe and in one length from a manifold to its tap: no joint is hidden, and a pipe can
     be drawn out and a new one pushed in. In the ground the cold water stays cool, which a roof space of the tropics does not give."""
     deep = {"C": 0.43, "H": 0.30, "HR": 0.36, "RW": 0.47}
-    in_beam = {"C": -0.012, "H": 0.040, "HR": 0.014, "RW": -0.039}  # from the middle of a ground beam, where one is crossed
+    # from the middle of a ground beam, where one is crossed: each water has its own height, so that the sleeves of two that cross or run
+    # side by side stay apart. The two branches of 32 mm lie outermost
+    in_beam = {"C": -0.050, "HR": -0.016, "H": 0.018, "RW": 0.050}
     side = {"C": 0.0, "H": 0.06, "HR": 0.12, "RW": -0.06}
 
     under = [extent(p) for p in solids.parts if p["name"].startswith("Ground beam") and "car gate" not in p["name"]]
@@ -1182,7 +1345,9 @@ def supplies(g, fx):
         z = g(x, y) - deep[sys]
         for lo, hi in under:  # near a ground beam the ground outside may lie lower than the floor that the beam carries
             mid = float(lo[2] + hi[2]) / 2
-            if lo[0] - 0.6 < x < hi[0] + 0.6 and lo[1] - 0.6 < y < hi[1] + 0.6 and abs(z - mid) < 0.16:
+            # at the beam itself the pipe takes its height from farther below, so that its step is done before the face
+            m, d_ = (0.25, 0.32) if abs(z - mid) >= 0.16 else (0.6, 0.16)
+            if lo[0] - m < x < hi[0] + m and lo[1] - m < y < hi[1] + m and abs(z - mid) < d_:
                 return mid + in_beam[sys]
         return z
 
@@ -1334,7 +1499,7 @@ def supplies(g, fx):
             second = [(4.35, 11.3), (4.35, 13.64), (11.7, 13.64), (11.7, 19.45)]
         else:
             pipe("C", "to the hot water, back", [(X, y), (x, y)], "branch", up1=z_hp)
-            first = [(x + 0.1, y), (0.50, y - 0.6), (0.50, 34.38), (2.5, 34.38), (2.5, 33.4), (5.18, 33.4), (5.18, 31.3)]
+            first = [(x + 0.1, y), (0.50, y - 0.6), (0.50, 34.38), (2.5, 34.38), (2.5, 33.4), (5.13, 33.4), (5.13, 31.3)]
             second = [(4.85, 30.3), (4.85, 22.0), (5.05, 21.15)]
         m0, m1 = ms
         for sys, od, label in (("H", "flow", "flow"), ("HR", "ret", "return")):
@@ -1370,13 +1535,14 @@ def supplies(g, fx):
     def aloft(sys, name, od):
         """From M6 up the duct of the upper bath to M5"""
         a_, b_ = mpoint("M6", sys), mpoint("M5", sys)
-        dx = {"RW": -0.15, "C": -0.125, "HR": -0.10, "H": -0.073}[sys]  # inside the duct in the corner of the kitchen
-        low_ = -1.70 + in_beam[sys]  # in the middle of the ground beams, the deepest farthest from the duct's side
-        high_ = {"RW": 1.606, "C": 1.623, "HR": 1.638, "H": 1.672}[sys]  # in the middle of the joists
-        zl = {"RW": 1.43, "C": 1.455, "HR": 1.48, "H": 1.505}[sys]  # under the joists and past the trimmer of the floor
-        xr = {"RW": 10.13, "C": 10.17, "HR": 10.21, "H": 10.25}[sys]  # the highest rises first, so that none crosses another
+        # inside the duct in the corner of the kitchen. A run that passes the riser of another lies below it
+        dx = {"C": -0.127, "H": -0.088, "HR": -0.127, "RW": -0.088}[sys]
+        low_ = -1.70 + in_beam[sys]  # in the middle of the ground beams
+        high_ = {"C": 1.564, "H": 1.593, "HR": 1.620, "RW": 1.642}[sys]  # in the middle of the joists
+        zl = {"C": 1.44, "H": 1.458, "HR": 1.48, "RW": 1.505}[sys]  # under the joists and past the trimmer of the floor
+        xr = {"C": 10.13, "H": 10.17, "HR": 10.21, "RW": 10.25}[sys]  # the highest rises first, so that none crosses another
         out_ = {"RW": 30.78, "C": 30.84, "H": 30.90, "HR": 31.09}[sys]
-        xi, yi = 10.68 + dx, 29.895  # in the duct, beside the stack and past the ground beam below it
+        xi, yi = 10.68 + dx, {"HR": 29.875, "RW": 29.875, "H": 29.84, "C": 29.84}[sys]  # in the duct, two by two in front of the stack
         pts = [(a_[0], a_[1], mz["M6"]), (a_[0], a_[1], low_), (a_[0], out_, low_), (10.655, out_, low_), (10.655, yi, low_), (xi, yi, low_)]
         pts += [(xi, yi, zl), (xr, yi, zl), (xr, yi, high_)]
         xt = b_[0] + {"C": -0.035, "RW": -0.01, "HR": 0.012, "H": 0.034}[sys]  # one behind the other into the cabinet
@@ -1388,7 +1554,7 @@ def supplies(g, fx):
         aloft(sys, f"{label} of the back ring to M5" if sys in ("H", "HR") else "up to M5", od)
 
     to("C", "to M6", [mpoint("M4", "C"), (5.0, 30.75), (11.4, 30.75)], "M6", "home")
-    to("RW", "to M6", [(mpoint("M4", "RW")[0] + 0.06, mpoint("M4", "RW")[1] + 0.06), (5.35, 30.60), (11.45, 30.60)], "M6", "home")
+    to("RW", "to M6", [(mpoint("M4", "RW")[0] + 0.06, mpoint("M4", "RW")[1] + 0.06), (5.35, 30.73), (11.45, 30.73)], "M6", "home")
 
     # ---- from each manifold one pipe to each tap. Where a tap stands: riser = where the pipe comes up; h = height of the outlet
     def tap(key, k, via, riser, h, systems, od="home"):
@@ -1446,7 +1612,7 @@ def supplies(g, fx):
     tap("Washing machine", "M1", [(5.3, 9.75), (4.45, 9.75), (4.45, 8.82)], (P.SPOTS["Washing machine"][0] + 0.30, 8.56), 0.70, ("C", "RW"))
     # M2
     tap("Shower of the guests", "M2", [(11.9, 19.9), (11.9, 18.5)], (11.55, 18.25), 1.10, "CH")
-    tap("Basin of the guests", "M2", [], (12.90, 18.27), 0.55, "CH", B)
+    tap("Basin of the guests", "M2", [(12.6, 19.2), (12.6, 17.95), (12.9, 17.95)], (12.90, 18.27), 0.55, "CH", B)
     tap("Toilet of the guests", "M2", [], (12.35, 20.0), 0.20, ("RW",), B)
     tap("Shower of the grandparents", "M2", [(11.45, 21.0), (11.45, 23.9)], (11.55, 24.2), 1.10, "CH")
     tap("Basin of the grandparents", "M2", [], (11.75, 21.72), 0.55, "CH", B)
@@ -1457,7 +1623,7 @@ def supplies(g, fx):
     tap("Toilet 1", "M3", [(4.1, 20.88)], (3.77, fx["Toilet 1"]["y"] + 0.36), 0.20, ("RW",), B)
     tap("Shower 2", "M3", [], (5.12, 19.5), 1.10, "CH")
     tap("Basin 2", "M3", [(4.2, 21.3)], (3.77, 21.60), 0.55, "CH", B)
-    tap("Toilet 2", "M3", [(4.25, 20.75)], (3.77, 20.62), 0.20, ("RW",), B)
+    tap("Toilet 2", "M3", [(4.7, 20.70), (4.25, 20.70)], (3.77, 20.62), 0.20, ("RW",), B)
     if "Sink of the small kitchen" in fx:
         tap("Sink of the small kitchen", "M3", [(4.4, 20.2)], (4.20, 19.20), 0.55, "CH")  # inside the cupboard of the sink, clear of its side
     # M4
@@ -1482,7 +1648,7 @@ def supplies(g, fx):
     tap("Fridge of the kitchen", "M4", [(5.4, 30.9), (6.85, 30.95), (6.85, 31.6)], f3, 0.30, ("C",), B)
     tap("Sink of the cooking place outside", "M6", [(11.8, 30.65)], (P.SPOTS["Sink of the cooking place outside"][0], 30.36), 0.55, "CH")
     tap("Basin at the dining place", "M6", [(12.45, 30.95), (12.45, 29.9), (13.25, 29.9)], (13.25, 28.80), 0.635, "CH", B)
-    tap("Toilet at the dining place", "M6", [(11.65, 30.65), (11.65, 29.40), (11.05, 29.40)], (10.99, 29.52), 0.20, ("RW",), B)  # in the wall behind the pan
+    tap("Toilet at the dining place", "M6", [(11.65, 30.65), (11.56, 29.40), (11.05, 29.40)], (10.99, 29.52), 0.20, ("RW",), B)  # in the wall behind the pan
     # the upper bath
     tap("Shower above", "M5", [(9.1, 29.73)], (10.05, 29.73), 1.10, "CH")
     tap("Basin above", "M5", [(9.1, 29.62)], (9.45, 29.62), 0.55, "CH", B)
@@ -1506,6 +1672,7 @@ def supplies(g, fx):
     tap("Outdoor shower", "M4", [(5.6, 30.85), (5.18, 31.25), (5.18, 32.65), (4.6, 32.9), (3.0, 37.9), (1.1, 39.05), (0.22, 39.05)], (0.22, 38.42), 1.10, "C")
     bx("Post of the outdoor shower, spotted gum", COLD, "Cabinet", 0.155, 0.245, 38.36, 38.48, g(0.2, 38.4), g(0.2, 38.4) + 2.30)
     at("Head of the outdoor shower, brass", COLD, "Brass", 0.33, 38.42, g(0.2, 38.4) + 2.22, 0.17, 0.17, 0.03)
+    at("Grate of the outdoor shower", WASTE, "Grate", 0.45, 38.40, g(0.45, 38.40) - 0.008, 0.12, 0.12, 0.012)  # over its trap, in the paving that falls to it
     wx, wy = fx["Basin at the dining place"]["x"], fx["Basin at the dining place"]["y"]
     bx("Boxed pipes of hoop pine under the basin at the dining place", COLD, "Cabinet", wx - 0.16, wx + 0.16, wy - 0.05, wy + 0.32, P.D, -0.55)
     # drinking water: a carbon block under each sink at which one fills a glass
@@ -1521,7 +1688,12 @@ def supplies(g, fx):
             x1 = float(extent(side_)[0][0]) if side_ else f["x"] + 0.28
             if side_ and key == "Sink of the small kitchen":  # that one is seen from its other side
                 x1 = float(extent(side_)[1][0]) + 0.13
-            bx(f"Drinking water filter under {key}", COLD, "Cabinet", x1 - 0.13, x1, f["y"] - 0.07, f["y"] + 0.07, f["floor"] + 0.15, f["floor"] + 0.45)
+            x0, y0 = x1 - 0.13, f["y"] - 0.07
+            if side_:
+                slo, shi = extent(side_)
+                if shi[1] - slo[1] < shi[0] - slo[0]:  # this cupboard faces along x: the panel is at its end, and x1 would be in the wall
+                    x0, y0 = float(slo[0]) + 0.06, float(shi[1]) if f["y"] > shi[1] else float(slo[1]) - 0.14
+            bx(f"Drinking water filter under {key}", COLD, "Cabinet", x0, x0 + 0.13, y0, y0 + 0.14, f["floor"] + 0.15, f["floor"] + 0.45)
     # hose taps, all on rain water
     for name, way, riser in (
         ("front", [(X, 7.0), (1.6, 7.0)], (1.60, 8.25)),
@@ -1574,18 +1746,19 @@ def pond(g):
             (x, y, bed - 0.02),
             (x, y, deep_),
             (16.55, y if k == 1 else y - 0.6, deep_),
-            (16.35, 40.2 + 0.25 * k, deep_),
-            (14.0 + 0.2 * k, 40.2 + 0.25 * k, floor + 0.18),
+            (16.35, 40.35 + 0.25 * k, deep_),
+            (14.0 + 0.2 * k, 40.35 + 0.25 * k, floor + 0.18),
             (drums[0], drums[1], low - 0.30),
         ]
         run("ST", f"bottom drain {k} to the drum filter", way, "pond")
+        vx = P.SPINDLES[k - 1][0]  # beside the plinth and above the floor: it can be reached, turned and taken out
         at(
             f"Valve of bottom drain {k}",
             STREAM,
             "Brass",
-            14.6 + 0.2 * k,
-            40.2 + 0.25 * k,
-            float(np.interp(14.6 + 0.2 * k, [14.0 + 0.2 * k, 16.35], [floor + 0.18, deep_])),
+            vx,
+            40.35 + 0.25 * k,
+            float(np.interp(vx, [14.0 + 0.2 * k, 16.35], [floor + 0.18, deep_])),
             0.18,
             0.18,
             0.2,
@@ -1629,7 +1802,8 @@ def pond(g):
     )
     # drum filter, moving bed, two pumps that stand dry
     bio = c["Biofilter"]
-    run("ST", "drum filter to the biofilter", [(drums[0], drums[1], zd), (bio[0], bio[1], zb)], "pond")
+    between = (float(span("Drum filter")[1][0] + span("Biofilter")[0][0]) / 2, drums[1], (zd + zb) / 2)  # the short bend that one sees between the two
+    run("ST", "drum filter to the biofilter", [(drums[0], drums[1], zd), between, (bio[0], bio[1], zb)], "pond")
     s, q = c["Pump of the stream"], c["Pump of the pond"]
     run("ST", "biofilter to the two pumps", [(bio[0], bio[1], zb), (bio[0], 40.55, zb), (q[0], 40.55, zb)], "pond")
     for name, m in (("stream", s), ("pond", q)):
@@ -1671,13 +1845,10 @@ def pond(g):
         0.06,
     )
     # a second return keeps the pond turning, and the falls go on if one pump stops
-    run(
-        "ST",
-        "jet into the pond",
-        [(float(uv[0] + 0.45), float(uv[1]), top), (16.30, 41.0, low - 0.26), (16.45, 41.25, low - 0.26), (17.0, 41.4, low - 0.20), (17.6, 41.6, low - 0.20)],
-        "jet",
-    )
-    at("Valve between stream and jet", STREAM, "Brass", float(uv[0]) + 0.55, float(uv[1]), top - 0.05, 0.14, 0.14, 0.16)
+    # inside the room it stays beside the air line, and in the bank it passes beside the shaft of the skimmer. Its valve stands at the division
+    jet = [(float(uv[0] + 0.45), float(uv[1]), top), (16.06, 40.75, low - 0.10), (16.30, 41.0, low - 0.10), (16.42, 41.48, low - 0.10)]
+    run("ST", "jet into the pond", [*jet, (17.0, 41.48, low - 0.20), (17.6, 41.6, low - 0.20)], "jet")
+    at("Valve between stream and jet", STREAM, "Brass", float(uv[0]) + 0.495, float(uv[1]), top - 0.05, 0.14, 0.14, 0.16)
     # air, on the battery
     a = c["Air pump, on a battery"]
     under_ = low - P.DEEP_POND - 0.02  # the hoses run under the floor
@@ -1857,12 +2028,11 @@ def pool(g):
         (px, py, pz + 0.08),
     ]
     run("PL", "skimmers to the box", skim, "pool_suction")
-    a_, b_ = np.array(skim[-2]), np.array(skim[-1])  # its own valve, on the last length before the pump
-    at("Valve of the skimmers, in the box", POOL, "Brass", *(a_ + (b_ - a_) * 0.5), 0.12, 0.12, 0.12)
+    at("Valve of the skimmers, in the box", POOL, "Brass", *skim[-2][:2], float(blo[2] + 0.12), 0.12, 0.12, 0.12)  # its own, on the rise to the pump
     run("PL", "pump to filter", [(px, py, pz), (fx_, fy_, pz + 0.45)], "pool")
     run("PL", "filter to chlorinator", [(fx_, fy_, pz + 0.10), (cx_, cy_, pz + 0.30)], "pool")
     zr = w - 0.45
-    zv = float(blo[2] + 0.30)
+    zv = float(blo[2] + 0.22)
     out_ = spot(0.80)
     ret = [
         (cx_, cy_, pz + 0.30),
@@ -1884,7 +2054,13 @@ def pool(g):
     run(
         "PL",
         "overflow of the pool to the storm outlet",
-        [(3.4, c - 0.22, w + 0.02 - 0.06), (1.2, c - 0.22, -2.49), (0.70, 44.05, -2.53), (0.60, 44.2, -2.66)],  # the middle of the footing beam
+        [
+            (3.4, c - 0.22, w + 0.02 - 0.06),
+            (3.4, c - 0.31, w - 0.045),
+            (1.2, c - 0.31, -2.49),
+            (0.70, 44.05, -2.53),
+            (0.60, 44.2, -2.66),
+        ],  # the middle of the footing beam
         "shower",
     )
     # filling: mains through an air gap, in the box
@@ -1928,11 +2104,16 @@ def beds(g):
     # drip lines 40 mm under the top of the soil, from the line of the garden tap through one valve with a timer
     tee = tuple(min(TAP_LINES["garden"], key=lambda p: math.dist(p[:2], (0.27, 41.37))))  # a point of that line
     low, high = P.GARDEN - 0.07, P.GARDEN + P.BED_SOIL - 0.05
-    valve = (0.45, 41.55, -2.50)
+    valve = (0.35, 41.55, -2.50)
     run("RW", "to the valve of the beds", [tee, valve], 0.025)
     at("Irrigation valve of the beds, with its timer, in a box", COLD, "Brass", *valve, 0.14, 0.14, 0.10)
-    cover("Cover of the irrigation valve", COLD, 0.34, 0.56, 41.44, 41.66, 0.012)
-    run("RW", "drip along the neighbour", [valve, (0.70, 41.55, low), (0.70, 43.20, low), (0.30, 43.20, low), (0.30, 48.45, low)], 0.02)
+    cover("Cover of the irrigation valve", COLD, 0.24, 0.46, 41.44, 41.66, 0.012)
+    run(
+        "RW",
+        "drip along the neighbour",
+        [valve, (0.92, 41.55, low), (0.92, 42.715, low), (0.70, 42.715, low), (0.70, 43.20, low), (0.30, 43.20, low), (0.30, 48.45, low)],
+        0.02,
+    )
     run(
         "RW",
         "drip at the end of the garden",
@@ -1960,7 +2141,8 @@ TOUCH, ON = 0.002, 1e-6  # m: a pipe this near a member gets a sleeve; a place t
 
 def sleeves():
     """A sleeve one size up wherever a pipe passes a slab, a beam, the shell of a pool, a plate, a joist or a wall of stone: it takes the
-    movement, and it tells the builder to leave the opening before the concrete is poured"""
+    movement, and it tells the builder to leave the opening before the concrete is poured. A thin supply pipe lies in its own sleeve pipe,
+    which is that opening: 8 mm wider than the pipe"""
     members = []
     for p in solids.parts:
         n = p["name"]
@@ -2047,7 +2229,7 @@ def sleeves():
                 f"Sleeve {n} for {q['name']} through {m[7]}",
                 q["tag"],
                 "Pipe vent",
-                ring(start, end, r + 0.014),
+                ring(start, end, r + (0.004 if q["name"].split()[0] in ("C", "H", "HR", "RW") and r < 0.017 else 0.014)),
                 tuple(float(x) for x in end - start),
                 [ring(start, end, r + 0.002)],
             )

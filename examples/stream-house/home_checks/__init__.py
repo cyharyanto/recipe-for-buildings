@@ -55,14 +55,19 @@ ASKED = (
         USES,
         together=True,
     ),
-    Ask("everything stands the right way round and can be used", "details", ("quiet-quality", "somebody-is-here", "upright-stays-upright"), USES),
+    Ask(
+        "everything stands the right way round and can be used",
+        "details",
+        ("quiet-quality", "somebody-is-here", "upright-stays-upright", "the-right-way-round"),
+        USES,
+    ),
     Ask("every size is sold or allowed there, and fills its place", "dimensions", ("sizes-that-exist", "quiet-fence", "water-behind-gates"), USES),
     Ask(
         "one walks everywhere, and no way ends in nothing", "walk", ("easy-to-walk", "water-behind-gates", "discreet"), USES, more=("{folder}/routes{of}.json",)
     ),
     Ask("life works in it", "living_checks", ("generations", "somebody-is-here", "tropical", "room-above", "dining-half-outside"), USES),
     Ask("water comes, goes, and goes round", "wet_checks", ("stream", "water-goes-round", "sustainable"), USES),
-    Ask("power, light, data and air", "dry_checks", ("can-be-cooled", "sustainable"), USES),
+    Ask("power, light, data and air", "dry_checks", ("can-be-cooled", "sustainable", "plates-that-one-knows"), USES),
     Ask("no plant helps a child over a fence, and green goes along the path", "planting", ("water-behind-gates", "stream")),
     Ask("the structure stands as it was calculated", "structure.checks", ("fits-several-places",), more=("{folder}/structure-bars.json",)),
     Ask("every part is counted and priced once", "quantity_checks", ("sustainable",), more=("{folder}",)),

@@ -75,14 +75,114 @@ def connects(thing, pipe):
     return len(words) > 1 and " ".join(words[: 2 if len(words) == 2 else 3]).lower() in re.sub(r"[\d.,]+", "", pipe).lower()
 
 
+LINE = re.compile(r"(DP|SW|WS|RW|RM|VT|C|H|HR|PL|ST|AIR)\b.*\.\d+$")  # one length of a pipe, by the kind of its water
+MEET = [  # kinds of water of which one leads into the other somewhere. Waste and storm water never do, and nothing reaches drinking water but its mixers
+    *({"WS", other} for other in ("VT", "RM")),
+    *({"SW", other} for other in ("DP", "PL", "RW", "ST", "RM")),
+    *({"ST", other} for other in ("RM", "C", "RW", "PL")),
+    *({"C", other} for other in ("H", "RW", "PL")),
+    {"H", "HR"},
+    {"RW", "DP"},
+]
+
+
+def line(name):
+    """(what runs there, which of them): a pipe, a refrigerant line, a condensate, a duct, cables, the sleeve of one of these, a casing, or a thing"""
+    if m := re.match(r"Sleeve \d+ for (.*) through ", name):
+        return "sleeve", m[1].split()[0]
+    if LINE.match(name):
+        return "pipe", name.split()[0]
+    if m := re.match(r"Refrigerant (\d)", name):
+        return "refrigerant", m[1]
+    for start, what in (
+        ("Sleeve of the pipes", "sleeve of the cooling"),
+        ("Condensate", "condensate"),
+        ("Duct of", "duct"),
+        ("Data conduit|Conduit|Solar cable|Bonding", "cable"),
+        ("Box of hoop|Boxed|Casing|Concrete casing", "casing"),
+    ):
+        if re.match(start, name):
+            return what, name.split(",")[0] if what == "duct" else ""
+    return "thing", name
+
+
+IN_LINE = re.compile(  # what sits in or on a pipe wherever that runs
+    r"Valve|Check |Stop valve|Trap of|Clip of|Leak |Flap |Screen at the inlet|Flushing point|Riser |Float valve|Tundish|Air gap|Sediment|Manifold|Spreader|"
+    r"Upstand of the membrane|Return inlet|Air diffuser|Irrigation valve|Post of the outdoor shower|Overflow spout"
+)
+STANDS_IN = {  # what stands in a box or a shaft that is drawn as its whole body, because it is made for it
+    "Pumps for the waste water": "Grinder pump|Check and isolating valve of pump|High level float|Air gap of the sludge line|Lock of the lid of the waste",
+    "Machines of the swimming pool, in a box": "Cartridge filter of the pool|Chlorinator of the pool|Pump of the pool|Valve |Tundish|Lining of the box",
+    "Rainwater tank under the cars": "First flush pit|Submersible pressure pump|Screen at the inlet|Float valve",
+}
+
+
+def belongs(m, n):
+    """Whether one of two things is a part of the other, by what they are called: a breaker names its board, a spindle its valve"""
+    a, b = m.lower(), n.lower()
+    if re.sub(r"^(the |a )", "", a) in b or re.sub(r"^(the |a )", "", b) in a or a.split(",")[0] == b.split(",")[0]:
+        return True
+    for x, y in ((m, n), (n, m)):
+        if (q := re.match(r"Board (\S+)", x)) and y.startswith("Breaker ") and f" on {q[1]}" in y:
+            return True
+        if x.startswith("Downrod of the fan") and y == x.replace("Downrod", "Canopy"):
+            return True
+        if x.startswith("Flashed boot of the solar cable") and y.startswith("Solar cable"):
+            return True
+    return False
+
+
+def in_place(s, i, j):
+    """Whether two parts of the services, one of them a thing, may share a place: one belongs to the other, the thing sits in a pipe, or the line ends
+    at it. A pipe that goes in on one side of a thing and out on the other has no business there"""
+    m, n = s.piece[i], s.piece[j]
+    (a, _), (b, _) = line(m), line(n)
+    if "thing" not in (a, b) or "casing" in (a, b) or belongs(m, n):
+        return True
+    if a == b:
+        return False
+    if a != "thing":
+        i, j, m, n, b = j, i, n, m, a
+    if b == "condensate" and m.startswith("Trap of the condensate"):
+        return True
+    if b in ("cable", "duct", "refrigerant", "condensate"):
+        return ends_at(s, i, j) or ends_inside(s, i, j) or m.startswith(("Board", "Communications", "Exhaust", "Rangehood", "Light", "Post of the step light"))
+    return bool(IN_LINE.match(m)) or ends_at(s, i, j) or b == "sleeve" and m.startswith(("Channel drain", "Skimmer of the pool"))
+
+
+def strangers(m, n):
+    """Whether two parts of the services have nothing to do with each other: then they share no place. Two lines touch only where one leads into the
+    other. "Each trade checks its own" once excused a downpipe through a power board, and cables drawn inside the lines of the cooling"""
+    (a, which_a), (b, which_b) = sorted((line(m), line(n)))
+    both, pipes = {a, b}, {which_a, which_b}
+    if "casing" in both:  # pipes and cables lie in it or are led through its board; what somebody has to see and reach does not
+        return bool(re.match("Switch|Socket|Sensor|Light|Data |Board|Call", which_b if b == "thing" else ""))
+    if both <= {"pipe", "sleeve"}:
+        return which_a != which_b and pipes not in MEET
+    if a == b:
+        return a in ("refrigerant", "duct") and which_a != which_b
+    if "thing" in both:
+        return (a if b == "thing" else b) in ("pipe", "refrigerant", "condensate") and bool(re.match("Board|Switch|Socket|Exhaust|Data |Sensor", which_b))
+    if "condensate" in both:
+        return not ("pipe" in both and pipes & {"SW", "WS"} or "sleeve" in both and pipes & {"SW", "WS"} or "sleeve of the cooling" in both)
+    return both != {"refrigerant", "sleeve of the cooling"}
+
+
+LIFTED = re.compile("Hatch |Cover |Lid ")  # a floor holds pipes; what somebody lifts out of it does not
+
+
 def buried(s, i, j, tag):
     """A lamp or a plate that ends within a wall or within what covers it: nobody could reach it. The cable to it does lie in the wall"""
-    if tag not in ("31", "32") or not s.piece[i].startswith(("Lining boards", "Wall ")) or re.search("Conduit|Cable", s.piece[j]):
+    if tag not in ("31", "32") or not s.piece[i].startswith(("Lining ", "Wall ")) or re.search("Conduit|Cable", s.piece[j]):
         return False
     lo, hi = extent(s, i)
     way = int(np.argmin(hi - lo))
-    if s.piece[i].startswith("Wall "):  # a wall is drawn as its whole body: what comes out of neither side is lost in it
-        return bool(s.lo[j][way] > lo[way] + 0.002 and s.hi[j][way] < hi[way] - 0.002)
+    if s.piece[i].startswith("Wall "):  # a wall is drawn as its whole body: what comes out of neither side, or hardly, is lost in it
+        size = s.hi[j] - s.lo[j]
+        thin = size[way]
+        inside = min(hi[way], s.hi[j][way]) - max(lo[way], s.lo[j][way])
+        on_the_next = size[way] > 2 * size[1 - way] and way < 2  # it hangs on the wall round the corner and runs into this one with its side
+        return bool(inside > (0.004 if on_the_next else 0.5 * thin))
     return bool(s.lo[j][way] < hi[way] - 0.002 and s.hi[j][way] > lo[way] + 0.002)
 
 
@@ -96,6 +196,27 @@ def thick(s, i):
 
 def truss(name):
     return name.startswith("Truss ")
+
+
+LEFT = 0.02  # metres of wood above and below a hole in a rafter, a hip or a joist. Assumed: AS 1684 was not read
+
+
+def may_be_drilled(s, i, j):
+    """A truss from the factory is never drilled, a batten is not cut in two, and a rafter only across, in the middle of its height"""
+    name = s.piece[i]
+    if name.startswith(("Truss ", "Batten ")):
+        return False
+    if not name.startswith(("Rafter ", "Hip or ridge ", "Floor joist ")):
+        return True
+    hole = s.manifold(i) ^ s.manifold(j)
+    box = hole.bounding_box()
+    middle = [(box[k] + box[k + 3]) / 2 for k in range(3)]
+    size = (0.004, 0.004, s.hi[i][2] - s.lo[i][2] + 1)
+    here = s.manifold(i) ^ manifold3d.Manifold.cube(size, True).translate((middle[0], middle[1], (s.lo[i][2] + s.hi[i][2]) / 2))
+    if here.is_empty():  # the line only grazes its side
+        return True
+    low, high = here.bounding_box()[2], here.bounding_box()[5]
+    return box[2] - low > LEFT and high - box[5] > LEFT
 
 
 def allowed(s, i, j, size, share):
@@ -113,8 +234,14 @@ def allowed(s, i, j, size, share):
         return "walls and floors are built into each other as deep as a wall is thick"
     if a in BODY and b in FRAME:
         return "a wall or floor is drawn as its whole body, with its frame inside"
-    if a in BODY and service(b) and not buried(s, i, j, b):
-        return "pipes and cables run in walls, floors and ground: each trade checks its own ways and sleeves"
+    if (
+        a in BODY
+        and service(b)
+        and not LIFTED.match(s.piece[i])
+        and not buried(s, i, j, b)
+        and not (s.piece[i].startswith("Wall ") and "filter" in s.piece[j] and share > 0.5)
+    ):
+        return "pipes and cables run in walls, floors and ground, and what is exchanged does not"
     if a == "11" and service(b) and ends_at(s, i, j):
         return "the pipe begins or ends at this machine"
     if a == "07" and service(b) and not s.piece[i].startswith("Stone "):  # a loose boulder is nothing that a pipe is laid in
@@ -125,7 +252,7 @@ def allowed(s, i, j, size, share):
         return "pipes run in the masonry of the walls at the street and along the sides"
     if a == "08" and s.piece[i].startswith("Meter box, water") and service(b):
         return "the meter and its valve in the box that is kept for them"
-    if a == "11" and service(b) and ("in a box" in s.piece[i] or s.piece[i].endswith((", shaft", ", lid"))):
+    if a == "11" and service(b) and any(s.piece[i].startswith(k) and (line(s.piece[j])[0] == "cable" or re.match(v, s.piece[j])) for k, v in STANDS_IN.items()):
         return "a box or shaft is drawn as its whole body, with what stands in it and on it"
     if a == "06" and b[:1] == "2" and ("VT " in s.piece[j] or "cowl of vent" in s.piece[j]):
         return "a vent goes out through ceiling and roof, in its flashing"
@@ -145,12 +272,12 @@ def allowed(s, i, j, size, share):
         return "set into the ground"
     if a in FRAME and b in FRAME and (m in CAST or n in CAST):
         return "poured in one, or a rod in the concrete"
-    if a in ("08", "11") and m in CAST and (service(b) or b in FRAME):
-        return "a base of concrete, poured round what stands in it"
+    if a in ("08", "11") and m in CAST and (service(b) or b in FRAME) and not (s.piece[i].endswith(", shaft") or re.match("Valve|Spindle|RW drip", s.piece[j])):
+        return "a base of concrete, poured round what stands in it; what is turned or exchanged is not cast in"
     if a in FRAME and service(b) and m in CAST:
         return "a sleeve in the concrete: the trade checks that it is there"
-    if service(a) and service(b):
-        return "joints of pipes, cables in one duct: each trade checks its own"
+    if service(a) and service(b) and not strangers(s.piece[i], s.piece[j]) and in_place(s, i, j):
+        return "lines of one kind joined, cables in one duct, or a thing with the line that it sits in or that ends there"
     if b in FRAME and n in METAL and m in METAL:
         return "steel welded to steel"
     if b in FRAME and n in METAL and thick(s, j) < 0.026:
@@ -162,7 +289,7 @@ def allowed(s, i, j, size, share):
     if a == "02" and b == "05" and m == n and share < JOINT:
         return "treads let into the beams of a stair"
     if a in ("05", *FRAME, TIMBER) and service(b) and min(size[1], thick(s, j)) < 0.045 and size[2] < 0.30:  # aslant the cut is longer, not the drill
-        return "a hole drilled through a timber"
+        return "a hole drilled through a timber" if may_be_drilled(s, i, j) else None
     if (
         a in ("05", *FRAME, TIMBER)
         and b in ("05", *FRAME, TIMBER)
@@ -261,7 +388,14 @@ PLANTED = (  # what somebody moves by mistake, and by how much; or onto the near
     ("a wardrobe higher than its ceiling", "Wardrobe of the guests", (0, 0, 0.35)),
     ("a boulder rolled onto the skimmer", "Skimmer of the pond", "Stone "),
     ("a lamp let into a timber", "Light 001", (0, 0, 0.06)),
-    ("a socket behind the boards of its wall", "Socket 056", (-0.03, 0, 0)),
+    ("a socket behind the boards of its wall", "Socket 055", (-0.03, 0, 0)),
+    ("a power board hung where a downpipe runs", "Board DB-P", "DP D"),
+    ("a cable drawn inside the lines of the cooling", "Conduit ", "Refrigerant "),
+    ("a truss drilled for the cable of the panels", "Solar cable", "Truss bottom chord "),
+    ("a lamp screwed onto a switch", "Light ", "Switch "),
+    ("a strip of light longer than its wall", "Light 159 [N11] Court", (-0.06, 0, 0)),
+    ("a small lid laid over the hatch beside it", "Lid over the spindle of bottom drain 2", (-0.15, 0, 0)),
+    ("a water main led through a pit of the storm water", "RW main up the side way.5", "Pit of the side way "),
 )
 
 

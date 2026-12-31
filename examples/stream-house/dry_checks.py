@@ -8,6 +8,7 @@ around it. plan.py is used only for the rectangle of each room. Every check come
 
 import copy
 import heapq
+import itertools
 import json
 import math
 import pathlib
@@ -298,6 +299,23 @@ def check_circuits(m):
     return out
 
 
+def joints():
+    """One name for one place: the ends of two lengths are the same joint when they lie within 4 mm, however their numbers round"""
+    seen = {}
+
+    def joint(c):
+        cell = tuple(math.floor(v / 0.01) for v in c)
+        for d in itertools.product((-1, 0, 1), repeat=3):
+            for q in seen.get(tuple(cell[i] + d[i] for i in range(3)), ()):
+                if math.dist(q, c) < 0.004:
+                    return q
+        q = tuple(float(v) for v in c)
+        seen.setdefault(cell, []).append(q)
+        return q
+
+    return joint
+
+
 def check_reach(m):
     """A conduit that lists the circuit runs from the board to each point"""
     out = []
@@ -305,10 +323,10 @@ def check_reach(m):
     data = m.segments(r"^Data conduit (\d+) \{(.*)\}$")
     rack = bbox(m.named(r"^Communications cupboard"))
     for is_data, segs in ((False, power), (True, data)):
-        near = {}
+        near, joint = {}, joints()
         for mm, a, b, _ in segs:
             what = set(mm.group(2).split(","))
-            ka, kb = tuple(round(c, 2) for c in a), tuple(round(c, 2) for c in b)
+            ka, kb = joint(a), joint(b)
             for w in what:
                 near.setdefault(w, {}).setdefault(ka, []).append(kb)
                 near.setdefault(w, {}).setdefault(kb, []).append(ka)
@@ -1069,6 +1087,50 @@ def check_plug_room(m):
     return out
 
 
+def check_hand_reaches(m):
+    """A person can stand before every plate, or reach it from where one stands, with a plug in the hand: none sits in a slot beside a cupboard"""
+    out = []
+    solid = ("03", "04", "08", "09", "11", "40")
+
+    things = [s for s in m.parts if s["tag"][:2] in solid]
+
+    def free(pts, key):
+        """Nothing comes into the box around these points (by the boxes of the parts: a cupboard is hollow, its sides are thin)"""
+        lo, hi = ([f(q[i] for q in pts) for i in range(3)] for f in (min, max))
+        return not any(s.get("inst") != key and all(s["_box"][0][i] < hi[i] + 1e-4 and s["_box"][1][i] > lo[i] - 1e-4 for i in range(3)) for s in things)
+
+    for p in m.points:
+        if p["kind"] not in ("Socket", "Switch", "Data", "Isolator"):
+            continue
+        if re.search("in the cupboard|in the tall|over the hood|over the window|fixed appliance|Floor box", p["comp"]):
+            continue
+        M = p["M"]
+        o, t, n = ([M[j][c] for j in range(3)] for c in (3, 0, 1))
+        if abs(n[2]) > 0.5:
+            continue
+
+        def at(d, a, z):
+            return [o[0] + n[0] * d + t[0] * a, o[1] + n[1] * d + t[1] * a, z]
+
+        # the hand with the plug needs 30 cm straight before the plate
+        hand = free([at(d, a, o[2] + h) for d in (0.015, 0.30) for a in (-0.05, 0.05) for h in (-0.04, 0.03)], p["key"])
+        floor = ROOM[p["room"]][4] if p["room"] in ROOM else None
+        stands = floor is None
+        if hand and not stands:  # and a body 30 cm across has a place to stand or kneel within an arm of it
+            z = min(max(o[2], floor + 0.5), floor + 1.3)
+            for d, a in (
+                (d, a) for d in (0.3, 0.45, 0.6, 0.75, 0.9) for a in (0.0, -0.2, 0.2, -0.4, 0.4, -0.6, 0.6) if math.hypot(d, a) <= 1.1
+            ):  # over a bench
+                body = [at(d + i, a + j, floor + h) for i in (-0.14, 0.14) for j in (-0.14, 0.14) for h in (0.5, 1.3)]
+                arm = [[at(d, a, z)[i] + (at(0.06, 0, o[2])[i] - at(d, a, z)[i]) * k / 24 for i in range(3)] for k in range(1, 25)]
+                if free(body, p["key"]) and all(free([q], p["key"]) for q in arm):
+                    stands = True
+                    break
+        if not (hand and stands):
+            out.append(f"{p['name']}: {'nowhere to stand within an arm of it' if hand else 'no room before it for a hand with a plug'}")
+    return out
+
+
 def check_call_at_toilet(m):
     """Where help can be called in the grandparents' bath: from the seat, without reaching behind, and by somebody who lies on the floor there"""
     seat = m.things(r"^(Toilet of the grandparents) seat$")
@@ -1108,6 +1170,42 @@ def check_crossing(m):
                 out.append(f"{p['name'][:60]}: through {hit['name']} at {q[0]:.2f}, {q[1]:.2f}, {q[2]:.2f}")
                 break
     return out
+
+
+def check_trench(m):
+    """A cable that lies alongside drains and water pipes in the trench beside the house stays 100 mm from them; where it crosses, no source was read"""
+    out = []
+    pipes = []
+    for _, a, b, p in m.segments(r"^(DP|SW|WS|RW|RM|VT|C|H|HR|PL|ST)\b.*\.\d+$"):
+        if p["_box"][1][2] < -1.5 and p["_box"][0][0] < P.W0:
+            centre = a
+            r = math.dist(p["outline"][0], centre)
+            if abs(b[1] - a[1]) >= 0.5 * math.dist(a, b):
+                pipes.append((a, b, r, p, 0.10))
+    for _, a, b, p in m.segments(r"^(Data c|C)onduit .*$"):
+        if p["_box"][1][2] > -1.5 or p["_box"][0][0] > P.W0 or abs(b[1] - a[1]) < 0.5 * math.dist(a, b):
+            continue
+        own = math.dist(p["outline"][0], p["outline"][1]) / 2
+        L = math.dist(a, b)
+        points = [tuple(a[i] + (b[i] - a[i]) * k / max(1, int(L / 0.02)) for i in range(3)) for k in range(max(1, int(L / 0.02)) + 1)]
+        for u, v, r, pipe, gap in pipes:
+            d = [v[i] - u[i] for i in range(3)]
+            along = sum(x * x for x in d) or 1.0
+            near = min(math.dist(q, [u[i] + max(0.0, min(1.0, sum((q[j] - u[j]) * d[j] for j in range(3)) / along)) * d[i] for i in range(3)]) for q in points)
+            if near - r - own < gap - 0.012:  # the corner of a square conduit, and of a box round a slope
+                out.append(f"{p['name'].split(' {')[0]} is {1000 * (near - r - own):.0f} mm from {pipe['name']}, {1000 * gap:.0f} asked")
+                break
+    return out
+
+
+def beside_a_pipe(d):
+    """A planted fault: the first buried conduit is laid along the first buried pipe"""
+    low = lambda p, z: max(q[2] + p["vec"][2] * t for q in p["outline"] for t in (0, 1)) < z and p["outline"][0][0] < P.W0
+    pipe = next(p for p in d["parts"] if re.match(r"(SW|WS)\b.*\.\d+$", p["name"]) and low(p, -1.5))
+    cable = next(p for p in d["parts"] if p["name"].startswith("Conduit ") and low(p, -1.5))
+    centre = lambda p: [sum(q[i] for q in p["outline"]) / len(p["outline"]) for i in range(3)]
+    a, b = centre(pipe), centre(cable)
+    cable["outline"] = [[q[i] + a[i] - b[i] + (0.09 if i == 2 else 0) for i in range(3)] for q in cable["outline"]]
 
 
 def check_clash(m):
@@ -1417,6 +1515,7 @@ CHECKS = [
     ("no socket or switch is covered", check_free),
     ("every plate is whole and takes a plug with its cord", check_plug_room),
     ("a floor outlet lies flush, shut, and clear of feet", check_floor_outlets),
+    ("a hand and a plug reach every plate", check_hand_reaches),
     ("help is called from the toilet seat and from the floor", check_call_at_toilet),
     ("no switch behind a door", check_behind_door),
     ("heights of switches and sockets", check_height),
@@ -1435,6 +1534,7 @@ CHECKS = [
     ("the fan where one cooks strongly does not take the smoke past the hood", check_cooking_air),
     ("no run through a window or door", check_crossing),
     ("ducts and refrigerant clear of the plumber's pipes", check_clash),
+    ("cables keep their distance from pipes in the trench", check_trench),
     ("condensate runs by gravity", check_condensate),
     ("refrigerant pipes within limits and connected", check_refrigerant),
     ("exhaust from every wet room and kitchen", check_exhaust),
@@ -1583,8 +1683,10 @@ def box_back(d):
 
 
 FAULTS = {  # what is broken on purpose, one for each check
-    "every plate is whole and takes a plug with its cord": lambda d: move(d, r"^Socket 043 \[P23\] Kitchen$", (-0.11, 0, 0)),
+    "every plate is whole and takes a plug with its cord": lambda d: move(d, r"^Socket 042 \[P23\] Kitchen$", (-0.11, 0, 0)),
     "a floor outlet lies flush, shut, and clear of feet": box_back,
+    # the plate that was found: on the wall of the sliding door, in the 16 cm between it and the side of the wardrobes
+    "a hand and a plug reach every plate": lambda d: move(d, r"^Switch \d+ \[L21\] Parents' bath", (0, 0.43, 0)),
     "help is called from the toilet seat and from the floor": lambda d: move(d, r"^Call 003 \[IT1\]", (-0.05, 0.69, -1.45)),
     "switches beside their doors all alike": lambda d: shift_door_switch(d),
     "nothing electrical is seen that need not be": lambda d: add_box_run(d, (9.0, 12.0, 1.6), (0, 2.0, 0)),
@@ -1596,7 +1698,7 @@ FAULTS = {  # what is broken on purpose, one for each check
         instances=[i for i in d["instances"] if not re.match(r"Switch \d+ \[L01\] Reception$", i["name"])]
     ),
     "every point has a breaker on a board": lambda d: drop(d, r"^Breaker \[P25\]"),
-    "conduits reach from board or rack to every point": lambda d: drop(d, r"^Conduit \d+ \{P25\}$"),
+    "conduits reach from board or rack to every point": lambda d: drop(d, r"^Conduit \d+ \{P25\}$", every=True),
     "every plate and fitting has a wall or ceiling to hold it": lambda d: move(d, r"^Switch \d+ \[L02\] Grandparents$", (0, -0.6, 0)),
     "no socket or switch is covered": lambda d: move(d, r"^Socket \d+ \[P21\] Parents$", (0.9, 0, -0.2)),
     "no switch behind a door": lambda d: move(d, r"^Switch \d+ \[L11\] Suite 2", (0, 1.45, 0)),
@@ -1617,6 +1719,7 @@ FAULTS = {  # what is broken on purpose, one for each check
     "the things each room needs": lambda d: drop(d, r"^Charger \d+ \[EV2\]"),
     "no run through a window or door": lambda d: through_glass(d),
     "ducts and refrigerant clear of the plumber's pipes": lambda d: through(d, "23"),
+    "cables keep their distance from pipes in the trench": beside_a_pipe,
     "condensate runs by gravity": lambda d: stretch(d, r"^Condensate, helper 1$", (0, 0, 0.3)),
     "refrigerant pipes within limits and connected": lambda d: drop(d, r"^Refrigerant 2\.\d+ \{upper room\}", every=True),
     "exhaust from every wet room and kitchen": lambda d: drop(d, r"^Duct of Bath 2,", every=True),

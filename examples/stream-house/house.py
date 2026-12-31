@@ -422,7 +422,7 @@ def ground():
             f"Way from the gate {k}", GROUND, "Paving", path.intersection(box(0, a, 20, b)), lambda x, y, k=k: (0.195 * y / 6.0 if k == 1 else 0.195) - 0.6, 0.6
         )
     plate("Way to the spring", GROUND, "Paving", aside, lambda x, y: 0.195 * y / 6.0 - 0.6, 0.6)
-    # the way for the shopping, the gas and the gardener, and to the door of suite 1. No step from the cars to the garden
+    # the way for the shopping, the bins and the gardener, and to the door of suite 1. No step from the cars to the garden
     stops = [
         (P.FRONT, court(P.W0)),
         (17.4, P.M - 0.05),
@@ -1165,6 +1165,23 @@ def under_a_higher_roof():
     return [(way, line, max(a - 0.05, 0), b + 0.05, floor, top) for way, line, a, b, floor, top in joined]
 
 
+def saddle(plane, xa, xb, eave, gap):
+    """A folded sheet on the lowest corner of a roof, from the slope to the wall close behind its eave. It falls along the eave to the gutter
+    round the corner, 1 in 7, so no rain and no leaf comes into the slot. Returns the ground it covers"""
+    top = lambda x, y: plane(x, y) + P.SHEET + 0.002
+    fall = 0.15
+    up = fall * (xb - xa) / (plane(xa, eave - 1) - plane(xa, eave))  # so far up the slope it meets the sheet
+    lies = lambda x: top(xa, eave) + fall * (x - xa)
+    lip = xa - 0.01  # over the edge of the sheet, into the gutter
+    name, t = "Roof saddle at the wall of the upper room", 0.002
+    prism("Home", name, ROOF, "Roof", [(x, y, lies(x)) for x, y in ((lip, eave), (xa, eave), (xb, eave - up), (xb, eave + gap), (lip, eave + gap))], (0, 0, t))
+    at_wall = [(x, eave + gap - t, lies(x) + z) for x, z in ((lip, t), (xb, t), (xb, 0.10), (lip, 0.10))]
+    prism("Home", f"{name}, turned up the wall", ROOF, "Roof", at_wall, (0, t, 0))
+    end = [(xb - t, eave - up, lies(xb)), (xb - t, eave, top(xa, eave)), (xb - t, eave + gap, top(xa, eave)), (xb - t, eave + gap, lies(xb))]
+    prism("Home", f"{name}, end", ROOF, "Roof", end, (t, 0, 0))
+    return Polygon([(lip, eave), (xb, eave - up), (xb, eave + gap), (lip, eave + gap)])
+
+
 def close_the_roof(got):
     """Boards from the top of a wall to the underside of the roof, so that no bird and no storm gets into it"""
 
@@ -1189,6 +1206,17 @@ def close_the_roof(got):
                 z = lambda s, ra=ra, rb=rb, rc=rc: ra * at(s)[0] + rb * at(s)[1] + rc
                 band = [(s, z(s) + BATTEN - 0.02) for s in inside] + [(s, z(s) + P.SHEET + 0.045) for s in reversed(inside)]
                 shape = shape.difference(Polygon(band).buffer(0))
+        for region, (ra, rb, rc) in got.values():  # past the low edge of a roof the boards stay under its gutter
+            g = ra if way == "x" else rb
+            if abs(g) < 0.01:
+                continue
+            x0, y0, x1, y1 = region.bounds
+            edge = (x0 if g > 0 else x1) if way == "x" else (y0 if g > 0 else y1)
+            if not (a < edge < b and region.buffer(0.02).covers(Point(*at(edge)))):
+                continue
+            x, y = at(edge)
+            z, out = ra * x + rb * y + rc, edge - 0.15 if g > 0 else edge + 0.15
+            shape = shape.difference(box(min(edge, out), z - 0.12, max(edge, out), z + 0.2))
         thick = 0.10
         for _name, _eave, x0, x1, y0, y1 in BEAMS:  # boards end at a beam that runs along them: thinner, up to its face
             face, from_, to = (y0, x0, x1) if way == "x" else (x0, y0, y1)
@@ -1322,7 +1350,10 @@ def open_ends(name):
         for (xa, ya), (xb, yb) in zip(g.exterior.coords, g.exterior.coords[1:]):
             if abs(ya - yb) > 2e-3 or not any(abs(ya - y) < 0.12 for y in steps):
                 continue
-            for x0, x1 in ((r.rect[0] + 0.019, r.walls[0] - 0.1), (r.walls[1] + 0.1, r.rect[1] - 0.019)):  # to the left and to the right of the house
+            for x0, x1 in (
+                (r.rect[0] + 0.019, r.walls[0] - 0.1),
+                (r.walls[1] + 0.1, min(r.rect[1], P.TIMBER_TO.get(name, 99)) - 0.019),
+            ):  # to the left and to the right of the house
                 x0, x1 = max(x0, min(xa, xb)), min(x1, max(xa, xb))
                 if x1 - x0 > 0.05 and shut.intersection(LineString([(x0, ya + 0.01), (x1, ya + 0.01)])).length < 0.5 * (x1 - x0):
                     out.append((x0, x1, ya))
@@ -1330,8 +1361,9 @@ def open_ends(name):
     return [(x0, x1, y, inner) for x0, x1, y in sorted(out)]
 
 
-def standing(plane, over):
-    """Where, in plan, a wall rises above this plane (by more than over): there the roof or its lining ends at the face of the wall"""
+@functools.cache
+def pieces_of_walls():
+    """Every 50 mm of every wall: (its two faces, how high it reaches there, its place in plan). The walls stand still, and many ask"""
     out = []
     for w in P.WALLS:
         top = w.top if w.top is not None else top_of(w.floor)
@@ -1340,8 +1372,14 @@ def standing(plane, over):
             a, b = w.a + (w.b - w.a) * k / n, w.a + (w.b - w.a) * (k + 1) / n
             s = (a + b) / 2
             faces = [(s, q) if w.way == "x" else (q, s) for q in (w.lo, w.lo + w.t)]
-            if min(top, P.seat(w, s) or top) > min(plane(*p) for p in faces) + over:
-                out.append(box(a - 0.012, w.lo, b + 0.012, w.lo + w.t) if w.way == "x" else box(w.lo, a - 0.012, w.lo + w.t, b + 0.012))
+            place = box(a - 0.012, w.lo, b + 0.012, w.lo + w.t) if w.way == "x" else box(w.lo, a - 0.012, w.lo + w.t, b + 0.012)
+            out.append((faces, min(top, P.seat(w, s) or top), place))
+    return out
+
+
+def standing(plane, over):
+    """Where, in plan, a wall rises above this plane (by more than over): there the roof or its lining ends at the face of the wall"""
+    out = [place for faces, high, place in pieces_of_walls() if high > min(plane(*p) for p in faces) + over]
     for x in (P.W2 - 0.085, P.E0 - 0.025):  # the solid sides of the balcony, see upper_rails()
         if plane(x, 38.65) + over < P.U + 1.08:
             out.append(box(x, 37.9, x + 0.11, P.BACK))
@@ -1395,10 +1433,12 @@ def roofs():
             lambda x, y, f=plane: f(x, y) + BATTEN,
             P.SHEET - BATTEN,
         )  # on its battens
-        lining = region.buffer(-0.024, join_style=2)  # it ends at the hips and ridges
+        timbered = region.intersection(box(-99, -99, P.TIMBER_TO.get(n, 99), 199))  # as far as its fascia and lining go
+        lining = timbered.buffer(-0.024, join_style=2)  # it ends at the hips and ridges
         x0, x1, y0, y1 = P.ROOFS[n].rect
+        x1 = min(x1, P.TIMBER_TO.get(n, 99))
         near = unary_union([box(x - 0.2, y - 0.2, x + 0.2, y + 0.2) for x in (x0, x1) for y in (y0, y1)] + [hips_of(n).buffer(0.06)])
-        lining = lining.union(region.intersection(near).intersection(box(x0 + 0.024, y0 + 0.024, x1 - 0.024, y1 - 0.024)))  # up to the side of the hip
+        lining = lining.union(timbered.intersection(near).intersection(box(x0 + 0.024, y0 + 0.024, x1 - 0.024, y1 - 0.024)))  # up to the side of the hip
         for xa, xb, ya, yb in ends[n]:
             lining = lining.difference(box(xa, ya - 0.1, xb, yb))
         lining = lining.difference(FLUE)
@@ -1428,7 +1468,8 @@ def roofs():
         got[n, k] = region, (a, b, c)
         # a fascia board closes every eave from the lining to the sheet: no bird, bat or driven rain gets in between
         x0, x1, y0, y1 = P.ROOFS[n].rect
-        rim = Polygon() if region.is_empty else region.boundary.intersection(box(x0, y0, x1, y1).exterior.buffer(0.002))
+        x1 = min(x1, P.TIMBER_TO.get(n, 99))
+        rim = Polygon() if timbered.is_empty else timbered.boundary.intersection(box(x0, y0, x1, y1).exterior.buffer(0.002))
         edge = rim.difference(standing(under_all, 0.001))
         m = 0
         for run in (g for g in getattr(edge, "geoms", [edge]) if g.geom_type == "LineString"):
@@ -1439,13 +1480,6 @@ def roofs():
                 if not along_x:  # the boards along x run through, those across end against them
                     step = 0.019 if q[1] > p[1] else -0.019
                     p, q = (p[0], p[1] + step), (q[0], q[1] - step)
-                    if n in ("suites", "second_kitchen") and abs(p[0] - 7.22) < 0.02:
-                        # the gutter hangs on this edge: a board behind it closes from the lining up, between the rafters
-                        m += 1
-                        pts = [(x - 0.079, y, under_all(x - 0.079, y) + P.LINING) for x, y in (p, q)]
-                        pts += [(x - 0.079, y, plane(x - 0.060, y) + BATTEN) for x, y in (q, p)]  # under the sheet at its lower face
-                        prism("Home", f"Fascia {n} behind the gutter {m}", FRAME, "Timber", pts, (0.019, 0, 0))
-                        continue
                 m += 1
                 inward = (0.019 if p[0] < (x0 + x1) / 2 else -0.019, 0, 0) if abs(p[0] - q[0]) < 1e-3 else (0, 0.019 if p[1] < (y0 + y1) / 2 else -0.019, 0)
                 pts = [(*p, under_all(*p)), (*q, under_all(*q)), (*q, plane(*q) + BATTEN), (*p, plane(*p) + BATTEN)]
@@ -1459,6 +1493,9 @@ def roofs():
         lines = unary_union([r.intersection(region.buffer(-0.02)).buffer(0.012, cap_style=2) for r in ribs]) if ribs else Polygon()
         lines = lines.difference(FLUE.buffer(0.012))
         lines = lines.difference(standing(plane, 0.10))
+        for roof, xa, xb, gap in P.SADDLES if SIDES[k] == "sea" else ():
+            if roof == n:
+                lines = lines.difference(saddle(plane, xa, xb, region.bounds[3], gap).buffer(0.01))
         plate(f"Seams {n}, side to the {SIDES[k]}", ROOF, "Roof seam", lines, lambda x, y, f=plane: f(x, y) + 0.10, 0.025)
     for k, (q, a, b, c) in enumerate(planes(P.GATE, 2.42)):  # the gate is a little higher than the wall
         plate(f"Roof over the gate, side to the {SIDES[k]}", ROOF, "Roof", q, lambda x, y, a=a, b=b, c=c: a * x + b * y + c + P.LINING, 0.08 - P.LINING)
@@ -1963,7 +2000,7 @@ def ramp_rail():
 def machine_hatch():
     """The lid over the filters: (x, y, x, y)"""
     x0, x1, y0, y1 = P.CHAMBER
-    return (x0 + 0.3, y1 - 1.2, x0 + 1.2, y1 - 0.4)
+    return (x0 + 0.2, y1 - 1.2, x0 + 1.1, y1 - 0.4)  # a hand's width from the small lids of the valves beside it
 
 
 def pond_room_ways():
@@ -1985,10 +2022,9 @@ def pond_room_ways():
     for k, y in enumerate((b + 0.08, d - 0.11), 1):
         bx(f"Cover of the pond room, hinge {k}", PIPES, "Steel", c - 0.06, c, y, y + 0.03, top - 0.012, top)
         bx(f"Cover of the pond room, lifting spring {k}", PIPES, "Steel", c - 0.34, c - 0.04, y, y + 0.02, top - 0.062, top - 0.042)
-    # it leaves the room through its wall towards the pond and rises in the planted bed, below the deck: nothing stands up out of the floor
-    bx("Air pipe of the pond room", PIPES, "Steel", 16.10, 16.60, 39.95, 40.05, -2.05, -1.95)
-    bx("Air pipe of the pond room, riser", PIPES, "Steel", 16.50, 16.60, 39.95, 40.05, -1.95, -1.40)
-    bx("Air pipe of the pond room, cap", PIPES, "Steel", 16.47, 16.63, 39.92, 40.08, -1.40, -1.38)
+    # the damp air leaves at the top of the room, through its wall and a grille under the edge of the deck: nothing stands up in floor or bed
+    bx("Air pipe of the pond room", PIPES, "Steel", 16.10, 16.385, 39.95, 40.05, -1.61, -1.51)
+    bx("Air pipe of the pond room, grille", PIPES, "Grate", 16.385, 16.395, 39.90, 40.10, -1.66, -1.46)
     for k, x in enumerate((lx - 0.235, lx + 0.135), 1):
         bx(f"Ladder of the pond room, side {k}", PIPES, "Steel", x, x + 0.03, y1 - 0.27, y1 - 0.22, low, top - 0.042)
     for k in range(int((top - 0.25 - low) / 0.28)):
@@ -2533,8 +2569,8 @@ def machines():
     walls_ = room.difference(clear).difference(box(x0, y1 - 0.06, P.E2, y1))
     slot = box(16.10, 39.95, 16.60, 40.05)  # where the air pipe leaves through the wall
     plate("Room of the pond, walls", PIPES, "Concrete", walls_.difference(slot), low, P.D - 0.08 - low)
-    plate("Room of the pond, walls, below the air pipe", PIPES, "Concrete", walls_.intersection(slot), low, -2.05 - low)
-    plate("Room of the pond, walls, over the air pipe", PIPES, "Concrete", walls_.intersection(slot), -1.95, P.D - 0.08 + 1.95)
+    plate("Room of the pond, walls, below the air pipe", PIPES, "Concrete", walls_.intersection(slot), low, -1.61 - low)
+    plate("Room of the pond, walls, over the air pipe", PIPES, "Concrete", walls_.intersection(slot), -1.51, P.D - 0.08 + 1.51)
     dry = low + 0.45  # on a plinth, so that a leak does not drown it
     bx("Plinth in the room of the pond", PIPES, "Concrete", x0 + 0.88, x1 - 0.16, y0 + 0.16, y0 + 0.95, low, dry)
     bx(
@@ -2558,8 +2594,8 @@ def machines():
         "Machines of the swimming pool, in a box", PIPES, "Boards", *P.POOL_MACHINES, P.GARDEN - 0.05, P.GARDEN + 0.75
     )  # low, lined and vented, far from every bed
     paving = lambda x, y: P.D - 0.05 + (P.GARDEN - P.D + 0.05) * (y - 31.2) / (P.STEPS_END - 31.2) - 0.015 * (P.W0 - x)
-    plate("Pumps for the waste water, shaft", PIPES, "Concrete", Point(0.95, 31.6).buffer(0.55, 8), -3.90, 3.90 + paving(0.95, 32.0) - 0.045)
-    plate("Pumps for the waste water, lid", PIPES, "Dark metal", Point(0.95, 31.6).buffer(0.40, 8), lambda x, y: paving(x, y) - 0.04, 0.045)
+    plate("Pumps for the waste water, shaft", PIPES, "Concrete", Point(1.30, 31.6).buffer(0.55, 8), -3.90, 3.90 + paving(1.30, 32.0) - 0.045)
+    plate("Pumps for the waste water, lid", PIPES, "Dark metal", Point(1.30, 31.6).buffer(0.40, 8), lambda x, y: paving(x, y) - 0.04, 0.045)
     hot = define(
         "Heat pump for hot water, 315 l",
         [solids.solid("body", "White", [(0.33 * math.cos(math.pi * k / 8), 0.33 * math.sin(math.pi * k / 8), 0.0) for k in range(16)], (0, 0, 1.90))],

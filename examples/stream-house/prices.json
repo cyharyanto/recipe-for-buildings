@@ -140,6 +140,7 @@
   "ac_indoor": [2300, 0.75, 1.4, "assumed", "A", ""],
   "refrigerant": [95, 0.8, 1.4, "assumed", "A", ""],
   "condensate": [35, 0.7, 1.5, "assumed", "A", ""],
+  "condensate_trap": [140, 0.7, 1.6, "assumed", "A", ""],
   "duct": [75, 0.7, 1.5, "assumed", "A", ""],
   "cowl": [230, 0.7, 1.5, "assumed", "A", ""],
   "exhaust_fan": [580, 0.7, 1.5, "assumed", "A", ""],

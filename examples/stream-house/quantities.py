@@ -156,6 +156,7 @@ ITEMS = {
     "ac_indoor": ("Indoor cooling units, quiet", "pcs", "Cooling and air"),
     "refrigerant": ("Refrigerant pipe pairs, insulated", "m", "Cooling and air"),
     "condensate": ("Condensate drains", "m", "Cooling and air"),
+    "condensate_trap": ("Condensate traps with a membrane, each behind a small cover", "pcs", "Cooling and air"),
     "duct": ("Exhaust ducts", "m", "Cooling and air"),
     "cowl": ("Roof cowls and flashings", "pcs", "Cooling and air"),
     "exhaust_fan": ("Quiet inline exhaust fans with sensor", "pcs", "Cooling and air"),
@@ -367,7 +368,7 @@ rule("11", r"^Pumps for the waste water, lid", note="lid of the shaft, in the sh
 rule("11", r"^(Pump of the (stream|pond)|Drum filter|Biofilter|Lamp against algae|Air pump)", ("pond_plant", COUNT))
 rule("11", r"^Machines of the swimming pool", ("pool_plant", COUNT))
 rule("11", r"^Outdoor unit .*foot", note="feet, in the outdoor unit")
-rule("11", r"^Air pipe of .*cap$", note="in the air pipe")
+rule("11", r"^Air pipe of .*grille$", note="in the air pipe")
 rule("11", r"^Air pipe of ", ("duct", LENGTH))
 rule("11", r"^Cover of ", note="lid, hinges, springs and lock, in the hatch counted on its frame")
 rule("11", r"^Hood over [^,]+$", ("hood", COUNT))
@@ -407,6 +408,7 @@ rule("20", r"^Gutter of ", ("gutter", LONG))
 rule("20", r"(?i)^(outlet|overflow spout) ", ("gutter_outlet", COUNT))
 rule("20", r"^Tray ", ("waterproof", PLAN))
 rule("20", r"^Bracket of ", note="brackets, in the metre of gutter")
+rule("20", r"^Stop end of ", note="stop ends, in the metre of gutter")
 rule("20", r"^DP ", ("downpipe", LENGTH))
 rule("20", r"^Clip of downpipe", note="in the downpipe")
 rule("20 22", r"^Box of hoop pine", ("pipe_box", LONG))
@@ -456,6 +458,8 @@ rule("33", r"^Casing of the data", note="cover of the data lines, in the data ca
 rule("34", r"^Sleeve", ("sleeve", COUNT))
 rule("34", r"^Refrigerant", ("refrigerant", LENGTH))
 rule("34", r"^Condensate", ("condensate", LENGTH))
+rule("34", r"^Trap of the condensate", ("condensate_trap", COUNT))
+rule("34", r"^Cover of the condensate trap", note="with its trap")
 rule("34", r"^Duct", ("duct", LENGTH))
 rule("34", r"cowl$", ("cowl", COUNT))
 rule("34", r"flashing$", note="in the cowl")
@@ -662,7 +666,7 @@ def drawn_polylines():
     saved = list(solids.parts), dict(solids.COMP), dict(solids.INST), dict(house.seen)
     solids.parts.clear(), solids.COMP.clear(), solids.INST.clear(), house.seen.clear()
     got = collections.Counter()
-    run, line = wet.run, dry.line_solid
+    run, line, gone = wet.run, dry.line_solid, dry.line_gone
     kinds = dict(SW="pipe_storm", WS="pipe_waste", RM="pipe_waste", VT="pipe_waste", C="pipe_water", RW="pipe_water", H="pipe_water",
                  HR="pipe_water", ST="pipe_pond", AIR="pipe_pond", PL="pipe_pond", DP="downpipe")  # fmt: skip
 
@@ -670,8 +674,7 @@ def drawn_polylines():
         got[kinds[sys_]] += sum(math.dist(a, b) for a, b in zip(pts, pts[1:]))
         return run(sys_, name, pts, od)
 
-    def line_(name, tag, mat, a, b, r):
-        L = math.dist(a, b)
+    def count(name, L):
         if name.startswith("Conduit "):
             got["conduit"] += L
             got["cable"] += L * len(circuits_of(name))
@@ -679,13 +682,19 @@ def drawn_polylines():
             got["data_run"] += L * len(circuits_of(name))
         elif name.startswith("Refrigerant"):
             got["refrigerant"] += L
+
+    def line_(name, tag, mat, a, b, r):
+        count(name, math.dist(a, b))
         return line(name, tag, mat, a, b, r)
 
-    wet.run, dry.line_solid = run_, line_
+    def gone_(name, a, b):  # a run that gives way to other lines: its new lengths are counted as they are drawn
+        count(name, -math.dist(a, b))
+
+    wet.run, dry.line_solid, dry.line_gone = run_, line_, gone_
     try:
         house.build("adults")
     finally:
-        wet.run, dry.line_solid = run, line
+        wet.run, dry.line_solid, dry.line_gone = run, line, gone
         solids.parts[:] = saved[0]
         for store, old in zip((solids.COMP, solids.INST, house.seen), saved[1:]):
             store.clear(), store.update(old)

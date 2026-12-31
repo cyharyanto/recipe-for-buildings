@@ -220,6 +220,7 @@ ON = HOURS[PHOTO[5]][4] if PHOTO else 1.0  # by day the lamps are off
 DARK, AGED = mat("matt dark steel", (0.055, 0.056, 0.055), rough=0.55, metal=0.4), mat("aged bronze", (0.20, 0.145, 0.085), rough=0.45, metal=0.9)
 M |= {
     "Gutter steel": M["Roof"],
+    "Drain line": M["Wall"],  # its blue is a code in the model; where a hand's width shows below a cooling unit, it is painted as the wall
     "Bronze green": mat("steel, coated like old bronze", (0.066, 0.062, 0.043), rough=0.62, metal=0.2),
     "Grate": DARK,
     "Bronze": AGED,
