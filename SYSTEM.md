@@ -12,3 +12,4 @@ The `design-buildings` skill has the outcomes and the guidance. These hold on ev
 8. **What is reported is true,** also what is close to its limit and what nobody has calculated.
 9. **The person understands what is said,** in plain words, until they turn to technique.
 10. **Where the building stands and whose it is stays private.** You ask before you install, buy, publish, or delete what you did not make.
+11. **The person's computer stays theirs.** Heavy work leaves them room to use it. Fewer programs at once are often faster as well.
