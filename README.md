@@ -108,7 +108,7 @@ It asks how far the recipe carries: a quarter acre between a street and the sea,
 | ![A small wooden bridge over the stream, beside the open way along the rooms](docs/images/stream-garden.jpg) | ![The way of the water through pond, filters, pumps and lamp back to the spring, and the steps of the stream](docs/images/stream-water.jpg) |
 | The stream beside the rooms | How its water goes round, and how it steps down |
 
-*The drawings are cut out of their sheets, where each says that it is a draft and not for construction.*
+*The pictures are illustrations, rendered from the same model as the drawings, with plants, fish, neighbours, the coast and a laid table added. The drawings are cut out of their sheets, where each says that it is a draft and not for construction.*
 
 - **[One PDF](examples/stream-house/result/drawings.pdf):** a walk through the home in pictures, then plans, sections, joints, garden, structure with every bar, water, power, cooling and costs.
 - **Three ways to live in it,** each furnished, drawn and checked: a home, an apartment for relatives, an office.
@@ -202,7 +202,7 @@ uv venv && uv pip install -r skills/design-buildings/scripts/requirements.txt
 .venv/bin/python examples/twin-house/build.py trial
 ```
 
-The skylight house runs the same way, from `examples/skylight-house/build.py`. The stream house does as well, and its whole check takes about half an hour.
+The skylight house runs the same way, from `examples/skylight-house/build.py`. The stream house does as well. Its whole check takes about half an hour, and needs [LibreOffice](https://www.libreoffice.org) to recalculate the workbook.
 
 While you change a building, `check --quick` asks again only what your change can touch, and says why it asks. Files for others always come from a full check. `rehearse` walks the whole way once on a first draft, tells what does not run yet, and leaves nothing behind.
 

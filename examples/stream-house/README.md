@@ -26,7 +26,7 @@ They looked at pictures while it grew, and most of what is good in it began with
 
 ## The files
 
-`python3 build.py check` calculates the home and asks everything that is asked of it, in about half an hour. `build.py trial` plants faults and tells which checks notice, `build.py more` runs a second solver, and `build.py files` makes the models, the drawings and the workbook, and only when the gate holds. The drawings need `pypdf` as well, see `requirements.txt`.
+`python3 build.py check` calculates the home and asks everything that is asked of it, in about half an hour. `build.py trial` plants faults and tells which checks notice, `build.py more` runs a second solver, and `build.py files` makes the models, the drawings and the workbook, and only when the gate holds. The check recalculates the workbook with LibreOffice and stops without it. The drawings need `pypdf` as well, see `requirements.txt`.
 
 | File in `result/` | What it holds |
 |---|---|
