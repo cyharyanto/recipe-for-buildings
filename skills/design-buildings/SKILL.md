@@ -54,6 +54,11 @@ This recipe holds **outcomes**, and **guidance** on how to reach them. What one 
 - **Stay conceptual when you talk with the person,** until they clearly go to technical details.
 - **Let them have a draft of taste first,** without too much checking. It says that it was not checked and is not finished. Write down what they said to it: until then the page of what was checked says that they still have to be asked.
 - **Settle early what physics dictates,** because it shapes the architecture.
+- **Ask first what costs little and could change the most.** Those who know the trades look before decisions harden, and quick questions come before slow ones. *Why:* what is found late has to be paid for again in everything that was built on it.
+- **Go the whole way once, roughly, before any part goes into detail:** from the first draft through every check to the last file, and wherever others will run it. *Why:* a way that nobody has walked to its end breaks at its end, when most depends on it.
+- **After a change, ask again only what it can touch, and ask everything before files go to others.** What it can touch is measured, and nobody guesses it. *Why:* quick rounds find more, and one full round at the end leaves no doubt.
+- **Whatever excuses a finding is asked like a check.** It says what it excuses and why, it is told how often it was used, and a fault is planted beside it. *Why:* a reason that is too wide hides one group of faults behind the next.
+- **Make what is costly once nobody objects any more.** Reviewers can look at the model and at small pictures. *Why:* whatever they find would make the costly things worthless.
 - **Decompose into encapsulated units,** and look at the interface of each to the rest.
 - **Build from components that can be used again,** with the look as a layer on top of the base building.
 - **Test what people will really do there,** with things as large as they really are.
@@ -78,6 +83,7 @@ This recipe holds **outcomes**, and **guidance** on how to reach them. What one 
 | `scripts/pipeline.py` | runs the steps of a build, holds the gate, keeps the files of what is not finished or has changed since in folders that say so, and writes what was checked on this design and what was not |
 | `scripts/try_checks.py` | breaks the building on purpose, and tells which checks notice |
 | `scripts/room_packs.py` | plan, pictures and measured list of each room, for the inspectors |
+| `scripts/kept.py` | watches what a step of the build reads, so that a round while you work asks again only what a change can touch |
 | `scripts/bar_clash.py` | finds reinforcing bars that share space |
 | `scripts/sheet.py` | A3 drawings with title block, dimensions and tables, and a test for overlaps |
 | `scripts/to_blender.py` | turns a SketchUp file into one that Blender opens |

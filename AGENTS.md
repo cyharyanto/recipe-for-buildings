@@ -56,6 +56,7 @@ These rules apply to every agent that designs with this recipe or changes it, in
 | Whether checks notice anything | `scripts/try_checks.py` |
 | What acts on each part, and who answers for it | `scripts/actions.py`, and `answers` in the building's calculation |
 | The build, its gate, and the page of what was checked | `scripts/pipeline.py` |
+| Whether the last answer of a step still holds | `scripts/kept.py` |
 | Measuring bodies | `scripts/measure.py`, `scripts/building.py` |
 | The buildings: one steered step by step, one steered little | `examples/twin-house/`, `examples/skylight-house/` |
 | What CI enforces, and what it may leave out | `scripts/check.sh`, `scripts/scope.py` |

@@ -12,7 +12,8 @@ hold checks like this one:
       for one in looked_at: ...
           yield f"{one.name}: what is wrong, measured"
 
-What a check yields as text is a finding. Seen tells what it looked at. A check that says nothing about what it saw has not looked, and
+What a check yields as text is a finding. Excused is one that has a reason to be there: it is told with its reason, how often that reason
+was used, and the largest case, because a reason that is too wide hides what it was not made for. Seen tells what it looked at. A check that says nothing about what it saw has not looked, and
 that is a finding too: a pass must be told apart from a look that never happened. So is a check that breaks down.
 """
 
@@ -27,10 +28,20 @@ from evidence import Looks
 from intent import CHECKS as WHO
 
 SHOWN = 46  # findings of one check that are printed
+COULD_NOT_LOOK = "this check could not look"
 
 
 class Seen(str):
     """What a check looked at, or how much is to spare. Not a finding."""
+
+
+@dataclasses.dataclass(frozen=True)
+class Excused:
+    """A finding that somebody has a reason for. size orders the cases, in whatever unit the check measures"""
+
+    why: str
+    what: str
+    size: float = 0.0
 
 
 @dataclasses.dataclass(frozen=True)
@@ -45,15 +56,25 @@ class Result:
     check: Check
     seen: tuple
     findings: tuple
+    excused: tuple = ()
 
     @property
     def passed(self):
         return not self.findings
 
+    @property
+    def excuses(self):
+        """[(reason, how many, the largest case)], the most used first"""
+        by = {}
+        for one in self.excused:
+            by.setdefault(one.why, []).append(one)
+        return sorted(((why, len(ones), max(ones, key=lambda o: o.size).what) for why, ones in by.items()), key=lambda e: (-e[1], e[0]))
+
     def __str__(self):
         head = f"{'PASS' if self.passed else 'FAIL'} {self.check.name}: {'; '.join(self.seen) or 'saw nothing'}"
         more = [f"        ... {len(self.findings) - SHOWN} more"] if len(self.findings) > SHOWN else []
-        return "\n".join([head, *(f"        {f}" for f in self.findings[:SHOWN]), *more])
+        reasons = [f"        excused {n} x {why}; the largest: {what}" for why, n, what in self.excuses]
+        return "\n".join([head, *(f"        {f}" for f in self.findings[:SHOWN]), *more, *reasons])
 
 
 REGISTERED = []
@@ -70,17 +91,20 @@ def check(name, serves=()):
 
 
 def run_one(one, building):
-    seen, findings = [], []
+    seen, findings, excused = [], [], []
     try:
         for said in one.function(building):
-            (seen if isinstance(said, Seen) else findings).append(str(said))
+            if isinstance(said, Excused):
+                excused.append(said)
+            else:
+                (seen if isinstance(said, Seen) else findings).append(str(said))
     except Exception as error:  # a slip in one check must not keep the others from looking
         at = traceback.extract_tb(error.__traceback__)[-1]
-        findings.append(f"this check could not look: {type(error).__name__}: {error} ({at.name}, line {at.lineno})")
+        findings.append(f"{COULD_NOT_LOOK}: {type(error).__name__}: {error} ({at.name}, line {at.lineno})")
     else:
         if not seen:
             findings.append("this check does not say what it looked at")
-    return Result(one, tuple(seen), tuple(findings))
+    return Result(one, tuple(seen), tuple(findings), tuple(excused))
 
 
 def run(building, checks):
