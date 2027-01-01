@@ -102,13 +102,18 @@ found="$(git ls-files -ci --exclude-standard)"
 found="$(grep -iE '\.(pdf|skp|xlsx?|docx?|glb|gltf|blend|fbx|obj|dll|exe|zip|7z|png|jpe?g|webp|gif|tiff?|hdr|exr|ttf|otf|npz)$' <<<"$files" | grep -vE '^(docs/images/[a-z0-9-]+\.jpg|examples/[a-z-]+/result/[a-z-]+\.(pdf|skp|xlsx|glb|jpg))$' || true)"
 [ -z "$found" ] || bad "files that do not belong in public:" "$found"
 R='/ro''ot/'; G='generated with'' \[?(claude|codex|chatgpt|copilot|cursor|gemini)|claude\.ai/code/''session'; C='co-author''ed-by:'   # in parts, so that this file does not match itself
+L='^[^a-z0-9]*(generated|made|created|written) (with|by|using)'' [^a-z0-9]*((github|openai|anthropic|google) )?(claude|codex|chatgpt|copilot|cursor|gemini|devin|jules|aider)( code| opus| sonnet| haiku)?( [0-9.]+)?[^a-z0-9]*(https?:.*)?$'   # a line of its own, as tools put it below a text
 search() { git grep --untracked -nIiE "$1" -- . || true; }
 found="$(git grep --untracked -nIE "(/home/[a-z][a-z0-9_-]*/|/Users/[A-Za-z][A-Za-z0-9_-]*/|[A-Z]:[\\\\/]+Users[\\\\/]+[A-Za-z]|/mnt/[a-z]/Users|$R)" || true)"
 [ -z "$found" ] || bad "personal paths:" "$found"
 found="$(search "(BEGIN [A-Z ]*PRIVATE KEY|gh[pousr]_[A-Za-z0-9]{20}|sk-[A-Za-z0-9_-]{20})")"
 [ -z "$found" ] || bad "secrets:" "$found"
-found="$(search "($G|$C)"; git log --format='%h %B' 2>/dev/null | grep -iE "($G|$C)"; printf '%s\n%s\n' "${PR_TITLE:-}" "${PR_BODY:-}" | grep -iE "($G|$C)" || true)"
-[ -z "$found" ] || bad "agent attribution:" "$found"
+found="$(search "($G|$C)"; git log --format='%h %B' 2>/dev/null | grep -iE "($G|$C|$L)"; printf '%s\n%s\n' "${PR_TITLE:-}" "${PR_BODY:-}" | grep -iE "($G|$C|$L)" || true)"
+[ -z "$found" ] || bad "agent attribution:" "$found"$'\n'"  Take these lines out. In the text of the pull request a person does it on GitHub, because some tools add them again whenever they save it"
+# The addresses that agents commit with. A person whose name is Claude has another one
+found="$(git log --format='%h %an <%ae>' 2>/dev/null | grep -iE '<(noreply@(anthropic|openai)\.com|cursoragent@cursor\.com)>|\(aider\) <|\+(copilot|[a-z-]*(claude|jules|devin|codex|cursor|gemini)[a-z-]*\[bot\])@users\.noreply\.github\.com>' || true)"
+[ -z "$found" ] || bad "an AI is the author of a commit:" "$found"$'\n'"  Name the person whose work it is, in these commits and in no other: git rebase -i, and at each of them git commit --amend --no-edit --author='NAME <ADDRESS>'"
+[ "$(git rev-parse --is-shallow-repository 2>/dev/null)" != true ] || echo "NOT LOOKED AT: who wrote the older commits, because this clone does not have them"
 for x in examples/*/result/*.xlsx; do
   [ -z "$(unzip -p "$x" docProps/core.xml | grep -oE '<cp:lastModifiedBy>[^<]+' || true)" ] || bad "$x names the person who saved it"
 done

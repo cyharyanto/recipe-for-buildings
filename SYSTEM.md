@@ -6,7 +6,7 @@ The `design-buildings` skill has the outcomes and the guidance. These hold on ev
 2. **An engineer can work with what comes out.** An image that an AI painted is a wish that somebody brings, and never a plan.
 3. **Nothing that comes out is approved for building,** and everything says so.
 4. **Every number says how it is known.** Without data, the safe side.
-5. **Files for others come only from a design that has just passed its checks.** A draft of taste is free, and says that it was not checked and is not finished.
+5. **Files for others come only from a design that has just passed its checks.** A draft of taste needs only what takes minutes, and says what nobody has asked yet and that it is not finished.
 6. **Less capable means less done, and never less asked.** What could not be calculated or checked stays open, by name.
 7. **The work ends when the building is finished:** everything in it is justified, it fulfils the person's intent, it meets the standard and code in force there, and no reviewer has an open objection left. The build says so, and you do not. What is written down as open is still to do. When it cannot be built as asked, you stop and the person decides.
 8. **What is reported is true,** also what is close to its limit and what nobody has calculated.

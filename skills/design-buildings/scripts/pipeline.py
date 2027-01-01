@@ -30,7 +30,10 @@ BROKE = "Traceback (most recent call last)"  # what Python says when a program b
 SUMMARY = "=> "  # a step may say in one line, wherever it stands, what it found
 NOTE = "Draft for review. Not for construction. No engineer has checked it."
 PAGE = "what-was-checked.txt"
-DRAFT = "A first draft, for taste. It is NOT FINISHED: nothing in it was tested, and nobody should price it or build from it."
+DRAFT = (
+    "A first draft, for taste. It is NOT FINISHED: nothing in it was tested. Before the person sees it, ask whether one gets into every room, and "
+    "whether everything stands on something. Nobody should price it or build from it."
+)
 
 
 @dataclasses.dataclass(frozen=True)

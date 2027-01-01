@@ -27,7 +27,7 @@ sys.path[:0] = [str(SKILL), str(HERE)]
 import intent  # noqa: E402 - they lie in the skill
 import specification  # noqa: E402
 from evidence import fingerprint  # noqa: E402
-from pipeline import Build, Step, rehearse  # noqa: E402
+from pipeline import DRAFT, Build, Step, rehearse  # noqa: E402
 
 GATE = ("concrete rules", "bars", "house checks", "quantities and costs")
 BY_HAND = (
@@ -73,7 +73,7 @@ class Home(Build):
     def sketch(self):
         self.run(Step.of("home as solids", "house.py", self.model))
         self.run(Step.of("sketch for Blender", SKILL / "to_blender.py", self.model, self.out / "sketch-not-checked.glb"))
-        print("This is for taste. Nothing in it was tested.")
+        print(DRAFT)
 
     def check(self):
         self.gate()

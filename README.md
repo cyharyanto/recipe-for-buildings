@@ -52,7 +52,7 @@ The AI works here as a draughtsman, a calculator and a checker who never gets ti
 
 Advice is forgotten under pressure, by people and by AI. A plan that cannot be built often looks as convincing as one that can. So good practice stands in the way here, instead of on a page:
 
-- **Taste comes first, and is free.** A first sketch, or three of them, takes minutes. It is neither checked nor finished, and says so. Nobody has to defend an idea before they have seen it.
+- **Taste comes first, and is free.** A first sketch, or three of them, takes minutes. Only what takes minutes is asked of it. It is not finished, and says so. Nobody has to defend an idea before they have seen it.
 - **Then scripts stop the work.** Files for others are made only from a design that has just passed its checks. When one fails, no file appears.
 - **Checks are tested with planted faults,** so that a pass means something.
 - **Reviewers look at what no script can judge:** an inspector for each room, and rubrics for how the assistant worked.

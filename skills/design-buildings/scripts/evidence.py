@@ -30,10 +30,14 @@ def _settled(value):
     return value
 
 
+def short_name(data):
+    """Twelve signs that change with the content"""
+    return hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()[:12]
+
+
 def fingerprint(*files):
     """A short name for exactly this design, made from the content of its files and not from their dates."""
-    text = json.dumps([_settled(json.loads(pathlib.Path(f).read_text(encoding="utf-8"))) for f in files], sort_keys=True)
-    return hashlib.sha256(text.encode()).hexdigest()[:12]
+    return short_name([_settled(json.loads(pathlib.Path(f).read_text(encoding="utf-8"))) for f in files])
 
 
 @dataclasses.dataclass(frozen=True)
