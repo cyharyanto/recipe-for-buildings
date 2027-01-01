@@ -1,0 +1,164 @@
+OPTION E, A DRAFT FOR TASTE. NOT FOR CONSTRUCTION. Nobody has calculated it.
+
+Design f5009ca368a5
+
+NOT FINISHED, so go on: music-room, movies-and-games, more-shade-and-green, generations, discreet, low-key-comfort, can-be-cooled, sustainable, stream, water-goes-round, pool-to-the-sea, dining-half-outside, tropical, like-the-picture-made-proper, water-behind-gates, room-above, fits-several-places, sizes-that-exist, quiet-quality, quiet-fence, materials-that-one-would-build, pictures-with-a-human-touch, nothing-floats, the-right-way-round, plates-that-one-knows, inspected-and-handed-over, walls-lighter-than-floors, upright-stays-upright, somebody-is-here, every-thing-has-a-reason, opens-with-pictures, plot, coastal-strip, water-unseen-from-the-table, a-place-to-lie-at-the-pool, justified, standard, garage, reception and entrance, laundry, music room and indoor way, movies and games, suites upstairs, living, at the corner for prayer, advice of the reviewer, advice of the inspector, ground floor, house checks
+ASK THE PERSON whether they would feel at home in it: nobody has written down what they said to a draft of taste
+
+Asked of this design, with the programs of the house:
+  siting: holds
+  whole: holds
+  planting: holds
+  held: 12 findings, the first: Bracket of gutter 1.3, 6 (20 Gutters) at 12.67, 5.99, 2.41: 0 mm from Porch roof
+  through: 4 findings, the first: Ceiling front, side to the street / Hip or ridge 1
+  walk: holds
+  street: 1 findings, the first: 11% of the roof over movies and games is seen from the street before the plot
+
+Measured on the model:
+  from the left boundary to the gutter (Roof upper): 2.00, at least 2.00 (QDC MP 1.2)
+  from the right boundary to the gutter (Roof front): 3.05, at least 1.50 (QDC MP 1.2)
+  from the rear boundary to the gutter (Roof upper): 9.90, at least 2.00 (QDC MP 1.2)
+  from the front boundary to the gutter (Porch roof): 6.00, at least 6.00 (QDC MP 1.2)
+  roofs with their eaves, share of the plot: 0.500, at most 0.500 (QDC MP 1.2)
+  highest roof above the natural ground: 8.203, at most 8.500 (QDC MP 1.2)
+  gatehouse, area: 4.000, at most 4.000 (QDC MP 1.2)
+  gatehouse, width to the street: 2.000, at most 2.000 (QDC MP 1.2)
+  gatehouse, height: 2.980, at most 3.000 (QDC MP 1.2)
+  Wall to the street, above the natural ground: 1.955, at most 2.000 (QDC MP 1.2)
+  Gate for cars, above the natural ground: 2.000, at most 2.000 (QDC MP 1.2)
+  Garden wall, above the natural ground: 2.000, at most 2.000 (QDC MP 1.2)
+  wall and glass at the end of the garden, together: 1.996, at most 2.000 (QDC MP 1.2)
+  swimming pool to the nearest boundary: 2.000, at least 1.500 (QDC MP 1.2)
+
+These run or stop, and nobody has sorted what they say, so nothing that they look after holds:
+  details: wall 49: one gets from outside into the roof over it at 5 places, from x 6.86 to 7.94 (first way out at 19.50, 2.42 high)
+  why: and 160 more kinds
+  dimensions: dimensions.py: no part is called 'Step inside'. Name it as house.py does.
+  living_checks: KeyError: 'Helper'
+
+Not asked of it, so nothing that they look after holds either:
+  the calculation of the structure, its bars and the second solver
+  water comes, goes, and goes round (wet_checks)
+  power, light, data and air (dry_checks)
+  the structure stands as it was calculated (structure.checks)
+  every part is counted and priced once (quantity_checks)
+
+What the changed wishes undid, and whether that is meant has to be asked:
+  generations: The owner moved both suites upstairs (suites-above-reception-stays). With that the small apartment on the ground floor is gone, and so is the door of its own to the side way. Whether that is meant has to be asked
+
+What the owner wants and decided, with what the changed wishes add:
+
+WAITS FOR THE OWNER, and the design stays as it was wanted: reviewer: Up to 11 % of the new roof over movies and games is seen by somebody who passes in the street before the plot, where the checked home shows nothing of its upper storey. Lower it, hide it behind trees, or accept it. Collides with: discreet. Tried: option_e_checks.py looks from the street at both upper roofs.
+WAITS FOR THE OWNER, and the design stays as it was wanted: reviewer: From suite 2 to the dining table one walks 37 m for a distance of 7 m, by the stair in the court. A door from the hall of the suites to the upper room would be one way out. Collides with: easy-to-walk. Tried: The walk through the finished model.
+Now: A draft for taste, to see whether the same home can carry the changed wishes. It is not finished
+In the end: The stream house with these wishes in it, calculated, drawn by every trade and looked at again
+Design: f5009ca368a5
+
+holds  wish     garage-two-by-two: A garage for up to four cars. Later: two by two cars, and think of guests who come, bicycles and so on. It is multipurpose, and not just for cars.
+           house checks: holds, siting, whole, planting, held, through, walk, street
+           inspector, ground floor: holds, holds: Four cars as drawn fit, a bicycle leaves by its own door with 0.83 m clear, and the emptied garage gives about 68 m2 for a feast.
+OPEN   wish     music-room: A music room, which contains a piano and drums.
+           inspector, ground floor: fails, fails: Piano, drums, pianist and daylight fit. Air with the door shut and the sound through one door stay open.
+OPEN   wish     movies-and-games: An entertainment and recreation room for movies and games.
+           inspector, upstairs: fails, fails: Six seats, the table and the toilet work. Nothing darkens or cools the room.
+holds  wish     holy-family: A prayer corner dedicated to the Holy Family.
+           house checks: holds, siting, whole, planting, held, through, walk, street
+           inspector, upstairs: holds, holds: A kneeler with a rest, a candle in glass, and a curtain that stops before the shelf.
+OPEN   wish     more-shade-and-green: The stream more shaded with garden, and small trees or shrubs on the other side of the pool and in front of the house, for some shade too. Later: small shrubs down the pond, near the property boundary.
+           house checks: holds, siting, whole, planting, held, through, walk, street
+           inspector: never looked at
+holds  wish     larger-above-and-not-wider: Instead of making the house larger, think how to make the second floor larger and more functional, or put bedrooms upstairs. Think of several combinations and select the best.
+           house checks: holds, siting, whole, planting, held, through, walk, street
+OPEN   wish     generations: It is the property of a wealthy family with several generations. Later: do not take the rooms of the children for children's rooms forever. They can be young adults who choose to stay or to come and go. The rooms can also serve visits, or a larger extended family.
+           inspector, upstairs: fails, unsure: The films lie 2.85 m above the floor where the eldest sleep, and the open stair waits for the owner.
+           inspector, ground floor: fails, unsure: Only a lip of 20 mm from the car to the grandparents. Their rooms were not in the packs, and the toilet for visitors waits for the owner.
+OPEN   wish     discreet: Discreet from the entrance.
+           house checks: fails, 1 findings, the first: 11% of the roof over movies and games is seen from the street before the plot
+           inspector: never looked at
+OPEN   wish     low-key-comfort: Low key comfort.
+           inspector: never looked at
+OPEN   wish     can-be-cooled: A large part of the house should still be able to be air conditioned, considering the tropics.
+           house checks: fails, 1 findings, the first: dry_checks was not asked of the draft
+OPEN   wish     sustainable: They care about sustainability.
+           house checks: fails, 3 findings, the first: wet_checks was not asked of the draft
+OPEN   wish     stream: The owner really wants a fish pond like a stream, that follows the contour of the land in steps and runs along the home. Later: it springs beside the entrance gate at the highest point, runs down in falls beside the terraced house, and ends in a koi pond beside the swimming pool and the dining pavilion that is half outside. In Queensland it can have native species, better still fish that one can eat. Later, in front of its pictures: the pond starts to feel too deep, and there can be some plants on the side of the trail.
+           house checks: fails, 1 findings, the first: wet_checks was not asked of the draft
+           inspector: never looked at
+OPEN   wish     water-goes-round: A hidden system could return the filtered water of the pond uphill, so that the stream keeps running independently of the swimming pool.
+           house checks: fails, 1 findings, the first: wet_checks was not asked of the draft
+OPEN   wish     pool-to-the-sea: It may have a swimming pool that faces the sea.
+           inspector: never looked at
+OPEN   wish     dining-half-outside: It may have a dining place that is half outside.
+           inspector: never looked at
+OPEN   wish     tropical: It must be in a tropical setting.
+           inspector: never looked at
+OPEN   wish     like-the-picture-made-proper: Here is a picture of what I have in mind, but made proper. A second picture is more representative, but its stream is reversed, because the back of the house is lower. A third one is perhaps a bit too extreme. It has the vibe, but not more.
+           inspector: never looked at
+holds  wish     easy-to-walk: Do a walk test. All points of interest have to be walkable with as little difficulty as possible. Steps are all right.
+           house checks: holds, siting, whole, planting, held, through, walk, street
+OPEN   wish     water-behind-gates: For the safety of children it is fine when the main home is enclosed, with gates to the pool and pond area. Later, in front of the bridge that ended at the hedge: a dead end is weird, a small trail can run beside the pond. The safe area for children is basically the house, and around it there need not be many fences.
+           house checks: fails, 1 findings, the first: dimensions was not asked of the draft
+OPEN   wish     room-above: Prepare for a second floor in some of the area, for a convertible study or working room.
+           house checks: fails, 1 findings, the first: living_checks was not asked of the draft
+OPEN   wish     fits-several-places: Make it closer to northern Queensland, like Cairns. The same design can be for Indonesia, Darwin, Bali or Malaysia. The primary aim is to show what the recipe can do.
+           inspector: never looked at
+OPEN   wish     sizes-that-exist: Check all the dimensions. They have to make sense under the Australian and New Zealand rules, or be for sale, for example in a builders' market.
+           house checks: fails, 1 findings, the first: dimensions was not asked of the draft
+OPEN   wish     quiet-quality: Low key: the subtle Australian way that is not flashy, but grounded and down to earth, with its quality in the nuances. The buyer may have a lot of cash and prefers quality over everything else.
+           inspector: never looked at
+OPEN   wish     quiet-fence: The posts of the fence around the pool are too visible. Make it more subtle.
+           house checks: fails, 1 findings, the first: dimensions was not asked of the draft
+           inspector: never looked at
+OPEN   wish     materials-that-one-would-build: The wall of the pool is made of rock? Really?
+           inspector: never looked at
+OPEN   wish     pictures-with-a-human-touch: Make it photorealistic, with a human artistic touch. Go as deep as possible, so that somebody who wants to buy it really loves it for its details.
+           inspector: never looked at
+OPEN   wish     nothing-floats: Make sure that nothing floats by accident, such as a sofa. Make sure that the check covers all objects.
+           house checks: fails, 16 findings, the first: Bracket of gutter 1.3, 6 (20 Gutters) at 12.67, 5.99, 2.41: 0 mm from Porch roof
+OPEN   wish     the-right-way-round: Did you notice that all the chairs seem reversed? Pay closer attention to the details.
+           house checks: fails, 1 findings, the first: details was not asked of the draft
+OPEN   wish     plates-that-one-knows: Is that a switch or an outlet above the sink? Do not forget the Australian type of plug.
+           house checks: fails, 1 findings, the first: dry_checks was not asked of the draft
+OPEN   wish     inspected-and-handed-over: Send building inspectors into every single room, and a representative of a buyer as if they came to the handover.
+           inspector: never looked at
+OPEN   wish     walls-lighter-than-floors: The colour of floor and wall is too similar in the upper room. The wall should be more pastel, lighter. Shown three tones in the same room: the pale eucalypt green looks great.
+           inspector: never looked at
+OPEN   wish     upright-stays-upright: In a fence that follows a slope, the vertical bars remain vertical and are not tilted.
+           house checks: fails, 1 findings, the first: details was not asked of the draft
+OPEN   wish     somebody-is-here: Always ask the questions: why this shape? What if a person sits here, works here, walks here? And so on.
+           house checks: fails, 2 findings, the first: details was not asked of the draft
+           inspector, upstairs: fails, fails: The door of the bath is free. One still sleeps in rooms that cannot be darkened or cooled.
+           inspector, ground floor: fails, fails: One can sit down for the shoes again. The cup stands 0.80 m from the sofa, and the mirror hangs in a slot of 0.30 m.
+OPEN   wish     every-thing-has-a-reason: Every single object must have a reason why it is there. When the inspector asks 'Why is it here? Why is it not there instead?', there has to be an answer. Later: the whole 5W+1H, and above all 'what if', helps to find better solutions.
+           house checks: fails, 1 findings, the first: why was not asked of the draft
+           inspector: never looked at
+OPEN   wish     opens-with-pictures: Put the good pictures on the first pages of the PDF, and on the cover the one that represents the house best and wins a buyer.
+           inspector: never looked at
+holds  decided  no-helper: Remove the helper's room.
+           inspector, ground floor: holds, holds: No bed, bath or store of a helper in the three lists.
+holds  decided  suites-above-reception-stays: Move the other suite to the upper floor, above the parents' room, so that the original reception area comes back.
+           inspector, upstairs: holds, holds: Suite 2 lies over the parents. The 37 m to the table wait for the owner. The hall and the upper room are level, so a door between them would need no step.
+OPEN   decided  plot: A block of about a quarter acre, roughly 20 x 50 m. The front faces a quiet street in a neighbourhood, the back faces the sea.
+           inspector: never looked at
+OPEN   decided  coastal-strip: The strip of 100 m from the highest sea level lies outside the property. The boundary is already at that distance.
+           inspector: never looked at
+OPEN   decided  water-unseen-from-the-table: There is no need to see the water while sitting at the dining table.
+           inspector: never looked at
+OPEN   decided  a-place-to-lie-at-the-pool: Why does the large umbrella stand there, when nobody can sit or lie under it? Give it a purpose.
+           house checks: fails, 1 findings, the first: why was not asked of the draft
+OPEN   always   justified: Everything in it is justified, and so are its place and its shape
+           inspector, upstairs: holds, holds: Everything that was named has a reason now. The cabinet behind the rest for the arms and the slope of the rail are small corrections.
+           inspector, ground floor: fails, fails: Three catches sit where they hold nothing, and the mirror in its slot has no answer.
+OPEN   always   standard: It meets the standard and code in force where it stands
+           inspector, upstairs: fails, fails: A level sill at the outer door, no smoke alarm upstairs, and two exhausts lost below. Clauses quoted from memory.
+           inspector, ground floor: fails, fails: The door to the court has a step of 0.32 m where a landing of 0.75 m is asked, the gate of the garage has no wind rating, and somebody has to say whether the level of the entrance may be without a toilet. Clauses quoted from memory.
+
+6 of 43 lines hold on this design.
+advice, open: inspector, ground floor: With the bath of the helper went the only toilet on the level of the entrance. From the reception a visitor now walks 26 m and six steps to the next one that is not in somebody's bedroom. Tried: The walk through the finished model. A way without a step is 30 m long.
+added by the designer, and no more than an example until the owner answers: The music room lies behind the laundry, in the place of a suite, and is meant as shelter in a cyclone as well, because both need heavy walls. Nobody has proved it, and its new window to the way indoors needs a shutter that stops what a storm throws.
+added by the designer, and no more than an example until the owner answers: Movies and games lie over the music room, so that what is loud lies over what is loud.
+added by the designer, and no more than an example until the owner answers: The corner for prayer stands beside the living room's window to the sea. The owner named no place.
+added by the designer, and no more than an example until the owner answers: 'The other side of the pool' was taken as the side of the neighbour, which probably looks north. Asked, and not answered.
+added by the designer, and no more than an example until the owner answers: Both suites and the room for movies are reached by the stair in the court, which has a roof and no walls. Asked, and not answered in so many words.
+added by the designer, and no more than an example until the owner answers: Tree ferns, slim palms, cordylines, brown gardenias and Cardwell cabbage, where they stand now.
+added by the designer, and no more than an example until the owner answers: A glass rail and no balcony before the window of suite 2.

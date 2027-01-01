@@ -66,6 +66,32 @@ They looked at pictures while it grew, and most of what is good in it began with
 
 The lines under `proposed` in [brief.json](brief.json) are choices of the designer. Nobody has agreed to them.
 
+## A draft beside it: option E
+
+**The wishes changed, and the same home was changed with them,** in a new session and on another computer. `python3 option_e.py FOLDER` builds that version. It changes the data of `plan.py` while it runs, so the checked design stays as it is, and the files in `result/` do not show the draft. **It is for taste. It is not finished, and not for construction.**
+
+Its owner asked for:
+
+- a garage for two by two cars, also for bicycles and for days with guests, in place of the helper's room
+- a music room for a piano and drums, and a room for movies and games
+- both suites upstairs at the back, so that the reception stays
+- a corner for prayer, dedicated to the Holy Family
+- more shade over the stream, beside the pool and before the house, and small shrubs down the pond, near the boundary
+
+[`option-e/wishes.json`](option-e/wishes.json) keeps each of them in the owner's words, with what it changes in the brief of the home. **One wish undid another:** with both suites upstairs there is no apartment for relatives on the ground floor any more. The owner has not said whether that is meant. What the designer added stands there as well, and is free to go.
+
+**What was asked of it** stands in [`option-e/what-was-checked.txt`](option-e/what-was-checked.txt), for one version of the draft by its fingerprint. `python3 option_e_checks.py FOLDER` asks again and writes that page anew; with `--planted` it plants 21 faults, eleven of which really stood in the draft. CI builds the draft, and fails when the page is about another one.
+
+**Who looked at it:** two inspectors who had not drawn it, one for the ground floor and one for the new storey, and a reviewer of the change. They found what no program and no picture had: a music room without a window, a door to the kitchens 1.89 m high, a roof that ran through the foot of a window, a curtain rail over the candle. [`option-e/verdicts.json`](option-e/verdicts.json) says what they objected to and how it stands now. **6 of the 43 lines of the brief hold,** because most of the house was not asked again, and none of the six rooms holds for the inspectors yet.
+
+**What waits for the owner:**
+
+- From the street before the plot one sees up to 11 % of the new roof. The home was to stay unseen.
+- From suite 2 to the dining table it is 37 m, by the stair in the court, for a distance of 7 m.
+- The level of the entrance has no toilet any more. It went with the helper's bath.
+
+**What nobody has asked yet:** the structure, water, power and cooling of the changed part, sound, the shelter, costs and the two other ways to live there. Four programs of the house run or stop on it without anybody having sorted what they say; the page names them. Still without a place: the machines, the drying yard and a large bin that stood where the garage is, the cupboards for linen and brooms, two exhaust fans whose ceiling carries a floor now, and 15 of the 33 solar panels. When the owner decides for it, the change moves into `plan.py`, the wishes into `brief.json`, and everything is asked again.
+
 ## What has to be true before anybody builds
 
 - The land is surveyed, the soil is tested, and the calculation is run again with both.

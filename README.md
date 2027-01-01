@@ -115,6 +115,7 @@ It asks how far the recipe carries: a quarter acre between a street and the sea,
 - **Everything in it has a reason:** why it is there, why there and not elsewhere, and why it has that shape.
 - **To open and change:** [the model for SketchUp](examples/stream-house/result/stream-house.skp), [the workbook](examples/stream-house/result/quantities.xlsx) with every part, prices and 50 years of use, and [the reports](examples/stream-house/result/reports).
 - **[What helped and what did not](examples/stream-house/friction.md),** such as two trades that were each right and wrong together.
+- **Its owner changed their mind afterwards:** [a draft](examples/stream-house/README.md#a-draft-beside-it-option-e) with a large garage, a music room and a larger upper storey, made in a new session from these files alone. It is for taste, and not finished.
 - **Finished?** No. [What is left](examples/stream-house/result/what-was-checked.txt).
 
 ### Two small houses, steered much and little

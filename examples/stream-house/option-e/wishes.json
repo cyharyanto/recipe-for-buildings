@@ -1,0 +1,122 @@
+{
+ "about": "What the owner asked for after the home was done, and what it changes in ../brief.json. Every line of that brief that is not named here still counts. option_e.py puts the two together",
+ "aim": {
+  "now": "A draft for taste, to see whether the same home can carry the changed wishes. It is not finished",
+  "in_the_end": "The stream house with these wishes in it, calculated, drawn by every trade and looked at again"
+ },
+ "wishes": [
+  {
+   "id": "garage-two-by-two",
+   "said": "A garage for up to four cars. Later: two by two cars, and think of guests who come, bicycles and so on. It is multipurpose, and not just for cars.",
+   "understood": "Four cars stand in two rows of two behind the gate, with room for bicycles. With the cars out it is a covered place that opens to the court. From every car one gets indoors without a step.",
+   "why": "Guests come, bicycles need a place, and a garage is used for more than cars",
+   "measured": "walk: the door of every driver, the bicycles, and the way indoors without a step",
+   "inspector": [
+    "Come home with two children, shopping and a bicycle while the other three cars stand there. Then empty it for a feast with twenty guests. What is in your way?"
+   ]
+  },
+  {
+   "id": "music-room",
+   "said": "A music room, which contains a piano and drums.",
+   "understood": "A room in which both stand and two people play together, with walls that keep it from the beds and from the neighbour",
+   "why": "Not said, and nobody has asked",
+   "inspector": [
+    "Somebody plays the drums at nine in the evening. Who hears it, and who cannot sleep?"
+   ]
+  },
+  {
+   "id": "movies-and-games",
+   "said": "An entertainment and recreation room for movies and games.",
+   "understood": "One room with a screen and a sofa, and a table to play at",
+   "why": "Not said, and nobody has asked",
+   "inspector": [
+    "Six people look at a film, and two others want to play. Does it work?"
+   ]
+  },
+  {
+   "id": "holy-family",
+   "said": "A prayer corner dedicated to the Holy Family.",
+   "understood": "A quiet place indoors with an image of the Holy Family, a candle and room to kneel, which somebody old reaches without a stair",
+   "why": "Not said, and nobody has asked",
+   "measured": "walk: one gets there from the bed of the grandparents. through: nothing else hangs or stands there",
+   "inspector": [
+    "Kneel here while somebody else watches television. Is it a place to pray, or a shelf in a living room?"
+   ]
+  },
+  {
+   "id": "more-shade-and-green",
+   "said": "The stream more shaded with garden, and small trees or shrubs on the other side of the pool and in front of the house, for some shade too. Later: small shrubs down the pond, near the property boundary.",
+   "understood": "Tree ferns over the stream, slim palms and shrubs beside the pool, small trees before the house, and low shrubs along the wall at the lower end of the pond",
+   "why": "For shade",
+   "measured": "planting: none hangs into the path, helps a child over a fence or hides the sea from a swimmer",
+   "inspector": [
+    "Where is it cooler than before, and at what hour? What will the leaves do to the water?"
+   ]
+  },
+  {
+   "id": "larger-above-and-not-wider",
+   "said": "Instead of making the house larger, think how to make the second floor larger and more functional, or put bedrooms upstairs. Think of several combinations and select the best.",
+   "understood": "What is new lies over rooms that are there, and the roofs cover no more of the plot than the limit allows",
+   "why": "The owner does not want the house to spread",
+   "measured": "siting: what the roofs cover, how high they stand, and how far from each boundary"
+  }
+ ],
+ "decided": [
+  {
+   "id": "no-helper",
+   "said": "Remove the helper's room.",
+   "understood": "No room and no bath for a helper",
+   "why": "Not said, and nobody has asked",
+   "inspector": [
+    "Is there anything left that only a helper needed?"
+   ]
+  },
+  {
+   "id": "suites-above-reception-stays",
+   "said": "Move the other suite to the upper floor, above the parents' room, so that the original reception area comes back.",
+   "understood": "Both suites lie upstairs at the back. The reception stays in its place, with about 25 m2 where it had 27",
+   "why": "So that the reception comes back",
+   "inspector": [
+    "You live in suite 2 for ten years. What does the way to the table, to the car and to your parents cost you?"
+   ]
+  }
+ ],
+ "changed": {
+  "generations": {
+   "understood": "Old and young live here together, each with a door to close. Parents, grandparents and guests sleep on the ground floor and need no stair. Two suites for adults lie upstairs, with a bath each.",
+   "why_changed": "The owner moved both suites upstairs (suites-above-reception-stays). With that the small apartment on the ground floor is gone, and so is the door of its own to the side way. Whether that is meant has to be asked"
+  }
+ },
+ "proposed": [
+  "The music room lies behind the laundry, in the place of a suite, and is meant as shelter in a cyclone as well, because both need heavy walls. Nobody has proved it, and its new window to the way indoors needs a shutter that stops what a storm throws.",
+  "Movies and games lie over the music room, so that what is loud lies over what is loud.",
+  "The corner for prayer stands beside the living room's window to the sea. The owner named no place.",
+  "'The other side of the pool' was taken as the side of the neighbour, which probably looks north. Asked, and not answered.",
+  "Both suites and the room for movies are reached by the stair in the court, which has a roof and no walls. Asked, and not answered in so many words.",
+  "Tree ferns, slim palms, cordylines, brown gardenias and Cardwell cabbage, where they stand now.",
+  "A glass rail and no balcony before the window of suite 2."
+ ],
+ "advice": [
+  {
+   "who": "reviewer",
+   "said": "Up to 11 % of the new roof over movies and games is seen by somebody who passes in the street before the plot, where the checked home shows nothing of its upper storey. Lower it, hide it behind trees, or accept it.",
+   "against": [
+    "discreet"
+   ],
+   "tested": "option_e_checks.py looks from the street at both upper roofs."
+  },
+  {
+   "who": "reviewer",
+   "said": "From suite 2 to the dining table one walks 37 m for a distance of 7 m, by the stair in the court. A door from the hall of the suites to the upper room would be one way out.",
+   "against": [
+    "easy-to-walk"
+   ],
+   "tested": "The walk through the finished model."
+  },
+  {
+   "who": "inspector, ground floor",
+   "said": "With the bath of the helper went the only toilet on the level of the entrance. From the reception a visitor now walks 26 m and six steps to the next one that is not in somebody's bedroom.",
+   "tested": "The walk through the finished model. A way without a step is 30 m long."
+  }
+ ]
+}

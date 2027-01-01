@@ -1,0 +1,422 @@
+[
+ {
+  "line": "garage",
+  "who": "inspector, ground floor",
+  "verdict": "fails",
+  "why": "No bicycle gets out while four cars stand there. The wall behind is open above, storm water can run in from the drive, and the gate has no wind rating.",
+  "design": "2fb1c074169d"
+ },
+ {
+  "line": "reception and entrance",
+  "who": "inspector, ground floor",
+  "verdict": "fails",
+  "why": "The steps to the court are narrower than the door above them, and no landing lies between door and steps. A catch sits on the hinge side of the side door. A network cupboard stands before the front door and the mirror in a slot.",
+  "design": "2fb1c074169d"
+ },
+ {
+  "line": "laundry, music room and indoor way",
+  "who": "inspector, ground floor",
+  "verdict": "fails",
+  "why": "The music room has no window and no air, the pianist has 0.65 m, one door holds back the drums, and the door to the kitchens is 1.89 m high.",
+  "design": "2fb1c074169d"
+ },
+ {
+  "line": "garage-two-by-two",
+  "who": "inspector, ground floor",
+  "verdict": "fails",
+  "why": "Four cars fit, and emptied it gives 68 m2 for a feast. With the cars in, a bicycle has 0.75 to 0.85 m to pass.",
+  "design": "2fb1c074169d"
+ },
+ {
+  "line": "music-room",
+  "who": "inspector, ground floor",
+  "verdict": "fails",
+  "why": "Piano and drums fit in 17.5 m2. No window, no air, and one single door against the sound.",
+  "design": "2fb1c074169d"
+ },
+ {
+  "line": "no-helper",
+  "who": "inspector, ground floor",
+  "verdict": "holds",
+  "why": "No bed, bath or store of a helper is left in the three packs of the ground floor.",
+  "design": "2fb1c074169d"
+ },
+ {
+  "line": "standard",
+  "who": "inspector, ground floor",
+  "verdict": "fails",
+  "why": "No landing at the door to the court, and the music room misses the daylight and air of a habitable room. Clauses quoted from memory.",
+  "design": "2fb1c074169d"
+ },
+ {
+  "line": "justified",
+  "who": "inspector, ground floor",
+  "verdict": "fails",
+  "why": "Drawers 57 mm wide in the laundry, the mirror in a slot and catches on the wrong side answer no question.",
+  "design": "2fb1c074169d"
+ },
+ {
+  "line": "somebody-is-here",
+  "who": "inspector, ground floor",
+  "verdict": "fails",
+  "why": "The pianist has 0.65 m, and the mirror hangs in a slot 0.30 m wide.",
+  "design": "2fb1c074169d"
+ },
+ {
+  "line": "generations",
+  "who": "inspector, ground floor",
+  "verdict": "unsure",
+  "why": "Step-free from the car to the grandparents, 1.015 m wide. No toilet on the level of the entrance was in the packs.",
+  "design": "2fb1c074169d"
+ },
+ {
+  "line": "movies and games",
+  "who": "inspector, upstairs",
+  "verdict": "fails",
+  "why": "Three seats face the screen where six are needed. 1.95 m of head room at the door, no rail at three steps, and walls as brown as the floor.",
+  "design": "2fb1c074169d"
+ },
+ {
+  "line": "suites upstairs",
+  "who": "inspector, upstairs",
+  "verdict": "fails",
+  "why": "The roof of the parents runs through the foot of the window to the sea. The only outer door is built like an inner one. Both showers wet the place before the basin, and 0.62 m is left at the foot of bed 1.",
+  "design": "2fb1c074169d"
+ },
+ {
+  "line": "living, at the corner for prayer",
+  "who": "inspector, upstairs",
+  "verdict": "fails",
+  "why": "The curtain rail reaches over the shelf with the candle. The cooling unit blows on whoever kneels, and there is nothing to hold.",
+  "design": "2fb1c074169d"
+ },
+ {
+  "line": "movies-and-games",
+  "who": "inspector, upstairs",
+  "verdict": "fails",
+  "why": "Three seats face the screen, and the nearest toilet is through somebody's bedroom.",
+  "design": "2fb1c074169d"
+ },
+ {
+  "line": "holy-family",
+  "who": "inspector, upstairs",
+  "verdict": "fails",
+  "why": "The figures stand at the height of the eyes of somebody kneeling, and no television is near. The curtain rail runs 0.40 m into the corner.",
+  "design": "2fb1c074169d"
+ },
+ {
+  "line": "suites-above-reception-stays",
+  "who": "inspector, upstairs",
+  "verdict": "holds",
+  "why": "Suite 2 lies over the parents. Every way from it costs 6.3 m of hall and an open stair.",
+  "design": "2fb1c074169d"
+ },
+ {
+  "line": "generations",
+  "who": "inspector, upstairs",
+  "verdict": "unsure",
+  "why": "Each suite has its own door and bath. The eldest miss the films, which lie 2.85 m above their floor.",
+  "design": "2fb1c074169d"
+ },
+ {
+  "line": "somebody-is-here",
+  "who": "inspector, upstairs",
+  "verdict": "fails",
+  "why": "0.62 m at the bed, the basin in the water of the shower, cold air on the kneeler.",
+  "design": "2fb1c074169d"
+ },
+ {
+  "line": "justified",
+  "who": "inspector, upstairs",
+  "verdict": "fails",
+  "why": "Nothing explains the curtain rail past its window, or the wardrobe in the doorway of suite 2.",
+  "design": "2fb1c074169d"
+ },
+ {
+  "line": "standard",
+  "who": "inspector, upstairs",
+  "verdict": "fails",
+  "why": "1.95 m of head room where 2.0 is needed, and a shower that falls 1 in 164 where 1 in 80 is. Clauses quoted from memory.",
+  "design": "2fb1c074169d"
+ },
+ {
+  "line": "garage",
+  "who": "inspector, ground floor",
+  "verdict": "fails",
+  "why": "Cars and bicycles work. The roof space is open in two places, the gate has no wind rating, and storm water has no way past the home when the drain blocks.",
+  "design": "5ee707c3a719"
+ },
+ {
+  "line": "reception and entrance",
+  "who": "inspector, ground floor",
+  "verdict": "fails",
+  "why": "Still no landing between the door to the court and its steps, and two catches on the wrong side. The seat for shoes was lost in the change.",
+  "design": "5ee707c3a719"
+ },
+ {
+  "line": "laundry, music room and indoor way",
+  "who": "inspector, ground floor",
+  "verdict": "fails",
+  "why": "Daylight, the pianist and the height of the door are solved. One catch cannot hold, and with the door shut the music room has no air. Its new window has no shutter, and a cymbal hangs 0.09 m from it.",
+  "design": "5ee707c3a719"
+ },
+ {
+  "line": "garage-two-by-two",
+  "who": "inspector, ground floor",
+  "verdict": "holds",
+  "why": "Four cars as drawn fit, a bicycle leaves by its own door with 0.83 m clear, and emptied the garage gives about 68 m2 for a feast.",
+  "design": "5ee707c3a719"
+ },
+ {
+  "line": "music-room",
+  "who": "inspector, ground floor",
+  "verdict": "fails",
+  "why": "Both instruments, 1.07 m for the pianist and 2.6 m2 of glass now fit. With the door shut there is no air, and one leaf of 40 mm holds back the drums.",
+  "design": "5ee707c3a719"
+ },
+ {
+  "line": "no-helper",
+  "who": "inspector, ground floor",
+  "verdict": "holds",
+  "why": "No bed, bath or store of a helper in the three lists.",
+  "design": "5ee707c3a719"
+ },
+ {
+  "line": "generations",
+  "who": "inspector, ground floor",
+  "verdict": "unsure",
+  "why": "Level from the car to the grandparents except for a lip of 20 mm. Neither their rooms nor a toilet on the level of the entrance was in the packs.",
+  "design": "5ee707c3a719"
+ },
+ {
+  "line": "somebody-is-here",
+  "who": "inspector, ground floor",
+  "verdict": "fails",
+  "why": "The cup stands 0.80 m from the sofa, the mirror hangs in a slot of 0.30 m, and there is no seat at the hooks.",
+  "design": "5ee707c3a719"
+ },
+ {
+  "line": "justified",
+  "who": "inspector, ground floor",
+  "verdict": "fails",
+  "why": "Three catches on the wrong side, the mirror in the slot and hooks without a seat.",
+  "design": "5ee707c3a719"
+ },
+ {
+  "line": "standard",
+  "who": "inspector, ground floor",
+  "verdict": "fails",
+  "why": "The door to the court has 0.32 m of step where a landing of 0.75 m is asked, and the gate of the garage has no wind rating. Clauses quoted from memory.",
+  "design": "5ee707c3a719"
+ },
+ {
+  "line": "movies and games",
+  "who": "inspector, upstairs",
+  "verdict": "fails",
+  "why": "Six seats, the table and the toilet hold. Nothing darkens the window beside the screen, and nothing cools eight people.",
+  "design": "5ee707c3a719"
+ },
+ {
+  "line": "suites upstairs",
+  "who": "inspector, upstairs",
+  "verdict": "fails",
+  "why": "The hand rail hangs into the door of bath 1, half of the outer door has no landing behind it, and a child climbs on the sill of suite 2. Nothing darkens or cools the rooms.",
+  "design": "5ee707c3a719"
+ },
+ {
+  "line": "living, at the corner for prayer",
+  "who": "inspector, upstairs",
+  "verdict": "unsure",
+  "why": "Nothing is unsafe any more. Cold air falls on whoever kneels until the unit moves or its air is turned away.",
+  "design": "5ee707c3a719"
+ },
+ {
+  "line": "movies-and-games",
+  "who": "inspector, upstairs",
+  "verdict": "fails",
+  "why": "Six seats face the screen and the toilet is near. No blind, no fan and no cooling is drawn.",
+  "design": "5ee707c3a719"
+ },
+ {
+  "line": "holy-family",
+  "who": "inspector, upstairs",
+  "verdict": "holds",
+  "why": "Figures at the height of the eyes, a kneeler with a rest, a candle in glass and a curtain that stops short of it: a place to pray.",
+  "design": "5ee707c3a719"
+ },
+ {
+  "line": "suites-above-reception-stays",
+  "who": "inspector, upstairs",
+  "verdict": "holds",
+  "why": "Suite 2 lies over the parents. Each way out costs 6.3 m of hall and the open stair.",
+  "design": "5ee707c3a719"
+ },
+ {
+  "line": "generations",
+  "who": "inspector, upstairs",
+  "verdict": "unsure",
+  "why": "The films lie 2.85 m above the floor where the eldest sleep, over an open stair that waits for the owner.",
+  "design": "5ee707c3a719"
+ },
+ {
+  "line": "somebody-is-here",
+  "who": "inspector, upstairs",
+  "verdict": "fails",
+  "why": "One bumps into the hand rail on leaving the bath, and sleeps in rooms that cannot be darkened or cooled.",
+  "design": "5ee707c3a719"
+ },
+ {
+  "line": "justified",
+  "who": "inspector, upstairs",
+  "verdict": "fails",
+  "why": "A bracket in an open doorway, and a cabinet that opens only when the kneeler is pulled away.",
+  "design": "5ee707c3a719"
+ },
+ {
+  "line": "standard",
+  "who": "inspector, upstairs",
+  "verdict": "fails",
+  "why": "The sill of the outer door lies level with the landing, the window of suite 2 can be climbed, and no smoke alarm is drawn upstairs. Clauses quoted from memory.",
+  "design": "5ee707c3a719"
+ },
+ {
+  "line": "garage",
+  "who": "inspector, ground floor",
+  "verdict": "fails",
+  "why": "Cars and bicycles work. The roof space is open over two walls, the gate has no wind rating, and storm water has no way past the home when the drain blocks.",
+  "design": "f5009ca368a5"
+ },
+ {
+  "line": "reception and entrance",
+  "who": "inspector, ground floor",
+  "verdict": "fails",
+  "why": "The seat for shoes is back. No landing lies between the door to the court and its steps, two catches sit on the wrong side, and the network cupboard and the mirror stand as before.",
+  "design": "f5009ca368a5"
+ },
+ {
+  "line": "laundry, music room and indoor way",
+  "who": "inspector, ground floor",
+  "verdict": "fails",
+  "why": "The laundry holds. One catch cannot hold, the music room has no air with its door shut and one leaf of 40 mm against the sound, and its window has no shutter.",
+  "design": "f5009ca368a5"
+ },
+ {
+  "line": "garage-two-by-two",
+  "who": "inspector, ground floor",
+  "verdict": "holds",
+  "why": "Four cars as drawn fit, a bicycle leaves by its own door with 0.83 m clear, and the emptied garage gives about 68 m2 for a feast.",
+  "design": "f5009ca368a5"
+ },
+ {
+  "line": "music-room",
+  "who": "inspector, ground floor",
+  "verdict": "fails",
+  "why": "Piano, drums, pianist and daylight fit. Air with the door shut and the sound through one door stay open.",
+  "design": "f5009ca368a5"
+ },
+ {
+  "line": "no-helper",
+  "who": "inspector, ground floor",
+  "verdict": "holds",
+  "why": "No bed, bath or store of a helper in the three lists.",
+  "design": "f5009ca368a5"
+ },
+ {
+  "line": "generations",
+  "who": "inspector, ground floor",
+  "verdict": "unsure",
+  "why": "Only a lip of 20 mm from the car to the grandparents. Their rooms were not in the packs, and the toilet for visitors waits for the owner.",
+  "design": "f5009ca368a5"
+ },
+ {
+  "line": "somebody-is-here",
+  "who": "inspector, ground floor",
+  "verdict": "fails",
+  "why": "One can sit down for the shoes again. The cup stands 0.80 m from the sofa, and the mirror hangs in a slot of 0.30 m.",
+  "design": "f5009ca368a5"
+ },
+ {
+  "line": "justified",
+  "who": "inspector, ground floor",
+  "verdict": "fails",
+  "why": "Three catches sit where they hold nothing, and the mirror in its slot has no answer.",
+  "design": "f5009ca368a5"
+ },
+ {
+  "line": "standard",
+  "who": "inspector, ground floor",
+  "verdict": "fails",
+  "why": "The door to the court has a step of 0.32 m where a landing of 0.75 m is asked, the gate of the garage has no wind rating, and somebody has to say whether the level of the entrance may be without a toilet. Clauses quoted from memory.",
+  "design": "f5009ca368a5"
+ },
+ {
+  "line": "movies and games",
+  "who": "inspector, upstairs",
+  "verdict": "fails",
+  "why": "Only because nothing darkens or cools it.",
+  "design": "f5009ca368a5"
+ },
+ {
+  "line": "suites upstairs",
+  "who": "inspector, upstairs",
+  "verdict": "fails",
+  "why": "Nothing darkens or cools the rooms, the sill of the outer door lies level, and no smoke alarm is drawn. The rail at the three steps is steeper than they are.",
+  "design": "f5009ca368a5"
+ },
+ {
+  "line": "living, at the corner for prayer",
+  "who": "inspector, upstairs",
+  "verdict": "unsure",
+  "why": "Until the cold air is turned away from whoever kneels.",
+  "design": "f5009ca368a5"
+ },
+ {
+  "line": "movies-and-games",
+  "who": "inspector, upstairs",
+  "verdict": "fails",
+  "why": "Six seats, the table and the toilet work. Nothing darkens or cools the room.",
+  "design": "f5009ca368a5"
+ },
+ {
+  "line": "holy-family",
+  "who": "inspector, upstairs",
+  "verdict": "holds",
+  "why": "A kneeler with a rest, a candle in glass, and a curtain that stops before the shelf.",
+  "design": "f5009ca368a5"
+ },
+ {
+  "line": "suites-above-reception-stays",
+  "who": "inspector, upstairs",
+  "verdict": "holds",
+  "why": "Suite 2 lies over the parents. The 37 m to the table wait for the owner. The hall and the upper room are level, so a door between them would need no step.",
+  "design": "f5009ca368a5"
+ },
+ {
+  "line": "generations",
+  "who": "inspector, upstairs",
+  "verdict": "unsure",
+  "why": "The films lie 2.85 m above the floor where the eldest sleep, and the open stair waits for the owner.",
+  "design": "f5009ca368a5"
+ },
+ {
+  "line": "somebody-is-here",
+  "who": "inspector, upstairs",
+  "verdict": "fails",
+  "why": "The door of the bath is free. One still sleeps in rooms that cannot be darkened or cooled.",
+  "design": "f5009ca368a5"
+ },
+ {
+  "line": "justified",
+  "who": "inspector, upstairs",
+  "verdict": "holds",
+  "why": "Everything that was named has a reason now. The cabinet behind the rest for the arms and the slope of the rail are small corrections.",
+  "design": "f5009ca368a5"
+ },
+ {
+  "line": "standard",
+  "who": "inspector, upstairs",
+  "verdict": "fails",
+  "why": "A level sill at the outer door, no smoke alarm upstairs, and two exhausts lost below. Clauses quoted from memory.",
+  "design": "f5009ca368a5"
+ }
+]
