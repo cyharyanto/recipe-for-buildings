@@ -60,7 +60,7 @@ def test_a_wish_that_nobody_looks_after_is_said_aloud():
     with tempfile.TemporaryDirectory() as d:
         building(d)
         assert states(d, "one")["forgotten"][0] is False
-        assert "NOBODY LOOKS AFTER THIS" in as_text(Intent.read(d), Looks(d), Verdicts(d), "one")
+        assert "NOBODY LOOKS AFTER THIS" in as_text(Intent.read(d), Looks(pathlib.Path(d) / "evidence"), Verdicts(d), "one")
 
 
 def test_gaps_between_wishes_and_checks_are_found_both_ways():
@@ -90,7 +90,7 @@ def test_what_the_person_said_to_a_draft_is_told_or_that_they_have_to_be_asked()
         building(d)
 
         def told(design):
-            return heading(Intent.read(d), Looks(pathlib.Path(d) / "evidence"), Verdicts(d), design)[1]
+            return heading(Intent.read(d), Looks(pathlib.Path(d) / "evidence"), Verdicts(d), design)[-1]
 
         assert "ASK THE PERSON" in told("one")
         Verdicts(d).record("taste", "owner", "fails", "somebody would feel weird in it", "one")
@@ -432,6 +432,54 @@ def test_the_command_says_it_too_and_takes_the_word_of_the_person_from_nobody_el
         assert ask("show", d, evidence, "one")[0]
         Looks(evidence).record(CHECKS, "one", "", {"dry": [], "": ["the roof leaks"]})
         assert "house checks" in ask("show", d, evidence, "one")[1].split("NOT FINISHED")[1]  # a fault that belongs to no wish is one too
+
+
+def test_what_a_later_wish_takes_from_an_earlier_one_waits_for_the_owner_and_stays_on_the_page():
+    with tempfile.TemporaryDirectory() as d:
+        bath = {"id": "bath", "said": "a bath upstairs", "understood": "above the calm room"}
+        loss = {"who": "later wish, bath", "said": "Water is heard below.", "against": ["calm"]}
+
+        def page(**answer):
+            building(d, wishes=[*BRIEF["wishes"][:2], bath], decided=[], advice=[loss | answer])
+            return as_text(Intent.read(d), Looks(pathlib.Path(d) / "evidence"), Verdicts(d), "one"), end(d)[1], write_brief(Intent.read(d))
+
+        shown, left, brief = page()
+        assert "WAITS FOR THE OWNER" in shown and "later wish, bath" in left and "has not answered yet" in brief
+        support.stops(lambda: page(answer="one gets used to it", answered_by="inspector"), "only the owner settles it")
+        shown, left, brief = page(answer="No, I want it calm.", answered_by="owner")
+        assert "later wish, bath" in left and "No yes to it. Answered by the owner: No, I want it calm." in shown  # a no settles nothing
+        shown, left, brief = page(answer="ok", answered_by="owner", yes=True)
+        assert "WAITS FOR THE OWNER" not in shown and "later wish, bath" not in left
+        assert "Water is heard below. Collides with: calm. Settled by the owner: ok" in shown and "The owner answered: ok" in brief  # it is not forgotten
+        for lines in ([BRIEF["wishes"][0], bath], BRIEF["wishes"][:2]):  # either line may go later, and the record stays
+            building(d, wishes=lines, decided=[], advice=[loss | dict(answer="ok", answered_by="owner", yes=True)])
+            assert "Water is heard below" in as_text(Intent.read(d), Looks(pathlib.Path(d) / "evidence"), Verdicts(d), "one")
+        settled = dict(answer="ok", answered_by="owner", yes=True)
+        for wrong, told in (
+            ({"who": "later wish"}, "name the later line"),
+            ({"against": []}, "name the later line"),
+            ({"who": "later wish, garden"}, "there is no such line"),  # also when the later wish was withdrawn: then the advice goes
+            (settled | {"yes": "no"}, "yes is true or false"),
+            (settled | {"who": "later wish, bathh", "against": ["clam"]}, "none of its lines is there"),
+        ):
+            building(d, wishes=[*BRIEF["wishes"][:2], bath], advice=[loss | wrong])
+            support.stops(lambda: Intent.read(d), told)
+
+
+def test_wishes_that_changed_since_somebody_compared_them_are_told():
+    with tempfile.TemporaryDirectory() as d:
+        told, wishes = "NOBODY HAS WRITTEN DOWN that these wishes were held against each other", BRIEF["wishes"]
+
+        def page(**changes):
+            return " ".join(heading(Intent.read(building(d, **changes)), Looks(pathlib.Path(d) / "evidence"), Verdicts(d), "one"))
+
+        assert told in page()
+        now = ask("compared", d)[1].strip()
+        assert told not in page(compared=now) and told not in page(compared=now, wishes=wishes[::-1])
+        assert told in page(compared=now, wishes=[*wishes, {"id": "bath", "said": "a bath", "understood": "upstairs"}])
+        assert told in page(compared=now, wishes=wishes[1:])
+        assert told in page(compared=now, wishes=[wishes[0] | {"understood": "it may be damp"}, *wishes[1:]])
+        assert told not in page(compared=now, wishes=[wishes[0] | {"measured": "other falls"}, *wishes[1:]])  # how it is measured is no other wish
 
 
 def test_only_a_conflict_that_was_shown_stops_the_work_early():

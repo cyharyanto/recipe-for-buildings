@@ -4,6 +4,7 @@
   intent.py show BUILDING EVIDENCE DESIGN         each wish, who looks after it, and how it stands on this very design
   intent.py brief BUILDING [ROOM]                 what an inspector gets: the cold questions, then the wishes with theirs
   intent.py verdict BUILDING DESIGN LINE WHO holds|fails|unsure "WHY"     writes down what a person or an inspector said
+  intent.py compared BUILDING                     what to write as "compared", after the wishes were held against each other
 
 DESIGN is the fingerprint that a build prints. A wish holds only when everybody who has to look after it did so on this design.
 WHO is owner, inspector or engineer. Several inspectors look at a building, so each says which one they are, as in "inspector, upstairs". A plain
@@ -24,6 +25,12 @@ The LINE "taste" with the WHO "owner" keeps what the person said to a draft: whe
             proposal, and the advice stays open. What collides with a wish or a decision is settled by the owner and by nobody else.
             Until then the design stays with the intent, and the conflict stands at the top of the page that comes with every file.
             When what the person asked for cannot be built, who is "designer", against names what collides, and tested says what shows it
+            A later wish may take something from a line that is there. Then who is "later wish, ID", against names that line, and said tells what it
+            loses. The owner has asked for the new one, and may not know what it costs. Their answer stands beside the loss that it was given to, with
+            yes: true when they accept it, and stays on the page. Then say in the older line what is still wanted, or take it out when nothing of it is
+            left. Without that yes it stays open, until the later wish takes nothing any more and the advice goes
+  compared  what `intent.py compared BUILDING` prints, once somebody has held the lines against each other and has written down what one takes from
+            another. It changes with every wish and decision, so nobody can add one, reword it or take it out without being told to compare again
 
 A building is finished when all four hold on this very design:
   everything in it is justified, it fulfils what the person wants, it meets the standard and code in force there, and no reviewer has an open objection left.
@@ -41,13 +48,14 @@ import json
 import pathlib
 import sys
 
-from evidence import INSPECTOR, NEVER, OWNER, STANDARD, Looks, Standing, Verdicts, role
+from evidence import INSPECTOR, NEVER, OWNER, STANDARD, Looks, Standing, Verdicts, role, short_name
 
 ENGINEER = "engineer"
 ASKED = (INSPECTOR, ENGINEER)
 CHECKS = "house checks"  # the look that the building's own checks leave behind
 COLD = ("What is this building, and who is it for? What tells you?", "Walk in. What do you do first, and what is in your way?")
 DESIGNER = "designer"  # who made it. They say when it cannot be built as asked, and never that it is good
+LATER = "later wish"  # who takes something from a line that was there before, as in "later wish, a-pool"
 TASTE = "taste"  # the line that keeps what the person said to a draft
 NOBODY = Standing("NOBODY LOOKS AFTER THIS", "nobody")
 FINISHED, UNFINISHED = "FINISHED", "NOT FINISHED"
@@ -107,11 +115,17 @@ class Advice:
     tested: str = ""
     answer: str = ""
     answered_by: str = ""
+    yes: bool = False
+
+    @property
+    def loss(self):
+        """Whether it says what a later wish takes from a line that was there before"""
+        return role(self.who) == LATER
 
     @property
     def settled(self):
-        """Whether the owner, or whoever gave the advice, accepts the answer."""
-        return bool(self.answer) and self.answered_by in (OWNER, self.who)
+        """Whether the owner, or whoever gave the advice, accepts the answer. A loss ends only with a yes"""
+        return bool(self.answer) and self.answered_by in (OWNER, self.who) and (self.yes or not self.loss)
 
     @property
     def waits(self):
@@ -124,7 +138,7 @@ class Advice:
             + (f" Collides with: {', '.join(self.against)}." if self.against else "")
             + (f" Tried: {self.tested}" if self.tested else "")
         )
-        said = "Settled" if self.settled else f"Not accepted yet by the {self.who}. Answered"
+        said = "Settled" if self.settled else "No yes to it. Answered" if self.loss else f"Not accepted yet by the {self.who}. Answered"
         return text + (f" {said} by the {self.answered_by or 'designer'}: {self.answer}" if self.answer else "")
 
 
@@ -136,6 +150,7 @@ class Intent:
     cold: tuple = COLD
     proposed: tuple = ()
     advice: tuple = ()
+    compared: str = ""
 
     @classmethod
     def read(cls, building):
@@ -149,7 +164,13 @@ class Intent:
         except TypeError as error:
             raise SystemExit(f"{file}: {error}") from None
         intent = cls(
-            (*lines, *ALWAYS), told.get("aim", {}), tuple(told.get("people", ())), tuple(told.get("cold") or COLD), tuple(told.get("proposed", ())), advice
+            (*lines, *ALWAYS),
+            told.get("aim", {}),
+            tuple(told.get("people", ())),
+            tuple(told.get("cold") or COLD),
+            tuple(told.get("proposed", ())),
+            advice,
+            told.get("compared", ""),
         )
         if faults := intent.faults():
             raise SystemExit(f"{file}:\n" + "\n".join(faults))
@@ -160,7 +181,20 @@ class Intent:
         out = [f"{name}: is there twice" for name in sorted({i for i in ids if ids.count(i) > 1})]
         out += [f"{line.id or 'a line'}: {key} is empty" for line in self.lines for key in ("id", "said", "understood") if not getattr(line, key)]
         for a in self.advice:
-            out += [f"advice of the {a.who}: collides with {name}, and there is no such line" for name in a.against if name not in ids]
+            out += [
+                f"advice of the {a.who}: collides with {name}, and there is no such line"
+                for name in a.against
+                if name not in ids and not (a.loss and a.settled)
+            ]
+            later = a.who.partition(",")[2].strip()
+            if not isinstance(a.yes, bool):
+                out.append(f"advice of the {a.who}: yes is true or false, and nothing else")
+            if a.loss and not (a.against and later):
+                out.append(f"advice of the {a.who}: name the later line, as in '{LATER}, ID', and in `against` the one that loses something")
+            elif a.loss and not a.settled and later not in ids:
+                out.append(f"advice of the {a.who}: there is no such line. When the later wish is gone, it takes nothing any more, so take this advice out")
+            elif a.loss and not any(name in ids for name in (later, *a.against)):  # of a loss that is settled, one of the lines may be gone since
+                out.append(f"advice of the {a.who}: none of its lines is there. Correct the names, or take this advice out")
             if a.who == DESIGNER and a.against and not a.tested.strip():
                 out.append(
                     f"{', '.join(a.against)}: say in `tested` what shows that this cannot be built as asked. A design that is not good enough yet is no conflict"
@@ -172,6 +206,11 @@ class Intent:
         if all(line.always for line in self.lines):
             out.append("wishes: nothing is written down that the person wants. Ask the person")
         return out + [f"aim: {key} is missing. Ask the person" for key in ("now", "in_the_end") if not self.aim.get(key)]
+
+    @property
+    def together(self):
+        """A short name for exactly these wishes and decisions. It changes when one is added, reworded or taken out"""
+        return short_name(sorted((line.id, line.said, line.understood) for line in self.lines if not line.always))
 
     @property
     def conflicts(self):
@@ -236,9 +275,19 @@ def said_by_the_person(verdicts, design):
     )
 
 
+def not_compared(intent):
+    """What nobody asked looks like what passed, so this stands beside the word whether the building is finished"""
+    if intent.compared == intent.together:
+        return []
+    return [
+        "NOBODY HAS WRITTEN DOWN that these wishes were held against each other, or one of them has changed since. Write under advice what one takes from "
+        "another, and then under compared what `intent.py compared` prints"
+    ]
+
+
 def heading(intent, looks, verdicts, design):
     """What stands first wherever a design is told about: whether it is finished, and what the person said to it."""
-    return [ending(intent, looks, verdicts, design)[1], said_by_the_person(verdicts, design)]
+    return [ending(intent, looks, verdicts, design)[1], *not_compared(intent), said_by_the_person(verdicts, design)]
 
 
 def unserved(intent, looks):
@@ -264,14 +313,20 @@ def as_text(intent, looks, verdicts, design):
 def write_brief(intent, room=None, verdicts=None):
     """What an inspector reads. The cold questions come first, because an answer that was given beforehand is worth nothing."""
     accepted = verdicts.decisions() if verdicts else {}
+
+    def since(line):
+        """What a later wish took from this line, so that nobody judges by what is no longer wanted"""
+        losses = [a for a in intent.advice if a.loss and line.id in a.against]
+        return [f"    {a.who}, takes this from it: {a.said} The owner {f'answered: {a.answer}' if a.answer else 'has not answered yet'}" for a in losses]
+
     out = [f"The room: {room}", ""] if room else []
     out += ["FIRST, with the pack of the room and nothing else:", *(f"  - {q}" for q in intent.cold)]
     out += ["", "THEN, when those are answered. Who has to manage here:", *(f"  - {p}" for p in intent.people)]
-    out += ["", "Decided by the owner, and not for you to reopen:", *(f"  - {line.said}" for line in intent.lines if line.decided)]
+    out += ["", "Decided by the owner, and not for you to reopen:", *(q for line in intent.lines if line.decided for q in (f"  - {line.said}", *since(line)))]
     out += [f"  - {line}: {why}" for line, why in accepted.items() if line != TASTE]
     for line in intent.lines:
         if line.inspector:
-            out += ["", f"{line.id}: {line.said}", *(f"  - {q}" for q in line.inspector)]
+            out += ["", f"{line.id}: {line.said}", *since(line), *(f"  - {q}" for q in line.inspector)]
     return "\n".join(
         [
             *out,
@@ -297,6 +352,9 @@ def main(arguments):
         return bool(unfinished(intent, looks, verdicts, design))
     if command == "brief" and rest:
         print(write_brief(Intent.read(rest[0]), *(rest[1:2] or [None]), Verdicts(rest[0])))
+        return 0
+    if command == "compared" and len(rest) == 1:
+        print(Intent.read(rest[0]).together)
         return 0
     if command == "verdict" and len(rest) == 6:
         building, design, line, who, verdict, why = rest

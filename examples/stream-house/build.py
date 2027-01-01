@@ -26,7 +26,7 @@ import intent  # noqa: E402 - they lie in the skill
 from actions import OPEN  # noqa: E402
 from evidence import fingerprint  # noqa: E402
 from home_checks import ASKED, AT_ONCE, USES  # noqa: E402
-from pipeline import Build, Step  # noqa: E402
+from pipeline import DRAFT, Build, Step  # noqa: E402
 
 PAGE = "what-was-checked.txt"
 GATE = ("the same on every computer", "calculation", "bars", "house checks", "details as drawn")
@@ -76,7 +76,7 @@ class Home(Build):
     def sketch(self):
         self.run(Step.of("home as solids, adults", "house.py", self.model, "adults"))
         self.run(Step.of("sketch for Blender", SKILL / "to_blender.py", self.model, self.out / "sketch-not-checked.glb"))
-        print("This is for taste. Nothing in it was tested.")
+        print(DRAFT)
 
     def check(self):
         self.gate()
