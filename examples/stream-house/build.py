@@ -95,6 +95,9 @@ class Home(Build):
         steps = [Step.of(name, *command) for ask in some for name, command in list(ask.runs(self.out).items())[:1]]  # of the first use
         for few in (steps[k : k + AT_ONCE] for k in range(0, len(steps), AT_ONCE)):
             self.run(*few)
+        draft = self.out / "option-e"  # the draft beside it lives from the same data and programs, so a change here can break it
+        self.run(Step.of("option E, the draft beside it, as solids", "option_e.py", draft))
+        self.run(Step.of("the page of the draft is about it, and the checks of seconds hold", "option_e_checks.py", draft, "quick"))
 
     def page(self):
         self.design = fingerprint(HERE / "project.json", *self.models.values())
