@@ -35,6 +35,7 @@ PORCH_END = 8.39  # so far reaches the low roof over the porch and the gate; beh
 WING_X = 2.55  # the outer wall upstairs stands further in, because higher parts keep 2.0 m from the boundary with their eaves
 BELOW_V, BELOW_U = V - 0.28, U - 0.28  # where walls end that carry an upper floor
 STUDIO = (23.3, 25.7)  # a fixed window between the music room and the way indoors, which has glass to the court
+WC_X, WC_Y = 9.65, 6.31  # a toilet for visitors under the roof of the porch, beside the garage: the reception keeps its size
 SILL_2 = 0.342  # the window of suite 2 begins above the roof of the parents, which lies 0.18 m above that floor: a seat with a view to the sea
 BACK_SLOPE = 0.30  # with the slope of the other roofs the wide one at the back would stand higher than 8.5 m above the ground
 
@@ -69,6 +70,7 @@ def change_the_plan():
         {
             "Garage": (W0, GARAGE_X, DOOR_Y, GARAGE_END, CARS_AT),
             "Reception": (GARAGE_X, P.ENTRY, P.FRONT, P.F1, A),
+            "WC at the entrance": (GARAGE_X, WC_X, WC_Y, P.FRONT, A),
             "Laundry, technical": (W0, W1, GARAGE_END, MUSIC, M),
             "Music room": (W0, W1, MUSIC, P.WEST2, M),
             "Closed way": (W1, W2, GARAGE_END, P.WEST2, M),
@@ -116,7 +118,9 @@ def change_the_plan():
         wall("x", GARAGE_END, W0, W2 + 0.07, CARS_AT, (door(middle),), **stone, top=BELOW_V),
         wall("x", GARAGE_END, W2 + 0.07, GARAGE_X + 0.1, CARS_AT, (), **stone),
         # the reception, 1.5 m further towards the street under the roof that is there
-        wall("x", P.FRONT, GARAGE_X, P.ENTRY, A, (glass(10.9, 2.41), P.louvre(8.55, 9.45)), **stone),
+        wall("x", P.FRONT, GARAGE_X, P.ENTRY, A, (glass(10.93, 2.41), door(8.95, ", other side")), **stone),
+        wall("x", WC_Y, GARAGE_X, WC_X + 0.07, A, (O(8.85, 9.45, "high", 1.46, 2.07),), **stone, top=2.40),
+        wall("y", WC_X, WC_Y + 0.1, P.FRONT, A, (), **boards, top=2.40),
         wall("y", P.ENTRY, P.FRONT, 9.9, A, (), **stone),
         wall("x", P.F1, GARAGE_X, E0, A, (glass(9.24, 1.81),)),  # no wider than the steps behind it
         # laundry and music room: a wall of block between the drums and everybody else, no window to the neighbour, and daylight over the way indoors
@@ -220,7 +224,9 @@ def teach_the_builder():
     H.flat_ceilings = lambda: H.FLAT
     slots = H.under_a_higher_roof  # no boards go up from a wall that has a storey on it now
     below = lambda way, line, a, floor: floor < 0 and (a if way == "x" else line) < W2 + 0.2 and (line if way == "x" else a) > GARAGE_END - 0.2
-    H.under_a_higher_roof = lambda: [q for q in slots() if not below(*q[:3], q[4]) and not (q[4] == CARS_AT and q[2] < PORCH_END)]
+    H.under_a_higher_roof = lambda: [
+        q for q in slots() if not below(*q[:3], q[4]) and not (q[4] == CARS_AT and q[2] < PORCH_END) and not (q[4] == A and q[:2] == ("y", WC_X))
+    ]
     H.yard = H.below_front_terrace = lambda: None
     # things that lose their place: the draft sets its own below
     gone = ("helper", "Laundry row", "Bench at the door", "Linen cupboard", "Cupboard for brooms", "suite 1", "suite 2", "Sofa of the guests")
@@ -291,7 +297,8 @@ def ground_and_floors():
         top = first + (0.155 - first) * k / 3
         bx(f"Step from the drive {k + 1}", GROUND, "Paving", 8.3 + GOING * k, 8.3 + GOING * (k + 1), STEPS_Y, 6.0, -0.7, top)
     plate("Way to the porch", GROUND, "Paving", porch, -0.5, 0.655)
-    plate("Porch", GROUND, "Paving", box(8.2, 6.0, P.ARRIVE - P.GATE_WIDE / 2, P.FRONT), lambda x, y: 0.195 - 0.0075 * (12.8 - x) - 0.6, 0.6)
+    small = box(GARAGE_X + 0.1, WC_Y - 0.1, WC_X + 0.07, P.FRONT)
+    plate("Porch", GROUND, "Paving", box(8.2, 6.0, P.ARRIVE - P.GATE_WIDE / 2, P.FRONT).difference(small), lambda x, y: 0.195 - 0.0075 * (12.8 - x) - 0.6, 0.6)
     y0, z0, y1, z1 = DOOR_Y, CARS_AT - 0.05, 17.4, M - 0.05
     plate("Way beside the home 1", GROUND, "Paving", box(0, y0, W0, y1), lambda x, y: z0 + (z1 - z0) * (y - y0) / (y1 - y0) - 0.015 * (W0 - x) - 0.6, 0.6)
     court = [p for p in H.parts if p["name"] == "Court" or p["name"].startswith("Court ") and p["tag"] == GROUND]
@@ -309,6 +316,8 @@ def ground_and_floors():
     H.hand_rail("to the court", 8.45, 0, P.F1 + 0.37, P.F1 + 1.28, A, P.COURT + P.PAVED)
     base = lambda y: P.land(y) - 0.45
     bx("Floor of the front terrace", FLOORS, "Floor", GARAGE_X + 0.1, E1, P.FRONT, P.F1, base(P.F1), A)
+    bx("Ceiling of the WC at the entrance", ROOF, "White", GARAGE_X + 0.1, WC_X - 0.07, WC_Y + 0.1, P.FRONT, 2.36, 2.40)
+    bx("Floor of the WC at the entrance", FLOORS, "Tile rough", *small.bounds[::2], *small.bounds[1::2], base(P.FRONT), A)
     bx("Floor of the garage", FLOORS, "Concrete", W0, GARAGE_X + 0.1, DOOR_Y, GARAGE_END, base(GARAGE_END), CARS_AT)
     bx("Floor of laundry, music room and way", FLOORS, "Floor", W0, W2, GARAGE_END, P.WEST2, base(P.WEST2), M)
     # upstairs
@@ -503,6 +512,8 @@ def rooms_as_lived_in():
         ):
             stand(f"{what} upstairs, {n}", comp, back, line, start, U)
         bx(f"Glass beside the shower upstairs, {n}", THINGS, "Glass", 3.42, 3.43, y0 + 0.055, y0 + 0.655, U, U + 2.0)
+    stand("Toilet at the entrance", toilet, "street", WC_Y + 0.1, 8.47, A)
+    stand("Basin at the entrance", basin, "stream", WC_X - 0.07, 7.25, A)  # beside the pan nobody could stand before it
     holy_family()
 
 
@@ -611,9 +622,9 @@ def build():
         "Heat pump for hot water, base",
         "Posts of the porch",
     )
-    drop("Post of the porch", "Shoe, post of the porch", where=lambda p: size(p)[0][0] < 8.3)
+    drop("Post of the porch", "Shoe, post of the porch", where=lambda p: size(p)[0][0] < 10.5)
     drop("Beam of the porch roof")
-    bx("Beam of the porch roof", FRAME, "Timber", GARAGE_X + 0.1, 12.65, 6.21, 6.275, 2.28, 2.406)  # on its posts, and from the wall of the garage
+    bx("Beam of the porch roof", FRAME, "Timber", WC_X + 0.07, 12.65, 6.21, 6.275, 2.28, 2.406)  # from the wall of the toilet to its post
     drop("Ceiling fan, helper", "Ceiling fan, suite")
     post = next(p for p in H.parts if p["name"] == "Post of the balcony 10.85")  # the roof over it lies flatter now
     post["vec"] = [0, 0, roof_under(10.92, 39.38, U) - 0.25 - post["outline"][0][2]]
@@ -658,7 +669,9 @@ def brief_of_the_draft():
     told, new = (json.loads((folder / name).read_text(encoding="utf-8")) for folder, name in ((HERE, "brief.json"), (WISHES, "wishes.json")))
     for line in (*told["wishes"], *told["decided"]):
         if line["id"] in new["changed"]:
-            line["understood"] = new["changed"].pop(line["id"])["understood"]
+            change = new["changed"].pop(line["id"])
+            line["understood"] = change["understood"]
+            line["said"] += f" Later: {change['confirmed']}" if "confirmed" in change else ""
     if new["changed"]:
         raise SystemExit(f"option-e/wishes.json changes {', '.join(new['changed'])}, and brief.json has no such line")
     return {
@@ -675,6 +688,7 @@ def brief_of_the_draft():
 GONE = ("Room for the machines", "Lines for the washing", "Machines for cooling", "Bed of the helper", "Bath of the helper", "Side way, at the door of suite 1")
 NEW_PLACES = {
     "Sofa of the guests": (9.5, 12.1),
+    "WC at the entrance": (8.65, 7.8),
     "Laundry": (3.6, 19.7),
     "Driver's door, car 1": (4.82, 8.6),
     "Driver's door, car 2": (7.55, 8.6),
@@ -701,7 +715,7 @@ NEW_WAYS = [
     ("Front door", "Music room", "friends come to play"),
     ("Front door", "Movies", "friends come for a film"),
     ("Movies", "Bath 1", "during a film"),
-    ("Sofa of the guests", "WC at the dining place", "a visitor, since the bath of the helper is gone"),
+    ("Sofa of the guests", "WC at the entrance", "a visitor"),
     ("Bicycles", "Side way, at the door of the laundry", "with a bicycle, past the cars"),
     ("Suite 1", "Bath 1", "at night"),
     ("Suite 2", "Bath 2", "at night"),

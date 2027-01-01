@@ -30,6 +30,7 @@ WHEELS = {  # no wheel meets a step between these, and the way is no longer than
     ("Driver's door, car 1", "Laundry"): 20.0,
     ("Driver's door, car 4", "Laundry"): 16.0,
     ("Bed of the grandparents", "Holy Family corner"): 40.0,
+    ("Sofa of the guests", "WC at the entrance"): 8.0,
 }
 
 
@@ -75,8 +76,22 @@ def through(data, file=None, change=None):
     return [f"{a} / {b}" for a, b, *_ in t["faults"](t["Solids"](data))]
 
 
+def doors(data, file=None, change=None):
+    """Suite 2 has one door, and its bath opens only from the suite. Doors and glass doors count, when they stand on the floor"""
+    x0, x1, y0, y1, floor = P.ROOMS["Suite 2"]
+    bath = P.ROOMS["Bath 2"]
+    found = []
+    for i in data["instances"]:
+        x, y, z = (i["M"][k][3] for k in range(3))
+        inside, deep = x0 - 0.2 < x < x1 + 0.2 and y0 - 0.2 < y < y1 + 0.2, x0 + 0.2 < x < x1 - 0.2 and y0 + 0.2 < y < y1 - 0.2
+        if i["comp"].startswith(("Door", "Sliding glass")) and inside and not deep and abs(z - floor) < 0.1:
+            found.append((i["name"], bath[0] < x < bath[1] and abs(y - y0) < 0.2))
+    ways = [name for name, to_bath in found if not to_bath]
+    return [] if len(ways) == 1 else [f"Suite 2 has {len(ways)} doors besides the one of its bath: {', '.join(ways)}"]
+
+
 def street(data, file, change=None):
-    """What somebody sees of the upper storey who passes before the plot. The checked home shows nothing there"""
+    """What somebody sees of the upper storey who passes before the plot. The checked home shows nothing there. More than SEEN is a finding"""
     w, out = E.load("walk"), []
     for name in ("upper", "wing"):  # the roofs of the upper storey, as somebody sees them who passes before the plot
         keep, P.ROOFS["upper"] = P.ROOFS["upper"], P.ROOFS[name]
@@ -84,7 +99,7 @@ def street(data, file, change=None):
             most = max(share for x, share in w["seen_from_street"](file, change).items() if 0 <= x <= P.WIDE)
         finally:
             P.ROOFS["upper"] = keep
-        if most > 0.02:
+        if most > SEEN[name]:
             out.append(f"{most:.0%} of the roof {'over movies and games' if name == 'wing' else 'at the back'} is seen from the street before the plot")
     return out
 
@@ -110,16 +125,19 @@ def walk(data, file, change=None):
     return out
 
 
-CHECKS = {f.__name__: f for f in (siting, whole, planting, held, through, walk, street)}
-QUICK = ("siting", "whole", "planting")
+CHECKS = {f.__name__: f for f in (siting, whole, planting, held, through, doors, walk, street)}
+SEEN = {"upper": 0.02, "wing": 0.12}  # the share of a roof that may be seen from the street. The owner was told of 11 % over the movies, and let it be
+QUICK = ("siting", "whole", "planting", "doors")
 SERVES = {  # the new wishes, and who looks after them
     "garage-two-by-two": ("walk",),
     "holy-family": ("walk", "through"),
     "more-shade-and-green": ("planting",),
     "larger-above-and-not-wider": ("siting",),
     "discreet": ("street",),
+    "toilet-at-the-entrance": ("walk",),
+    "suite-2-one-door": ("doors",),
 }
-ABOUT = {("holy-family", "through"): "Holy Family"}  # only what this program says about it
+ABOUT = {("holy-family", "through"): "Holy Family", ("toilet-at-the-entrance", "walk"): "WC at the entrance"}  # only what this program says about it
 
 
 # ---- faults that somebody could make, and who has to notice them
@@ -147,8 +165,21 @@ def moved(start, by):
     return move
 
 
+def one_more(name, at):
+    """The same leaf once more, at another place"""
+
+    def add(data):
+        leaf = copy.deepcopy(next(i for i in data["instances"] if i["name"] == name))
+        for k in range(3):
+            leaf["M"][k][3] = at[k]
+        return dict(data, instances=[*data["instances"], leaf | {"name": "One door more"}])
+
+    return add
+
+
 box_ = lambda name, tag, *q: dict(add=(name, "Timber", tag, q))
 STEEPER = [("Roof", "Metal", "06 Roof", (4.0, 10.0, 30.0 + 0.5 * k, 30.5 + 0.5 * k, 5.0, 6.4 + 0.5 * P.SLOPE * k)) for k in range(10)]
+ONE_SLOPE = [("Roof", "Metal", "06 Roof", (2.5, 6.6, 17.5 + 0.4 * k, 17.9 + 0.4 * k, 4.5, P.EAVES[E.V] + 0.1 + 0.4 * P.SLOPE * k)) for k in range(16)]
 STOOD = "stood in the draft: "  # until the checks were asked
 PLANTED = {
     "walk": {
@@ -158,6 +189,7 @@ PLANTED = {
         "a cupboard before the door from the garage": box_("Cupboard", "09 Things", 5.4, 6.7, 17.3, 17.9, E.CARS_AT, E.CARS_AT + 2.0),
         "the floor of movies and games is missing": dict(without="Floor of movies and games"),
         "a wardrobe before the corner for prayer": box_("Wardrobe", "09 Things", 6.7, 8.0, 37.6, 38.3, P.D, P.D + 2.0),
+        "a step of 10 cm before the toilet at the entrance": box_("Floor", "02 Floors", 8.2, 9.6, P.FRONT + 0.1, P.FRONT + 1.0, P.A, P.A + 0.10),
     },
     "planting": {
         STOOD + "a tree fern in the garden path": [("tree fern", 19.45, 21.9, 2.6, 0.0)],
@@ -179,7 +211,13 @@ PLANTED = {
         STOOD + "no ground beside the steps to the court": without("Bed beside the steps"),
         "the way beside the home begins too late": without("Way beside the home 1"),
     },
-    "street": {"the roof at the back is as steep as the others": dict(add=STEEPER)},
+    "doors": {
+        "a door from suite 2 to the upper room": one_more("Door 28", (P.W2, 36.4, P.U)),
+    },
+    "street": {
+        "the roof over movies and games goes on rising to the back": dict(add=ONE_SLOPE),
+        "the roof at the back is as steep as the others": dict(add=STEEPER),
+    },
     "siting": {
         "a roof over six more square metres of the court": with_box("Roof over the court", "06 Roof", "Roof", 7.2, 9.2, 22, 25, 3.0, 3.1),
         "a roof that stands 9 m above the ground": with_box("Roof that stands higher", "06 Roof", "Roof", 6, 7, 35, 36, 6.8, 6.9),
@@ -259,8 +297,11 @@ def write_page(folder, file, found):
         "Not asked of it, so nothing that they look after holds either:",
         *(f"  {line}" for line in ["the calculation of the structure, its bars and the second solver", *silent]),
         "",
-        "What the changed wishes undid, and whether that is meant has to be asked:",
-        *(f"  {name}: {line['why_changed']}" for name, line in json.loads((WISHES / "wishes.json").read_text(encoding="utf-8"))["changed"].items()),
+        "What the changed wishes undid:",
+        *(
+            f"  {name}: {line['why_changed']}. {'The owner said: ' + line['confirmed'] if 'confirmed' in line else 'Whether that is meant has to be asked'}"
+            for name, line in json.loads((WISHES / "wishes.json").read_text(encoding="utf-8"))["changed"].items()
+        ),
         "",
         "What the owner wants and decided, with what the changed wishes add:",
         "",

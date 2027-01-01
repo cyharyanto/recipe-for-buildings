@@ -79,12 +79,33 @@
    "inspector": [
     "You live in suite 2 for ten years. What does the way to the table, to the car and to your parents cost you?"
    ]
+  },
+  {
+   "id": "toilet-at-the-entrance",
+   "said": "Yes, if there is enough space. (Asked whether the level of the entrance should get a toilet again.)",
+   "understood": "A toilet for visitors on the level of the front door, reached from the reception, where it takes no room from the reception",
+   "why": "The only one on that level went with the helper's bath",
+   "measured": "walk: a wheel gets there from the sofa of the guests without a step, within 8 m",
+   "inspector": [
+    "You are a guest with a stick, and the room is full. Where is the toilet, who sees you go, and can you turn in it?"
+   ]
+  },
+  {
+   "id": "suite-2-one-door",
+   "said": "Just make sure that it only has 1 door. (Asked about a second door near suite 2.)",
+   "understood": "Suite 2 has one door to the hall. Its bath opens only from the suite",
+   "measured": "doors: one leaf on the floor leads in, besides the one of its bath",
+   "why": "Not said. A room of one's own has one way in",
+   "inspector": [
+    "How many ways lead into suite 2?"
+   ]
   }
  ],
  "changed": {
   "generations": {
    "understood": "Old and young live here together, each with a door to close. Parents, grandparents and guests sleep on the ground floor and need no stair. Two suites for adults lie upstairs, with a bath each.",
-   "why_changed": "The owner moved both suites upstairs (suites-above-reception-stays). With that the small apartment on the ground floor is gone, and so is the door of its own to the side way. Whether that is meant has to be asked"
+   "why_changed": "The owner moved both suites upstairs (suites-above-reception-stays). With that the small apartment on the ground floor is gone, and so is the door of its own to the side way",
+   "confirmed": "Ok, relatives are just one of the use cases, not the emphasis."
   }
  },
  "proposed": [
@@ -103,20 +124,17 @@
    "against": [
     "discreet"
    ],
-   "tested": "option_e_checks.py looks from the street at both upper roofs."
+   "tested": "option_e_checks.py looks from the street at both upper roofs.",
+   "answer": "Ok.",
+   "answered_by": "owner"
   },
   {
    "who": "reviewer",
-   "said": "From suite 2 to the dining table one walks 37 m for a distance of 7 m, by the stair in the court. A door from the hall of the suites to the upper room would be one way out.",
+   "said": "From suite 2 to the dining table one walks 37 m for a distance of 7 m, by the stair in the court.",
    "against": [
     "easy-to-walk"
    ],
-   "tested": "The walk through the finished model."
-  },
-  {
-   "who": "inspector, ground floor",
-   "said": "With the bath of the helper went the only toilet on the level of the entrance. From the reception a visitor now walks 26 m and six steps to the next one that is not in somebody's bedroom.",
-   "tested": "The walk through the finished model. A way without a step is 30 m long."
+   "tested": "A door from the hall of the suites to the upper room does not help: with that whole wall taken away it is still 36.7 m, because every way down is the same stair."
   }
  ]
 }

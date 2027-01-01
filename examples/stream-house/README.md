@@ -78,17 +78,20 @@ Its owner asked for:
 - a corner for prayer, dedicated to the Holy Family
 - more shade over the stream, beside the pool and before the house, and small shrubs down the pond, near the boundary
 
-[`option-e/wishes.json`](option-e/wishes.json) keeps each of them in the owner's words, with what it changes in the brief of the home. **One wish undid another:** with both suites upstairs there is no apartment for relatives on the ground floor any more. The owner has not said whether that is meant. What the designer added stands there as well, and is free to go.
+[`option-e/wishes.json`](option-e/wishes.json) keeps each of them in the owner's words, with what it changes in the brief of the home. **One wish undid another:** with both suites upstairs there is no apartment for relatives on the ground floor any more. What the designer added stands there as well, and is free to go.
 
-**What was asked of it** stands in [`option-e/what-was-checked.txt`](option-e/what-was-checked.txt), for one version of the draft by its fingerprint. `python3 option_e_checks.py FOLDER` asks again and writes that page anew; with `--planted` it plants 21 faults, eleven of which really stood in the draft. CI builds the draft, and fails when the page is about another one.
+**What was asked of it** stands in [`option-e/what-was-checked.txt`](option-e/what-was-checked.txt), for one version of the draft by its fingerprint. `python3 option_e_checks.py FOLDER` asks again and writes that page anew; with `--planted` it plants 24 faults, eleven of which really stood in the draft. CI builds the draft, and fails when the page is about another one.
 
-**Who looked at it:** two inspectors who had not drawn it, one for the ground floor and one for the new storey, and a reviewer of the change. They found what no program and no picture had: a music room without a window, a door to the kitchens 1.89 m high, a roof that ran through the foot of a window, a curtain rail over the candle. [`option-e/verdicts.json`](option-e/verdicts.json) says what they objected to and how it stands now. **6 of the 43 lines of the brief hold,** because most of the house was not asked again, and none of the six rooms holds for the inspectors yet.
+**Who looked at it:** two inspectors who had not drawn it, one for the ground floor and one for the new storey, and a reviewer of the change. They found what no program and no picture had: a music room without a window, a door to the kitchens 1.89 m high, a roof that ran through the foot of a window, a curtain rail over the candle. [`option-e/verdicts.json`](option-e/verdicts.json) says what they objected to and how it stands now. **8 of the 45 lines of the brief hold,** because most of the house was not asked again, and none of the six rooms holds for the inspectors yet.
 
-**What waits for the owner:**
+**What the owner said to it:**
 
-- From the street before the plot one sees up to 11 % of the new roof. The home was to stay unseen.
-- From suite 2 to the dining table it is 37 m, by the stair in the court, for a distance of 7 m.
-- The level of the entrance has no toilet any more. It went with the helper's bath.
+- Up to 11 % of the new roof may be seen from the street. The check reports anything above 12 %.
+- An apartment for relatives was only one use among others, so it may go.
+- The level of the entrance gets its toilet back. It stands under the roof of the porch, beside the garage, so the reception keeps its size and the roofs cover no more. The price is a louvre window of the reception to the street, and one post of the porch: its beam spans 2.8 m instead of 2.3 m now.
+- Suite 2 has one door only. A second one towards the upper room was measured as well. It would save 0.3 m of the 37 m to the dining table, because every way down is the same stair.
+
+**What still waits for them:** those 37 m, for a distance of 7 m; which side they meant by the other side of the pool; whether the stair to the suites may stay under a roof without walls; and whether they would feel at home in it.
 
 **What nobody has asked yet:** the structure, water, power and cooling of the changed part, sound, the shelter, costs and the two other ways to live there. Four programs of the house run or stop on it without anybody having sorted what they say; the page names them. Still without a place: the machines, the drying yard and a large bin that stood where the garage is, the cupboards for linen and brooms, two exhaust fans whose ceiling carries a floor now, and 15 of the 33 solar panels. When the owner decides for it, the change moves into `plan.py`, the wishes into `brief.json`, and everything is asked again.
 

@@ -418,5 +418,166 @@
   "verdict": "fails",
   "why": "A level sill at the outer door, no smoke alarm upstairs, and two exhausts lost below. Clauses quoted from memory.",
   "design": "f5009ca368a5"
+ },
+ {
+  "line": "discreet",
+  "who": "owner",
+  "verdict": "holds",
+  "why": "Ok. Asked whether up to 11 % of the new roof may be seen from the street, or whether it has to be lowered or hidden behind trees.",
+  "design": "f5009ca368a5"
+ },
+ {
+  "line": "suite-2-one-door",
+  "who": "inspector, upstairs",
+  "verdict": "holds",
+  "why": "One door leads in from the hall. Its bath has no other door, and the window has a sill and a rail.",
+  "design": "23c3db117dee"
+ },
+ {
+  "line": "movies and games",
+  "who": "inspector, upstairs",
+  "verdict": "fails",
+  "why": "Only because nothing darkens or cools it.",
+  "design": "23c3db117dee"
+ },
+ {
+  "line": "suites upstairs",
+  "who": "inspector, upstairs",
+  "verdict": "fails",
+  "why": "Nothing darkens or cools the rooms, the sill of the outer door lies level, and no smoke alarm is drawn. The rail at the three steps is steeper than they are.",
+  "design": "23c3db117dee"
+ },
+ {
+  "line": "living, at the corner for prayer",
+  "who": "inspector, upstairs",
+  "verdict": "unsure",
+  "why": "Until the cold air is turned away from whoever kneels.",
+  "design": "23c3db117dee"
+ },
+ {
+  "line": "movies-and-games",
+  "who": "inspector, upstairs",
+  "verdict": "fails",
+  "why": "Six seats, the table and the toilet work. Nothing darkens or cools the room.",
+  "design": "23c3db117dee"
+ },
+ {
+  "line": "holy-family",
+  "who": "inspector, upstairs",
+  "verdict": "holds",
+  "why": "A kneeler with a rest, a candle in glass, and a curtain that stops before the shelf.",
+  "design": "23c3db117dee"
+ },
+ {
+  "line": "suites-above-reception-stays",
+  "who": "inspector, upstairs",
+  "verdict": "holds",
+  "why": "Suite 2 lies over the parents. The 37 m to the table wait for the owner.",
+  "design": "23c3db117dee"
+ },
+ {
+  "line": "generations",
+  "who": "inspector, upstairs",
+  "verdict": "unsure",
+  "why": "The films lie 2.85 m above the floor where the eldest sleep, and the open stair is not answered in so many words.",
+  "design": "23c3db117dee"
+ },
+ {
+  "line": "somebody-is-here",
+  "who": "inspector, upstairs",
+  "verdict": "fails",
+  "why": "One still sleeps in rooms that cannot be darkened or cooled.",
+  "design": "23c3db117dee"
+ },
+ {
+  "line": "justified",
+  "who": "inspector, upstairs",
+  "verdict": "holds",
+  "why": "Everything that was named has a reason. The slope of the rail is a small correction.",
+  "design": "23c3db117dee"
+ },
+ {
+  "line": "standard",
+  "who": "inspector, upstairs",
+  "verdict": "fails",
+  "why": "A level sill at the outer door, no smoke alarm upstairs, and two exhausts lost below. Clauses quoted from memory.",
+  "design": "23c3db117dee"
+ },
+ {
+  "line": "toilet-at-the-entrance",
+  "who": "inspector, ground floor",
+  "verdict": "holds",
+  "why": "1.38 x 1.99 m with 1.33 m before the pan, 0.92 m beside the basin and a door of about 0.83 m. A fly screen, a mirror and a waterproof base of its walls still have to be added.",
+  "design": "23c3db117dee"
+ },
+ {
+  "line": "garage",
+  "who": "inspector, ground floor",
+  "verdict": "fails",
+  "why": "The open roof space, the gate without a wind rating and the storm water remain.",
+  "design": "23c3db117dee"
+ },
+ {
+  "line": "reception and entrance",
+  "who": "inspector, ground floor",
+  "verdict": "fails",
+  "why": "The toilet is good to use. The landing at the door to the court and two catches are unsafe, and the two outdoor units of the cooling stand in view of the new glass door.",
+  "design": "23c3db117dee"
+ },
+ {
+  "line": "laundry, music room and indoor way",
+  "who": "inspector, ground floor",
+  "verdict": "fails",
+  "why": "The laundry holds. One catch, and the air, the sound and the shutter of the music room are open.",
+  "design": "23c3db117dee"
+ },
+ {
+  "line": "garage-two-by-two",
+  "who": "inspector, ground floor",
+  "verdict": "holds",
+  "why": "Four cars as drawn fit, and a bicycle has its own door of about 0.83 m.",
+  "design": "23c3db117dee"
+ },
+ {
+  "line": "music-room",
+  "who": "inspector, ground floor",
+  "verdict": "fails",
+  "why": "Air with the door shut, one door of 40 mm against the sound, and no shutter before the window.",
+  "design": "23c3db117dee"
+ },
+ {
+  "line": "no-helper",
+  "who": "inspector, ground floor",
+  "verdict": "holds",
+  "why": "Nothing in the three lists was needed only by a helper.",
+  "design": "23c3db117dee"
+ },
+ {
+  "line": "generations",
+  "who": "inspector, ground floor",
+  "verdict": "unsure",
+  "why": "A visitor of eighty has a toilet on the same level. The rooms of the grandparents were not in the packs.",
+  "design": "23c3db117dee"
+ },
+ {
+  "line": "somebody-is-here",
+  "who": "inspector, ground floor",
+  "verdict": "fails",
+  "why": "The table stands 0.80 m from the sofa, and the mirror hangs in a slot of 0.30 m.",
+  "design": "23c3db117dee"
+ },
+ {
+  "line": "justified",
+  "who": "inspector, ground floor",
+  "verdict": "fails",
+  "why": "Three catches that hold nothing, and the mirror in its slot.",
+  "design": "23c3db117dee"
+ },
+ {
+  "line": "standard",
+  "who": "inspector, ground floor",
+  "verdict": "fails",
+  "why": "The landing at the door to the court is 0.32 m where 0.75 m is asked, and the gate of the garage has no wind rating. Clauses quoted from memory.",
+  "design": "23c3db117dee"
  }
 ]

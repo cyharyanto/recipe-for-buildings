@@ -15,9 +15,9 @@
    "views": [[[5.0, 6.9, 1.1], [5.0, 17.5, 0.1]], [[7.5, 17.4, 1.1], [3.0, 9.0, 0.0]], [[5.0, 16.9, 1.1], [2.1, 17.1, 0.3]]]
   },
   "reception and entrance": {
-   "what": "Where guests arrive: front door, reception with a view to the court, a porch before it",
-   "box": [8.1, 14.9, 8.4, 14.95], "floor": 0.2,
-   "views": [[[13.6, 10.3, 1.75], [9.0, 14.0, 0.7]], [[8.6, 14.4, 1.75], [13.0, 9.5, 0.7]]]
+   "what": "Where guests arrive: front door, reception with a view to the court, a porch before it, and a toilet for visitors under the roof of the porch",
+   "box": [8.1, 14.9, 6.2, 14.95], "floor": 0.2,
+   "views": [[[13.6, 10.3, 1.75], [9.0, 14.0, 0.7]], [[8.6, 14.4, 1.75], [13.0, 9.5, 0.7]], [[11.5, 11.5, 1.75], [8.9, 8.5, 1.0]], [[9.0, 8.3, 1.75], [8.7, 6.6, 0.5]]]
   },
   "laundry, music room and indoor way": {
    "what": "Laundry behind the garage, then a music room for a piano and drums that is also meant as shelter in a cyclone, with a fixed window to the way, both on the indoor way from the garage to the kitchens",
